@@ -55,11 +55,10 @@ assert.match(characters, /sideOfBarrier === "audience"/, "Wander areas must rema
 assert.match(characters, /neighbors = characters\.filter/, "Characters must have nearby-person awareness for natural social glances");
 assert.doesNotMatch(characters, /new THREE\.PointLight|setInterval\(|setTimeout\(/, "Character behavior must not add lights or timer-driven background work");
 
-assert.match(main, /import CharacterSystem from "\.\/characterSystem\.js"/, "Main must import the modular character system");
-assert.match(main, /characterSystem: CharacterSystem/, "Main must register the modular character system");
-assert.ok(engine.indexOf("this.systems.npc?.init") < engine.indexOf("this.systems.characterSystem?.init"),
-  "Character system must initialize after the NPC rigs it controls");
-assert.match(engine, /characterSystem\?\.init\?\.\(this\.scene, this\.context\)/, "Engine must pass initialized systems context to the character system");
+assert.ok(main.includes("characterSystem: undefined"), "Main must reserve the modular character system update slot");
+assert.ok(main.includes('["characterSystem", () => import("./characterSystem.js"), "sceneContext"]'), "Main must stage-load the modular character system");
+assert.ok(main.indexOf('["npc",') < main.indexOf('["characterSystem",'), "Character system must initialize after the NPC rigs it controls");
+assert.ok(engine.includes("this.context.startupPending"), "Engine must protect the frame loop while staged systems initialize");
 
 console.log("LAMBO CITY Character System checks passed: 16 stable personas, four behavior styles, preserved crowd positions, bounded animation, and ordered integration.");
 
