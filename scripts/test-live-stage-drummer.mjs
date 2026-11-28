@@ -5,22 +5,27 @@ const drummer = read("stageLiveDrummer.js");
 const main = read("main.js");
 const engine = read("engine.js");
 
-assert.match(drummer, /getPlaybackClock/);
-assert.match(drummer, /const PROVISIONAL_BPM = 126/);
-assert.match(drummer, /stageKickDrum/);
-assert.match(drummer, /stageSnareDrum/);
-assert.match(drummer, /stageHiHat/);
-assert.match(drummer, /leftArm\\.rotation/);
-assert.match(drummer, /rightArm\\.rotation/);
+for (const token of [
+  "getPlaybackClock",
+  "const PROVISIONAL_BPM = 126",
+  "stageKickDrum",
+  "stageSnareDrum",
+  "stageHiHat",
+  "leftArm.rotation",
+  "rightArm.rotation"
+]) assert.ok(drummer.includes(token), "Drummer module must include " + token);
 
 // The world uses staged dynamic imports so core controls can start immediately.
 // Verify the drummer remains registered in its original update slot and is
 // loaded/initialized in the later stage rather than requiring a static import.
-assert.match(main, /stageLiveDrummer: undefined/);
-assert.match(main, /\\["stageLiveDrummer", \\(\\) => import\\("\\.\\/stageLiveDrummer\\.js"\\), "sceneContext"\\]/);
-assert.match(main, /engine\\.systems\\[name\\] = system/);
-assert.match(main, /if \\(initMode === "sceneContext"\\) system\\.init\\(engine\\.scene, engine\\.context\\)/);
-assert.match(engine, /this\\.context\\.startupPending/);
-assert.match(engine, /if \\(this\\.context\\.startupPending\\?\\.has\\(name\\)\\) continue/);
+for (const token of [
+  "stageLiveDrummer: undefined",
+  '["stageLiveDrummer", () => import("./stageLiveDrummer.js"), "sceneContext"]',
+  "engine.systems[name] = system",
+  'if (initMode === "sceneContext") system.init(engine.scene, engine.context)'
+]) assert.ok(main.includes(token), "Staged world startup must include " + token);
+
+assert.ok(engine.includes("this.context.startupPending"));
+assert.ok(engine.includes("if (this.context.startupPending?.has(name)) continue"));
 
 console.log("Live stage drummer staged-loading integration checks passed.");
