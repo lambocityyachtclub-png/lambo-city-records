@@ -140,6 +140,15 @@ export default async function aliveAction(req, res) {
     }
   }
 
+  if (action === "blueprint" && method === "GET") {
+    try {
+      const report = await control.withSystem({}, async ({ system }) => system.discoverProject());
+      return send(res, 200, { report });
+    } catch (error) {
+      return send(res, 503, { error: error.message || "ALIVE blueprint discovery is unavailable." });
+    }
+  }
+
   if (action === "run" && method === "POST") {
     if (!control.getSnapshot().workerEnabled) {
       return send(res, 409, { error: "ALIVE execution is disabled until all owner-approved AI and sandbox gates are enabled." });
