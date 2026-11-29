@@ -74,7 +74,10 @@ async function enterWorkspace() {
   $("auth-panel").hidden = true;
   $("workspace").hidden = false;
   await refreshAll();
-  if (!blueprintLoaded) await refreshBlueprint();
+  if (!blueprintLoaded) {
+    try { await refreshBlueprint(); }
+    catch (error) { notify("ALIVE is connected, but department discovery needs attention: " + error.message); }
+  }
 }
 
 async function activateFounder() {
