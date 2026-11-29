@@ -9,6 +9,7 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[char]));
 let toastTimer;
+let blueprintLoaded = false;
 
 function notify(message) {
   const el = $("toast");
@@ -73,6 +74,7 @@ async function enterWorkspace() {
   $("auth-panel").hidden = true;
   $("workspace").hidden = false;
   await refreshAll();
+  if (!blueprintLoaded) await refreshBlueprint();
 }
 
 async function activateFounder() {
@@ -214,6 +216,53 @@ $("reviews-list").addEventListener("click", async event => {
   }
 });
 
+function renderBlueprint(report) {
+  const summary = report?.summary || {};
+  const graph = report?.dependencyGraph?.summary || {};
+  $("blueprint-summary").textContent =
+    (summary.filesScanned || 0) + " files scanned · " +
+    (summary.departmentCount || report?.departments?.length || 0) + " departments · " +
+    (graph.resolvedEdges || 0) + " resolved local links · " +
+    (graph.unresolvedLocalEdges || 0) + " unresolved local links · " +
+    "read-only discovery";
+  const root = $("departments-list");
+  const departments = Array.isArray(report?.departments) ? report.departments : [];
+  if (!departments.length) {
+    root.innerHTML = '<p class="muted">The scan returned no department records.</p>';
+    return;
+  }
+  root.innerHTML = departments.map(department => {
+    const sources = Array.isArray(department.sourceFiles) ? department.sourceFiles : [];
+    const connected = Array.isArray(department.runtimeConnectedSourceFiles) ? department.runtimeConnectedSourceFiles : [];
+    const tests = Array.isArray(department.testFiles) ? department.testFiles : [];
+    const unresolved = Array.isArray(department.notStaticallyReachableSourceFiles) ? department.notStaticallyReachableSourceFiles : [];
+    const fileList = sources.slice(0, 8).map(path => '<li>' + escapeHTML(path) + '</li>').join("");
+    return '<article class="item"><div class="item-head"><div><h3>' + escapeHTML(department.title) +
+      '</h3><div class="meta">' + escapeHTML(department.id) + '</div></div><span class="pill">' +
+      escapeHTML(department.status || "discovery-draft") + '</span></div><p>' +
+      sources.length + ' source candidates · ' + connected.length + ' statically connected · ' +
+      tests.length + ' test files · ' + unresolved.length + ' not statically reachable</p>' +
+      (fileList ? '<ul class="task-deps">' + fileList + '</ul>' : '<p class="muted small">No source candidates matched this department in the scan.</p>') +
+      '</article>';
+  }).join("");
+}
+
+async function refreshBlueprint() {
+  const button = $("scan-blueprint-button");
+  if (button) button.disabled = true;
+  $("blueprint-summary").textContent = "Scanning the existing project in read-only mode…";
+  try {
+    const response = await request("blueprint");
+    renderBlueprint(response.report);
+    blueprintLoaded = true;
+  } catch (error) {
+    $("blueprint-summary").textContent = "Blueprint scan unavailable: " + error.message;
+    throw error;
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
 async function refreshAll() {
   const [status, tasks, reviews] = await Promise.all([
     request("status"),
@@ -267,6 +316,15 @@ $("run-alive-button").addEventListener("click", async () => {
     notify(error.message);
   } finally {
     button.disabled = false;
+  }
+});
+
+$("scan-blueprint-button").addEventListener("click", async () => {
+  try {
+    await refreshBlueprint();
+    notify("ALIVE department blueprint scan completed.");
+  } catch (error) {
+    notify(error.message);
   }
 });
 
