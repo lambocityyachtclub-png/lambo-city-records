@@ -183,13 +183,36 @@ function renderReviews(reviews) {
     const tests = review.testResults
       ? '<div class="meta">SANDBOX TESTS: ' + (review.testResults.passed ? "PASSED" : "FAILED") + '</div>'
       : "";
+    const actions = review.status === "awaiting_owner_review"
+      ? '<div class="status-actions"><button class="primary" type="button" data-review-id="' + escapeHTML(review.id) + '" data-review-decision="approved">Approve proposal</button><button class="quiet" type="button" data-review-id="' + escapeHTML(review.id) + '" data-review-decision="rejected">Reject proposal</button></div><p class="muted small">This records your review decision only. It does not merge code or deploy to production.</p>'
+      : "";
     return '<article class="item"><div class="item-head"><div><h3>' + escapeHTML(review.taskTitle || "Development proposal") +
       '</h3><div class="meta">' + escapeHTML(review.id) + '</div></div><span class="pill">' +
       escapeHTML(review.status) + '</span></div><p>' + escapeHTML(review.changes?.summary || "A tested proposal is ready for inspection.") +
       '</p>' + tests + metrics + (files.length ? '<div class="task-deps">CHANGED FILES: ' + files.map(file => escapeHTML(file.path)).join(" · ") + '</div>' + filePreviews : "") +
-      '</article>';
+      actions + '</article>';
   }).join("");
 }
+
+$("reviews-list").addEventListener("click", async event => {
+  const button = event.target.closest("button[data-review-id][data-review-decision]");
+  if (!button || button.disabled) return;
+  const reviewId = button.dataset.reviewId;
+  const decision = button.dataset.reviewDecision;
+  if (!reviewId || !["approved", "rejected"].includes(decision)) return;
+  const label = decision === "approved" ? "approve this proposal" : "reject this proposal";
+  if (!window.confirm("Do you want to " + label + "? This records your decision only and does not deploy code.")) return;
+  button.disabled = true;
+  try {
+    await request("reviews", { method: "POST", body: { reviewId, decision } });
+    notify(decision === "approved" ? "Proposal approved for the next controlled step. No deployment was made." : "Proposal rejected. No project files were changed.");
+    await refreshAll();
+  } catch (error) {
+    notify(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
 
 async function refreshAll() {
   const [status, tasks, reviews] = await Promise.all([
