@@ -23,7 +23,16 @@ export function getAliveOwnerOriginConfig(env = process.env) {
   const trustedOrigins = production
     ? [...new Set([baseURL, configured, canonical, www].filter(Boolean))]
     : [...new Set([baseURL, branch, deployment].filter(Boolean))];
-  return Object.freeze({ baseURL, trustedOrigins: Object.freeze(trustedOrigins) });
+  // Preview invitation pages are opened on deployment-specific URLs, while
+  // Vercel also supplies a stable branch URL. WebAuthn requires exact origins.
+  const passkeyOrigins = production
+    ? [...new Set([baseURL, configured, canonical, www].filter(Boolean))]
+    : [...new Set([baseURL, branch, deployment].filter(Boolean))];
+  return Object.freeze({
+    baseURL,
+    trustedOrigins: Object.freeze(trustedOrigins),
+    passkeyOrigins: Object.freeze(passkeyOrigins)
+  });
 }
 
 export function isSameOriginRequest(req, env = process.env) {

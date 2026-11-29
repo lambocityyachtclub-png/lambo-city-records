@@ -50,7 +50,7 @@ export function getAliveOwnerAuth() {
   if (!databaseUrl) throw new Error("ALIVE_DATABASE_URL must be configured before owner authentication is available.");
   const secret = required("ALIVE_OWNER_AUTH_SECRET", 32);
   const ownerEmail = required("ALIVE_OWNER_EMAIL").trim().toLowerCase();
-  const { baseURL, trustedOrigins } = getAliveOwnerOriginConfig();
+  const { baseURL, trustedOrigins, passkeyOrigins } = getAliveOwnerOriginConfig();
   const rpID = new URL(baseURL).hostname;
 
   pool = new Pool({
@@ -121,7 +121,7 @@ export function getAliveOwnerAuth() {
       passkey({
         rpID,
         rpName: "LAMBO CITY ALIVE Owner",
-        origin: [baseURL],
+        origin: passkeyOrigins,
         advanced: { webAuthnChallengeCookie: "alive-owner-passkey" },
         schema: {
           passkey: { modelName: "alive_owner_passkey" }
