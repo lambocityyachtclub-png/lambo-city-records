@@ -41,18 +41,25 @@
 - ALIVE's task queue and owner-review storage are connected in local, owner-controlled planning mode. Paid AI, hosted sandbox execution, background automation, and autonomous production deployment remain disabled.
 - No production database or production environment variables were changed.
 
-## Verification
+## Verification — 29 November 2026
 
-- Player Account and ALIVE Identity Checks: 24 passed, 0 failed.
-- Development Engine Tests: 233 passed, 0 failed.
-- The separate World System Checks workflow still reports the known legacy DockLife static-import assertion. The deployed startup architecture uses the staged dynamic import from PR #207; no change to that unrelated code was made.
+Latest verified Preview commit: `730831c56a59c424a1b0d80572a798e685e003d2` on `alive/guest-first-companion-current-main`.
 
-## Activation blockers
+- Development Engine Tests: **238 passed, 0 failed**.
+- Player Account and ALIVE Identity Checks: **26 passed, 0 failed**.
+- World System Checks: workflow completed successfully, including HERO performance, character/crowd synchronization, waterfront storefront details, material cohesion, sidewalk clearance, and movement-related checks.
+- The development workflow generated a read-only discovery artifact covering **278 repository files and 10 department blueprint drafts**. These are discovery drafts, not proof that every department feature is complete or connected at runtime.
+- Vercel Preview deployment for the exact commit above is **READY**. The public world entry page and `/alive/` owner-console page both returned HTTP 200. The owner API remains protected; unauthenticated requests correctly returned HTTP 401. This does not prove an authenticated owner session or end-to-end owner workflow.
+- All three GitHub Actions workflows and the Vercel Preview status for this exact commit reported success.
 
-- Player email OTP delivery requires RESEND_API_KEY. The Preview branch has a verified EMAIL_FROM sender configured, but no Resend API key is currently available. Player account signup and email-code recovery therefore cannot be fully exercised until the owner supplies a valid key or selects another email provider.
-- ALIVE owner enrollment uses its private Preview-only one-time invitation and passkey, so initial owner activation does not depend on email delivery. Owner password-reset email recovery will remain unavailable until RESEND_API_KEY is configured.
-- Vercel currently reports its free daily API deployment quota (100 deployments) exhausted, with a 24-hour retry window. A fresh preview for the latest commit could not be created during this development pass. Existing preview deployments are older than the current account/identity integration and must not be treated as verification of this latest code.
+## Remaining activation and end-to-end checks
+
+- The first ALIVE owner account has not yet been activated. Its private Preview-only invitation must be used in the owner console, then secured with a passkey. I cannot retrieve or disclose the private enrollment token through the repository or deployment metadata.
+- Player email OTP delivery still requires a valid `RESEND_API_KEY` or a separately selected email provider. Without it, the player signup and email recovery path cannot be fully exercised.
+- The guest-first Companion path and visual appearance controls are implemented, but the complete account-sync flow still needs a real authenticated iPad Safari and desktop pass. The current automated API tests are not a substitute for that manual device test.
+- Photo-based mini-me/avatar generation, voice/chat, friends/following, and reputation are not complete features in this integration. The current Companion offers selectable appearance attributes and a procedural in-world visual; it should not be described as photo-to-avatar generation.
+- ALIVE is intentionally in owner-controlled planning mode. Paid AI, hosted sandbox execution, background automation, and autonomous deployment remain disabled by design. The task queue and review records exist, but a code-generation/execution proposal cycle has not been proven in the current no-AI configuration.
 
 ## Release boundary
 
-Preview and development only. No merge to main, no production deployment, and no changes to HERO, stage performance, world layout, player movement, camera, or music.
+Preview and development only. No merge to `main`, no production deployment, and no production database or production environment changes. HERO, stage performance, approved world layout, player movement, camera, and music were not changed in this ALIVE integration pass.
