@@ -29,7 +29,8 @@ ALIVE ID is the permanent identity layer a visitor can claim when they choose. I
 3. **Passwordless account choices**
    - Preferred: Continue with Apple and Continue with Google, once each provider is configured and tested.
    - Also offer device passkeys / Face ID / Touch ID where supported.
-   - Keep email OTP only as a secondary fallback/recovery route if it is operationally reliable; it must not be the default development blocker.
+   - When Apple/Google are not configured, make email OTP the immediately visible primary ALIVE ID claim/sign-in path; do not hide it behind an extra fallback button.
+   - Email verification must not force passkey enrollment. Offer a device passkey as an optional convenience after the account is connected.
    - Do not introduce password creation.
    - Do not display provider buttons that are not actually configured and functional. A disabled/fake sign-in button is worse than a clear not-yet-available state.
 
