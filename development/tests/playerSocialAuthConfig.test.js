@@ -6,7 +6,7 @@ test("social sign-in stays unavailable unless a complete provider credential pai
   assert.deepEqual(getPlayerSocialProviders({}), {});
   assert.deepEqual(getPublicPlayerSocialProviderStatus({}), { google: false, apple: false });
   assert.deepEqual(getPlayerSocialProviders({ GOOGLE_CLIENT_ID: "id-only" }), {});
-  assert.deepEqual(getPlayerSocialProviders({ APPLE_CLIENT_SECRET: "secret-only" }), {});
+  assert.deepEqual(getPlayerSocialProviders({ APPLE_TEAM_ID: "team", APPLE_KEY_ID: "key", APPLE_PRIVATE_KEY: "private" }), {});
 });
 
 test("Google is enabled only when both server credentials are configured", () => {
@@ -18,10 +18,8 @@ test("Google is enabled only when both server credentials are configured", () =>
 });
 
 test("Apple is enabled only when both server credentials are configured", () => {
-  const env = { APPLE_CLIENT_ID: "apple-service-id", APPLE_CLIENT_SECRET: "apple-client-secret" };
-  assert.deepEqual(getPlayerSocialProviders(env), {
-    apple: { clientId: "apple-service-id", clientSecret: "apple-client-secret" }
-  });
+  const env = { APPLE_CLIENT_ID: "apple-service-id", APPLE_TEAM_ID: "apple-team", APPLE_KEY_ID: "apple-key", APPLE_PRIVATE_KEY: "private-key" };
+  assert.equal(typeof getPlayerSocialProviders(env).apple, "function");
   assert.deepEqual(getPublicPlayerSocialProviderStatus(env), { google: false, apple: true });
 });
 
@@ -30,6 +28,8 @@ test("both providers can be enabled independently", () => {
     GOOGLE_CLIENT_ID: "google-id",
     GOOGLE_CLIENT_SECRET: "google-secret",
     APPLE_CLIENT_ID: "apple-id",
-    APPLE_CLIENT_SECRET: "apple-secret"
+    APPLE_TEAM_ID: "apple-team",
+    APPLE_KEY_ID: "apple-key",
+    APPLE_PRIVATE_KEY: "private-key"
   }), { google: true, apple: true });
 });
