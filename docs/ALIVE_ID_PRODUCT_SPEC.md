@@ -67,7 +67,7 @@ ALIVE ID is the permanent identity layer a visitor can claim when they choose. I
 - No inactive Apple/Google controls are presented as working.
 
 ### Phase 2 — Passwordless provider integration
-- Configure Apple and Google credentials only in Preview first.
+- Configure Apple and Google credentials only in Preview first (setup guide: `docs/ALIVE_ID_PROVIDER_SETUP.md`).
 - Configure exact callback URLs and allowed origins.
 - Implement provider sign-in using the existing Better Auth server/client.
 - Map provider identity to the existing player profile without duplicate accounts or accidental account takeover.
@@ -91,7 +91,7 @@ ALIVE ID is the permanent identity layer a visitor can claim when they choose. I
 ## Current status and known constraints
 
 - Existing guest-first Companion and optional email OTP/passkey account foundation are present in the integration branch.
-- Current account creation begins with email OTP and then adds a passkey; this is the current friction point.
-- Apple/Google provider credentials and callback configuration have not been verified as available.
+- Conditional Google and Apple provider integration is now implemented in the existing Better Auth player account system. Providers remain hidden until their complete Preview credentials are configured.\n- Apple client-secret JWTs are generated server-side from the Apple private key; the key is never exposed to the browser.\n- Social sign-in now leads to ALIVE username selection and uses the existing player profile/Companion sync path.\n- Current account creation still retains email OTP as an optional fallback; provider credentials and end-to-end provider testing remain outstanding.
+- Apple/Google provider credentials and callback configuration have not been verified as available; no credentials have been created or inserted by this change.
 - Therefore this document records the approved target; it does not claim Apple/Google sign-in is already operational.
 - No email API key reset or new Resend credential is required to continue building the world or guest experience.
