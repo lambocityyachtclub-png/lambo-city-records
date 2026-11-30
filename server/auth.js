@@ -4,6 +4,7 @@ import { passkey } from "@better-auth/passkey";
 import { Pool } from "pg";
 import { getPlayerAuthOriginConfig } from "./origin.js";
 import { getPlayerDatabaseUrl } from "./databaseTargets.js";
+import { getPlayerSocialProviders } from "./socialProviders.js";
 
 const databaseUrl = getPlayerDatabaseUrl();
 const authSecret = process.env.BETTER_AUTH_SECRET;
@@ -56,6 +57,7 @@ export const auth = betterAuth({
   trustedOrigins: authOrigin.trustedOrigins,
   database: pool,
   emailAndPassword: { enabled: false },
+  socialProviders: getPlayerSocialProviders(),
   plugins: [
     emailOTP({
       otpLength: 6,
