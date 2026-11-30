@@ -1,5 +1,7 @@
 # ALIVE Companion Memory Contract
 
+Version: 1.0.0
+
 ## Purpose
 
 Define a reusable, provider-independent policy boundary for memories owned by one ALIVE personal identity. The contract is separate from any world, avatar renderer, database, or AI provider.
