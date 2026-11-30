@@ -111,14 +111,55 @@ async function showSignedIn(user) {
   setStatus("ACCOUNT CONNECTED");
 }
 
-function renderSignIn() {
+async function renderSignIn() {
   const panel = modal?.querySelector("[data-account-content]");
   if (!panel) return;
   panel.replaceChildren();
 
+  const providerOptions = await api("/api/player/auth-options").catch(() => ({ providers: {} }));
+  if (!modal || !panel.isConnected) return;
+
   const intro = document.createElement("p");
   intro.textContent = "Claim your ALIVE ID to save your Companion and bring your identity back on supported devices. You can keep exploring as a guest at any time. No traditional password is needed.";
   intro.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 14px;";
+
+  const socialArea = document.createElement("div");
+  socialArea.style.cssText = "display:grid;gap:9px;margin:0 0 14px;";
+  const startSocialSignIn = provider => async () => {
+    try {
+      setStatus("CONNECTING TO " + provider.toUpperCase() + "...");
+      const client = await getAuthClient();
+      const result = await client.signIn.social({
+        provider,
+        callbackURL: "/",
+        errorCallbackURL: "/"
+      });
+      if (result.error) throw new Error(result.error.message || provider + " sign-in could not be started.");
+    } catch (error) {
+      setStatus(error.message, true);
+    }
+  };
+  if (providerOptions.providers?.apple) {
+    socialArea.append(makeButton("CONTINUE WITH APPLE", startSocialSignIn("apple"), true));
+  }
+  if (providerOptions.providers?.google) {
+    socialArea.append(makeButton("CONTINUE WITH GOOGLE", startSocialSignIn("google")));
+  }
+  if (!socialArea.childElementCount) {
+    const providerNote = document.createElement("div");
+    providerNote.textContent = "Apple and Google sign-in will appear here once securely configured. You can explore as a guest in the meantime.";
+    providerNote.style.cssText = "padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#aaa;font-size:11px;line-height:1.5;";
+    socialArea.append(providerNote);
+  }
+
+  const emailSection = document.createElement("div");
+  emailSection.style.cssText = "display:none;gap:9px;";
+  const emailFallbackButton = makeButton("USE EMAIL INSTEAD", () => {
+    emailSection.style.display = "grid";
+    emailFallbackButton.style.display = "none";
+    username.focus();
+  });
+  emailFallbackButton.style.marginBottom = "12px";
 
   const username = makeInput("Choose a username (3–20 characters)");
   const email = makeInput("Your email address", "email");
@@ -227,7 +268,8 @@ function renderSignIn() {
     }, 0);
   });
   guestContinue.style.marginTop = "12px";
-  panel.append(intro, username, email, sendCode, code, verifyCode, divider, passkeySignIn, guestContinue);
+  emailSection.append(username, email, sendCode, code, verifyCode);
+  panel.append(intro, socialArea, emailFallbackButton, emailSection, divider, passkeySignIn, guestContinue);
 }
 
 function openModal() {
