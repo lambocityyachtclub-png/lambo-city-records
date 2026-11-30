@@ -281,7 +281,7 @@ async function renderSignIn() {
     }, 0);
   });
   guestContinue.style.marginTop = "12px";
-  emailSection.append(username, email, sendCode, code, verifyCode);
+  emailSection.append(email, sendCode, code, verifyCode);
   panel.append(intro);
   if (hasSocialProviders) {
     panel.append(socialArea, emailFallbackButton);
