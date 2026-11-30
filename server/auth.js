@@ -14,6 +14,7 @@ if (typeof authSecret !== "string" || authSecret.length < 32) {
 }
 
 const authOrigin = getPlayerAuthOriginConfig();
+const socialProviders = getPlayerSocialProviders();
 export const pool = new Pool({
   connectionString: databaseUrl,
   ssl: { rejectUnauthorized: false },
@@ -54,10 +55,10 @@ export const auth = betterAuth({
   baseURL: authOrigin.baseURL,
   advanced: { cookiePrefix: "lambo-player" },
   secret: authSecret,
-  trustedOrigins: authOrigin.trustedOrigins,
+  trustedOrigins: [...authOrigin.trustedOrigins, ...(socialProviders.apple ? ["https://appleid.apple.com"] : [])],
   database: pool,
   emailAndPassword: { enabled: false },
-  socialProviders: getPlayerSocialProviders(),
+  socialProviders,
   plugins: [
     emailOTP({
       otpLength: 6,
