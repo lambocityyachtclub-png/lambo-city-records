@@ -79,6 +79,40 @@ async function showSignedIn(user) {
   const panel = modal?.querySelector("[data-account-content]");
   if (!panel) return;
 
+  if (!profile) {
+    panel.replaceChildren();
+    const setupHeading = document.createElement("div");
+    setupHeading.textContent = "WELCOME TO YOUR CITY";
+    setupHeading.style.cssText = "color:#e4c47f;font-size:11px;letter-spacing:2px;margin-bottom:8px;";
+    const setupCopy = document.createElement("p");
+    setupCopy.textContent = "Your sign-in worked. Choose your ALIVE username to finish claiming your identity and connect your Companion.";
+    setupCopy.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 14px;";
+    const suggested = String(user.name || user.email?.split("@")[0] || "aliveuser")
+      .replace(/[^a-zA-Z0-9_]/g, "").slice(0, 20);
+    const usernameInput = makeInput("Choose a username (3–20 characters)", "text", suggested.length >= 3 ? suggested : "aliveuser");
+    usernameInput.maxLength = 20;
+    const saveProfile = makeButton("SAVE MY ALIVE ID", async () => {
+      const username = usernameInput.value.trim();
+      if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+        setStatus("Choose a username with 3–20 letters, numbers, or underscores.", true);
+        return;
+      }
+      try {
+        setStatus("SAVING YOUR ALIVE ID...");
+        await api("/api/player/profile", {
+          method: "PUT",
+          body: JSON.stringify({ username, avatarImages: [], bio: "" })
+        });
+        await showSignedIn(user);
+      } catch (error) {
+        setStatus(error.message, true);
+      }
+    }, true);
+    panel.append(setupHeading, setupCopy, usernameInput, saveProfile);
+    setStatus("ONE LAST STEP: CHOOSE YOUR CITY USERNAME");
+    return;
+  }
+
   panel.replaceChildren();
   const heading = document.createElement("div");
   heading.textContent = "WELCOME TO YOUR CITY";
