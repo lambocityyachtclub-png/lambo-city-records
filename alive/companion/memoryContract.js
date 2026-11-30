@@ -1,21 +1,18 @@
 // ALIVE Companion memory contract.
-// Domain-only policy: storage adapters must authenticate the actor and load the
-// canonical identity before using these checks. This module never persists data.
+// This pure domain layer mirrors the existing alive_memory_entry schema.
+// Storage adapters must authenticate the actor and load the canonical identity.
 
 export const MEMORY_CATEGORIES = Object.freeze([
+  "fact",
   "preference",
-  "experience",
   "goal",
   "relationship",
   "project",
-  "other"
+  "experience"
 ]);
 
-export const MEMORY_SOURCES = Object.freeze([
-  "owner-authored",
-  "owner-approved-companion",
-  "owner-approved-import"
-]);
+export const MEMORY_SOURCES = Object.freeze(["owner-stated", "companion-suggested"]);
+export const MEMORY_STATES = Object.freeze(["proposed", "approved", "archived"]);
 
 const MAX_CONTENT_LENGTH = 2000;
 const MAX_TAGS = 12;
@@ -58,9 +55,6 @@ function memoryError(message, code) {
 function freezeMemory(memory) {
   return Object.freeze({
     ...memory,
-    ownerApproval: Object.freeze({ ...memory.ownerApproval }),
-    privacy: Object.freeze({ ...memory.privacy }),
-    retention: Object.freeze({ ...memory.retention }),
     tags: Object.freeze([...memory.tags])
   });
 }
@@ -78,25 +72,30 @@ export function createCompanionMemory(input = {}) {
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     throw new TypeError("A Companion memory input object is required.");
   }
-  if (input.ownerApproved !== true) {
-    throw memoryError("The owner must explicitly approve saving this memory.", "ALIVE_MEMORY_APPROVAL_REQUIRED");
-  }
 
   const ownerId = requireText(input.ownerId, "A personal memory owner ID", MAX_ID_LENGTH);
   const identityId = requireText(input.identityId, "A personal identity ID", MAX_ID_LENGTH);
   const memoryId = requireText(input.memoryId, "A stable memory ID", MAX_ID_LENGTH);
   const content = requireText(input.content, "Memory content", MAX_CONTENT_LENGTH);
-  const category = input.category === undefined ? "other" : input.category;
+  const category = input.category === undefined ? "fact" : input.category;
   if (!MEMORY_CATEGORIES.includes(category)) throw new TypeError("Memory category is unsupported.");
-  const source = input.source === undefined ? "owner-authored" : input.source;
+  const source = input.source === undefined ? "owner-stated" : input.source;
   if (!MEMORY_SOURCES.includes(source)) throw new TypeError("Memory source is unsupported.");
-  const approvedAt = normalizeTimestamp(input.approvedAt, "Owner approval time");
-  const createdAt = input.createdAt === undefined
-    ? approvedAt
-    : normalizeTimestamp(input.createdAt, "Memory creation time");
-  const updatedAt = input.updatedAt === undefined
-    ? createdAt
-    : normalizeTimestamp(input.updatedAt, "Memory update time");
+  const createdAt = normalizeTimestamp(input.createdAt || input.approvedAt, "Memory creation time");
+
+  let state = "proposed";
+  let approvedAt = null;
+  let approvedBy = null;
+  if (source === "owner-stated") {
+    if (input.ownerApproved !== true) {
+      throw memoryError("The owner must explicitly approve saving an owner-stated memory.", "ALIVE_MEMORY_APPROVAL_REQUIRED");
+    }
+    approvedAt = normalizeTimestamp(input.approvedAt, "Owner approval time");
+    approvedBy = ownerId;
+    state = "approved";
+  } else if (input.ownerApproved === true) {
+    throw memoryError("A Companion suggestion must be approved through the owner review action.", "ALIVE_MEMORY_APPROVAL_REQUIRED");
+  }
 
   const memory = {
     schema: "alive-companion-memory",
@@ -106,23 +105,16 @@ export function createCompanionMemory(input = {}) {
     ownerId,
     category,
     content,
-    source,
-    ownerApproval: {
-      status: "approved",
-      approvedBy: ownerId,
-      approvedAt
-    },
-    privacy: {
-      visibility: "private",
-      trainingUse: false
-    },
-    retention: {
-      mode: "owner-controlled",
-      expiresAt: null
-    },
     tags: normalizeTags(input.tags),
+    state,
+    visibility: "owner-only",
+    trainingUse: false,
+    source,
     createdAt,
-    updatedAt
+    approvedAt,
+    approvedBy,
+    archivedAt: null,
+    shareWithDevelopment: false
   };
 
   const errors = validateCompanionMemory(memory);
@@ -145,20 +137,31 @@ export function validateCompanionMemory(memory) {
     errors.push("Memory content must contain 1 to 2000 characters.");
   }
   if (!MEMORY_SOURCES.includes(memory.source)) errors.push("Memory source is unsupported.");
-  if (memory.ownerApproval?.status !== "approved" || memory.ownerApproval?.approvedBy !== memory.ownerId) {
-    errors.push("Memory requires explicit approval from its personal owner.");
+  if (!MEMORY_STATES.includes(memory.state)) errors.push("Memory state is unsupported.");
+  if (memory.visibility !== "owner-only") errors.push("Companion memories must remain owner-only.");
+  if (memory.trainingUse !== false) errors.push("Companion memories cannot be used for model training.");
+  if (memory.shareWithDevelopment !== false) errors.push("Companion memories cannot be shared with development by default.");
+  if (!Number.isFinite(Date.parse(memory.createdAt || ""))) errors.push("Memory creation time is invalid.");
+
+  const approvedAtValid = memory.approvedAt === null || Number.isFinite(Date.parse(memory.approvedAt || ""));
+  if (!approvedAtValid) errors.push("Owner approval time is invalid.");
+  const archivedAtValid = memory.archivedAt === null || Number.isFinite(Date.parse(memory.archivedAt || ""));
+  if (!archivedAtValid) errors.push("Memory archive time is invalid.");
+
+  if (memory.state === "proposed" && (memory.approvedAt !== null || memory.approvedBy !== null || memory.archivedAt !== null)) {
+    errors.push("Proposed memories cannot contain approval or archive timestamps.");
   }
-  if (!Number.isFinite(Date.parse(memory.ownerApproval?.approvedAt || ""))) {
-    errors.push("Owner approval time is invalid.");
+  if (memory.state === "approved" && (!approvedAtValid || memory.approvedAt === null || memory.approvedBy !== memory.ownerId || memory.archivedAt !== null)) {
+    errors.push("Approved memories require owner approval and cannot already be archived.");
   }
-  if (memory.privacy?.visibility !== "private") errors.push("Companion memories must remain private.");
-  if (memory.privacy?.trainingUse !== false) errors.push("Companion memories cannot be used for model training.");
-  if (memory.retention?.mode !== "owner-controlled" || memory.retention?.expiresAt !== null) {
-    errors.push("Memory retention must remain under owner control.");
+  if (memory.state === "archived") {
+    const unapproved = memory.approvedAt === null && memory.approvedBy === null;
+    const approved = approvedAtValid && memory.approvedAt !== null && memory.approvedBy === memory.ownerId;
+    if (!archivedAtValid || memory.archivedAt === null || (!unapproved && !approved)) {
+      errors.push("Archived memories require an archive timestamp and a valid approval history.");
+    }
   }
-  if (Object.prototype.hasOwnProperty.call(memory, "sharedWith")) {
-    errors.push("Memory sharing requires a separate explicit permission contract.");
-  }
+
   if (!Array.isArray(memory.tags) || memory.tags.length > MAX_TAGS) errors.push("Memory tags are invalid.");
   else {
     const seenTags = new Set();
@@ -170,18 +173,40 @@ export function validateCompanionMemory(memory) {
       seenTags.add(tag);
     }
   }
-  if (!Number.isFinite(Date.parse(memory.createdAt || ""))) errors.push("Memory creation time is invalid.");
-  if (!Number.isFinite(Date.parse(memory.updatedAt || ""))) errors.push("Memory update time is invalid.");
+  if (Object.prototype.hasOwnProperty.call(memory, "sharedWith")) {
+    errors.push("Memory sharing requires a separate explicit permission contract.");
+  }
   return errors;
 }
 
 export function canAccessCompanionMemory(memory, actorId, action = "read") {
   if (!memory || typeof actorId !== "string" || !actorId.trim() || actorId !== memory.ownerId) return false;
-  return ["read", "update", "delete", "export"].includes(action);
+  return ["read", "update", "approve", "archive", "delete", "export"].includes(action);
+}
+
+export function approveCompanionMemory(memory, actorId, approvedAt) {
+  assertOwner(memory, actorId, "approve");
+  const errors = validateCompanionMemory(memory);
+  if (errors.length) throw new TypeError(errors.join(" "));
+  if (memory.state !== "proposed") {
+    throw memoryError("Only a proposed memory can be approved.", "ALIVE_MEMORY_NOT_PROPOSED");
+  }
+  return freezeMemory({
+    ...memory,
+    state: "approved",
+    approvedAt: normalizeTimestamp(approvedAt, "Owner approval time"),
+    approvedBy: memory.ownerId,
+    archivedAt: null
+  });
 }
 
 export function updateCompanionMemory(memory, actorId, changes = {}) {
   assertOwner(memory, actorId, "update");
+  const errors = validateCompanionMemory(memory);
+  if (errors.length) throw new TypeError(errors.join(" "));
+  if (memory.state === "archived") {
+    throw memoryError("Archived memories cannot be updated.", "ALIVE_MEMORY_ARCHIVED");
+  }
   if (!changes || typeof changes !== "object" || Array.isArray(changes)) {
     throw new TypeError("Memory changes must be an object.");
   }
@@ -189,19 +214,43 @@ export function updateCompanionMemory(memory, actorId, changes = {}) {
     throw memoryError("The owner must explicitly approve every memory update.", "ALIVE_MEMORY_APPROVAL_REQUIRED");
   }
 
-  const allowed = new Set(["ownerApproved", "approvedAt", "content", "category", "tags", "updatedAt"]);
+  const allowed = new Set(["ownerApproved", "approvedAt", "content", "category", "tags"]);
   for (const key of Object.keys(changes)) {
     if (!allowed.has(key)) throw new TypeError("Memory field cannot be changed: " + key + ".");
   }
 
-  const approvedAt = normalizeTimestamp(changes.approvedAt, "Owner approval time");
-  return createCompanionMemory({
+  const content = changes.content === undefined
+    ? memory.content
+    : requireText(changes.content, "Memory content", MAX_CONTENT_LENGTH);
+  const category = changes.category === undefined ? memory.category : changes.category;
+  if (!MEMORY_CATEGORIES.includes(category)) throw new TypeError("Memory category is unsupported.");
+
+  const updated = {
     ...memory,
-    ...changes,
-    ownerApproved: true,
-    approvedAt,
-    createdAt: memory.createdAt,
-    updatedAt: changes.updatedAt === undefined ? approvedAt : changes.updatedAt
+    content,
+    category,
+    tags: changes.tags === undefined ? memory.tags : normalizeTags(changes.tags),
+    state: "approved",
+    approvedAt: normalizeTimestamp(changes.approvedAt, "Owner approval time"),
+    approvedBy: memory.ownerId,
+    archivedAt: null
+  };
+  const updatedErrors = validateCompanionMemory(updated);
+  if (updatedErrors.length) throw new TypeError(updatedErrors.join(" "));
+  return freezeMemory(updated);
+}
+
+export function archiveCompanionMemory(memory, actorId, archivedAt) {
+  assertOwner(memory, actorId, "archive");
+  const errors = validateCompanionMemory(memory);
+  if (errors.length) throw new TypeError(errors.join(" "));
+  if (memory.state === "archived") {
+    throw memoryError("This memory is already archived.", "ALIVE_MEMORY_ARCHIVED");
+  }
+  return freezeMemory({
+    ...memory,
+    state: "archived",
+    archivedAt: normalizeTimestamp(archivedAt, "Memory archive time")
   });
 }
 
