@@ -126,6 +126,19 @@ async function showSignedIn(user) {
   const description = document.createElement("p");
   description.textContent = "Your ALIVE ID is connected. Your Companion identity can sync across supported devices.";
   description.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 16px;";
+  const addPasskey = makeButton("ADD DEVICE PASSKEY (OPTIONAL)", async () => {
+    try {
+      setStatus("FOLLOW THE PASSKEY PROMPT ON YOUR DEVICE...");
+      const client = await getAuthClient();
+      const result = await client.passkey.addPasskey({ name: "LAMBO CITY Passkey" });
+      if (result.error) throw new Error(result.error.message || "Passkey setup could not be completed.");
+      setStatus("DEVICE PASSKEY ADDED");
+      addPasskey.textContent = "DEVICE PASSKEY ADDED";
+      addPasskey.disabled = true;
+    } catch (error) {
+      setStatus(error.message, true);
+    }
+  });
   const signOut = makeButton("SIGN OUT", async () => {
     try {
       const client = await getAuthClient();
@@ -139,7 +152,7 @@ async function showSignedIn(user) {
       setStatus(error.message, true);
     }
   });
-  panel.append(heading, identity, email, description, signOut);
+  panel.append(heading, identity, email, description, addPasskey, signOut);
   window.__aliveAccountConnected = true;
   window.dispatchEvent(new CustomEvent("lc-player-account-connected", { detail: { userId: user.id || null } }));
   setStatus("ACCOUNT CONNECTED");
@@ -179,23 +192,17 @@ async function renderSignIn() {
   if (providerOptions.providers?.google) {
     socialArea.append(makeButton("CONTINUE WITH GOOGLE", startSocialSignIn("google")));
   }
-  if (!socialArea.childElementCount) {
-    const providerNote = document.createElement("div");
-    providerNote.textContent = "Apple and Google sign-in will appear here once securely configured. You can explore as a guest in the meantime.";
-    providerNote.style.cssText = "padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#aaa;font-size:11px;line-height:1.5;";
-    socialArea.append(providerNote);
-  }
+  const hasSocialProviders = socialArea.childElementCount > 0;
 
   const emailSection = document.createElement("div");
-  emailSection.style.cssText = "display:none;gap:9px;";
+  emailSection.style.cssText = "display:" + (hasSocialProviders ? "none" : "grid") + ";gap:9px;";
   const emailFallbackButton = makeButton("USE EMAIL INSTEAD", () => {
     emailSection.style.display = "grid";
     emailFallbackButton.style.display = "none";
-    username.focus();
+    email.focus();
   });
   emailFallbackButton.style.marginBottom = "12px";
 
-  const username = makeInput("Choose a username (3–20 characters)");
   const email = makeInput("Your email address", "email");
   const code = makeInput("6-digit email code");
   code.inputMode = "numeric";
@@ -204,11 +211,6 @@ async function renderSignIn() {
 
   const sendCode = makeButton("CONTINUE WITH EMAIL", async () => {
     const cleanEmail = email.value.trim().toLowerCase();
-    const cleanName = username.value.trim();
-    if (!/^[a-zA-Z0-9_]{3,20}$/.test(cleanName)) {
-      setStatus("Choose a username with 3–20 letters, numbers, or underscores.", true);
-      return;
-    }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       setStatus("Enter a valid email address.", true);
       return;
@@ -231,7 +233,6 @@ async function renderSignIn() {
 
   const verifyCode = makeButton("VERIFY & SECURE YOUR ALIVE ID", async () => {
     const cleanEmail = email.value.trim().toLowerCase();
-    const cleanName = username.value.trim();
     const otp = code.value.trim();
     if (!/^\d{6}$/.test(otp)) {
       setStatus("Enter the 6-digit code from your email.", true);
@@ -242,34 +243,12 @@ async function renderSignIn() {
       const client = await getAuthClient();
       const result = await client.signIn.emailOtp({
         email: cleanEmail,
-        otp,
-        name: cleanName
+        otp
       });
       if (result.error) throw new Error(result.error.message || "Email verification failed.");
 
-      setStatus("NOW CREATE YOUR DEVICE PASSKEY...");
-      const passkeyResult = await client.passkey.addPasskey({
-        name: "LAMBO CITY Passkey"
-      });
-      if (passkeyResult.error) {
-        throw new Error(passkeyResult.error.message || "Passkey setup was not completed.");
-      }
-
-      const existingProfile = await api("/api/player/profile").catch(() => null);
-      let profileError = null;
-      if (!existingProfile?.profile) {
-        try {
-          await api("/api/player/profile", {
-            method: "PUT",
-            body: JSON.stringify({ username: cleanName, avatarImages: [], bio: "" })
-          });
-        } catch (error) {
-          profileError = error;
-        }
-      }
       const session = await client.getSession();
-      await showSignedIn(session.data?.user || result.data?.user || { name: cleanName, email: cleanEmail });
-      if (profileError) setStatus(profileError.message, true);
+      await showSignedIn(session.data?.user || result.data?.user || { email: cleanEmail });
     } catch (error) {
       setStatus(error.message, true);
     }
@@ -303,7 +282,11 @@ async function renderSignIn() {
   });
   guestContinue.style.marginTop = "12px";
   emailSection.append(username, email, sendCode, code, verifyCode);
-  panel.append(intro, socialArea, emailFallbackButton, emailSection, divider, passkeySignIn, guestContinue);
+  panel.append(intro);
+  if (hasSocialProviders) {
+    panel.append(socialArea, emailFallbackButton);
+  }
+  panel.append(emailSection, divider, passkeySignIn, guestContinue);
 }
 
 function openModal() {
