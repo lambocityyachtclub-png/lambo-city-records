@@ -90,7 +90,7 @@ async function showSignedIn(user) {
   email.textContent = user.email || "";
   email.style.cssText = "font-size:12px;color:#aaa;margin-bottom:16px;";
   const description = document.createElement("p");
-  description.textContent = "Your LAMBO CITY identity is connected. Your account can carry your profile and messages across supported devices.";
+  description.textContent = "Your ALIVE ID is connected. Your Companion identity can sync across supported devices.";
   description.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 16px;";
   const signOut = makeButton("SIGN OUT", async () => {
     try {
@@ -117,7 +117,7 @@ function renderSignIn() {
   panel.replaceChildren();
 
   const intro = document.createElement("p");
-  intro.textContent = "Create your LAMBO CITY identity with your email and a device passkey. No traditional password is needed.";
+  intro.textContent = "Claim your ALIVE ID to save your Companion and bring your identity back on supported devices. You can keep exploring as a guest at any time. No traditional password is needed.";
   intro.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 14px;";
 
   const username = makeInput("Choose a username (3–20 characters)");
@@ -127,7 +127,7 @@ function renderSignIn() {
   code.maxLength = 6;
   code.style.display = "none";
 
-  const sendCode = makeButton("SEND EMAIL CODE", async () => {
+  const sendCode = makeButton("CONTINUE WITH EMAIL", async () => {
     const cleanEmail = email.value.trim().toLowerCase();
     const cleanName = username.value.trim();
     if (!/^[a-zA-Z0-9_]{3,20}$/.test(cleanName)) {
@@ -154,7 +154,7 @@ function renderSignIn() {
     }
   }, true);
 
-  const verifyCode = makeButton("VERIFY EMAIL & CREATE PASSKEY", async () => {
+  const verifyCode = makeButton("VERIFY & SECURE YOUR ALIVE ID", async () => {
     const cleanEmail = email.value.trim().toLowerCase();
     const cleanName = username.value.trim();
     const otp = code.value.trim();
@@ -202,10 +202,10 @@ function renderSignIn() {
   verifyCode.style.display = "none";
 
   const divider = document.createElement("div");
-  divider.textContent = "ALREADY HAVE AN ACCOUNT?";
+  divider.textContent = "ALREADY HAVE AN ALIVE ID?";
   divider.style.cssText = "text-align:center;color:#8e887e;font-size:9px;letter-spacing:1.5px;margin:18px 0 10px;";
 
-  const passkeySignIn = makeButton("SIGN IN WITH PASSKEY", async () => {
+  const passkeySignIn = makeButton("SIGN IN WITH YOUR PASSKEY", async () => {
     try {
       setStatus("FOLLOW THE PASSKEY PROMPT ON YOUR DEVICE...");
       const client = await getAuthClient();
@@ -219,7 +219,15 @@ function renderSignIn() {
     }
   });
 
-  panel.append(intro, username, email, sendCode, code, verifyCode, divider, passkeySignIn);
+  const guestContinue = makeButton("NOT NOW — KEEP EXPLORING AS A GUEST", () => {
+    closeModal();
+    setTimeout(() => {
+      window.__aliveAccountConnected = false;
+      window.__aliveCloudSyncStatus = "Your Companion is saved on this device. You can claim an ALIVE ID whenever you're ready.";
+    }, 0);
+  });
+  guestContinue.style.marginTop = "12px";
+  panel.append(intro, username, email, sendCode, code, verifyCode, divider, passkeySignIn, guestContinue);
 }
 
 function openModal() {
@@ -232,7 +240,7 @@ function openModal() {
   const header = document.createElement("div");
   header.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;";
   const brand = document.createElement("div");
-  brand.innerHTML = '<div style="color:#e4c47f;font-size:10px;letter-spacing:3px">LAMBO CITY RECORDS</div><div style="color:#fff;font-size:20px;font-weight:700;margin-top:5px">PLAYER ACCOUNT</div>';
+  brand.innerHTML = '<div style="color:#e4c47f;font-size:10px;letter-spacing:3px">LAMBO CITY RECORDS</div><div style="color:#fff;font-size:20px;font-weight:700;margin-top:5px">ALIVE ID</div>';
   const close = document.createElement("button");
   close.type = "button";
   close.textContent = "✕";
