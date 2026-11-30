@@ -72,7 +72,17 @@
       </section>
 
       <section class="panel">
-        <p class="eyebrow">03 / OWNER REVIEW</p>
+        <div class="section-heading">
+          <div><p class="eyebrow">03 / PROJECT BLUEPRINT</p><h2>Department systems</h2></div>
+          <button class="quiet" id="scan-blueprint-button" type="button">Scan departments</button>
+        </div>
+        <p class="muted">ALIVE scans the existing repository and maps department source files, tests, and static runtime connections. Discovery is read-only; detected files are evidence for review, not proof that a feature is complete.</p>
+        <div id="blueprint-summary" class="meta">Blueprint scan has not run yet.</div>
+        <div id="departments-list" class="stack"><p class="muted">Run a scan to inspect the existing department blueprints.</p></div>
+      </section>
+
+      <section class="panel">
+        <p class="eyebrow">04 / OWNER REVIEW</p>
         <h2>Changes awaiting your review</h2>
         <p class="muted">Proposed code changes will appear here only after isolated preparation and passing tests. Approving a review records your decision; it does not silently deploy code.</p>
         <div id="reviews-list" class="stack"><p class="muted">No proposals are awaiting review.</p></div>

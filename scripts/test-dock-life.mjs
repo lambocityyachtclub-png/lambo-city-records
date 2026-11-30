@@ -7,8 +7,8 @@ const [dockLife, main, engine] = await Promise.all([
   readFile(new URL("../engine.js", import.meta.url), "utf8")
 ]);
 
-assert.match(main, /import DockLife from "\.\/dockLife\.js"/);
-assert.match(main, /dockLife: DockLife/);
+assert.match(main, /\["dockLife", \(\) => import\("\.\/dockLife\.js"\), "sceneContext"\]/,
+  "Dock visitors must remain in the staged optional-world loading path");
 assert.match(engine, /this\.systems\.dockLife\?\.init\?\.\(this\.scene, this\.context\)/);
 assert.ok(engine.indexOf("this.systems.npc?.init") < engine.indexOf("this.systems.dockLife?.init"),
   "Dock visitors must initialize after the existing NPC system");

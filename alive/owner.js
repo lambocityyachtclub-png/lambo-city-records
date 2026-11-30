@@ -9,6 +9,7 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[char]));
 let toastTimer;
+let blueprintLoaded = false;
 
 function notify(message) {
   const el = $("toast");
@@ -73,6 +74,10 @@ async function enterWorkspace() {
   $("auth-panel").hidden = true;
   $("workspace").hidden = false;
   await refreshAll();
+  if (!blueprintLoaded) {
+    try { await refreshBlueprint(); }
+    catch (error) { notify("ALIVE is connected, but department discovery needs attention: " + error.message); }
+  }
 }
 
 async function activateFounder() {
@@ -127,10 +132,10 @@ function renderStatus(data) {
   const cells = [
     ["DATABASE", data.databaseConfigured ? "CONNECTED" : "NOT CONFIGURED"],
     ["TASK STORAGE", data.persistentTaskStorage ? "PERSISTENT" : "NOT READY"],
-    ["AI PROVIDER", data.aiProviderConfigured ? "KEY PRESENT" : "NOT CONNECTED"],
-    ["AI EXECUTION", data.aiExecutionEnabled ? "ENABLED" : "NOT ENABLED"],
-    ["SANDBOX", data.isolatedSandboxEnabled ? "ENABLED" : "NOT ENABLED"],
-    ["AUTO RUN", data.autoRunEnabled ? "ON" : "OFF"],
+    ["EXTERNAL AI", data.aiProviderConfigured ? "AVAILABLE / GATED" : "OFF BY DESIGN"],
+    ["AUTOMATION", data.aiExecutionEnabled ? "ENABLED" : "OFF"],
+    ["HOSTED SANDBOX", data.isolatedSandboxEnabled ? "ENABLED" : "OFF BY DESIGN"],
+    ["BACKGROUND RUN", data.autoRunEnabled ? "ON" : "OFF"],
     ["AUTO DEPLOY", data.autonomousProductionDeployment ? "ENABLED" : "NOT ENABLED"]
   ];
   $("status-grid").innerHTML = cells.map(([label, value]) =>
@@ -140,7 +145,7 @@ function renderStatus(data) {
   $("run-alive-button").hidden = !data.aiExecutionEnabled || data.autoRunEnabled;
   $("intent-feedback").textContent = data.aiExecutionEnabled
     ? "ALIVE can prepare isolated proposals. Every release still follows its Living Contract and evidence gates."
-    : "The task queue is connected. AI proposal generation and isolated execution are the next connection; no source code or production deployment is changed by this console yet.";
+    : "ALIVE is connected in local, owner-controlled planning mode. Paid AI, hosted sandbox execution, background automation, and production deployment remain off. Tasks can be queued and reviewed without activating those services.";
 }
 
 function renderTasks(tasks) {
@@ -183,12 +188,82 @@ function renderReviews(reviews) {
     const tests = review.testResults
       ? '<div class="meta">SANDBOX TESTS: ' + (review.testResults.passed ? "PASSED" : "FAILED") + '</div>'
       : "";
+    const actions = review.status === "awaiting_owner_review"
+      ? '<div class="status-actions"><button class="primary" type="button" data-review-id="' + escapeHTML(review.id) + '" data-review-decision="approved">Approve proposal</button><button class="quiet" type="button" data-review-id="' + escapeHTML(review.id) + '" data-review-decision="rejected">Reject proposal</button></div><p class="muted small">This records your review decision only. It does not merge code or deploy to production.</p>'
+      : "";
     return '<article class="item"><div class="item-head"><div><h3>' + escapeHTML(review.taskTitle || "Development proposal") +
       '</h3><div class="meta">' + escapeHTML(review.id) + '</div></div><span class="pill">' +
       escapeHTML(review.status) + '</span></div><p>' + escapeHTML(review.changes?.summary || "A tested proposal is ready for inspection.") +
       '</p>' + tests + metrics + (files.length ? '<div class="task-deps">CHANGED FILES: ' + files.map(file => escapeHTML(file.path)).join(" · ") + '</div>' + filePreviews : "") +
+      actions + '</article>';
+  }).join("");
+}
+
+$("reviews-list").addEventListener("click", async event => {
+  const button = event.target.closest("button[data-review-id][data-review-decision]");
+  if (!button || button.disabled) return;
+  const reviewId = button.dataset.reviewId;
+  const decision = button.dataset.reviewDecision;
+  if (!reviewId || !["approved", "rejected"].includes(decision)) return;
+  const label = decision === "approved" ? "approve this proposal" : "reject this proposal";
+  if (!window.confirm("Do you want to " + label + "? This records your decision only and does not deploy code.")) return;
+  button.disabled = true;
+  try {
+    await request("reviews", { method: "POST", body: { reviewId, decision } });
+    notify(decision === "approved" ? "Proposal approved for the next controlled step. No deployment was made." : "Proposal rejected. No project files were changed.");
+    await refreshAll();
+  } catch (error) {
+    notify(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+function renderBlueprint(report) {
+  const summary = report?.summary || {};
+  const graph = report?.dependencyGraph?.summary || {};
+  $("blueprint-summary").textContent =
+    (summary.filesScanned || 0) + " files scanned · " +
+    (summary.departmentCount || report?.departments?.length || 0) + " departments · " +
+    (graph.resolvedEdges || 0) + " resolved local links · " +
+    (graph.unresolvedLocalEdges || 0) + " unresolved local links · " +
+    "read-only discovery";
+  const root = $("departments-list");
+  const departments = Array.isArray(report?.departments) ? report.departments : [];
+  if (!departments.length) {
+    root.innerHTML = '<p class="muted">The scan returned no department records.</p>';
+    return;
+  }
+  root.innerHTML = departments.map(department => {
+    const sources = Array.isArray(department.sourceFiles) ? department.sourceFiles : [];
+    const connected = Array.isArray(department.runtimeConnectedSourceFiles) ? department.runtimeConnectedSourceFiles : [];
+    const tests = Array.isArray(department.testFiles) ? department.testFiles : [];
+    const unresolved = Array.isArray(department.notStaticallyReachableSourceFiles) ? department.notStaticallyReachableSourceFiles : [];
+    const fileList = sources.slice(0, 8).map(path => '<li>' + escapeHTML(path) + '</li>').join("");
+    return '<article class="item"><div class="item-head"><div><h3>' + escapeHTML(department.title) +
+      '</h3><div class="meta">' + escapeHTML(department.id) + '</div></div><span class="pill">' +
+      escapeHTML(department.status || "discovery-draft") + '</span></div><p>' +
+      sources.length + ' source candidates · ' + connected.length + ' statically connected · ' +
+      tests.length + ' test files · ' + unresolved.length + ' not statically reachable</p>' +
+      (fileList ? '<ul class="task-deps">' + fileList + '</ul>' : '<p class="muted small">No source candidates matched this department in the scan.</p>') +
       '</article>';
   }).join("");
+}
+
+async function refreshBlueprint() {
+  const button = $("scan-blueprint-button");
+  if (button) button.disabled = true;
+  $("blueprint-summary").textContent = "Scanning the existing project in read-only mode…";
+  try {
+    const response = await request("blueprint");
+    renderBlueprint(response.report);
+    blueprintLoaded = true;
+  } catch (error) {
+    $("blueprint-summary").textContent = "Blueprint scan unavailable: " + error.message;
+    throw error;
+  } finally {
+    if (button) button.disabled = false;
+  }
 }
 
 async function refreshAll() {
@@ -244,6 +319,15 @@ $("run-alive-button").addEventListener("click", async () => {
     notify(error.message);
   } finally {
     button.disabled = false;
+  }
+});
+
+$("scan-blueprint-button").addEventListener("click", async () => {
+  try {
+    await refreshBlueprint();
+    notify("ALIVE department blueprint scan completed.");
+  } catch (error) {
+    notify(error.message);
   }
 });
 

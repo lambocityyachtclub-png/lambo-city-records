@@ -4,13 +4,22 @@ const read = path => fs.readFileSync(new URL("../" + path, import.meta.url), "ut
 const fireworks = read("stageFireworks.js");
 const main = read("main.js");
 const engine = read("engine.js");
-assert.match(fireworks, /StageMusic\.hasEnded\(\)/);
-assert.match(fireworks, /PARTICLES_PER_BURST = 48/);
-assert.match(fireworks, /PointsMaterial/);
-assert.match(fireworks, /burst\.origin\[0\] \+ velocity\[0\] \* t/, "Particles must remain centered on the stage launch positions");
-assert.match(fireworks, /LIFETIME = 2\.8/);
-assert.match(fireworks, /material\.dispose/);
-assert.match(main, /import StageFireworks from "\.\/stageFireworks\.js"/);
-assert.match(main, /stageFireworks: StageFireworks/);
-assert.match(engine, /this\.systems\.stageFireworks\?\.init/);
-console.log("HERO finale fireworks checks passed.");
+
+for (const token of [
+  "StageMusic.hasEnded()",
+  "PARTICLES_PER_BURST = 48",
+  "PointsMaterial",
+  "burst.origin[0] + velocity[0] * t",
+  "LIFETIME = 2.8",
+  "material.dispose"
+]) assert.ok(fireworks.includes(token), "Fireworks module must include " + token);
+
+// Fireworks are loaded in the staged world-startup sequence, not statically.
+for (const token of [
+  "stageFireworks: undefined",
+  '["stageFireworks", () => import("./stageFireworks.js"), "sceneContext"]',
+  'if (initMode === "sceneContext") system.init(engine.scene, engine.context)'
+]) assert.ok(main.includes(token), "Staged world startup must include " + token);
+
+assert.ok(engine.includes("this.context.startupPending"));
+console.log("HERO finale fireworks staged-loading checks passed.");
