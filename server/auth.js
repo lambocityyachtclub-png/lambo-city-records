@@ -58,6 +58,7 @@ export const auth = betterAuth({
   trustedOrigins: [...authOrigin.trustedOrigins, ...(socialProviders.apple ? ["https://appleid.apple.com"] : [])],
   database: pool,
   emailAndPassword: { enabled: false },
+  account: { accountLinking: { enabled: true, allowDifferentEmails: false } },
   socialProviders,
   plugins: [
     emailOTP({
