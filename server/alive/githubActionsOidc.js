@@ -1,4 +1,5 @@
 import { createPublicKey, verify as verifySignature } from "node:crypto";
+import { getWorkerPolicy } from "../../development/automation/specialistWorkerPolicy.js";
 
 const ISSUER = "https://token.actions.githubusercontent.com";
 const AUDIENCE = "https://github.com/lambocityyachtclub-png";
@@ -68,8 +69,18 @@ export async function verifyGitHubActionsIdentity(token, {
 
 function validatePointer(pointer, taskId) {
   const queue = pointer?.privateQueue;
-  return pointer && typeof pointer === "object" && !Array.isArray(pointer) &&
-    Object.keys(pointer).sort().join(",") === "id,privateQueue" &&
+  const allowedKeys = new Set(["id", "privateQueue", "proposalRevision"]);
+  const keys = pointer && typeof pointer === "object" && !Array.isArray(pointer)
+    ? Object.keys(pointer)
+    : [];
+  const revision = pointer?.proposalRevision;
+  const revisionIsValid = revision === undefined ||
+    (Number.isInteger(revision) && revision >= 0 && revision <= 1000);
+  return keys.length > 0 &&
+    keys.every(key => allowedKeys.has(key)) &&
+    keys.includes("id") &&
+    keys.includes("privateQueue") &&
+    revisionIsValid &&
     pointer.id === taskId && queue && typeof queue === "object" &&
     !Array.isArray(queue) &&
     queue.owner === OWNER && queue.repo === PRIVATE_REPOSITORY &&
@@ -130,8 +141,13 @@ export async function resolveAuthorizedPrivateTask(taskId, claims, token, fetchI
   } catch {
     throw new Error("The private ALIVE task file is not valid JSON.");
   }
-  if (task?.id !== taskId || task?.workerId !== "vision-planning") {
+  if (task?.id !== taskId) {
     throw new Error("The private ALIVE task does not match its public pointer.");
+  }
+  try {
+    getWorkerPolicy(task?.workerId);
+  } catch {
+    throw new Error("The private ALIVE task uses an unauthorized specialist.");
   }
   return task;
 }
