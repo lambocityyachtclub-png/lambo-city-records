@@ -52,6 +52,7 @@ The new layer must have its own stable scene root and be idempotent. It must not
 - `heroFashionExperience.js` — new additive scene layer.
 - `main.js` — register and load the new layer immediately after `conferenceCenterDistrict.js`.
 - `scripts/test-hero-fashion-experience.mjs` — focused static integration and preservation checks.
+- `.github/workflows/world-system-checks.yml` — register syntax and regression checks for the new module.
 
 No other files are in scope.
 
@@ -67,3 +68,13 @@ No other files are in scope.
 ## Release
 
 The owner has approved the described creative experience. Production release still follows the repository's preview-first and verified-change safeguards. Do not claim iPad/gameplay verification unless it has actually been performed.
+
+
+## Validation maintenance
+Legacy CI assertions have been aligned with the repository's current staged dynamic-import startup. The change-scope list is kept as exact file paths for the repository guard.
+
+The live-stage-drummer regression test is also updated to recognize the staged loader; no runtime drummer code is changed.
+
+The finale-fireworks test now also verifies the staged startup registration without altering the fireworks runtime.
+
+Additional world regression assertions for storefront and character modules now match staged startup; gameplay and character runtime code remain untouched.

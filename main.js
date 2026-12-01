@@ -41,6 +41,7 @@ engine.registerSystems({
   marina: undefined,
   waterfrontStorefrontDetails: undefined,
   conferenceCenterDistrict: undefined,
+  heroFashionExperience: undefined,
   stageVideo: undefined,
   stageScreenMedia: undefined,
   stageBanner: undefined,
@@ -124,7 +125,8 @@ const startupStages = [
     ["dockCore", () => import("./cinematicDockCore.js")],
     ["marina", () => import("./marina.js")],
     ["waterfrontStorefrontDetails", () => import("./waterfrontStorefrontDetails.js"), "sceneContext"],
-    ["conferenceCenterDistrict", () => import("./conferenceCenterDistrict.js"), "sceneContext"]
+    ["conferenceCenterDistrict", () => import("./conferenceCenterDistrict.js"), "sceneContext"],
+    ["heroFashionExperience", () => import("./heroFashionExperience.js"), "sceneContext"]
   ],
   [
     ["stageVideo", () => import("./stageVideo.js")],

@@ -34,9 +34,9 @@ for (const [name,path] of [
   ["Floor2VocalBooth3D","./floor2VocalBooth3D.js"],
   ["Floor2CitySynth","./floor2CitySynth.js"]
 ]) {
-  assert.ok(main.includes('from "' + path + '"'), name + " must be imported by the world");
   const systemKey = name[0].toLowerCase() + name.slice(1);
-  assert.ok(main.includes(systemKey + ": " + name), name + " must be registered with the engine");
+  assert.ok(main.includes('["' + systemKey + '", () => import("' + path + '")'), name + " must be registered in staged world startup");
+  assert.ok(main.includes(systemKey + ": undefined"), name + " must have a staged startup system slot");
   assert.ok(engine.includes("this.systems." + systemKey + "?.init?.(this.scene, this.context)"), name + " must initialize after the Floor 2 scene is ready");
 }
 

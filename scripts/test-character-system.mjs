@@ -55,8 +55,8 @@ assert.match(characters, /sideOfBarrier === "audience"/, "Wander areas must rema
 assert.match(characters, /neighbors = characters\.filter/, "Characters must have nearby-person awareness for natural social glances");
 assert.doesNotMatch(characters, /new THREE\.PointLight|setInterval\(|setTimeout\(/, "Character behavior must not add lights or timer-driven background work");
 
-assert.match(main, /import CharacterSystem from "\.\/characterSystem\.js"/, "Main must import the modular character system");
-assert.match(main, /characterSystem: CharacterSystem/, "Main must register the modular character system");
+assert.match(main, /\["characterSystem",\s*\(\) => import\("\.\/characterSystem\.js"\),\s*"sceneContext"\]/, "Main must register the modular character system in staged startup");
+assert.match(main, /characterSystem:\s*undefined/, "Main must provide the modular character system startup slot");
 assert.ok(engine.indexOf("this.systems.npc?.init") < engine.indexOf("this.systems.characterSystem?.init"),
   "Character system must initialize after the NPC rigs it controls");
 assert.match(engine, /characterSystem\?\.init\?\.\(this\.scene, this\.context\)/, "Engine must pass initialized systems context to the character system");
