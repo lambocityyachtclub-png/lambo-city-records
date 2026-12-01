@@ -7,7 +7,8 @@ import {
   validateWorkerChangedFiles,
   validateWorkerChangedEntries,
   validateWorkerTask,
-  buildSpecialistPrompt
+  buildSpecialistPrompt,
+  validateAssistantProposalPatch
 } from "../automation/specialistWorkerPolicy.js";
 
 function task(overrides = {}) {
@@ -139,4 +140,57 @@ test("changed-file validation rejects empty and oversized proposals", () => {
     () => validateWorkerChangedFiles("studio", Array.from({ length: 101 }, (_, i) => "studioFile" + i + ".js")),
     /100-file limit/
   );
+});
+
+test("owner-linked tasks can carry a bounded assistant-authored unified diff", () => {
+  const patch = [
+    "diff --git a/conferenceCenterDistrict.js b/conferenceCenterDistrict.js",
+    "--- a/conferenceCenterDistrict.js",
+    "+++ b/conferenceCenterDistrict.js",
+    "@@ -1 +1 @@",
+    "-const glass = false;",
+    "+const glass = true;"
+  ].join("\n") + "\n";
+  const result = validateWorkerTask(task({
+    workerId: "convention-center",
+    ownerTaskId: "task_1764540000_ab12cd",
+    proposalPatch: patch
+  }));
+  assert.equal(result.ownerTaskId, "task_1764540000_ab12cd");
+  assert.equal(result.proposalPatch, patch);
+});
+
+test("assistant proposal validation rejects malformed, binary, link, and oversized patches", () => {
+  assert.throws(() => validateAssistantProposalPatch("not a diff"), /complete Git unified diff/);
+  assert.throws(() => validateAssistantProposalPatch(
+    "diff --git a/file.js b/file.js\n--- a/file.js\n+++ b/file.js\nGIT binary patch\n"
+  ), /Binary files/);
+  assert.throws(() => validateAssistantProposalPatch(
+    "diff --git a/file.js b/file.js\nnew file mode 120000\n--- /dev/null\n+++ b/file.js\n"
+  ), /Symbolic links/);
+  assert.throws(() => validateAssistantProposalPatch(
+    "diff --git a/file.js b/file.js\n--- a/file.js\n+++ b/file.js\n" + "x".repeat(5 * 1024 * 1024)
+  ), /5 MiB limit/);
+});
+
+test("assistant proposal patches remain optional while unknown task fields stay rejected", () => {
+  const withoutPatch = validateWorkerTask(task());
+  assert.equal(withoutPatch.proposalPatch, null);
+  assert.throws(() => validateWorkerTask(task({ proposalPatch: { content: "bad" } })), /UTF-8 unified diff/);
+  assert.throws(() => validateWorkerTask(task({ baseBranch: "main" })), /unsupported fields/);
+});
+
+test("all hosted Living Contract specialist targets are inside their declared path scopes", () => {
+  const targets = [
+    ["convention-center", "conferenceCenterDistrict.js"],
+    ["environment-water", "dockEntranceLuxury.js"],
+    ["world-architecture", "waterfrontStorefrontDetails.js"],
+    ["yachts-vehicles", "yachtLuxuryDetails.js"],
+    ["world-architecture", "cinematicWorldSkin.js"],
+    ["performance-qa", "deviceGraphics.js"],
+    ["performance-qa", "performanceMonitor.js"]
+  ];
+  for (const [workerId, path] of targets) {
+    assert.equal(isWorkerPathAllowed(workerId, path), true, workerId + " must allow " + path);
+  }
 });

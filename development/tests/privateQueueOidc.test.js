@@ -66,6 +66,7 @@ test("resolves only the private task referenced by the verified push commit", as
   };
   const pointer = {
     id: TASK_ID,
+    proposalRevision: 1,
     privateQueue: {
       owner: OWNER,
       repo: "lambo-city-alive-control",
@@ -73,7 +74,7 @@ test("resolves only the private task referenced by the verified push commit", as
       path: "development/queue/incoming/" + TASK_ID + ".json"
     }
   };
-  const task = { id: TASK_ID, workerId: "vision-planning", title: "Test task" };
+  const task = { id: TASK_ID, workerId: "convention-center", title: "Test task" };
   const calls = [];
   const fetchImpl = async (url) => {
     calls.push(String(url));
@@ -116,5 +117,44 @@ test("rejects a public pointer that tries to redirect to another private path", 
   await assert.rejects(
     resolveAuthorizedPrivateTask(TASK_ID, claims, "server-token", async () => response(pointer)),
     /outside the approved private queue/
+  );
+});
+
+test("rejects a private task whose specialist is not in the approved worker roster", async () => {
+  const claims = {
+    repository: OWNER + "/" + REPOSITORY,
+    ref: "refs/heads/" + WORKER_BRANCH,
+    workflow_ref: WORKFLOW,
+    sha: "a".repeat(40)
+  };
+  const pointer = {
+    id: TASK_ID,
+    privateQueue: {
+      owner: OWNER,
+      repo: "lambo-city-alive-control",
+      branch: PRIVATE_BRANCH,
+      path: "development/queue/incoming/" + TASK_ID + ".json"
+    }
+  };
+  const task = { id: TASK_ID, workerId: "studio" };
+  const fetchImpl = async url => {
+    const value = String(url);
+    if (value.startsWith("https://raw.githubusercontent.com/")) return response(pointer);
+    if (value === "https://api.github.com/repos/" + OWNER + "/lambo-city-alive-control") {
+      return response({ private: true, archived: false, disabled: false });
+    }
+    if (value.includes("/branches/")) return response({ name: PRIVATE_BRANCH });
+    if (value.includes("/contents/")) {
+      return response({
+        type: "file",
+        encoding: "base64",
+        content: Buffer.from(JSON.stringify(task)).toString("base64")
+      });
+    }
+    return response({}, false);
+  };
+  await assert.rejects(
+    resolveAuthorizedPrivateTask(TASK_ID, claims, "server-token", fetchImpl),
+    /unauthorized specialist/
   );
 });
