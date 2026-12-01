@@ -207,9 +207,11 @@ jobs:
       - name: Check out bounded worker policy without credentials
         uses: actions/checkout@v4
         with:
-          ref: integration/lc-alive-agentic-worker-2026-11-10
+          ref: ${{ github.sha }}
           path: worker-policy
           persist-credentials: false
+      - name: Move worker policy outside the proposal workspace
+        run: mv worker-policy "$RUNNER_TEMP/alive-worker-policy"
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -223,33 +225,31 @@ jobs:
         env:
           WORKER_ID: ${{ needs.resolve-task.outputs.worker_id }}
           TASK_ID: ${{ needs.resolve-task.outputs.task_id }}
+          OWNER_TASK_ID: ${{ needs.resolve-task.outputs.owner_task_id }}
+          BASE_SHA: ${{ needs.resolve-task.outputs.proposal_base_sha }}
         shell: bash
         run: |
           set -euo pipefail
-          cp /tmp/alive-worker-input/alive-worker-proposal.patch /tmp/alive-worker-proposal.patch
-          git apply --check /tmp/alive-worker-proposal.patch
-          git apply /tmp/alive-worker-proposal.patch
-          git add -N -- . ':(exclude)worker-policy'
+          git apply --check /tmp/alive-worker-input/alive-worker-proposal.patch
+          git apply /tmp/alive-worker-input/alive-worker-proposal.patch
+          git add -N -- .
           git diff --no-renames --name-only HEAD > /tmp/alive-worker-changed-files.txt
-          node --experimental-default-type=module worker-policy/scripts/validate-alive-worker-diff.mjs "$WORKER_ID" /tmp/alive-worker-changed-files.txt
+          node --experimental-default-type=module "$RUNNER_TEMP/alive-worker-policy/scripts/validate-alive-worker-diff.mjs" "$WORKER_ID" /tmp/alive-worker-changed-files.txt
           git diff --check
           git diff --binary HEAD > /tmp/alive-worker.patch
           test -s /tmp/alive-worker.patch
-          cp /tmp/alive-worker.patch alive-worker.patch
-          cp /tmp/alive-worker-changed-files.txt alive-worker-changed-files.txt
-          cp /tmp/alive-worker-input/alive-worker-metadata.json alive-worker-metadata.json
           printf '# Assistant proposal report\n\nTask: %s\nOwner task: %s\nWorker: %s\nTested base: %s\n\nChanged files:\n' \
-            "$TASK_ID" "${{ needs.resolve-task.outputs.owner_task_id }}" "$WORKER_ID" "${{ needs.resolve-task.outputs.proposal_base_sha }}" > alive-worker-report.md
-          sed 's/^/- /' alive-worker-changed-files.txt >> alive-worker-report.md
+            "$TASK_ID" "$OWNER_TASK_ID" "$WORKER_ID" "$BASE_SHA" > /tmp/alive-worker-report.md
+          sed 's/^/- /' /tmp/alive-worker-changed-files.txt >> /tmp/alive-worker-report.md
       - name: Upload isolated proposal artifact
         uses: actions/upload-artifact@v4
         with:
           name: alive-worker-proposal-${{ needs.resolve-task.outputs.task_id }}
           path: |
-            alive-worker.patch
-            alive-worker-changed-files.txt
-            alive-worker-metadata.json
-            alive-worker-report.md
+            /tmp/alive-worker.patch
+            /tmp/alive-worker-changed-files.txt
+            /tmp/alive-worker-input/alive-worker-metadata.json
+            /tmp/alive-worker-report.md
           if-no-files-found: error
           retention-days: 7
 
@@ -272,9 +272,11 @@ jobs:
       - name: Check out bounded worker policy without credentials
         uses: actions/checkout@v4
         with:
-          ref: integration/lc-alive-agentic-worker-2026-11-10
+          ref: ${{ github.sha }}
           path: worker-policy
           persist-credentials: false
+      - name: Move worker policy outside the proposal workspace
+        run: mv worker-policy "$RUNNER_TEMP/alive-worker-policy"
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -291,8 +293,8 @@ jobs:
           set -euo pipefail
           git apply --check /tmp/alive-worker-proposal/alive-worker.patch
           git apply /tmp/alive-worker-proposal/alive-worker.patch
-          git add -N -- . ':(exclude)worker-policy'
-          node --experimental-default-type=module worker-policy/scripts/validate-alive-worker-diff.mjs "$WORKER_ID" /tmp/alive-worker-proposal/alive-worker-changed-files.txt
+          git add -N -- .
+          node --experimental-default-type=module "$RUNNER_TEMP/alive-worker-policy/scripts/validate-alive-worker-diff.mjs" "$WORKER_ID" /tmp/alive-worker-proposal/alive-worker-changed-files.txt
           git diff --check
       - name: Run complete Development Engine tests without write credentials
         run: node --experimental-default-type=module --test development/tests/*.test.js
@@ -317,9 +319,11 @@ jobs:
       - name: Check out bounded worker policy without credentials
         uses: actions/checkout@v4
         with:
-          ref: integration/lc-alive-agentic-worker-2026-11-10
+          ref: ${{ github.sha }}
           path: worker-policy
           persist-credentials: false
+      - name: Move worker policy outside the proposal workspace
+        run: mv worker-policy "$RUNNER_TEMP/alive-worker-policy"
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -336,8 +340,8 @@ jobs:
           set -euo pipefail
           git apply --check /tmp/alive-worker-proposal/alive-worker.patch
           git apply /tmp/alive-worker-proposal/alive-worker.patch
-          git add -N -- . ':(exclude)worker-policy'
-          node --experimental-default-type=module worker-policy/scripts/validate-alive-worker-diff.mjs "$WORKER_ID" /tmp/alive-worker-proposal/alive-worker-changed-files.txt
+          git add -N -- .
+          node --experimental-default-type=module "$RUNNER_TEMP/alive-worker-policy/scripts/validate-alive-worker-diff.mjs" "$WORKER_ID" /tmp/alive-worker-proposal/alive-worker-changed-files.txt
           git diff --check
       - name: Publish isolated branch and draft pull request
         env:
@@ -354,7 +358,7 @@ jobs:
           BRANCH="alive-proposal/$TASK_ID"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --all -- . ':(exclude)worker-policy'
+          git add --all -- .
           git commit -m "feat(alive): $TASK_TITLE"
           AUTH_HEADER="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git -c http.extraheader="AUTHORIZATION: basic $AUTH_HEADER" push origin "HEAD:refs/heads/$BRANCH"
