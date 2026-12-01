@@ -62,6 +62,7 @@ test("resolves only the private task referenced by the verified push commit", as
     repository: OWNER + "/" + REPOSITORY,
     ref: "refs/heads/" + WORKER_BRANCH,
     workflow_ref: WORKFLOW,
+    event_name: "push",
     sha: "a".repeat(40)
   };
   const pointer = {
@@ -116,6 +117,7 @@ test("rejects a public pointer that tries to redirect to another private path", 
     repository: OWNER + "/" + REPOSITORY,
     ref: "refs/heads/" + WORKER_BRANCH,
     workflow_ref: WORKFLOW,
+    event_name: "push",
     sha: "a".repeat(40)
   };
   const pointer = {
