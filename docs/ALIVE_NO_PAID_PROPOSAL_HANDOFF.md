@@ -35,6 +35,8 @@ The server queues only the first task in the dependency-ordered plan. Later task
 
 ## Security boundaries
 
+- The queue adapter verifies the explicit `# ALIVE_ASSISTANT_PATCH_HANDOFF: v1` workflow marker and rejects the legacy Copilot package/permission. Until the no-paid worker workflow is installed on the integration branch, the owner console refuses to publish task pointers.
+
 - \`ALIVE_PRIVATE_QUEUE_GITHUB_TOKEN\` is read only by server-side Preview code. It is never returned to the browser, written to source, or included in the public pointer.
 - The private repository must remain private.
 - Public pointer files contain no owner vision, code proposal, email, memory, or personal identity data.
