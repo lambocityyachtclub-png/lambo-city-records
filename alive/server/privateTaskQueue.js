@@ -7,6 +7,7 @@ const PUBLIC_OWNER = "lambocityyachtclub-png";
 const PUBLIC_REPOSITORY = "lambo-city-records";
 const PUBLIC_BRANCH = "integration/lc-alive-agentic-worker-2026-11-10";
 const PUBLIC_WORKFLOW = "development-engine-tests.yml";
+const NO_PAID_WORKFLOW_MARKER = "# ALIVE_ASSISTANT_PATCH_HANDOFF: v1";
 const TASK_ID_PATTERN = /^[a-z0-9][a-z0-9-]{2,63}$/;
 
 const CONTRACT_WORKERS = Object.freeze({
@@ -183,11 +184,32 @@ export function createPrivateTaskQueue(options = {}) {
       );
       if (!workflowResponse?.ok) return { ok: false, reason: "public_worker_workflow_unavailable" };
       const workflow = await workflowResponse.json();
-      if (workflow?.type !== "file" || workflow?.name !== PUBLIC_WORKFLOW) {
-        return { ok: false, reason: "public_worker_workflow_unavailable" };
+      if (workflow?.type !== "file" || workflow?.name !== PUBLIC_WORKFLOW ||
+          workflow?.encoding !== "base64" || typeof workflow?.content !== "string") {
+        return {
+          ok: false,
+          reason: "public_worker_workflow_unavailable",
+          privateRepositoryConnected: true,
+          workerWorkflowReady: false
+        };
+      }
+      const workflowText = Buffer.from(workflow.content, "base64").toString("utf8");
+      const paidGeneratorPresent = /@github\/copilot|copilot-requests\s*:\s*write|uses:\s*github\/copilot/i.test(workflowText);
+      if (!workflowText.includes(NO_PAID_WORKFLOW_MARKER) || paidGeneratorPresent) {
+        return {
+          ok: false,
+          reason: "worker_workflow_not_no_paid",
+          privateRepositoryConnected: true,
+          workerWorkflowReady: false
+        };
       }
 
-      return { ok: true, token };
+      return {
+        ok: true,
+        token,
+        privateRepositoryConnected: true,
+        workerWorkflowReady: true
+      };
     } catch {
       return { ok: false, reason: "queue_unavailable" };
     }
@@ -198,6 +220,8 @@ export function createPrivateTaskQueue(options = {}) {
     return Object.freeze({
       connected: state.ok,
       reason: state.ok ? null : state.reason,
+      privateRepositoryConnected: state.privateRepositoryConnected === true,
+      workerWorkflowReady: state.workerWorkflowReady === true,
       privateRepository: PRIVATE_REPOSITORY,
       privateBranch: PRIVATE_BRANCH,
       workerRepository: PUBLIC_REPOSITORY,
