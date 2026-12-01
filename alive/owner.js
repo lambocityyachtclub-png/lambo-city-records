@@ -125,12 +125,15 @@ function renderStatus(data) {
   const handoff = data.proposalHandoff || {};
   $("system-title").textContent = "Owner-controlled ALIVE";
   $("system-description").textContent = handoff.connected
-    ? "Private proposal queue connected. GitHub Actions access is not yet verified; Preview Trusted Sources authorization remains a separate gate."
-    : "Connected to the private development database. The private assistant proposal queue is not connected yet.";
+    ? "Private queue and no-paid worker workflow are connected. GitHub Actions access is not yet verified; Preview Trusted Sources authorization remains a separate gate."
+    : handoff.reason === "worker_workflow_not_no_paid"
+      ? "Private queue storage is connected, but the integration branch still has the legacy worker workflow. ALIVE will not route tasks until the no-paid worker workflow is installed."
+      : "Connected to the private development database. The private assistant proposal queue is not ready yet.";
   const cells = [
     ["DATABASE", data.databaseConfigured ? "CONNECTED" : "NOT CONFIGURED"],
     ["TASK STORAGE", data.persistentTaskStorage ? "PERSISTENT" : "NOT READY"],
-    ["PRIVATE PROPOSAL QUEUE", handoff.connected ? "CONNECTED" : "NOT CONNECTED"],
+    ["PRIVATE QUEUE STORAGE", handoff.privateRepositoryConnected ? "CONNECTED" : "NOT CONNECTED"],
+    ["NO-PAID WORKER", handoff.workerWorkflowReady ? "READY" : handoff.reason === "worker_workflow_not_no_paid" ? "LEGACY WORKFLOW BLOCKED" : "NOT READY"],
     ["GITHUB ACTIONS ACCESS", handoff.workerAccessVerified ? "VERIFIED" : "NOT VERIFIED"],
     ["PAID AI PROVIDER", data.aiProviderConfigured ? "KEY PRESENT" : "NOT CONNECTED"],
     ["PAID SANDBOX", data.isolatedSandboxEnabled ? "ENABLED" : "NOT ENABLED"],
@@ -146,7 +149,9 @@ function renderStatus(data) {
     ? (handoff.workerAccessVerified
       ? "ALIVE saves contract-checked tasks in the private queue. The assistant supplies the code proposal; verified GitHub Actions tests it and opens a draft PR. No paid AI provider or Vercel Sandbox is required, and nothing merges or deploys automatically."
       : "The private proposal queue is connected, but GitHub Actions access is not verified yet. The assistant can prepare a proposal; isolated testing and draft-PR return remain pending the Preview Trusted Sources check. No paid AI provider or Vercel Sandbox is required.")
-    : "Contract-checked tasks are saved in the private development database. The private proposal queue is not connected, so no assistant proposal or tested draft PR can be produced yet.";
+    : handoff.reason === "worker_workflow_not_no_paid"
+      ? "Private queue storage is connected, but the integration branch still has the legacy paid worker workflow. ALIVE will not route tasks there. Review the no-paid worker workflow before enabling task handoff."
+      : "Contract-checked tasks are saved in the private development database. The private proposal queue is not ready, so no assistant proposal or tested draft PR can be produced yet.";
 }
 
 function renderTasks(tasks) {
