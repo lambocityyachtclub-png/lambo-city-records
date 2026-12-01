@@ -12,7 +12,7 @@ The first eligible contract task is also copied into the separate private ALIVE 
 2. The dashboard submits a direction to \`POST /api/alive/tasks\`.
 3. The Living Contract Engine rejects protected or unmatched directions and creates its normal dependency-ordered tasks in the existing Neon store.
 4. The server maps only the first eligible task to an explicitly authorized specialist and writes its task record to the private \`lambo-city-alive-control\` repository.
-5. The public worker branch receives a pointer containing only the task ID and private repository path. The owner's direction, acceptance criteria, and private task body are not copied to the public repository.
+5. The public worker branch receives a pointer containing only the task ID, private repository path, and non-sensitive proposal revision. The owner's direction, acceptance criteria, and private task body are not copied to the public repository.
 6. The ALIVE assistant supplies a scoped unified-diff proposal in the private task's optional \`proposalPatch\` field, then increments only the public pointer's non-sensitive \`proposalRevision\` to trigger a new worker run. GitHub Actions does not generate code.
 7. The existing OIDC-protected Vercel Preview endpoint returns the private task only to the specifically authorized GitHub Actions workflow.
 8. GitHub Actions validates the proposal against the specialist path policy, applies it in an ephemeral runner, runs the Development Engine tests in a separate job without repository write credentials, and creates a draft PR for owner review.
