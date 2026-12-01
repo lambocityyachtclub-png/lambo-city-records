@@ -106,8 +106,9 @@ test("resolves only the private task referenced by the verified push commit", as
   assert.equal(result.workerId, "convention-center");
   assert.equal(result.ownerTaskId, "task_1764540000_ab12cd");
   assert.deepEqual(result.referenceFiles, ["conferenceCenterDistrict.js"]);
-  assert.equal(result.proposalPatch, null);
-  assert.ok(result.allowedPaths.includes("conferenceCenterDistrict.js"));
+  assert.equal(result.proposalPatch, undefined);
+  assert.equal(result.allowedPaths, undefined);
+  assert.equal(result.workerName, undefined);
   assert.equal(calls.length, 4);
   assert.ok(!calls.some(url => url.includes("server-token")));
 });
