@@ -82,6 +82,7 @@ jobs:
       has_task: ${{ steps.task.outputs.has_task }}
       task_id: ${{ steps.task.outputs.task_id }}
       worker_id: ${{ steps.task.outputs.worker_id }}
+      proposal_revision: ${{ steps.task.outputs.proposal_revision }}
       proposal_base_sha: ${{ steps.task.outputs.proposal_base_sha }}
     steps:
       - name: Check out queued commit without persisted credentials
@@ -122,6 +123,7 @@ jobs:
             exit 1
           fi
           PRIVATE_TASK_ID="$(node -e 'const p=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")); process.stdout.write(String(p.id || ""))' "$TASK_FILE")"
+          PROPOSAL_REVISION="$(node -e 'const p=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")); process.stdout.write(String(Number.isInteger(p.proposalRevision) ? p.proposalRevision : 0))' "$TASK_FILE")"
           OIDC_HTTP_CODE="$(curl --silent --show-error -o /tmp/alive-oidc-response.json -w '%{http_code}' \
             -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
             "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https%3A%2F%2Fgithub.com%2Flambocityyachtclub-png")"
@@ -157,6 +159,7 @@ jobs:
           echo "has_task=true" >> "$GITHUB_OUTPUT"
           echo "task_id=$TASK_ID" >> "$GITHUB_OUTPUT"
           echo "worker_id=$WORKER_ID" >> "$GITHUB_OUTPUT"
+          echo "proposal_revision=$PROPOSAL_REVISION" >> "$GITHUB_OUTPUT"
           echo "proposal_base_sha=$PROPOSAL_BASE_SHA" >> "$GITHUB_OUTPUT"
       - name: Upload assistant-authored proposal patch
         if: steps.task.outputs.has_task == 'true'
@@ -178,10 +181,18 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Check out current-main proposal base without persisted credentials
+      - name: Check out worker policy and validation scripts
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out exact current-main proposal base
         uses: actions/checkout@v4
         with:
           ref: ${{ needs.resolve-task.outputs.proposal_base_sha }}
+          path: proposal-workspace
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Node.js
@@ -194,6 +205,7 @@ jobs:
           name: alive-worker-proposal-${{ needs.resolve-task.outputs.task_id }}
           path: /tmp/alive-worker-proposal
       - name: Apply patch and enforce specialist path and file-type boundaries
+        working-directory: proposal-workspace
         env:
           WORKER_ID: ${{ needs.resolve-task.outputs.worker_id }}
         run: |
@@ -201,9 +213,10 @@ jobs:
           git apply --check /tmp/alive-worker-proposal/alive-worker.patch
           git apply /tmp/alive-worker-proposal/alive-worker.patch
           git diff --no-renames --name-only HEAD > /tmp/alive-worker-changed-files.txt
-          node --experimental-default-type=module scripts/validate-alive-worker-diff.mjs "$WORKER_ID" /tmp/alive-worker-changed-files.txt
+          node ../worker/scripts/validate-alive-worker-diff.mjs "$WORKER_ID" /tmp/alive-worker-changed-files.txt
           git diff --check
-      - name: Run complete Development Engine tests without write credentials
+      - name: Run current-main Development Engine tests without write credentials
+        working-directory: proposal-workspace
         run: node --experimental-default-type=module --test development/tests/*.test.js
 
   publish-draft-pr:
@@ -216,10 +229,18 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - name: Check out the exact current-main proposal base
+      - name: Check out worker policy and validation scripts
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out exact current-main proposal base
         uses: actions/checkout@v4
         with:
           ref: ${{ needs.resolve-task.outputs.proposal_base_sha }}
+          path: proposal-workspace
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Node.js
@@ -232,6 +253,7 @@ jobs:
           name: alive-worker-proposal-${{ needs.resolve-task.outputs.task_id }}
           path: /tmp/alive-worker-proposal
       - name: Reapply and revalidate the exact tested patch
+        working-directory: proposal-workspace
         env:
           WORKER_ID: ${{ needs.resolve-task.outputs.worker_id }}
         run: |
@@ -239,28 +261,31 @@ jobs:
           git apply --check /tmp/alive-worker-proposal/alive-worker.patch
           git apply /tmp/alive-worker-proposal/alive-worker.patch
           git diff --no-renames --name-only HEAD > /tmp/alive-worker-changed-files.txt
-          node --experimental-default-type=module scripts/validate-alive-worker-diff.mjs "$WORKER_ID" /tmp/alive-worker-changed-files.txt
+          node ../worker/scripts/validate-alive-worker-diff.mjs "$WORKER_ID" /tmp/alive-worker-changed-files.txt
           git diff --check
       - name: Publish isolated branch and draft pull request
+        working-directory: proposal-workspace
         env:
           GH_TOKEN: ${{ github.token }}
           TASK_ID: ${{ needs.resolve-task.outputs.task_id }}
           WORKER_ID: ${{ needs.resolve-task.outputs.worker_id }}
+          PROPOSAL_REVISION: ${{ needs.resolve-task.outputs.proposal_revision }}
           BASE_BRANCH: main
         shell: bash
         run: |
           set -euo pipefail
-          BRANCH="alive-proposal/$TASK_ID"
+          BRANCH="alive-proposal/$TASK_ID-r$PROPOSAL_REVISION"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add --all
-          git commit -m "feat(alive): scoped proposal $TASK_ID"
+          git commit -m "feat(alive): scoped proposal $TASK_ID r$PROPOSAL_REVISION"
           AUTH_HEADER="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git -c http.extraheader="AUTHORIZATION: basic $AUTH_HEADER" push origin "HEAD:refs/heads/$BRANCH"
           cat > /tmp/alive-worker-pr-body.md <<EOF
           ## ALIVE specialist proposal
 
           - **Task ID:** $TASK_ID
+          - **Proposal revision:** $PROPOSAL_REVISION
           - **Specialist:** $WORKER_ID
           - **Base:** $BASE_BRANCH
           - **Automated Development Engine tests:** passed in a separate read-only job
@@ -270,5 +295,5 @@ jobs:
           The private owner direction and task body are not copied into this public PR. No merge, deployment, billing change, permission change, or production write is performed.
           EOF
           gh pr create --draft --base "$BASE_BRANCH" --head "$BRANCH" \
-            --title "[ALIVE] $TASK_ID" \
+            --title "[ALIVE] $TASK_ID r$PROPOSAL_REVISION" \
             --body-file /tmp/alive-worker-pr-body.md
