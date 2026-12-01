@@ -73,7 +73,16 @@ test("resolves only the private task referenced by the verified push commit", as
       path: "development/queue/incoming/" + TASK_ID + ".json"
     }
   };
-  const task = { id: TASK_ID, workerId: "vision-planning", title: "Test task" };
+  const task = {
+    id: TASK_ID,
+    ownerTaskId: "task_1764540000_ab12cd",
+    workerId: "convention-center",
+    title: "Review Convention Center glass realism",
+    vision: "Preserve the approved Convention Center footprint.",
+    acceptanceCriteria: ["Preserve the approved building footprint."],
+    priority: "high",
+    referenceFiles: ["conferenceCenterDistrict.js"]
+  };
   const calls = [];
   const fetchImpl = async (url) => {
     calls.push(String(url));
@@ -92,7 +101,12 @@ test("resolves only the private task referenced by the verified push commit", as
     return response({}, false);
   };
   const result = await resolveAuthorizedPrivateTask(TASK_ID, claims, "server-token", fetchImpl);
-  assert.deepEqual(result, task);
+  assert.equal(result.id, TASK_ID);
+  assert.equal(result.workerId, "convention-center");
+  assert.equal(result.ownerTaskId, "task_1764540000_ab12cd");
+  assert.deepEqual(result.referenceFiles, ["conferenceCenterDistrict.js"]);
+  assert.equal(result.proposalPatch, null);
+  assert.ok(result.allowedPaths.includes("conferenceCenterDistrict.js"));
   assert.equal(calls.length, 4);
   assert.ok(!calls.some(url => url.includes("server-token")));
 });
