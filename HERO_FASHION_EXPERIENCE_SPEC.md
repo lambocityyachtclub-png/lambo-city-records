@@ -68,3 +68,7 @@ No other files are in scope.
 ## Release
 
 The owner has approved the described creative experience. Production release still follows the repository's preview-first and verified-change safeguards. Do not claim iPad/gameplay verification unless it has actually been performed.
+
+
+## Validation maintenance
+Legacy CI assertions have been aligned with the repository's current staged dynamic-import startup. The change-scope list is kept as exact file paths for the repository guard.
