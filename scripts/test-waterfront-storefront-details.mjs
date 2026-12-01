@@ -8,8 +8,8 @@ const [main, engine, marina, details] = await Promise.all([
   readFile(new URL("../waterfrontStorefrontDetails.js", import.meta.url), "utf8")
 ]);
 
-assert.match(main, /import WaterfrontStorefrontDetails from "\.\/waterfrontStorefrontDetails\.js"/);
-assert.match(main, /waterfrontStorefrontDetails:\s*WaterfrontStorefrontDetails/);
+assert.match(main, /\["waterfrontStorefrontDetails",\s*\(\) => import\("\.\/waterfrontStorefrontDetails\.js"\),\s*"sceneContext"\]/);
+assert.match(main, /waterfrontStorefrontDetails:\s*undefined/);
 assert.match(engine, /this\.systems\.marina\?\.init\?\.\(this\.scene\);[\s\S]*?this\.systems\.waterfrontStorefrontDetails\?\.init\?\.\(this\.scene, this\.context\);/);
 
 for (const [x, label] of [[-20, "CLUB VISTA"], [-32, "STORE"], [-44, "STORE"]]) {
