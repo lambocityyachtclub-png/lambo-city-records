@@ -54,23 +54,25 @@ Do not expand the map as a substitute for finishing the current experience. Impr
 
 These are roadmap priorities, not claims that the features currently exist or are complete.
 
-## 5. Three-pillar alignment
+## 5. Alignment with the existing company and product architecture
 
-All design and engineering work must map to the project's existing canonical three pillars and preserve their established names and definitions. Do not create competing pillar terminology or overwrite the canonical blueprint.
+Use the repository's existing documents as the source of truth. Do not invent or rename a competing pillar taxonomy.
 
-The conversation's working emphasis is:
-- the creative/music/artist experience;
-- the visible city/world and its places, fashion, and entertainment;
-- ALIVE and the underlying technology that helps the ecosystem evolve.
+The current canonical documents describe several related but distinct layers:
 
-Before implementation, cross-reference the repository's canonical pillar documents and use their exact terminology.
+- **North Star:** the immersive luxury coastal destination and its connected places, experiences, and protected existing world.
+- **Product ecosystem:** the LAMBO CITY World, Studio, Commerce, and Digital Real Estate. The ecosystem plan describes these as four connected product surfaces with explicit interfaces, not a newly named three-pillar model.
+- **Company divisions:** LAMBO CITY Records, Touring, Fashion, Digital, Gaming, and Entertainment. These are strategic business capabilities, not interchangeable with the product surfaces.
+- **Development system:** ALIVE / the Autonomous Development Engine supports planning, implementation, verification, and safe evolution of the ecosystem; it is not a replacement name for one of the product surfaces.
+
+If the founder maintains a separate three-pillar model outside these checked documents, add or identify that canonical source before using its exact names in implementation plans. Until then, preserve the existing terms above and do not claim the repository defines a three-pillar taxonomy.
 
 ## 6. Parallel development: world design and ALIVE
 
 ### Track A — visible world (founder-led creative priority)
 The founder continues shaping the look and feel of LAMBO CITY now. Visual progress must not wait for ALIVE to be finished.
 
-### Track B — ALIVE (parallel backend roadmap)
+### Track B — ALIVE (parallel development roadmap)
 ALIVE is intended to become an intelligent development ecosystem that uses the project's blueprint, pillars, inspirations, architecture, and change history to understand:
 1. the intended vision;
 2. what is actually implemented and working;
@@ -106,7 +108,7 @@ Unfinished or unverified systems remain roadmap items or are kept disabled/hidde
 
 ## 9. First execution sequence
 
-1. Reconcile this brief with the canonical project blueprint and the existing three-pillar documents.
+1. Reconcile this brief with the canonical North Star, product ecosystem, company divisions, and development-engine documents.
 2. Verify the exact current state of the marina water release candidate (PR #218), including the failing world-system test; investigate and fix the underlying mismatch rather than bypassing the check.
 3. Verify a preview built from the exact candidate commit, then review the actual world experience and mobile performance.
 4. Release only when the project's required checks pass and the change is approved under its existing safeguards.
