@@ -50,7 +50,7 @@ const WORKERS = Object.freeze({
     name: "World Architecture Specialist",
     description: "World boundaries, district structure, roads, parcels, navigation and world-system integration.",
     allowedPaths: Object.freeze([
-      "worldSystem.js", "worldSystemHost.js", "worldSystemRuntime.js", "district/", "cityMap.js", "conferenceCenterDistrict.js", "worldDistricts/", "worldDistrictFactory.js", "worldDistrictProxyBuilder.js", "worldDistrictSchema.js", "worldDistrictStreaming.js",
+      "worldSystem.js", "worldSystemHost.js", "worldSystemRuntime.js", "district/", "cityMap.js", "conferenceCenterDistrict.js", "waterfrontStorefrontDetails.js", "cinematicWorldSkin.js", "worldDistricts/", "worldDistrictFactory.js", "worldDistrictProxyBuilder.js", "worldDistrictSchema.js", "worldDistrictStreaming.js",
       "development/tests/", "scripts/test-world-*"
     ])
   }),
@@ -58,7 +58,7 @@ const WORKERS = Object.freeze({
     name: "Environment & Water Specialist",
     description: "Water, shoreline, terrain, landscaping, environmental materials, lighting and performance.",
     allowedPaths: Object.freeze([
-      "world.js", "water.js", "marina.js", "dock.js", "boardwalk/",
+      "world.js", "water.js", "marina.js", "dock.js", "dockEntranceLuxury.js", "boardwalk/",
       "environment/", "development/tests/", "scripts/test-world-"
     ])
   }),
@@ -82,7 +82,7 @@ const WORKERS = Object.freeze({
     name: "Performance & Quality Specialist",
     description: "Automated tests, browser compatibility, iPad/desktop performance, regressions and accessibility.",
     allowedPaths: Object.freeze([
-      "renderer.js", "camera.js", "collision.js", "performance/",
+      "renderer.js", "camera.js", "collision.js", "deviceGraphics.js", "performanceMonitor.js", "performance/",
       "development/tests/", "scripts/test-world-", "scripts/test-studio-"
     ])
   }),
@@ -122,6 +122,8 @@ const PROTECTED_PREFIXES = Object.freeze([
   "dist/",
   "build/"
 ]);
+
+const MAX_PROPOSAL_PATCH_BYTES = 512 * 1024;
 
 function requireText(value, field, maxLength) {
   if (typeof value !== "string" || !value.trim()) {
@@ -212,13 +214,64 @@ export function validateWorkerChangedEntries(workerId, entries) {
   return validateWorkerChangedFiles(workerId, entries.map(entry => entry.path));
 }
 
+export function validateWorkerProposalPatch(workerId, patch, referenceFiles = []) {
+  getWorkerPolicy(workerId);
+  if (typeof patch !== "string" || !patch.trim()) {
+    throw new Error("A non-empty assistant proposal patch is required.");
+  }
+  if (new TextEncoder().encode(patch).length > MAX_PROPOSAL_PATCH_BYTES) {
+    throw new Error("The assistant proposal patch exceeds the 512 KB limit.");
+  }
+  if (patch.includes("\0") || /^(?:GIT binary patch|Binary files )/m.test(patch)) {
+    throw new Error("Binary or invalid proposal patches are not supported.");
+  }
+  if (/^(?:rename from|rename to|copy from|copy to)\s/m.test(patch)) {
+    throw new Error("Proposal patches cannot rename or copy repository files.");
+  }
+  if (/^(?:new file mode|old mode)\s+(?:120000|160000)\s*$/m.test(patch)) {
+    throw new Error("Proposal patches cannot add symbolic links or submodules.");
+  }
+
+  const matches = [...patch.matchAll(/^diff --git a\/([^\s]+) b\/([^\s]+)$/gm)];
+  if (matches.length === 0) {
+    throw new Error("Proposal patch must contain Git diff file headers.");
+  }
+  if (matches.length > 100) {
+    throw new Error("The assistant proposal patch exceeds the 100-file limit.");
+  }
+  const paths = matches.map(match => {
+    if (match[1] !== match[2]) {
+      throw new Error("Proposal patches cannot rename repository files.");
+    }
+    return match[1];
+  });
+  if (new Set(paths).size !== paths.length) {
+    throw new Error("Proposal patches cannot contain duplicate file sections.");
+  }
+
+  const accepted = validateWorkerChangedFiles(workerId, paths);
+  if (Array.isArray(referenceFiles) && referenceFiles.length > 0) {
+    const exactTargets = new Set(referenceFiles);
+    const outOfTaskScope = accepted.filter(path =>
+      !exactTargets.has(path) &&
+      !path.startsWith("development/tests/") &&
+      !path.startsWith("scripts/test-world-") &&
+      !path.startsWith("scripts/test-studio-")
+    );
+    if (outOfTaskScope.length) {
+      throw new Error("Proposal patch changed files outside this task's exact targets: " + outOfTaskScope.join(", "));
+    }
+  }
+  return patch;
+}
+
 export function validateWorkerTask(task) {
   if (!task || typeof task !== "object" || Array.isArray(task)) {
     throw new Error("Worker task must be a JSON object.");
   }
   const allowedKeys = new Set([
     "id", "workerId", "title", "vision", "acceptanceCriteria",
-    "priority", "referenceFiles"
+    "priority", "referenceFiles", "ownerTaskId", "proposalPatch", "proposalBaseSha"
   ]);
   const unexpected = Object.keys(task).filter(key => !allowedKeys.has(key));
   if (unexpected.length) {
@@ -253,6 +306,28 @@ export function validateWorkerTask(task) {
     throw new Error("Reference files must be an array containing at most 8 paths.");
   }
   const safeReferences = referenceFiles.map(path => validateRepositoryPath(path));
+  const ownerTaskId = task.ownerTaskId === undefined
+    ? null
+    : requireText(task.ownerTaskId, "Owner task id", 128);
+  if (ownerTaskId !== null && !/^[A-Za-z0-9_-]+$/.test(ownerTaskId)) {
+    throw new Error("Owner task id contains unsupported characters.");
+  }
+
+  const proposalPatch = task.proposalPatch === undefined
+    ? null
+    : validateWorkerProposalPatch(worker.id, task.proposalPatch, safeReferences);
+  const proposalBaseSha = task.proposalBaseSha === undefined
+    ? null
+    : requireText(task.proposalBaseSha, "Proposal base SHA", 40);
+  if (proposalBaseSha !== null && !/^[a-f0-9]{40}$/i.test(proposalBaseSha)) {
+    throw new Error("Proposal base SHA must be a 40-character Git commit SHA.");
+  }
+  if (proposalPatch && !proposalBaseSha) {
+    throw new Error("An assistant proposal must include the exact main base SHA it was written against.");
+  }
+  if (!proposalPatch && proposalBaseSha) {
+    throw new Error("Proposal base SHA cannot be supplied before a proposal patch.");
+  }
 
   return Object.freeze({
     id,
@@ -263,6 +338,9 @@ export function validateWorkerTask(task) {
     acceptanceCriteria,
     priority,
     referenceFiles: safeReferences,
+    ownerTaskId,
+    proposalPatch,
+    proposalBaseSha,
     allowedPaths: worker.allowedPaths
   });
 }
