@@ -1,238 +1,71 @@
-// water.js
-// LAMBO CITY Ocean System v2
-// Luxury marina water foundation
-//
-// Features:
-// - layered ocean waves
-// - cinematic teal/purple reflections
-// - optimized animation loop
-// - designed for offshore yacht environment
-// - no extra lights (lighting.js controls world lighting)
+// LAMBO CITY — natural marina water
+// Lightweight animated surface for the existing waterfront.
+// Reflections are left to the scene lighting/environment rather than
+// simulated with flat colored overlays that read as neon sheets.
 
 import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
 
-
 let waterMesh;
-let shimmerMesh;
-let reflectionMesh;
-
 let time = 0;
 let frame = 0;
 let waveBaseX = null;
 let waveBaseZ = null;
 
-
 export default {
-
   init(scene) {
+    const geometry = new THREE.PlaneGeometry(800, 800, 48, 48);
+    const positions = geometry.attributes.position;
 
+    // Cache the fixed horizontal coordinates; only height changes at runtime.
+    waveBaseX = new Float32Array(positions.count);
+    waveBaseZ = new Float32Array(positions.count);
 
-    // ================================
-    // MAIN OCEAN SURFACE
-    // ================================
-
-
-    const geo = new THREE.PlaneGeometry(
-      800,
-      800,
-      48,
-      48
-    );
-
-    // Vertex X/Z coordinates never change. Cache them once so the
-    // animation loop only updates the Y component of the existing buffer.
-    const initialPositions = geo.attributes.position;
-    waveBaseX = new Float32Array(initialPositions.count);
-    waveBaseZ = new Float32Array(initialPositions.count);
-    for (let i = 0; i < initialPositions.count; i++) {
-      waveBaseX[i] = initialPositions.getX(i);
-      waveBaseZ[i] = initialPositions.getZ(i);
+    for (let i = 0; i < positions.count; i++) {
+      waveBaseX[i] = positions.getX(i);
+      waveBaseZ[i] = positions.getZ(i);
     }
 
-
-    const mat = new THREE.MeshStandardMaterial({
-
-      color:0x064b66,
-
-      roughness:0.18,
-
-      metalness:0.65,
-
-      emissive:0x002b44,
-
-      emissiveIntensity:0.35,
-
-      transparent:true,
-
-      opacity:0.92
-
+    const material = new THREE.MeshStandardMaterial({
+      color: 0x0b5264,
+      roughness: 0.34,
+      metalness: 0.16,
+      emissive: 0x031b22,
+      emissiveIntensity: 0.12
     });
 
-
-
-    waterMesh = new THREE.Mesh(
-      geo,
-      mat
-    );
-
-
-    waterMesh.rotation.x = -Math.PI/2;
-
-
+    waterMesh = new THREE.Mesh(geometry, material);
+    waterMesh.rotation.x = -Math.PI / 2;
     waterMesh.position.y = 0.3;
-
-
+    waterMesh.receiveShadow = true;
+    waterMesh.name = "lamboCityNaturalWater";
     scene.add(waterMesh);
-
-
-
-    // ================================
-    // TEAL LIGHT SHIMMER LAYER
-    // ================================
-
-
-    shimmerMesh = new THREE.Mesh(
-
-      new THREE.PlaneGeometry(
-        800,
-        800
-      ),
-
-      new THREE.MeshBasicMaterial({
-
-        color:0x00ddff,
-
-        transparent:true,
-
-        opacity:0.12
-
-      })
-
-    );
-
-
-    shimmerMesh.rotation.x = -Math.PI/2;
-
-
-    shimmerMesh.position.y = 0.315;
-
-
-    scene.add(shimmerMesh);
-
-
-
-    // ================================
-    // PURPLE CITY REFLECTION LAYER
-    // ================================
-
-
-    reflectionMesh = new THREE.Mesh(
-
-      new THREE.PlaneGeometry(
-        800,
-        800
-      ),
-
-      new THREE.MeshBasicMaterial({
-
-        color:0x6600cc,
-
-        transparent:true,
-
-        opacity:0.08
-
-      })
-
-    );
-
-
-    reflectionMesh.rotation.x = -Math.PI/2;
-
-
-    reflectionMesh.position.y = 0.325;
-
-
-    scene.add(reflectionMesh);
-
-
-
   },
 
-
-
   update(delta) {
-
-
-    if(!waterMesh) return;
-
+    if (!waterMesh) return;
 
     frame++;
-
-
-    // Performance limiter
-    // keeps iPad Safari smooth
-
-    if(frame % 3 !== 0)
-      return;
-
-
+    // Keep the existing low-cost update cadence for iPad Safari.
+    if (frame % 3 !== 0) return;
 
     time += delta;
 
+    const position = waterMesh.geometry.attributes.position;
+    const values = position.array;
 
-
-    const pos =
-      waterMesh.geometry.attributes.position;
-
-
-
-    const values = pos.array;
-
-    for (let i = 0; i < pos.count; i++) {
+    for (let i = 0; i < position.count; i++) {
       const x = waveBaseX[i];
       const z = waveBaseZ[i];
 
-      // Large ocean swell
-      const swell = Math.sin(x * 0.015 + time * 0.35) * 0.22;
+      // Broad, restrained swells with two crossing directions.
+      const swell = Math.sin(x * 0.012 + time * 0.28) * 0.15;
+      const crossWave = Math.cos(z * 0.019 + time * 0.34) * 0.085;
+      const surfaceRipple = Math.sin((x + z * 0.72) * 0.055 + time * 0.62) * 0.025;
 
-      // Cross wave movement
-      const wave = Math.cos(z * 0.025 + time * 0.45) * 0.12;
-
-      // Small surface ripples
-      const ripple = Math.sin((x + z) * 0.08 + time * 0.9) * 0.05;
-
-      values[i * 3 + 1] = swell + wave + ripple;
+      values[i * 3 + 1] = swell + crossWave + surfaceRipple;
     }
 
-
-
-    pos.needsUpdate = true;
-
-
+    position.needsUpdate = true;
     waterMesh.geometry.computeVertexNormals();
-
-
-
-    // Slowly animate reflection intensity
-
-    if(reflectionMesh){
-
-      reflectionMesh.material.opacity =
-        0.07 +
-        Math.sin(time*0.5)*0.02;
-
-    }
-
-
-    if(shimmerMesh){
-
-      shimmerMesh.material.opacity =
-        0.10 +
-        Math.sin(time*0.8)*0.03;
-
-    }
-
-
   }
-
 };
