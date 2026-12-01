@@ -10,6 +10,7 @@ on:
       - "scripts/validate-alive-worker-diff.mjs"
       - "scripts/test-alive-worker-diff-gate.mjs"
       - "scripts/resolve-alive-private-task.mjs"
+      - "scripts/prepare-alive-worker-task.mjs"
       - "api/alive/**"
       - "server/alive/**"
       - "alive.html"
@@ -21,6 +22,7 @@ on:
   pull_request:
     paths:
       - "development/**"
+      - "scripts/**"
       - "api/alive/**"
       - "server/alive/**"
       - "alive.html"
@@ -58,8 +60,10 @@ jobs:
           node --experimental-default-type=module --check api/alive/status.js
           node --experimental-default-type=module --check api/alive/private-task.js
           node --experimental-default-type=module --check server/alive/githubActionsOidc.js
+          node --experimental-default-type=module --check server/alive/githubActionsOidc.js
           node --experimental-default-type=module --check server/alive/security.js
           node --experimental-default-type=module --check server/alive/visionTask.js
+          node --experimental-default-type=module --check scripts/prepare-alive-worker-task.mjs
           node -e 'JSON.parse(require("node:fs").readFileSync("vercel.json", "utf8"))'
 
       - name: Test worker path and file-type validation
@@ -78,8 +82,6 @@ jobs:
       has_task: ${{ steps.task.outputs.has_task }}
       task_id: ${{ steps.task.outputs.task_id }}
       worker_id: ${{ steps.task.outputs.worker_id }}
-      title: ${{ steps.task.outputs.title }}
-      base_sha: ${{ steps.task.outputs.base_sha }}
       proposal_base_sha: ${{ steps.task.outputs.proposal_base_sha }}
     steps:
       - name: Check out queued commit without persisted credentials
@@ -92,12 +94,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Identify and validate one queued task
+      - name: Identify task and retrieve its private owner-approved record
         id: task
         env:
           BEFORE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
-
         shell: bash
         run: |
           set -euo pipefail
@@ -108,70 +109,76 @@ jobs:
           mapfile -t task_files < <(git diff --diff-filter=AM --name-only "$BEFORE_SHA" "$HEAD_SHA" -- 'development/queue/incoming/*.json')
           if [[ "${#task_files[@]}" -eq 0 ]]; then
             echo "has_task=false" >> "$GITHUB_OUTPUT"
-            echo "No ALIVE task was queued in this push; skipping specialist generation."
+            echo "No ALIVE task pointer changed in this push."
             exit 0
           fi
           if [[ "${#task_files[@]}" -ne 1 || ! -f "${task_files[0]}" ]]; then
-            echo "Each queue commit must add or update exactly one JSON task." >&2
+            echo "Each queue commit must add or update exactly one JSON task pointer." >&2
             exit 1
           fi
           TASK_FILE="${task_files[0]}"
-          if node -e 'const p=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")); process.exit(p && p.privateQueue ? 0 : 1)' "$TASK_FILE"; then
-            PRIVATE_TASK_ID="$(node -e 'const p=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")); process.stdout.write(String(p.id || ""))' "$TASK_FILE")"
-            OIDC_HTTP_CODE="$(curl --silent --show-error -o /tmp/alive-oidc-response.json -w '%{http_code}' \
-              -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https%3A%2F%2Fgithub.com%2Flambocityyachtclub-png")"
-            if [[ "$OIDC_HTTP_CODE" != "200" ]]; then
-              echo "GitHub OIDC token request failed with HTTP $OIDC_HTTP_CODE." >&2
-              cat /tmp/alive-oidc-response.json >&2
-              exit 1
-            fi
-            OIDC_TOKEN="$(jq -er '.value' /tmp/alive-oidc-response.json)"
-            TASK_HTTP_CODE="$(curl --silent --show-error -o /tmp/alive-task-response.json -w '%{http_code}' \
-              -H "x-vercel-trusted-oidc-idp-token: $OIDC_TOKEN" \
-              -H "Content-Type: application/json" \
-              --data "$(jq -n --arg taskId "$PRIVATE_TASK_ID" '{taskId:$taskId}')" \
-              "https://lambo-city-records-git-71b9dc-lambocityyachtclub-2911s-projects.vercel.app/api/alive/private-task")"
-            if [[ "$TASK_HTTP_CODE" != "200" ]]; then
-              echo "ALIVE private-task endpoint failed with HTTP $TASK_HTTP_CODE." >&2
-              cat /tmp/alive-task-response.json >&2
-              exit 1
-            fi
-            jq -e '.task' /tmp/alive-task-response.json > /tmp/alive-private-task.json
-            TASK_FILE="/tmp/alive-private-task.json"
+          if ! node -e 'const p=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")); process.exit(p && p.privateQueue ? 0 : 1)' "$TASK_FILE"; then
+            echo "The changed queue file is not an approved private-task pointer." >&2
+            exit 1
           fi
-          node --experimental-default-type=module scripts/prepare-alive-worker-task.mjs "$TASK_FILE" /tmp/alive-worker-prompt.md /tmp/alive-worker-metadata.json
-          TASK_ID="$(node -e 'const m=require("/tmp/alive-worker-metadata.json"); process.stdout.write(m.id)')"
-          WORKER_ID="$(node -e 'const m=require("/tmp/alive-worker-metadata.json"); process.stdout.write(m.workerId)')"
-          TITLE="$(node -e 'const m=require("/tmp/alive-worker-metadata.json"); process.stdout.write(m.title.replace(/[\r\n]/g," "))')"
+          PRIVATE_TASK_ID="$(node -e 'const p=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")); process.stdout.write(String(p.id || ""))' "$TASK_FILE")"
+          OIDC_HTTP_CODE="$(curl --silent --show-error -o /tmp/alive-oidc-response.json -w '%{http_code}' \
+            -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https%3A%2F%2Fgithub.com%2Flambocityyachtclub-png")"
+          if [[ "$OIDC_HTTP_CODE" != "200" ]]; then
+            echo "GitHub OIDC token request failed with HTTP $OIDC_HTTP_CODE; response body was intentionally not logged." >&2
+            exit 1
+          fi
+          OIDC_TOKEN="$(jq -er '.value' /tmp/alive-oidc-response.json)"
+          TASK_HTTP_CODE="$(curl --silent --show-error -o /tmp/alive-task-response.json -w '%{http_code}' \
+            -H "x-vercel-trusted-oidc-idp-token: $OIDC_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data "$(jq -n --arg taskId "$PRIVATE_TASK_ID" '{taskId:$taskId}')" \
+            "https://lambo-city-records-git-71b9dc-lambocityyachtclub-2911s-projects.vercel.app/api/alive/private-task")"
+          if [[ "$TASK_HTTP_CODE" != "200" ]]; then
+            echo "ALIVE private-task endpoint returned HTTP $TASK_HTTP_CODE. Vercel Preview Trusted Sources may require owner authorization; private response was not logged." >&2
+            exit 1
+          fi
+          jq -e '.task' /tmp/alive-task-response.json > /tmp/alive-private-task.json
+          rm -f /tmp/alive-oidc-response.json /tmp/alive-task-response.json
+          node --experimental-default-type=module scripts/prepare-alive-worker-task.mjs \
+            /tmp/alive-private-task.json /tmp/alive-worker-metadata.json /tmp/alive-worker.patch
+          rm -f /tmp/alive-private-task.json
+          HAS_PROPOSAL="$(node -e 'const m=JSON.parse(require("node:fs").readFileSync("/tmp/alive-worker-metadata.json","utf8")); process.stdout.write(m.hasProposalPatch ? "true" : "false")')"
+          if [[ "$HAS_PROPOSAL" != "true" ]]; then
+            echo "has_task=false" >> "$GITHUB_OUTPUT"
+            echo "The private task is queued and awaiting an assistant-authored proposal. No paid code generator was invoked."
+            exit 0
+          fi
+          TASK_ID="$(node -e 'const m=JSON.parse(require("node:fs").readFileSync("/tmp/alive-worker-metadata.json","utf8")); process.stdout.write(m.id)')"
+          WORKER_ID="$(node -e 'const m=JSON.parse(require("node:fs").readFileSync("/tmp/alive-worker-metadata.json","utf8")); process.stdout.write(m.workerId)')"
+          git fetch --no-tags --depth=1 origin main
+          PROPOSAL_BASE_SHA="$(git rev-parse FETCH_HEAD)"
           echo "has_task=true" >> "$GITHUB_OUTPUT"
           echo "task_id=$TASK_ID" >> "$GITHUB_OUTPUT"
           echo "worker_id=$WORKER_ID" >> "$GITHUB_OUTPUT"
-          echo "title=$TITLE" >> "$GITHUB_OUTPUT"
-          echo "base_sha=$BEFORE_SHA" >> "$GITHUB_OUTPUT"
-          echo "proposal_base_sha=$HEAD_SHA" >> "$GITHUB_OUTPUT"
-      - name: Upload prepared private task input
+          echo "proposal_base_sha=$PROPOSAL_BASE_SHA" >> "$GITHUB_OUTPUT"
+      - name: Upload assistant-authored proposal patch
         if: steps.task.outputs.has_task == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: alive-worker-input-${{ steps.task.outputs.task_id }}
+          name: alive-worker-proposal-${{ steps.task.outputs.task_id }}
           path: |
-            /tmp/alive-worker-prompt.md
+            /tmp/alive-worker.patch
             /tmp/alive-worker-metadata.json
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 7
 
-  generate-proposal:
-    name: Generate scoped specialist proposal
+  test-proposal:
+    name: Test proposal without write credentials
     needs: resolve-task
     if: needs.resolve-task.outputs.has_task == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
       contents: read
-      copilot-requests: write
     steps:
-      - name: Check out queued commit without persisted credentials
+      - name: Check out current-main proposal base without persisted credentials
         uses: actions/checkout@v4
         with:
           ref: ${{ needs.resolve-task.outputs.proposal_base_sha }}
@@ -181,114 +188,35 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Download prepared private task input
-        uses: actions/download-artifact@v4
-        with:
-          name: alive-worker-input-${{ needs.resolve-task.outputs.task_id }}
-          path: /tmp/alive-worker-input
-      - name: Stage prepared task prompt
-        run: |
-          cp /tmp/alive-worker-input/alive-worker-prompt.md /tmp/alive-worker-prompt.md
-          cp /tmp/alive-worker-input/alive-worker-metadata.json /tmp/alive-worker-metadata.json
-      - name: Install pinned GitHub Copilot CLI
-        run: npm install --global @github/copilot@1.0.108
-      - name: Verify Copilot CLI version
-        run: copilot --version | tee /tmp/copilot-version.txt && grep -F "1.0.108" /tmp/copilot-version.txt
-      - name: Return to clean base before code generation
-        env:
-          BASE_SHA: ${{ needs.resolve-task.outputs.base_sha }}
-        run: git checkout "$BASE_SHA"
-      - name: Generate code in disposable runner
-        if: needs.resolve-task.outputs.has_task == 'true'
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          copilot -p "$(cat /tmp/alive-worker-prompt.md)" -s \
-            --available-tools='edit,view,grep,glob,create,apply_patch' \
-            --allow-tool='write' \
-            --deny-tool='shell' --deny-tool='url' --deny-tool='memory'
-      - name: Validate paths and package patch
-        if: needs.resolve-task.outputs.has_task == 'true'
-        env:
-          WORKER_ID: ${{ needs.resolve-task.outputs.worker_id }}
-          TASK_ID: ${{ needs.resolve-task.outputs.task_id }}
-        run: |
-          set -euo pipefail
-          git add -N -- .
-          git diff --no-renames --name-only HEAD > /tmp/alive-worker-changed-files.txt
-          node --experimental-default-type=module scripts/validate-alive-worker-diff.mjs "$WORKER_ID" /tmp/alive-worker-changed-files.txt
-          git diff --binary HEAD > /tmp/alive-worker.patch
-          test -s /tmp/alive-worker.patch
-          cp /tmp/alive-worker-changed-files.txt alive-worker-changed-files.txt
-          cp /tmp/alive-worker.patch alive-worker.patch
-          cp /tmp/alive-worker-metadata.json alive-worker-metadata.json
-          printf '# Specialist report\n\nTask: %s\nWorker: %s\n\nChanged files:\n' "$TASK_ID" "$WORKER_ID" > alive-worker-report.md
-          sed 's/^/- /' alive-worker-changed-files.txt >> alive-worker-report.md
-      - name: Upload isolated proposal artifact
-        if: needs.resolve-task.outputs.has_task == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: alive-worker-proposal-${{ needs.resolve-task.outputs.task_id }}
-          path: |
-            alive-worker.patch
-            alive-worker-changed-files.txt
-            alive-worker-metadata.json
-            alive-worker-report.md
-          if-no-files-found: error
-          retention-days: 7
-
-  test-proposal:
-    name: Test proposal without write credentials
-    needs: [resolve-task, generate-proposal]
-    if: needs.resolve-task.outputs.has_task == 'true' && needs.generate-proposal.result == 'success'
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    permissions:
-      contents: read
-      actions: read
-    steps:
-      - name: Check out clean base without persisted credentials
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.resolve-task.outputs.proposal_base_sha }}
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Download isolated proposal artifact
+      - name: Download private proposal artifact
         uses: actions/download-artifact@v4
         with:
           name: alive-worker-proposal-${{ needs.resolve-task.outputs.task_id }}
           path: /tmp/alive-worker-proposal
-      - name: Apply patch and repeat the path and file-type gate
+      - name: Apply patch and enforce specialist path and file-type boundaries
         env:
           WORKER_ID: ${{ needs.resolve-task.outputs.worker_id }}
         run: |
           set -euo pipefail
           git apply --check /tmp/alive-worker-proposal/alive-worker.patch
           git apply /tmp/alive-worker-proposal/alive-worker.patch
-          node --experimental-default-type=module scripts/validate-alive-worker-diff.mjs "$WORKER_ID" /tmp/alive-worker-proposal/alive-worker-changed-files.txt
+          git diff --no-renames --name-only HEAD > /tmp/alive-worker-changed-files.txt
+          node --experimental-default-type=module scripts/validate-alive-worker-diff.mjs "$WORKER_ID" /tmp/alive-worker-changed-files.txt
           git diff --check
       - name: Run complete Development Engine tests without write credentials
-        run: |
-          node --experimental-default-type=module --test development/tests/*.test.js
+        run: node --experimental-default-type=module --test development/tests/*.test.js
 
   publish-draft-pr:
     name: Publish tested proposal as a draft PR
-    needs: [resolve-task, generate-proposal, test-proposal]
+    needs: [resolve-task, test-proposal]
     if: needs.resolve-task.outputs.has_task == 'true' && needs.test-proposal.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: write
       pull-requests: write
-      actions: read
     steps:
-      - name: Check out clean base without persisted credentials
+      - name: Check out the exact current-main proposal base
         uses: actions/checkout@v4
         with:
           ref: ${{ needs.resolve-task.outputs.proposal_base_sha }}
@@ -303,22 +231,22 @@ jobs:
         with:
           name: alive-worker-proposal-${{ needs.resolve-task.outputs.task_id }}
           path: /tmp/alive-worker-proposal
-      - name: Apply patch and repeat the path and file-type gate
+      - name: Reapply and revalidate the exact tested patch
         env:
           WORKER_ID: ${{ needs.resolve-task.outputs.worker_id }}
         run: |
           set -euo pipefail
           git apply --check /tmp/alive-worker-proposal/alive-worker.patch
           git apply /tmp/alive-worker-proposal/alive-worker.patch
-          node --experimental-default-type=module scripts/validate-alive-worker-diff.mjs "$WORKER_ID" /tmp/alive-worker-proposal/alive-worker-changed-files.txt
+          git diff --no-renames --name-only HEAD > /tmp/alive-worker-changed-files.txt
+          node --experimental-default-type=module scripts/validate-alive-worker-diff.mjs "$WORKER_ID" /tmp/alive-worker-changed-files.txt
           git diff --check
       - name: Publish isolated branch and draft pull request
         env:
           GH_TOKEN: ${{ github.token }}
           TASK_ID: ${{ needs.resolve-task.outputs.task_id }}
-          TASK_TITLE: ${{ needs.resolve-task.outputs.title }}
           WORKER_ID: ${{ needs.resolve-task.outputs.worker_id }}
-          BASE_BRANCH: ${{ github.ref_name }}
+          BASE_BRANCH: main
         shell: bash
         run: |
           set -euo pipefail
@@ -326,21 +254,21 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add --all
-          git commit -m "feat(alive): $TASK_TITLE"
+          git commit -m "feat(alive): scoped proposal $TASK_ID"
           AUTH_HEADER="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git -c http.extraheader="AUTHORIZATION: basic $AUTH_HEADER" push origin "HEAD:refs/heads/$BRANCH"
           cat > /tmp/alive-worker-pr-body.md <<EOF
-          ## LAMBO CITY ALIVE specialist proposal
+          ## ALIVE specialist proposal
 
-          - **Task:** $TASK_ID
-          - **Worker:** $WORKER_ID
+          - **Task ID:** $TASK_ID
+          - **Specialist:** $WORKER_ID
           - **Base:** $BASE_BRANCH
           - **Automated Development Engine tests:** passed in a separate read-only job
 
-          This is an isolated, AI-generated proposal. Generated code was tested in a separate job with no repository write credentials. This publishing job revalidates the worker path and file-type gate, then creates this draft PR without executing the generated code.
+          This proposal was authored outside the runner and supplied through the private ALIVE task queue. No paid AI provider, GitHub Copilot CLI, or hosted sandbox is used. The proposal is validated against the specialist allowlist, tested without repository write credentials, then revalidated by this publishing job before a draft PR is created.
 
-          No production branch changes were made. No merge or deployment was performed. Studio/World checks run when their corresponding code paths are changed.
+          The private owner direction and task body are not copied into this public PR. No merge, deployment, billing change, permission change, or production write is performed.
           EOF
           gh pr create --draft --base "$BASE_BRANCH" --head "$BRANCH" \
-            --title "[ALIVE] $TASK_TITLE" \
+            --title "[ALIVE] $TASK_ID" \
             --body-file /tmp/alive-worker-pr-body.md
