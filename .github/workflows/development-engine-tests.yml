@@ -76,18 +76,18 @@ jobs:
       contents: read
       id-token: write
     outputs:
-      has_task: \${{ steps.task.outputs.has_task }}
-      awaiting_proposal: \${{ steps.task.outputs.awaiting_proposal }}
-      task_id: \${{ steps.task.outputs.task_id }}
-      owner_task_id: \${{ steps.task.outputs.owner_task_id }}
-      worker_id: \${{ steps.task.outputs.worker_id }}
-      title: \${{ steps.task.outputs.title }}
-      proposal_base_sha: \${{ steps.task.outputs.proposal_base_sha }}
+      has_task: ${{ steps.task.outputs.has_task }}
+      awaiting_proposal: ${{ steps.task.outputs.awaiting_proposal }}
+      task_id: ${{ steps.task.outputs.task_id }}
+      owner_task_id: ${{ steps.task.outputs.owner_task_id }}
+      worker_id: ${{ steps.task.outputs.worker_id }}
+      title: ${{ steps.task.outputs.title }}
+      proposal_base_sha: ${{ steps.task.outputs.proposal_base_sha }}
     steps:
       - name: Check out queued commit without persisted credentials
         uses: actions/checkout@v4
         with:
-          ref: \${{ github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Node.js
@@ -97,8 +97,8 @@ jobs:
       - name: Identify, authorize, and validate one private task
         id: task
         env:
-          BEFORE_SHA: \${{ github.event.before }}
-          HEAD_SHA: \${{ github.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
         shell: bash
         run: |
           set -euo pipefail
@@ -108,17 +108,17 @@ jobs:
             exit 0
           fi
           mapfile -t task_files < <(git diff --diff-filter=AM --name-only "$BEFORE_SHA" "$HEAD_SHA" -- 'development/queue/incoming/*.json')
-          if [[ "\${#task_files[@]}" -eq 0 ]]; then
+          if [[ "${#task_files[@]}" -eq 0 ]]; then
             echo "has_task=false" >> "$GITHUB_OUTPUT"
             echo "awaiting_proposal=false" >> "$GITHUB_OUTPUT"
             echo "No ALIVE private-task pointer was added or updated in this push."
             exit 0
           fi
-          if [[ "\${#task_files[@]}" -ne 1 || ! -f "\${task_files[0]}" ]]; then
+          if [[ "${#task_files[@]}" -ne 1 || ! -f "${task_files[0]}" ]]; then
             echo "Each queue commit must add or update exactly one private-task pointer." >&2
             exit 1
           fi
-          POINTER_FILE="\${task_files[0]}"
+          POINTER_FILE="${task_files[0]}"
           if ! node -e 'const p=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")); process.exit(p && p.privateQueue ? 0 : 1)' "$POINTER_FILE"; then
             echo "Public worker queue accepts private pointers only; direct task bodies are blocked." >&2
             exit 1
@@ -182,7 +182,7 @@ jobs:
         if: steps.task.outputs.has_task == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: alive-worker-input-\${{ steps.task.outputs.task_id }}
+          name: alive-worker-input-${{ steps.task.outputs.task_id }}
           path: |
             /tmp/alive-worker-metadata.json
             /tmp/alive-worker-proposal.patch
@@ -201,7 +201,7 @@ jobs:
       - name: Check out exact current-main proposal base
         uses: actions/checkout@v4
         with:
-          ref: \${{ needs.resolve-task.outputs.proposal_base_sha }}
+          ref: ${{ needs.resolve-task.outputs.proposal_base_sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Check out bounded worker policy without credentials
@@ -217,12 +217,12 @@ jobs:
       - name: Download private proposal input
         uses: actions/download-artifact@v4
         with:
-          name: alive-worker-input-\${{ needs.resolve-task.outputs.task_id }}
+          name: alive-worker-input-${{ needs.resolve-task.outputs.task_id }}
           path: /tmp/alive-worker-input
       - name: Apply proposal and enforce exact scope
         env:
-          WORKER_ID: \${{ needs.resolve-task.outputs.worker_id }}
-          TASK_ID: \${{ needs.resolve-task.outputs.task_id }}
+          WORKER_ID: ${{ needs.resolve-task.outputs.worker_id }}
+          TASK_ID: ${{ needs.resolve-task.outputs.task_id }}
         shell: bash
         run: |
           set -euo pipefail
@@ -239,12 +239,12 @@ jobs:
           cp /tmp/alive-worker-changed-files.txt alive-worker-changed-files.txt
           cp /tmp/alive-worker-input/alive-worker-metadata.json alive-worker-metadata.json
           printf '# Assistant proposal report\n\nTask: %s\nOwner task: %s\nWorker: %s\nTested base: %s\n\nChanged files:\n' \
-            "$TASK_ID" "${{ needs.resolve-task.outputs.owner_task_id }}" "$WORKER_ID" "\${{ needs.resolve-task.outputs.proposal_base_sha }}" > alive-worker-report.md
+            "$TASK_ID" "${{ needs.resolve-task.outputs.owner_task_id }}" "$WORKER_ID" "${{ needs.resolve-task.outputs.proposal_base_sha }}" > alive-worker-report.md
           sed 's/^/- /' alive-worker-changed-files.txt >> alive-worker-report.md
       - name: Upload isolated proposal artifact
         uses: actions/upload-artifact@v4
         with:
-          name: alive-worker-proposal-\${{ needs.resolve-task.outputs.task_id }}
+          name: alive-worker-proposal-${{ needs.resolve-task.outputs.task_id }}
           path: |
             alive-worker.patch
             alive-worker-changed-files.txt
@@ -266,7 +266,7 @@ jobs:
       - name: Check out exact current-main proposal base
         uses: actions/checkout@v4
         with:
-          ref: \${{ needs.resolve-task.outputs.proposal_base_sha }}
+          ref: ${{ needs.resolve-task.outputs.proposal_base_sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Check out bounded worker policy without credentials
@@ -282,11 +282,11 @@ jobs:
       - name: Download isolated proposal artifact
         uses: actions/download-artifact@v4
         with:
-          name: alive-worker-proposal-\${{ needs.resolve-task.outputs.task_id }}
+          name: alive-worker-proposal-${{ needs.resolve-task.outputs.task_id }}
           path: /tmp/alive-worker-proposal
       - name: Apply patch and repeat the path and file-type gate
         env:
-          WORKER_ID: \${{ needs.resolve-task.outputs.worker_id }}
+          WORKER_ID: ${{ needs.resolve-task.outputs.worker_id }}
         run: |
           set -euo pipefail
           git apply --check /tmp/alive-worker-proposal/alive-worker.patch
@@ -311,7 +311,7 @@ jobs:
       - name: Check out exact current-main proposal base
         uses: actions/checkout@v4
         with:
-          ref: \${{ needs.resolve-task.outputs.proposal_base_sha }}
+          ref: ${{ needs.resolve-task.outputs.proposal_base_sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Check out bounded worker policy without credentials
@@ -327,11 +327,11 @@ jobs:
       - name: Download tested proposal artifact
         uses: actions/download-artifact@v4
         with:
-          name: alive-worker-proposal-\${{ needs.resolve-task.outputs.task_id }}
+          name: alive-worker-proposal-${{ needs.resolve-task.outputs.task_id }}
           path: /tmp/alive-worker-proposal
       - name: Apply patch and repeat the path and file-type gate
         env:
-          WORKER_ID: \${{ needs.resolve-task.outputs.worker_id }}
+          WORKER_ID: ${{ needs.resolve-task.outputs.worker_id }}
         run: |
           set -euo pipefail
           git apply --check /tmp/alive-worker-proposal/alive-worker.patch
@@ -341,13 +341,13 @@ jobs:
           git diff --check
       - name: Publish isolated branch and draft pull request
         env:
-          GH_TOKEN: \${{ github.token }}
-          TASK_ID: \${{ needs.resolve-task.outputs.task_id }}
-          OWNER_TASK_ID: \${{ needs.resolve-task.outputs.owner_task_id }}
-          TASK_TITLE: \${{ needs.resolve-task.outputs.title }}
-          WORKER_ID: \${{ needs.resolve-task.outputs.worker_id }}
+          GH_TOKEN: ${{ github.token }}
+          TASK_ID: ${{ needs.resolve-task.outputs.task_id }}
+          OWNER_TASK_ID: ${{ needs.resolve-task.outputs.owner_task_id }}
+          TASK_TITLE: ${{ needs.resolve-task.outputs.title }}
+          WORKER_ID: ${{ needs.resolve-task.outputs.worker_id }}
           BASE_BRANCH: main
-          BASE_SHA: \${{ needs.resolve-task.outputs.proposal_base_sha }}
+          BASE_SHA: ${{ needs.resolve-task.outputs.proposal_base_sha }}
         shell: bash
         run: |
           set -euo pipefail
