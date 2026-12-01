@@ -2,9 +2,11 @@ import { Pool } from "pg";
 import { authenticateAliveOwner } from "../../alive/server/ownerAuth.js";
 import { isSameOriginRequest } from "../../alive/server/originPolicy.js";
 import { createHostedAliveControlPlane } from "../../development/runtime/hostedAliveControlPlane.js";
+import { createPrivateTaskQueue } from "../../alive/server/privateTaskQueue.js";
 
 let pool;
 let controlPlane;
+let privateTaskQueue;
 
 function send(res, status, payload) {
   res.statusCode = status;
@@ -12,6 +14,13 @@ function send(res, status, payload) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.end(JSON.stringify(payload));
+}
+
+function getPrivateTaskQueue() {
+  if (!privateTaskQueue) {
+    privateTaskQueue = createPrivateTaskQueue({ env: process.env });
+  }
+  return privateTaskQueue;
 }
 
 function getControlPlane() {
@@ -78,6 +87,16 @@ export default async function aliveAction(req, res) {
       const control = getControlPlane();
       const controlPlane = control.getSnapshot();
       const developmentSystem = await control.withSystem({}, async ({ system }) => system.getSnapshot());
+      let proposalHandoff;
+      try {
+        proposalHandoff = await getPrivateTaskQueue().getStatus();
+      } catch {
+        proposalHandoff = {
+          connected: false,
+          reason: "queue_unavailable",
+          workerAccessVerified: false
+        };
+      }
       return send(res, 200, {
         service: "lambo-city-alive",
         owner: { email: owner.email },
@@ -89,10 +108,13 @@ export default async function aliveAction(req, res) {
         isolatedSandboxEnabled: controlPlane.sandboxEnabled,
         autoRunEnabled: controlPlane.autoRunEnabled,
         autonomousProductionDeployment: controlPlane.productionDeployment,
+        proposalHandoff,
         controlPlane,
-        nextMilestone: controlPlane.workerEnabled
-          ? "Complete the contract-checked release publisher before enabling low-risk automatic production deployment."
-          : "Approve the AI Gateway budget and enable the isolated sandbox when ready to let ALIVE prepare tested proposals."
+        nextMilestone: proposalHandoff.connected
+          ? "Authorize the Development Engine Tests GitHub Actions workload under Vercel Trusted Sources for Preview only, then verify the private-task handler returns successfully. The assistant proposal path does not require a paid AI provider or Vercel Sandbox."
+          : proposalHandoff.reason === "worker_workflow_not_no_paid"
+            ? "Review and install the no-paid Development Engine Tests workflow on the authorized integration branch before enabling private task routing. The legacy paid worker path is blocked."
+            : "Connect the existing private ALIVE task queue in Preview. Assistant-supplied proposals can be tested by GitHub Actions without a paid AI provider or Vercel Sandbox."
       });
     } catch {
       return send(res, 503, { error: "ALIVE development storage is unavailable or its schema is incomplete." });
@@ -125,16 +147,29 @@ export default async function aliveAction(req, res) {
       return send(res, 400, { error: "A clear development intent is required." });
     }
     try {
+      let plan = null;
       const result = await control.withSystem({}, async ({ system }) => {
-        const plan = system.planIntent(body.intent);
+        plan = system.planIntent(body.intent);
         if (plan.status !== "planned") return plan;
         return system.submitIntent(body.intent);
       });
+      let workerQueue = { queued: false, reason: "not_submitted" };
+      if (result.status === "submitted" && plan?.tasks?.length && result.submitted?.length) {
+        try {
+          workerQueue = await getPrivateTaskQueue().queueContractTask({
+            ownerIntent: body.intent,
+            plannedTask: plan.tasks[0],
+            submittedTask: result.submitted[0]
+          });
+        } catch {
+          workerQueue = { queued: false, reason: "queue_unavailable" };
+        }
+      }
       let execution = null;
       if (result.status === "submitted" && control.getSnapshot().autoRunEnabled) {
         execution = await control.withSystem({ execution: true }, async ({ system }) => system.runWorkerOnce());
       }
-      return send(res, result.status === "submitted" ? 201 : 200, { result, execution });
+      return send(res, result.status === "submitted" ? 201 : 200, { result, execution, workerQueue });
     } catch (error) {
       return send(res, validationStatus(error), { error: error.message || "Unable to submit ALIVE intent." });
     }

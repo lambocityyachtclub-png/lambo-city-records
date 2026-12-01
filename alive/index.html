@@ -60,7 +60,7 @@
           <textarea id="intent" rows="4" maxlength="4000" required placeholder="Example: Improve Convention Center glass realism while preserving its approved layout."></textarea>
           <button class="primary" id="submit-intent" type="submit">Send direction to ALIVE</button>
         </form>
-        <p class="muted small" id="intent-feedback">Submitting a direction creates contract-checked tasks. It does not yet generate or deploy code.</p>
+        <p class="muted small" id="intent-feedback">Submitting a direction creates contract-checked tasks and a private proposal request. Proposal testing remains pending until the Preview worker authorization is verified. Nothing merges or deploys automatically.</p>
       </section>
 
       <section class="panel">
@@ -81,7 +81,7 @@
       <section class="panel note-panel">
         <p class="eyebrow">AUTONOMY</p>
         <h2>Build trust in stages</h2>
-        <p>ALIVE's current hosted connection can understand directions and persist contract-checked tasks. AI code generation, isolated sandbox testing, and the low-risk release pipeline are the next technical connections. The intended end state is autonomous deployment inside the authority you granted, with higher-risk changes still protected.</p>
+        <p>ALIVE keeps its Living Contracts and Companion foundation independent from LAMBO CITY. Owner directions enter a private queue; the assistant supplies scoped proposals, and GitHub Actions tests them in isolated runners before creating draft pull requests. No paid AI provider, Vercel Sandbox, automatic merge, or production deployment is required for this path.</p>
       </section>
     </section>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
