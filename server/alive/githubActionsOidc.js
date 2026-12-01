@@ -12,6 +12,14 @@ const WORKFLOW = OWNER + "/" + PUBLIC_REPOSITORY +
 const PRIVATE_REPOSITORY = "lambo-city-alive-control";
 const PRIVATE_BRANCH = "integration/lc-alive-agentic-worker-2026-11-10";
 const TASK_ID = /^[a-z0-9][a-z0-9-]{2,63}$/;
+const HOSTED_WORKERS = new Set([
+  "vision-planning",
+  "convention-center",
+  "environment-water",
+  "world-architecture",
+  "yachts-vehicles",
+  "performance-qa"
+]);
 
 function decodePart(value) {
   return JSON.parse(Buffer.from(value, "base64url").toString("utf8"));
@@ -144,8 +152,11 @@ export async function resolveAuthorizedPrivateTask(taskId, claims, token, fetchI
   if (task?.id !== taskId) {
     throw new Error("The private ALIVE task does not match its public pointer.");
   }
+  if (!HOSTED_WORKERS.has(task?.workerId)) {
+    throw new Error("The private ALIVE task uses an unauthorized specialist.");
+  }
   try {
-    getWorkerPolicy(task?.workerId);
+    getWorkerPolicy(task.workerId);
   } catch {
     throw new Error("The private ALIVE task uses an unauthorized specialist.");
   }
