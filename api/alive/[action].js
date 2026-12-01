@@ -112,7 +112,9 @@ export default async function aliveAction(req, res) {
         controlPlane,
         nextMilestone: proposalHandoff.connected
           ? "Authorize the Development Engine Tests GitHub Actions workload under Vercel Trusted Sources for Preview only, then verify the private-task handler returns successfully. The assistant proposal path does not require a paid AI provider or Vercel Sandbox."
-          : "Connect the existing private ALIVE task queue in Preview. Assistant-supplied proposals can be tested by GitHub Actions without a paid AI provider or Vercel Sandbox."
+          : proposalHandoff.reason === "worker_workflow_not_no_paid"
+            ? "Review and install the no-paid Development Engine Tests workflow on the authorized integration branch before enabling private task routing. The legacy paid worker path is blocked."
+            : "Connect the existing private ALIVE task queue in Preview. Assistant-supplied proposals can be tested by GitHub Actions without a paid AI provider or Vercel Sandbox."
       });
     } catch {
       return send(res, 503, { error: "ALIVE development storage is unavailable or its schema is incomplete." });
