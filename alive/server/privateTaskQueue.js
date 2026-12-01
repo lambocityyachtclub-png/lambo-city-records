@@ -1,0 +1,347 @@
+import { randomBytes } from "node:crypto";
+
+const PRIVATE_OWNER = "lambocityyachtclub-png";
+const PRIVATE_REPOSITORY = "lambo-city-alive-control";
+const PRIVATE_BRANCH = "integration/lc-alive-agentic-worker-2026-11-10";
+const PUBLIC_OWNER = "lambocityyachtclub-png";
+const PUBLIC_REPOSITORY = "lambo-city-records";
+const PUBLIC_BRANCH = "integration/lc-alive-agentic-worker-2026-11-10";
+const PUBLIC_WORKFLOW = "development-engine-tests.yml";
+const TASK_ID_PATTERN = /^[a-z0-9][a-z0-9-]{2,63}$/;
+
+const CONTRACT_WORKERS = Object.freeze({
+  "convention-center-materials": Object.freeze({
+    workerId: "convention-center",
+    filePaths: Object.freeze(["conferenceCenterDistrict.js"])
+  }),
+  "dock-entrance-materials": Object.freeze({
+    workerId: "environment-water",
+    filePaths: Object.freeze(["dockEntranceLuxury.js"])
+  }),
+  "waterfront-storefront-materials": Object.freeze({
+    workerId: "world-architecture",
+    filePaths: Object.freeze(["waterfrontStorefrontDetails.js"])
+  }),
+  "yacht-luxury-materials": Object.freeze({
+    workerId: "yachts-vehicles",
+    filePaths: Object.freeze(["yachtLuxuryDetails.js"])
+  }),
+  "cinematic-branding": Object.freeze({
+    workerId: "world-architecture",
+    filePaths: Object.freeze(["cinematicWorldSkin.js"])
+  }),
+  "world-performance": Object.freeze({
+    workerId: "performance-qa",
+    filePaths: Object.freeze(["deviceGraphics.js", "performanceMonitor.js"])
+  })
+});
+
+function requireText(value, name, maxLength) {
+  if (typeof value !== "string" || !value.trim()) {
+    throw new Error(name + " is required.");
+  }
+  const normalized = value.trim();
+  if (normalized.length > maxLength) {
+    throw new Error(name + " exceeds the " + maxLength + " character limit.");
+  }
+  return normalized;
+}
+
+function encodePath(path) {
+  return path.split("/").map(encodeURIComponent).join("/");
+}
+
+function apiHeaders(token) {
+  return {
+    Authorization: "Bearer " + token,
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "Content-Type": "application/json"
+  };
+}
+
+function safeTaskId(ownerTaskId) {
+  const suffix = ownerTaskId.toLowerCase()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 58);
+  const id = "alive-" + (suffix || randomBytes(6).toString("hex"));
+  if (!TASK_ID_PATTERN.test(id)) {
+    throw new Error("The ALIVE worker task ID is invalid.");
+  }
+  return id;
+}
+
+export function createOwnerContractWorkerTask(input = {}) {
+  const ownerIntent = requireText(input.ownerIntent, "Owner direction", 4000);
+  const plannedTask = input.plannedTask;
+  const submittedTask = input.submittedTask;
+  if (!plannedTask || typeof plannedTask !== "object" || Array.isArray(plannedTask)) {
+    throw new Error("A Living Contract task is required.");
+  }
+  if (!submittedTask || typeof submittedTask !== "object" || Array.isArray(submittedTask)) {
+    throw new Error("A submitted Development Director task is required.");
+  }
+
+  const contractId = requireText(plannedTask.contractId, "Living Contract ID", 100);
+  const contract = CONTRACT_WORKERS[contractId];
+  if (!contract) {
+    throw new Error("This Living Contract has no authorized hosted specialist.");
+  }
+
+  const ownerTaskId = requireText(submittedTask.taskId, "Owner task ID", 128);
+  if (!/^[A-Za-z0-9_-]+$/.test(ownerTaskId)) {
+    throw new Error("The owner task ID contains unsupported characters.");
+  }
+  const title = requireText(plannedTask.title, "Task title", 140);
+  const description = requireText(plannedTask.description, "Task description", 1000);
+  const filePaths = plannedTask.filePaths;
+  if (!Array.isArray(filePaths) ||
+      filePaths.length !== contract.filePaths.length ||
+      filePaths.some((path, index) => path !== contract.filePaths[index])) {
+    throw new Error("The Living Contract target files do not match the specialist allowlist.");
+  }
+
+  if (!Array.isArray(plannedTask.acceptanceCriteria) ||
+      plannedTask.acceptanceCriteria.length < 1 ||
+      plannedTask.acceptanceCriteria.length > 12) {
+    throw new Error("Living Contract acceptance criteria are invalid.");
+  }
+  const acceptanceCriteria = plannedTask.acceptanceCriteria.map((item, index) =>
+    requireText(item, "Acceptance criterion " + (index + 1), 400)
+  );
+
+  const vision = [
+    "Owner direction: " + ownerIntent,
+    "Living Contract: " + contractId,
+    "Implementation brief: " + description,
+    "Authorized target files:",
+    ...contract.filePaths.map(path => "- " + path),
+    "Acceptance criteria:",
+    ...acceptanceCriteria.map((item, index) => (index + 1) + ". " + item),
+    "Preservation boundary: keep approved LAMBO CITY geography, world layout, camera, controls, stage/Jumbotron, existing Studio interfaces, and audio/session behavior unchanged. Do not add paid services, change security or ownership, merge, or deploy."
+  ].join("\n\n");
+
+  if (vision.length > 8000) {
+    throw new Error("The private ALIVE worker direction exceeds the 8,000 character limit.");
+  }
+
+  return Object.freeze({
+    id: safeTaskId(ownerTaskId),
+    ownerTaskId,
+    workerId: contract.workerId,
+    title,
+    vision,
+    acceptanceCriteria,
+    priority: "high",
+    referenceFiles: [...contract.filePaths]
+  });
+}
+
+export function createPrivateTaskQueue(options = {}) {
+  const env = options.env || process.env;
+  const fetchImpl = options.fetchImpl || globalThis.fetch;
+  if (typeof fetchImpl !== "function") {
+    throw new Error("A fetch implementation is required for the private ALIVE queue.");
+  }
+
+  async function inspect() {
+    const token = typeof env.ALIVE_PRIVATE_QUEUE_GITHUB_TOKEN === "string"
+      ? env.ALIVE_PRIVATE_QUEUE_GITHUB_TOKEN.trim()
+      : "";
+    if (!token) return { ok: false, reason: "setup_required" };
+
+    const headers = apiHeaders(token);
+    const privateRoot = "https://api.github.com/repos/" + PRIVATE_OWNER + "/" + PRIVATE_REPOSITORY;
+    const publicRoot = "https://api.github.com/repos/" + PUBLIC_OWNER + "/" + PUBLIC_REPOSITORY;
+
+    try {
+      const privateResponse = await fetchImpl(privateRoot, { headers });
+      if (!privateResponse?.ok) return { ok: false, reason: "private_repository_unavailable" };
+      const privateRepo = await privateResponse.json();
+      if (privateRepo?.private !== true || privateRepo.archived === true || privateRepo.disabled === true) {
+        return { ok: false, reason: "repository_must_be_private" };
+      }
+
+      const privateBranchResponse = await fetchImpl(
+        privateRoot + "/branches/" + encodeURIComponent(PRIVATE_BRANCH),
+        { headers }
+      );
+      if (!privateBranchResponse?.ok) return { ok: false, reason: "private_queue_branch_unavailable" };
+
+      const publicBranchResponse = await fetchImpl(
+        publicRoot + "/branches/" + encodeURIComponent(PUBLIC_BRANCH),
+        { headers }
+      );
+      if (!publicBranchResponse?.ok) return { ok: false, reason: "public_worker_branch_unavailable" };
+
+      const workflowResponse = await fetchImpl(
+        publicRoot + "/contents/.github/workflows/" + PUBLIC_WORKFLOW +
+          "?ref=" + encodeURIComponent(PUBLIC_BRANCH),
+        { headers }
+      );
+      if (!workflowResponse?.ok) return { ok: false, reason: "public_worker_workflow_unavailable" };
+      const workflow = await workflowResponse.json();
+      if (workflow?.type !== "file" || workflow?.name !== PUBLIC_WORKFLOW) {
+        return { ok: false, reason: "public_worker_workflow_unavailable" };
+      }
+
+      return { ok: true, token };
+    } catch {
+      return { ok: false, reason: "queue_unavailable" };
+    }
+  }
+
+  async function getStatus() {
+    const state = await inspect();
+    return Object.freeze({
+      connected: state.ok,
+      reason: state.ok ? null : state.reason,
+      privateRepository: PRIVATE_REPOSITORY,
+      privateBranch: PRIVATE_BRANCH,
+      workerRepository: PUBLIC_REPOSITORY,
+      workerBranch: PUBLIC_BRANCH,
+      workflow: PUBLIC_WORKFLOW,
+      workerAccessVerified: false
+    });
+  }
+
+  async function queueContractTask(input = {}) {
+    const task = createOwnerContractWorkerTask(input);
+    if (input.submittedTask?.status !== "queued") {
+      return Object.freeze({ queued: false, reason: "owner_approval_required" });
+    }
+
+    const state = await inspect();
+    if (!state.ok) {
+      return Object.freeze({ queued: false, reason: state.reason });
+    }
+
+    const token = state.token;
+    const headers = apiHeaders(token);
+    const privatePath = "development/queue/incoming/" + task.id + ".json";
+    const pointerPath = privatePath;
+    const privateUrl = "https://api.github.com/repos/" + PRIVATE_OWNER + "/" +
+      PRIVATE_REPOSITORY + "/contents/" + encodePath(privatePath);
+    const publicUrl = "https://api.github.com/repos/" + PUBLIC_OWNER + "/" +
+      PUBLIC_REPOSITORY + "/contents/" + encodePath(pointerPath);
+
+    const privateBody = {
+      message: "ALIVE private contract task: " + task.id,
+      content: Buffer.from(JSON.stringify(task, null, 2) + "\n", "utf8").toString("base64"),
+      branch: PRIVATE_BRANCH
+    };
+
+    let privateResult;
+    try {
+      const response = await fetchImpl(privateUrl, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify(privateBody)
+      });
+      if (!response?.ok) {
+        return Object.freeze({ queued: false, reason: "private_task_write_failed" });
+      }
+      privateResult = await response.json();
+      if (typeof privateResult?.commit?.sha !== "string" ||
+          typeof privateResult?.content?.sha !== "string") {
+        return Object.freeze({ queued: false, reason: "private_task_write_unconfirmed" });
+      }
+    } catch {
+      return Object.freeze({ queued: false, reason: "private_task_write_failed" });
+    }
+
+    const pointer = {
+      id: task.id,
+      privateQueue: {
+        owner: PRIVATE_OWNER,
+        repo: PRIVATE_REPOSITORY,
+        branch: PRIVATE_BRANCH,
+        path: privatePath
+      }
+    };
+    const publicBody = {
+      message: "ALIVE private task pointer: " + task.id,
+      content: Buffer.from(JSON.stringify(pointer, null, 2) + "\n", "utf8").toString("base64"),
+      branch: PUBLIC_BRANCH
+    };
+
+    try {
+      const response = await fetchImpl(publicUrl, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify(publicBody)
+      });
+      if (!response?.ok) {
+        let rolledBack = false;
+        try {
+          const rollback = await fetchImpl(privateUrl, {
+            method: "DELETE",
+            headers,
+            body: JSON.stringify({
+              message: "Rollback incomplete ALIVE private task submission",
+              sha: privateResult.content.sha,
+              branch: PRIVATE_BRANCH
+            })
+          });
+          rolledBack = rollback?.ok === true;
+        } catch {
+          rolledBack = false;
+        }
+        return Object.freeze({
+          queued: false,
+          reason: "public_pointer_write_failed",
+          rolledBack
+        });
+      }
+      const result = await response.json();
+      if (typeof result?.commit?.sha !== "string") {
+        return Object.freeze({ queued: false, reason: "public_pointer_write_unconfirmed" });
+      }
+      return Object.freeze({
+        queued: true,
+        taskId: task.id,
+        ownerTaskId: task.ownerTaskId,
+        workerId: task.workerId,
+        title: task.title,
+        state: "awaiting_assistant_proposal",
+        branch: PUBLIC_BRANCH,
+        pointerCommitSha: result.commit.sha
+      });
+    } catch {
+      let rolledBack = false;
+      try {
+        const rollback = await fetchImpl(privateUrl, {
+          method: "DELETE",
+          headers,
+          body: JSON.stringify({
+            message: "Rollback incomplete ALIVE private task submission",
+            sha: privateResult.content.sha,
+            branch: PRIVATE_BRANCH
+          })
+        });
+        rolledBack = rollback?.ok === true;
+      } catch {
+        rolledBack = false;
+      }
+      return Object.freeze({
+        queued: false,
+        reason: "public_pointer_write_failed",
+        rolledBack
+      });
+    }
+  }
+
+  return Object.freeze({ getStatus, queueContractTask });
+}
+
+export const PRIVATE_TASK_QUEUE_CONFIG = Object.freeze({
+  privateOwner: PRIVATE_OWNER,
+  privateRepository: PRIVATE_REPOSITORY,
+  privateBranch: PRIVATE_BRANCH,
+  publicOwner: PUBLIC_OWNER,
+  publicRepository: PUBLIC_REPOSITORY,
+  publicBranch: PUBLIC_BRANCH,
+  workflow: PUBLIC_WORKFLOW
+});
