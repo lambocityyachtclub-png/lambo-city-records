@@ -182,3 +182,68 @@ The intended experience is a culture-forward social world: a place to hang out, 
 - Keep a record of asset provenance, licenses, user permissions, moderation actions, and material product decisions.
 
 This section is a product and risk-design brief, not a legal opinion. Obtain jurisdiction-specific legal advice before public commercial launch, especially if the platform includes minors, user-generated content, paid memberships, advertising, or digital tokens.
+
+
+## Entertainment-industry social destination and complete design world
+
+### The product is a place for the entertainment community
+
+Lambo City should serve artists, producers, designers, executives, entrepreneurs, creators, and fans as a place to socialize, network, discover one another, collaborate, and enjoy culture without having to travel to Hollywood or depend on performative in-person networking. The experience should be accessible from a phone, at home, or while traveling.
+
+This is not merely a game world with networking features added. It is a persistent digital destination where people can show up as themselves through their characters, participate in culture, make genuine connections, and create opportunities. Design decisions should support natural conversation and discovery rather than forcing users through game-like missions.
+
+### Character appearance is central
+
+Characters are the public-facing identity of each participant inside Lambo City. Their appearance must be treated as a major product feature, not a minor avatar setting.
+
+Prioritize:
+- Distinctive, expressive character silhouettes and recognizable personal styling.
+- Carefully designed clothing, footwear, accessories, eyewear, bags, jewelry, and hairstyles.
+- Materials, fit, layering, proportions, color coordination, and small construction details that make outfits feel designed rather than randomly assembled.
+- A consistent visual standard across character models, animation, lighting, and camera framing so people can actually appreciate how characters look.
+- Fashion releases and collections that give people new ways to express identity and participate in Lambo City culture.
+
+The objective is not to dress every character identically in luxury. It is to let different personalities express taste within an original Lambo City fashion culture.
+
+### Treat Louis Vuitton as a broad design-study reference
+
+Study Louis Vuitton across its wider design world—not only one Pharrell collection or runway season. Relevant reference categories include runway presentation, menswear and accessories, luggage and travel goods, furniture and interiors, product objects, retail environments, materials, craftsmanship, packaging, visual merchandising, and campaign storytelling.
+
+Pharrell's runway presentations are a central creative reference for the ambition and coherence of the world: the setting, staging, products, fashion, music, lighting, and storytelling should feel like parts of one authored experience. Furniture and product design references should inform the places and objects people use every day inside Lambo City.
+
+Translate principles such as craftsmanship, proportion, material contrast, travel, collectability, presentation, and cultural storytelling into original Lambo City design. Never reproduce Louis Vuitton logos, monograms, signature patterns, exact products, runway sets, or other protected expression. The goal is an original Lambo City identity informed by design research, not a virtual Louis Vuitton replica.
+
+### Furniture and objects deserve the same attention as fashion
+
+Do not rely on generic stock game furniture. Treat seating, tables, lighting fixtures, speakers, display cases, record storage, counters, luggage-inspired storage, planters, and decorative objects as part of the brand's design language.
+
+Every object should have a reason to exist, a considered material and finish, believable scale, and a relationship to the space around it. Spaces should feel curated and usable, not filled with decoration for its own sake.
+
+### Fashion-show thinking as the creative cornerstone
+
+Use runway thinking as a method for designing complete experiences, not simply as a future event feature. A strong presentation coordinates:
+- The collection and character styling.
+- The architecture and spatial composition.
+- Furniture, objects, and product displays.
+- Lighting, sound, music, and movement.
+- The audience's arrival, viewing, social interaction, and departure.
+- The story or cultural idea connecting all these elements.
+
+The existing convention center, stage, waterfront, and social spaces should be considered for these experiences before proposing any new venue.
+
+### Scope discipline: master the first world
+
+Do not expand the Lambo City map as the default response to new ideas. The first experience is the existing world. Improve its visual quality, character presentation, fashion, furniture, social interactions, networking, and event experience until the current locations feel complete and cohesive.
+
+A new feature should first be tested as an improvement to an existing location or system. Add new geography only if a future decision explicitly demonstrates that the existing world cannot support the experience.
+
+### Product test
+
+A successful Lambo City visit should let someone:
+- Enter easily from a phone.
+- Recognize and express their identity through a well-presented character.
+- Enjoy a beautiful, carefully designed environment.
+- Meet people naturally and build real relationships.
+- Discover artists, music, fashion, products, and events.
+- Find opportunities to collaborate or participate in the entertainment community.
+- Return because the people, culture, and experiences are meaningful—not because the game forces repetitive progression.
