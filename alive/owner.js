@@ -122,25 +122,31 @@ async function signInWithPasskey() {
 }
 
 function renderStatus(data) {
+  const handoff = data.proposalHandoff || {};
   $("system-title").textContent = "Owner-controlled ALIVE";
-  $("system-description").textContent = "Connected to the private development database. Directions are converted into contract-checked tasks.";
+  $("system-description").textContent = handoff.connected
+    ? "Private proposal queue connected. GitHub Actions access is not yet verified; Preview Trusted Sources authorization remains a separate gate."
+    : "Connected to the private development database. The private assistant proposal queue is not connected yet.";
   const cells = [
     ["DATABASE", data.databaseConfigured ? "CONNECTED" : "NOT CONFIGURED"],
     ["TASK STORAGE", data.persistentTaskStorage ? "PERSISTENT" : "NOT READY"],
-    ["AI PROVIDER", data.aiProviderConfigured ? "KEY PRESENT" : "NOT CONNECTED"],
-    ["AI EXECUTION", data.aiExecutionEnabled ? "ENABLED" : "NOT ENABLED"],
-    ["SANDBOX", data.isolatedSandboxEnabled ? "ENABLED" : "NOT ENABLED"],
+    ["PRIVATE PROPOSAL QUEUE", handoff.connected ? "CONNECTED" : "NOT CONNECTED"],
+    ["GITHUB ACTIONS ACCESS", handoff.workerAccessVerified ? "VERIFIED" : "NOT VERIFIED"],
+    ["PAID AI PROVIDER", data.aiProviderConfigured ? "KEY PRESENT" : "NOT CONNECTED"],
+    ["PAID SANDBOX", data.isolatedSandboxEnabled ? "ENABLED" : "NOT ENABLED"],
     ["AUTO RUN", data.autoRunEnabled ? "ON" : "OFF"],
     ["AUTO DEPLOY", data.autonomousProductionDeployment ? "ENABLED" : "NOT ENABLED"]
   ];
   $("status-grid").innerHTML = cells.map(([label, value]) =>
     '<div class="status-cell"><span>' + escapeHTML(label) + '</span><strong>' + escapeHTML(value) + '</strong></div>'
   ).join("");
-  $("status-pill").textContent = data.persistentTaskStorage ? "CONNECTED" : "CHECK SETUP";
+  $("status-pill").textContent = data.persistentTaskStorage && handoff.connected ? "CONNECTED" : "CHECK SETUP";
   $("run-alive-button").hidden = !data.aiExecutionEnabled || data.autoRunEnabled;
-  $("intent-feedback").textContent = data.aiExecutionEnabled
-    ? "ALIVE can prepare isolated proposals. Every release still follows its Living Contract and evidence gates."
-    : "The task queue is connected. AI proposal generation and isolated execution are the next connection; no source code or production deployment is changed by this console yet.";
+  $("intent-feedback").textContent = handoff.connected
+    ? (handoff.workerAccessVerified
+      ? "ALIVE saves contract-checked tasks in the private queue. The assistant supplies the code proposal; verified GitHub Actions tests it and opens a draft PR. No paid AI provider or Vercel Sandbox is required, and nothing merges or deploys automatically."
+      : "The private proposal queue is connected, but GitHub Actions access is not verified yet. The assistant can prepare a proposal; isolated testing and draft-PR return remain pending the Preview Trusted Sources check. No paid AI provider or Vercel Sandbox is required.")
+    : "Contract-checked tasks are saved in the private development database. The private proposal queue is not connected, so no assistant proposal or tested draft PR can be produced yet.";
 }
 
 function renderTasks(tasks) {
@@ -279,7 +285,10 @@ $("intent-form").addEventListener("submit", async event => {
     const response = await request("tasks", { method: "POST", body: { intent } });
     const result = response.result;
     if (result.status === "submitted") {
-      notify(result.total + " contract-checked task(s) added to ALIVE.");
+      const handoffMessage = response.workerQueue?.queued
+        ? " The first eligible task is in the private assistant proposal queue."
+        : " The private proposal handoff is not ready yet.";
+      notify(result.total + " contract-checked task(s) added to ALIVE." + handoffMessage);
       input.value = "";
     } else {
       notify(result.reason || "ALIVE needs a clearer direction before creating tasks.");
