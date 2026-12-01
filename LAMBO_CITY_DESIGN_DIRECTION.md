@@ -137,3 +137,48 @@ When future design choices conflict, prioritize:
 3. Preservation of the functioning world and existing layout.
 4. Reusable, configurable systems that ALIVE can safely extend.
 5. Visual quality with efficient assets and runtime performance.
+
+
+## Social destination, reputation, and access philosophy
+
+LAMBO CITY is not intended to be a Grand Theft Auto-style crime sandbox. Its identity is a welcoming social destination built around culture, fashion, music, events, relationships, discovery, and reputation. Do not use GTA's criminal progression, violence-first loops, or recognizable protected expression as the product blueprint.
+
+### Easy to enter; meaningful to belong
+
+- Basic entry and the core social experience should be approachable. New visitors should be able to explore, meet people, enjoy public spaces, discover music and fashion, and attend accessible public events without first having wealth, status, or an insider connection.
+- Deeper privileges can be earned through positive participation, reliability, creative contribution, event involvement, community service, and trusted relationships.
+- Reputation should unlock meaningful experiences, responsibilities, invitations, and opportunities—not simply act as a number above a player's head.
+- Connections can create introductions and invitations, but should not be the only path forward. Provide public routes to earn trust and meet established members.
+- Do not make essential social participation, basic dignity, or fair treatment dependent on spending money, buying tokens, or purchasing status.
+- Wealth, paid cosmetics, token ownership, and reputation must remain distinct. Paying should not let a user buy trust, moderation immunity, or authority over other people.
+
+### Reputation system principles
+
+Design reputation as a transparent, gradual, multi-signal system. Potential signals include verified positive conduct, completed community commitments, meaningful creative contributions, event hosting, helpfulness, and endorsements from established members. Avoid a single popularity score that rewards follower counts, spam, coordinated boosting, or exclusion.
+
+Use safeguards:
+- Newcomers start with full access to safe public spaces and ordinary social features.
+- Privileged access is earned through clear criteria communicated to users.
+- Endorsements have limits and should carry weight only when the endorser has an established record; prevent reciprocal farming and paid endorsements.
+- Provide ways to recover from mistakes, appeal moderation decisions, and understand why access was limited.
+- Separate reputation from safety enforcement. Serious misconduct can trigger protective restrictions based on evidence and review, not popularity.
+- Give hosts tools to manage private events and spaces without allowing arbitrary harassment or discrimination.
+- Keep an accessible path to build reputation without needing an existing friend group.
+
+### Community safety and trust
+
+Treat safety, privacy, and moderation as core product infrastructure, not features to add after launch. Establish clear community standards, reporting and blocking tools, anti-harassment protections, age-appropriate access controls, moderation escalation, and an appeals process before scaling public participation. Collect only the personal data needed to operate the service, explain how it is used, secure it, and define retention/deletion practices. If user-generated content, voice, chat, creator uploads, or advertising are introduced, review the additional moderation, consent, intellectual-property, and privacy requirements before release.
+
+### Product differentiation
+
+The intended experience is a culture-forward social world: a place to hang out, discover artists and brands, attend events, express personal style, build a reputation, and form relationships. GTA Online itself includes social spaces such as nightclubs, arcades, penthouse parties, and car meetups, alongside its crime-focused progression; therefore, simply adding hangout spaces is not a sufficient differentiator. Lambo City must distinguish itself through its culture-first identity, welcoming entry, fashion and design language, creator opportunities, community trust, and reputation-based access model.
+
+### Protecting the Lambo City brand and project
+
+- Build original visual assets, characters, environments, interface, music, names, and writing. Use other products as research references, not templates to copy.
+- Do not use Rockstar/GTA trademarks, logos, characters, map layouts, source code, distinctive assets, or marketing language in ways that imply affiliation or copy protected expression.
+- Before commercial launch, review the business name and marks, website terms, privacy policy, community standards, user-generated-content terms, music and image licenses, advertising disclosures, payment/token mechanics, and applicable age/privacy obligations with qualified legal counsel.
+- Do not promise users investment returns, guaranteed access, or financial value from any token or digital item.
+- Keep a record of asset provenance, licenses, user permissions, moderation actions, and material product decisions.
+
+This section is a product and risk-design brief, not a legal opinion. Obtain jurisdiction-specific legal advice before public commercial launch, especially if the platform includes minors, user-generated content, paid memberships, advertising, or digital tokens.
