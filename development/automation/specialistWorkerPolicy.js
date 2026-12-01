@@ -306,6 +306,7 @@ export function validateWorkerTask(task) {
     throw new Error("Reference files must be an array containing at most 8 paths.");
   }
   const safeReferences = referenceFiles.map(path => validateRepositoryPath(path));
+  if (safeReferences.length) validateWorkerChangedFiles(worker.id, safeReferences);
   const ownerTaskId = task.ownerTaskId === undefined
     ? null
     : requireText(task.ownerTaskId, "Owner task id", 128);
