@@ -3,8 +3,17 @@ import { chooseTier, PROFILES } from "../deviceGraphics.js";
 import DeviceGraphics from "../deviceGraphics.js";
 import { readFile } from "node:fs/promises";
 
-assert.equal(chooseTier({ mobile: true, memory: 3, cores: 8 }), "low");
-assert.equal(chooseTier({ mobile: true, memory: 8, cores: 8 }), "balanced");
+assert.equal(chooseTier({ mobile: true, tablet: false, memory: 3, cores: 8 }), "low");
+assert.equal(chooseTier({ mobile: true, tablet: false, memory: 8, cores: 8 }), "balanced");
+
+// Tablets are not automatically downgraded because of their form factor.
+// Unknown Safari memory reporting should not prevent a capable iPad from starting at High.
+assert.equal(chooseTier({ mobile: true, tablet: true, memory: null, cores: 8 }), "high");
+assert.equal(chooseTier({ mobile: true, tablet: true, memory: 8, cores: 8 }), "high");
+assert.equal(chooseTier({ mobile: true, tablet: true, memory: 16, cores: 10 }), "ultra");
+assert.equal(chooseTier({ mobile: true, tablet: true, memory: 3, cores: 8 }), "balanced");
+assert.equal(chooseTier({ mobile: true, tablet: true, memory: null, cores: 4 }), "balanced");
+
 assert.equal(chooseTier({ mobile: false, memory: 16, cores: 10 }), "ultra");
 assert.equal(chooseTier({ mobile: false, memory: 8, cores: 8 }), "high");
 assert.equal(chooseTier({ mobile: false, memory: null, cores: 4 }), "low");
@@ -16,6 +25,7 @@ assert.deepEqual(
 );
 assert.equal(PROFILES.low.antialias, false);
 assert.equal(PROFILES.high.antialias, true);
+assert.equal(PROFILES.high.maxPixelRatio, 1.5);
 assert.equal(PROFILES.ultra.maxPixelRatio, 2);
 
 // Verify the profile applies its cap and preserves an adaptive ratio across resize.
@@ -51,6 +61,8 @@ assert.deepEqual(fakeRenderer.sizes, [[1024, 768], [1024, 768], [1024, 768]]);
 
 const renderer = await readFile(new URL("../renderer.js", import.meta.url), "utf8");
 const monitor = await readFile(new URL("../performanceMonitor.js", import.meta.url), "utf8");
+const graphicsSource = await readFile(new URL("../deviceGraphics.js", import.meta.url), "utf8");
+assert.match(graphicsSource, /const tablet = \/iPad\//);
 assert.match(renderer, /DeviceGraphics\.getProfile\(\)/);
 assert.match(renderer, /DeviceGraphics\.applyRendererProfile\(renderer/);
 assert.match(renderer, /removeEventListener\("resize", resizeHandler\)/);
@@ -61,4 +73,4 @@ assert.match(renderer, /lastQualityChange >= 4000/);
 assert.ok(monitor.includes('"QUALITY      " + snapshot.graphicsTier.toUpperCase()'));
 assert.match(monitor, /params\.get\("perf"\) === "1"/);
 
-console.log("Adaptive device graphics profile and runtime adaptation tests passed.");
+console.log("Premium tablet graphics profile and runtime adaptation tests passed.");
