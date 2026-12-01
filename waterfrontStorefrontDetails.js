@@ -11,24 +11,24 @@ const STOREFRONTS = [
     x: -20,
     title: "CLUB VISTA",
     subtitle: "PRIVATE WATERFRONT CLUB",
-    accent: 0x00ccff,
-    accentCss: "#39d9ff"
+    accent: 0x557f79,
+    accentCss: "#a9c1ad"
   },
   {
     id: "music-store",
     x: -32,
     title: "STORE",
     subtitle: "MUSIC • BEATS • RELEASES",
-    accent: 0xff2288,
-    accentCss: "#ff65ad"
+    accent: 0x8a5d50,
+    accentCss: "#c69b7c"
   },
   {
     id: "producer-store",
     x: -44,
     title: "STORE",
     subtitle: "SOUND KITS • PRESETS",
-    accent: 0xffcc00,
-    accentCss: "#f3d27a"
+    accent: 0x9a8057,
+    accentCss: "#d5bd8d"
   }
 ];
 
@@ -41,11 +41,20 @@ function makeSignTexture(title, subtitle, accentCss) {
   const ctx = canvas.getContext("2d");
 
   const gradient = ctx.createLinearGradient(0, 0, 1024, 256);
-  gradient.addColorStop(0, "#08090d");
-  gradient.addColorStop(0.55, "#17171b");
-  gradient.addColorStop(1, "#050608");
+  gradient.addColorStop(0, "#0b0b0a");
+  gradient.addColorStop(0.55, "#29231a");
+  gradient.addColorStop(1, "#090909");
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, 1024, 256);
+
+  ctx.save();
+  ctx.globalAlpha = 0.09;
+  ctx.strokeStyle = "#e4d2ad";
+  ctx.lineWidth = 1;
+  for (let x = 18; x < 1024; x += 18) {
+    ctx.beginPath(); ctx.moveTo(x, 16); ctx.lineTo(x, 240); ctx.stroke();
+  }
+  ctx.restore();
 
   ctx.strokeStyle = accentCss;
   ctx.globalAlpha = 0.9;
@@ -56,13 +65,13 @@ function makeSignTexture(title, subtitle, accentCss) {
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.shadowColor = accentCss;
-  ctx.shadowBlur = 18;
-  ctx.fillStyle = "#fff7e8";
-  ctx.font = title.length > 12 ? "bold 66px Arial, sans-serif" : "bold 82px Arial, sans-serif";
+  ctx.shadowBlur = 3;
+  ctx.fillStyle = "#f4ead6";
+  ctx.font = title.length > 12 ? "500 66px Georgia, serif" : "500 82px Georgia, serif";
   ctx.fillText(title, 512, 104, 940);
   ctx.shadowBlur = 0;
   ctx.fillStyle = accentCss;
-  ctx.font = "600 28px Arial, sans-serif";
+  ctx.font = "600 25px Arial, sans-serif";
   ctx.letterSpacing = "5px";
   ctx.fillText(subtitle, 512, 190, 940);
 
@@ -92,35 +101,37 @@ function addStorefront(scene, store) {
   scene.add(root);
 
   const dark = new THREE.MeshStandardMaterial({
-    color: 0x090b10,
-    roughness: 0.38,
-    metalness: 0.42
+    color: 0x211b14,
+    roughness: 0.62,
+    metalness: 0.12
   });
-  const blackGlass = new THREE.MeshStandardMaterial({
-    color: 0x101b24,
-    roughness: 0.12,
-    metalness: 0.28,
+  const blackGlass = new THREE.MeshPhysicalMaterial({
+    color: 0x182128,
+    roughness: 0.17,
+    metalness: 0.16,
+    clearcoat: 0.96,
+    clearcoatRoughness: 0.08,
     transparent: true,
-    opacity: 0.72
+    opacity: 0.78
   });
   const brass = new THREE.MeshStandardMaterial({
-    color: 0xc6a45e,
-    roughness: 0.26,
-    metalness: 0.82
+    color: 0xb58b52,
+    roughness: 0.31,
+    metalness: 0.74
   });
   const accent = new THREE.MeshStandardMaterial({
     color: store.accent,
     emissive: store.accent,
-    emissiveIntensity: 1.25,
-    roughness: 0.28,
-    metalness: 0.45
+    emissiveIntensity: 0.22,
+    roughness: 0.34,
+    metalness: 0.34
   });
   const warmDisplay = new THREE.MeshStandardMaterial({
     color: 0x9d7540,
-    emissive: 0x6a431c,
-    emissiveIntensity: 0.42,
-    roughness: 0.42,
-    metalness: 0.58
+    emissive: 0x392817,
+    emissiveIntensity: 0.2,
+    roughness: 0.34,
+    metalness: 0.42
   });
 
   // Dark architectural field sits over the original solid storefront wall.
@@ -163,6 +174,14 @@ function addStorefront(scene, store) {
       [side * 0.42, 2.75, FRONT_Z + 0.29], brass);
   }
 
+  // A shallow crafted canopy and warm soffit line create a more deliberate arrival.
+  addBox(root, "canopy-soffit-" + store.id, [9.65, 0.16, 1.05],
+    [0, 5.18, 36.58], dark);
+  addBox(root, "canopy-front-band-" + store.id, [9.82, 0.12, 0.12],
+    [0, 5.12, 37.08], brass);
+  addBox(root, "canopy-underlight-" + store.id, [8.9, 0.025, 0.045],
+    [0, 5.075, 36.9], accent);
+
   // Storefront pilasters and base trim make the three existing boxes read as
   // intentional retail architecture without adding lights or heavy geometry.
   for (const side of [-1, 1]) {
@@ -179,12 +198,14 @@ function addStorefront(scene, store) {
     [0, 0.84, 38.48], accent);
 
   const signTexture = makeSignTexture(store.title, store.subtitle, store.accentCss);
+  addBox(root, "sign-housing-" + store.id, [8.2, 1.48, 0.12],
+    [0, 6.8, 37.13], brass);
   const sign = new THREE.Mesh(
     new THREE.PlaneGeometry(8, 1.3),
     new THREE.MeshBasicMaterial({ map: signTexture, toneMapped: false })
   );
   sign.name = "store-sign-" + store.id;
-  sign.position.set(0, 6.8, 37.19);
+  sign.position.set(0, 6.8, 37.205);
   root.add(sign);
 
   const signGlow = new THREE.Mesh(
