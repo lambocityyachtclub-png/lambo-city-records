@@ -1,0 +1,199 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  createOwnerContractWorkerTask,
+  createPrivateTaskQueue,
+  PRIVATE_TASK_QUEUE_CONFIG
+} from "../../alive/server/privateTaskQueue.js";
+
+function plannedTask(overrides = {}) {
+  return {
+    contractId: "convention-center-materials",
+    title: "Review Convention Center glass realism",
+    description: "Improve the existing Convention Center glass presentation while preserving its approved footprint and camera views.",
+    filePaths: ["conferenceCenterDistrict.js"],
+    acceptanceCriteria: [
+      "Preserve the approved building footprint and entrance position.",
+      "Improve glass material realism without changing camera, controls, or visitor navigation."
+    ],
+    ...overrides
+  };
+}
+
+function submittedTask(overrides = {}) {
+  return { taskId: "task_1764540000_ab12cd", status: "queued", ...overrides };
+}
+
+function response(value, ok = true, status = ok ? 200 : 404) {
+  return { ok, status, json: async () => value };
+}
+
+function createFetch(options = {}) {
+  const calls = [];
+  const fetchImpl = async (url, init = {}) => {
+    calls.push({ url: String(url), init });
+    const method = String(init.method || "GET").toUpperCase();
+    const value = String(url);
+
+    if (method === "GET" && value === "https://api.github.com/repos/lambocityyachtclub-png/lambo-city-alive-control") {
+      return response({ private: true, archived: false, disabled: false });
+    }
+    if (method === "GET" && value.includes("/repos/lambocityyachtclub-png/lambo-city-alive-control/branches/")) {
+      return response({ name: PRIVATE_TASK_QUEUE_CONFIG.privateBranch });
+    }
+    if (method === "GET" && value.includes("/repos/lambocityyachtclub-png/lambo-city-records/branches/")) {
+      return response({ name: PRIVATE_TASK_QUEUE_CONFIG.publicBranch });
+    }
+    if (method === "GET" && value.includes("/contents/.github/workflows/development-engine-tests.yml")) {
+      return response({ type: "file", name: "development-engine-tests.yml" });
+    }
+    if (method === "PUT" && value.includes("/lambo-city-alive-control/contents/")) {
+      return response({
+        content: { sha: "private-content-sha" },
+        commit: { sha: "private-commit-sha" }
+      }, true, 201);
+    }
+    if (method === "PUT" && value.includes("/lambo-city-records/contents/")) {
+      if (options.failPointer) return response({ message: "simulated pointer failure" }, false, 422);
+      return response({ commit: { sha: "public-pointer-commit-sha" } }, true, 201);
+    }
+    if (method === "DELETE" && value.includes("/lambo-city-alive-control/contents/")) {
+      return response({ commit: { sha: "rollback-commit-sha" } }, true, 200);
+    }
+    return response({}, false, 404);
+  };
+  return { fetchImpl, calls };
+}
+
+test("Living Contract tasks map only to their explicitly approved specialist and target files", () => {
+  const task = createOwnerContractWorkerTask({
+    ownerIntent: "Improve Convention Center glass realism while preserving the approved layout.",
+    plannedTask: plannedTask(),
+    submittedTask: submittedTask()
+  });
+  assert.equal(task.workerId, "convention-center");
+  assert.equal(task.referenceFiles[0], "conferenceCenterDistrict.js");
+  assert.equal(task.ownerTaskId, "task_1764540000_ab12cd");
+  assert.match(task.id, /^alive-task-1764540000-ab12cd$/);
+  assert.match(task.vision, /preserving the approved layout/i);
+});
+
+test("unknown contracts and mismatched target files fail closed", () => {
+  assert.throws(() => createOwnerContractWorkerTask({
+    ownerIntent: "Change an unregistered feature.",
+    plannedTask: plannedTask({ contractId: "unregistered-contract" }),
+    submittedTask: submittedTask()
+  }), /no authorized hosted specialist/);
+
+  assert.throws(() => createOwnerContractWorkerTask({
+    ownerIntent: "Improve the Convention Center.",
+    plannedTask: plannedTask({ filePaths: ["main.js"] }),
+    submittedTask: submittedTask()
+  }), /do not match the specialist allowlist/);
+});
+
+test("private queue status verifies the private repository, both branches, and worker workflow without exposing credentials", async () => {
+  const { fetchImpl, calls } = createFetch();
+  const queue = createPrivateTaskQueue({
+    env: { ALIVE_PRIVATE_QUEUE_GITHUB_TOKEN: "test-token-not-a-real-secret" },
+    fetchImpl
+  });
+  const status = await queue.getStatus();
+
+  assert.equal(status.connected, true);
+  assert.equal(status.workerAccessVerified, false);
+  assert.equal("token" in status, false);
+  assert.equal(calls.length, 4);
+  assert.ok(calls.every(call => call.init.headers.Authorization === "Bearer test-token-not-a-real-secret"));
+});
+
+test("missing private queue credential reports setup required and never calls GitHub", async () => {
+  let calls = 0;
+  const queue = createPrivateTaskQueue({
+    env: {},
+    fetchImpl: async () => { calls += 1; return response({}); }
+  });
+  const status = await queue.getStatus();
+  assert.equal(status.connected, false);
+  assert.equal(status.reason, "setup_required");
+  assert.equal(calls, 0);
+});
+
+test("owner approval is required before a task can enter the private worker queue", async () => {
+  const { fetchImpl, calls } = createFetch();
+  const queue = createPrivateTaskQueue({
+    env: { ALIVE_PRIVATE_QUEUE_GITHUB_TOKEN: "test-token" },
+    fetchImpl
+  });
+  const result = await queue.queueContractTask({
+    ownerIntent: "Improve Convention Center glass realism.",
+    plannedTask: plannedTask(),
+    submittedTask: submittedTask({ status: "pending_approval" })
+  });
+  assert.equal(result.queued, false);
+  assert.equal(result.reason, "owner_approval_required");
+  assert.equal(calls.length, 0);
+});
+
+test("a queued Living Contract task is written privately and only a non-sensitive pointer is published", async () => {
+  const { fetchImpl, calls } = createFetch();
+  const queue = createPrivateTaskQueue({
+    env: { ALIVE_PRIVATE_QUEUE_GITHUB_TOKEN: "test-token" },
+    fetchImpl
+  });
+  const result = await queue.queueContractTask({
+    ownerIntent: "Improve Convention Center glass realism while preserving the approved layout.",
+    plannedTask: plannedTask(),
+    submittedTask: submittedTask()
+  });
+
+  assert.equal(result.queued, true);
+  assert.equal(result.workerId, "convention-center");
+  assert.equal(result.ownerTaskId, "task_1764540000_ab12cd");
+  assert.equal(result.state, "awaiting_assistant_proposal");
+
+  const privateWrite = calls.find(call =>
+    call.init.method === "PUT" && call.url.includes("/lambo-city-alive-control/contents/")
+  );
+  const publicWrite = calls.find(call =>
+    call.init.method === "PUT" && call.url.includes("/lambo-city-records/contents/")
+  );
+  assert.ok(privateWrite);
+  assert.ok(publicWrite);
+
+  const privatePayload = JSON.parse(Buffer.from(
+    JSON.parse(privateWrite.init.body).content,
+    "base64"
+  ).toString("utf8"));
+  assert.equal(privatePayload.workerId, "convention-center");
+  assert.equal(privatePayload.ownerTaskId, "task_1764540000_ab12cd");
+  assert.match(privatePayload.vision, /Improve Convention Center glass realism/);
+
+  const publicPayload = JSON.parse(Buffer.from(
+    JSON.parse(publicWrite.init.body).content,
+    "base64"
+  ).toString("utf8"));
+  assert.deepEqual(Object.keys(publicPayload).sort(), ["id", "privateQueue", "proposalRevision"]);
+  assert.equal(publicPayload.id, result.taskId);
+  assert.equal(publicPayload.proposalRevision, 0);
+  assert.ok(!JSON.stringify(publicPayload).includes("Convention Center glass realism"));
+  assert.equal(JSON.parse(publicWrite.init.body).branch, PRIVATE_TASK_QUEUE_CONFIG.publicBranch);
+});
+
+test("a failed public pointer write rolls back the private task", async () => {
+  const { fetchImpl, calls } = createFetch({ failPointer: true });
+  const queue = createPrivateTaskQueue({
+    env: { ALIVE_PRIVATE_QUEUE_GITHUB_TOKEN: "test-token" },
+    fetchImpl
+  });
+  const result = await queue.queueContractTask({
+    ownerIntent: "Improve Convention Center glass realism.",
+    plannedTask: plannedTask(),
+    submittedTask: submittedTask()
+  });
+
+  assert.equal(result.queued, false);
+  assert.equal(result.reason, "public_pointer_write_failed");
+  assert.equal(result.rolledBack, true);
+  assert.ok(calls.some(call => call.init.method === "DELETE"));
+});
