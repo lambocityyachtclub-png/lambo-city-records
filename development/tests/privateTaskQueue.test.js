@@ -45,7 +45,15 @@ function createFetch(options = {}) {
       return response({ name: PRIVATE_TASK_QUEUE_CONFIG.publicBranch });
     }
     if (method === "GET" && value.includes("/contents/.github/workflows/development-engine-tests.yml")) {
-      return response({ type: "file", name: "development-engine-tests.yml" });
+      const source = options.legacyWorkflow
+        ? "name: Development Engine Tests\npermissions:\n  copilot-requests: write\n"
+        : "# ALIVE_ASSISTANT_PATCH_HANDOFF: v1\nname: Development Engine Tests\n";
+      return response({
+        type: "file",
+        name: "development-engine-tests.yml",
+        encoding: "base64",
+        content: Buffer.from(source, "utf8").toString("base64")
+      });
     }
     if (method === "PUT" && value.includes("/lambo-city-alive-control/contents/")) {
       return response({
@@ -101,6 +109,8 @@ test("private queue status verifies the private repository, both branches, and w
   const status = await queue.getStatus();
 
   assert.equal(status.connected, true);
+  assert.equal(status.privateRepositoryConnected, true);
+  assert.equal(status.workerWorkflowReady, true);
   assert.equal(status.workerAccessVerified, false);
   assert.equal("token" in status, false);
   assert.equal(calls.length, 4);
@@ -196,4 +206,26 @@ test("a failed public pointer write rolls back the private task", async () => {
   assert.equal(result.reason, "public_pointer_write_failed");
   assert.equal(result.rolledBack, true);
   assert.ok(calls.some(call => call.init.method === "DELETE"));
+});
+
+test("private queue refuses to route tasks to a legacy paid worker workflow", async () => {
+  const { fetchImpl, calls } = createFetch({ legacyWorkflow: true });
+  const queue = createPrivateTaskQueue({
+    env: { ALIVE_PRIVATE_QUEUE_GITHUB_TOKEN: "test-token" },
+    fetchImpl
+  });
+  const status = await queue.getStatus();
+  assert.equal(status.connected, false);
+  assert.equal(status.privateRepositoryConnected, true);
+  assert.equal(status.workerWorkflowReady, false);
+  assert.equal(status.reason, "worker_workflow_not_no_paid");
+
+  const result = await queue.queueContractTask({
+    ownerIntent: "Improve Convention Center glass realism.",
+    plannedTask: plannedTask(),
+    submittedTask: submittedTask()
+  });
+  assert.equal(result.queued, false);
+  assert.equal(result.reason, "worker_workflow_not_no_paid");
+  assert.equal(calls.filter(call => call.init.method === "PUT").length, 0);
 });
