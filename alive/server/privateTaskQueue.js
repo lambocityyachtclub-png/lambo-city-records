@@ -254,6 +254,7 @@ export function createPrivateTaskQueue(options = {}) {
 
     const pointer = {
       id: task.id,
+      proposalRevision: 0,
       privateQueue: {
         owner: PRIVATE_OWNER,
         repo: PRIVATE_REPOSITORY,
