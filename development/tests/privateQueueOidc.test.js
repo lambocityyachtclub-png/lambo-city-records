@@ -136,7 +136,7 @@ test("rejects a private task whose specialist is not in the approved worker rost
       path: "development/queue/incoming/" + TASK_ID + ".json"
     }
   };
-  const task = { id: TASK_ID, workerId: "unapproved-specialist" };
+  const task = { id: TASK_ID, workerId: "studio" };
   const fetchImpl = async url => {
     const value = String(url);
     if (value.startsWith("https://raw.githubusercontent.com/")) return response(pointer);
