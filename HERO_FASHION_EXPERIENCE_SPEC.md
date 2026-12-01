@@ -52,6 +52,7 @@ The new layer must have its own stable scene root and be idempotent. It must not
 - `heroFashionExperience.js` — new additive scene layer.
 - `main.js` — register and load the new layer immediately after `conferenceCenterDistrict.js`.
 - `scripts/test-hero-fashion-experience.mjs` — focused static integration and preservation checks.
+- `.github/workflows/world-system-checks.yml` — register syntax and regression checks for the new module.
 
 No other files are in scope.
 
