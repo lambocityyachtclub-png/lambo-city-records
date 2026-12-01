@@ -57,14 +57,14 @@ assert.match(collision, /isOutsideSafeWaterfrontSurface\(x, z, radius\)/, "Playe
 assert.doesNotMatch(npc, /setTimeout\(\(\) => showHeroDialogue\(\),\s*1500\)/, "HERO welcome must not interrupt the opening experience");
 assert.match(npc, /showWelcome\(\)/, "HERO welcome must remain available to later progression");
 assert.match(music, /hasEnded\(\)/, "StageMusic must expose its real ended state");
-assert.match(main, /FestivalStageUpgrade/, "Main must register the festival stage module");
+assert.match(main, /\["festivalStageUpgrade",\s*\(\) => import\("\.\/festivalStageUpgrade\.js"\)/, "Main must register the festival stage module in staged startup");
 assert.match(engine, /festivalStageUpgrade\?\.init/, "Engine must initialize the stage module");
-assert.match(main, /FestivalStageArchitecture/, "Main must register the stage architecture detail layer");
+assert.match(main, /\["festivalStageArchitecture",\s*\(\) => import\("\.\/festivalStageArchitecture\.js"\)/, "Main must register the stage architecture detail layer in staged startup");
 assert.match(engine, /festivalStageArchitecture\?\.init/, "Engine must initialize the stage architecture detail layer");
-assert.match(main, /FestivalStageFinishing/, "Main must register the Grand Stage finishing layer");
+assert.match(main, /\["festivalStageFinishing",\s*\(\) => import\("\.\/festivalStageFinishing\.js"\)/, "Main must register the Grand Stage finishing layer in staged startup");
 assert.match(engine, /festivalStageFinishing\?\.init/, "Engine must initialize the Grand Stage finishing layer");
 assert.match(finishing, /grandStageRealisticDeckSurface/, "Stage must receive a procedural anti-slip deck finish");
-assert.match(main, /FestivalAudienceZone/, "Main must register the modular audience-zone layer");
+assert.match(main, /\["festivalAudienceZone",\s*\(\) => import\("\.\/festivalAudienceZone\.js"\)/, "Main must register the modular audience-zone layer in staged startup");
 assert.match(engine, /festivalAudienceZone\?\.init/, "Engine must initialize the audience-zone layer");
 assert.match(audience, /grandStageAudienceZone/, "Audience zone must have a stable scene root");
 assert.match(audience, /grandStagePhotographerMediaPit/, "Audience zone must include a dedicated photographer/media pit");
