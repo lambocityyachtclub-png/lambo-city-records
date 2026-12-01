@@ -50,7 +50,7 @@ const WORKERS = Object.freeze({
     name: "World Architecture Specialist",
     description: "World boundaries, district structure, roads, parcels, navigation and world-system integration.",
     allowedPaths: Object.freeze([
-      "worldSystem.js", "worldSystemHost.js", "worldSystemRuntime.js", "district/", "cityMap.js", "conferenceCenterDistrict.js", "worldDistricts/", "worldDistrictFactory.js", "worldDistrictProxyBuilder.js", "worldDistrictSchema.js", "worldDistrictStreaming.js",
+      "worldSystem.js", "worldSystemHost.js", "worldSystemRuntime.js", "district/", "cityMap.js", "conferenceCenterDistrict.js", "waterfrontStorefrontDetails.js", "cinematicWorldSkin.js", "worldDistricts/", "worldDistrictFactory.js", "worldDistrictProxyBuilder.js", "worldDistrictSchema.js", "worldDistrictStreaming.js",
       "development/tests/", "scripts/test-world-*"
     ])
   }),
@@ -58,7 +58,7 @@ const WORKERS = Object.freeze({
     name: "Environment & Water Specialist",
     description: "Water, shoreline, terrain, landscaping, environmental materials, lighting and performance.",
     allowedPaths: Object.freeze([
-      "world.js", "water.js", "marina.js", "dock.js", "boardwalk/",
+      "world.js", "water.js", "marina.js", "dock.js", "dockEntranceLuxury.js", "boardwalk/",
       "environment/", "development/tests/", "scripts/test-world-"
     ])
   }),
@@ -82,7 +82,7 @@ const WORKERS = Object.freeze({
     name: "Performance & Quality Specialist",
     description: "Automated tests, browser compatibility, iPad/desktop performance, regressions and accessibility.",
     allowedPaths: Object.freeze([
-      "renderer.js", "camera.js", "collision.js", "performance/",
+      "renderer.js", "camera.js", "collision.js", "deviceGraphics.js", "performanceMonitor.js", "performance/",
       "development/tests/", "scripts/test-world-", "scripts/test-studio-"
     ])
   }),
@@ -148,8 +148,8 @@ export function validateAssistantProposalPatch(value) {
     throw new Error("Assistant proposal patch contains a null byte.");
   }
   if (!/^diff --git a\/\S+ b\/\S+$/m.test(patch) ||
-      !/^--- (?:a\/|\/dev\/null)$/m.test(patch) ||
-      !/^\+\+\+ (?:b\/|\/dev\/null)$/m.test(patch)) {
+      !/^--- (?:a\/\S+|\/dev\/null)$/m.test(patch) ||
+      !/^\+\+\+ (?:b\/\S+|\/dev\/null)$/m.test(patch)) {
     throw new Error("Assistant proposal must be a complete Git unified diff.");
   }
   if (/GIT binary patch|Binary files .* differ|Subproject commit/.test(patch)) {
