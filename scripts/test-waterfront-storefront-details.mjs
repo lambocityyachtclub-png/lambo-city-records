@@ -13,8 +13,8 @@ assert.match(main, /waterfrontStorefrontDetails:\s*undefined/);
 assert.match(engine, /this\.systems\.marina\?\.init\?\.\(this\.scene\);[\s\S]*?this\.systems\.waterfrontStorefrontDetails\?\.init\?\.\(this\.scene, this\.context\);/);
 
 for (const [x, label] of [[-20, "CLUB VISTA"], [-32, "STORE"], [-44, "STORE"]]) {
-  assert.ok(marina.includes("x: " + x), "Existing storefront at x=" + x + " must remain in marina.js");
-  assert.ok(marina.includes('label: "' + label + '"'), "Existing storefront identity must remain intact");
+  assert.ok(marina.includes("x: " + x));
+  assert.ok(marina.includes('label: "' + label + '"'));
 }
 assert.match(marina, /const STREET_Z = 46/);
 assert.match(marina, /this\._buildStores\(scene\)/);
@@ -25,7 +25,14 @@ assert.match(details, /id: "producer-store",[\s\S]*?x: -44/);
 assert.match(details, /scene\.getObjectByName\("lcWaterfrontStorefrontDetails"\)/);
 assert.match(details, /MUSIC • BEATS • RELEASES/);
 assert.match(details, /SOUND KITS • PRESETS/);
+assert.match(details, /new THREE\.MeshPhysicalMaterial/);
+assert.match(details, /clearcoat: 0\.96/);
+assert.match(details, /color: 0xb58b52/);
+assert.match(details, /canopy-soffit-/);
+assert.match(details, /sign-housing-/);
+assert.match(details, /Georgia, serif/);
+assert.doesNotMatch(details, /emissiveIntensity:\s*(?:1\.[0-9]+|[2-9])/);
 assert.doesNotMatch(details, /PointLight|SpotLight|DirectionalLight/);
 assert.doesNotMatch(details, /player\.position|addEventListener|registerCollider|addCollider/);
 
-console.log("Waterfront storefront registration, preserved locations, facade details, and lightweight-lighting checks passed.");
+console.log("Waterfront storefront luxury finish checks passed: original positions, identity, and controls preserved.");
