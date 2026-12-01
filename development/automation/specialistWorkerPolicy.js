@@ -134,6 +134,33 @@ function requireText(value, field, maxLength) {
   return normalized;
 }
 
+export function validateAssistantProposalPatch(value) {
+  if (value === undefined || value === null || value === "") return null;
+  if (typeof value !== "string") {
+    throw new Error("Assistant proposal patch must be a UTF-8 unified diff.");
+  }
+  const patch = value.replace(/\r\n/g, "\n");
+  if (!patch.trim()) return null;
+  if (Buffer.byteLength(patch, "utf8") > 5 * 1024 * 1024) {
+    throw new Error("Assistant proposal patch exceeds the 5 MiB limit.");
+  }
+  if (patch.includes("\0")) {
+    throw new Error("Assistant proposal patch contains a null byte.");
+  }
+  if (!/^diff --git a\/\S+ b\/\S+$/m.test(patch) ||
+      !/^--- (?:a\/|\/dev\/null)$/m.test(patch) ||
+      !/^\+\+\+ (?:b\/|\/dev\/null)$/m.test(patch)) {
+    throw new Error("Assistant proposal must be a complete Git unified diff.");
+  }
+  if (/GIT binary patch|Binary files .* differ|Subproject commit/.test(patch)) {
+    throw new Error("Binary files and submodule changes are not allowed in assistant proposals.");
+  }
+  if (/^(?:new file mode|old mode|new mode|deleted file mode) (?:120000|160000)$/m.test(patch)) {
+    throw new Error("Symbolic links and submodules are not allowed in assistant proposals.");
+  }
+  return patch.endsWith("\n") ? patch : patch + "\n";
+}
+
 export function validateRepositoryPath(filePath) {
   if (typeof filePath !== "string" || !filePath.trim()) {
     throw new Error("Changed file path is required.");
@@ -217,8 +244,8 @@ export function validateWorkerTask(task) {
     throw new Error("Worker task must be a JSON object.");
   }
   const allowedKeys = new Set([
-    "id", "workerId", "title", "vision", "acceptanceCriteria",
-    "priority", "referenceFiles"
+    "id", "ownerTaskId", "workerId", "title", "vision", "acceptanceCriteria",
+    "priority", "referenceFiles", "proposalPatch"
   ]);
   const unexpected = Object.keys(task).filter(key => !allowedKeys.has(key));
   if (unexpected.length) {
@@ -230,9 +257,16 @@ export function validateWorkerTask(task) {
     throw new Error("Task id must contain 3–64 lowercase letters, numbers, or hyphens.");
   }
 
+  const ownerTaskId = task.ownerTaskId === undefined
+    ? undefined
+    : requireText(task.ownerTaskId, "Owner task id", 128);
+  if (ownerTaskId !== undefined && !/^[A-Za-z0-9_-]+$/.test(ownerTaskId)) {
+    throw new Error("Owner task id contains unsupported characters.");
+  }
   const worker = getWorkerPolicy(requireText(task.workerId, "Worker id", 64));
   const title = requireText(task.title, "Task title", 140);
   const vision = requireText(task.vision, "Owner vision", 8000);
+  const proposalPatch = validateAssistantProposalPatch(task.proposalPatch);
 
   if (!Array.isArray(task.acceptanceCriteria) ||
       task.acceptanceCriteria.length < 1 ||
@@ -256,6 +290,7 @@ export function validateWorkerTask(task) {
 
   return Object.freeze({
     id,
+    ...(ownerTaskId === undefined ? {} : { ownerTaskId }),
     workerId: worker.id,
     workerName: worker.name,
     title,
@@ -263,6 +298,7 @@ export function validateWorkerTask(task) {
     acceptanceCriteria,
     priority,
     referenceFiles: safeReferences,
+    proposalPatch,
     allowedPaths: worker.allowedPaths
   });
 }
