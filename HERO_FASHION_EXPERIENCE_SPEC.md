@@ -76,3 +76,5 @@ Legacy CI assertions have been aligned with the repository's current staged dyna
 The live-stage-drummer regression test is also updated to recognize the staged loader; no runtime drummer code is changed.
 
 The finale-fireworks test now also verifies the staged startup registration without altering the fireworks runtime.
+
+Additional world regression assertions for storefront and character modules now match staged startup; gameplay and character runtime code remain untouched.
