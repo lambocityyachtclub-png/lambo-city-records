@@ -60,3 +60,7 @@ Do not authorize Production. A successful configuration is not assumed until a G
 ## Release checkpoint
 
 This handoff addresses the ALIVE worker gate in milestone issue #43. It does not claim the January 1, 2027 visitor experience is ready. The release candidate still needs reconciliation against current \`main\`, exact-candidate automated checks, a fresh Preview, visitor-flow verification, and a physical iPad Safari smoke test. Existing Studio save/load, MPC/Beat Lab switching, audio/session behavior, HERO, world layout, camera, and controls remain protected.
+
+## Owner-authorized implementation scope
+
+The current development slice is limited to the six files listed in draft PR #216. This authorization covers implementation, tests, and documentation only. It does not authorize merging, deployment, production changes, or changes to billing, credentials, secrets, environment settings, or access controls.
