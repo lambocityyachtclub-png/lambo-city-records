@@ -72,3 +72,5 @@ The owner has approved the described creative experience. Production release sti
 
 ## Validation maintenance
 Legacy CI assertions have been aligned with the repository's current staged dynamic-import startup. The change-scope list is kept as exact file paths for the repository guard.
+
+The live-stage-drummer regression test is also updated to recognize the staged loader; no runtime drummer code is changed.
