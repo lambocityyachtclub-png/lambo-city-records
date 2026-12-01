@@ -1,4 +1,5 @@
 import { createPublicKey, verify as verifySignature } from "node:crypto";
+import { validateWorkerTask } from "../../development/automation/specialistWorkerPolicy.js";
 
 const ISSUER = "https://token.actions.githubusercontent.com";
 const AUDIENCE = "https://github.com/lambocityyachtclub-png";
@@ -83,7 +84,9 @@ export async function resolveAuthorizedPrivateTask(taskId, claims, token, fetchI
   }
   if (!claims || claims.repository !== OWNER + "/" + PUBLIC_REPOSITORY ||
       claims.ref !== "refs/heads/" + WORKER_BRANCH ||
-      claims.workflow_ref !== WORKFLOW || typeof claims.sha !== "string") {
+      claims.workflow_ref !== WORKFLOW ||
+      claims.event_name !== "push" ||
+      typeof claims.sha !== "string" || !/^[a-f0-9]{40}$/i.test(claims.sha)) {
     throw new Error("GitHub Actions identity is not authorized.");
   }
   if (typeof token !== "string" || !token.trim()) {
@@ -130,8 +133,14 @@ export async function resolveAuthorizedPrivateTask(taskId, claims, token, fetchI
   } catch {
     throw new Error("The private ALIVE task file is not valid JSON.");
   }
-  if (task?.id !== taskId || task?.workerId !== "vision-planning") {
+  let validatedTask;
+  try {
+    validatedTask = validateWorkerTask(task);
+  } catch {
+    throw new Error("The private ALIVE task does not satisfy its specialist policy.");
+  }
+  if (validatedTask.id !== taskId) {
     throw new Error("The private ALIVE task does not match its public pointer.");
   }
-  return task;
+  return validatedTask;
 }
