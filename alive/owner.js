@@ -143,7 +143,9 @@ function renderStatus(data) {
   $("status-pill").textContent = data.persistentTaskStorage && handoff.connected ? "CONNECTED" : "CHECK SETUP";
   $("run-alive-button").hidden = !data.aiExecutionEnabled || data.autoRunEnabled;
   $("intent-feedback").textContent = handoff.connected
-    ? "ALIVE saves contract-checked tasks and sends the first eligible task to the private queue. The assistant supplies the code proposal; GitHub Actions tests it and opens a draft PR. No paid AI provider or Vercel Sandbox is required, and nothing merges or deploys automatically."
+    ? (handoff.workerAccessVerified
+      ? "ALIVE saves contract-checked tasks in the private queue. The assistant supplies the code proposal; verified GitHub Actions tests it and opens a draft PR. No paid AI provider or Vercel Sandbox is required, and nothing merges or deploys automatically."
+      : "The private proposal queue is connected, but GitHub Actions access is not verified yet. The assistant can prepare a proposal; isolated testing and draft-PR return remain pending the Preview Trusted Sources check. No paid AI provider or Vercel Sandbox is required.")
     : "Contract-checked tasks are saved in the private development database. The private proposal queue is not connected, so no assistant proposal or tested draft PR can be produced yet.";
 }
 
