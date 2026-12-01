@@ -142,5 +142,19 @@ export async function resolveAuthorizedPrivateTask(taskId, claims, token, fetchI
   if (validatedTask.id !== taskId) {
     throw new Error("The private ALIVE task does not match its public pointer.");
   }
-  return validatedTask;
+  const privateTask = {
+    id: validatedTask.id,
+    workerId: validatedTask.workerId,
+    title: validatedTask.title,
+    vision: validatedTask.vision,
+    acceptanceCriteria: validatedTask.acceptanceCriteria,
+    priority: validatedTask.priority,
+    referenceFiles: validatedTask.referenceFiles
+  };
+  if (validatedTask.ownerTaskId) privateTask.ownerTaskId = validatedTask.ownerTaskId;
+  if (validatedTask.proposalPatch) {
+    privateTask.proposalPatch = validatedTask.proposalPatch;
+    privateTask.proposalBaseSha = validatedTask.proposalBaseSha;
+  }
+  return Object.freeze(privateTask);
 }
