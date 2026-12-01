@@ -179,3 +179,18 @@ test("assistant proposal patches remain optional while unknown task fields stay 
   assert.throws(() => validateWorkerTask(task({ proposalPatch: { content: "bad" } })), /UTF-8 unified diff/);
   assert.throws(() => validateWorkerTask(task({ baseBranch: "main" })), /unsupported fields/);
 });
+
+test("all hosted Living Contract specialist targets are inside their declared path scopes", () => {
+  const targets = [
+    ["convention-center", "conferenceCenterDistrict.js"],
+    ["environment-water", "dockEntranceLuxury.js"],
+    ["world-architecture", "waterfrontStorefrontDetails.js"],
+    ["yachts-vehicles", "yachtLuxuryDetails.js"],
+    ["world-architecture", "cinematicWorldSkin.js"],
+    ["performance-qa", "deviceGraphics.js"],
+    ["performance-qa", "performanceMonitor.js"]
+  ];
+  for (const [workerId, path] of targets) {
+    assert.equal(isWorkerPathAllowed(workerId, path), true, workerId + " must allow " + path);
+  }
+});
