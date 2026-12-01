@@ -7,6 +7,7 @@ import {
   validateWorkerChangedFiles,
   validateWorkerChangedEntries,
   validateWorkerTask,
+  validateWorkerProposalPatch,
   buildSpecialistPrompt
 } from "../automation/specialistWorkerPolicy.js";
 
@@ -138,5 +139,105 @@ test("changed-file validation rejects empty and oversized proposals", () => {
   assert.throws(
     () => validateWorkerChangedFiles("studio", Array.from({ length: 101 }, (_, i) => "studioFile" + i + ".js")),
     /100-file limit/
+  );
+});
+
+const VALID_VISION_PATCH = [
+  "diff --git a/development/planning/launch-readiness.md b/development/planning/launch-readiness.md",
+  "new file mode 100644",
+  "--- /dev/null",
+  "+++ b/development/planning/launch-readiness.md",
+  "@@ -0,0 +1,2 @@",
+  "+# Launch readiness",
+  "+Preserve approved geography and existing audio/session behavior.",
+  ""
+].join("\n");
+
+test("assistant proposal patches are bounded, text-only and restricted to the specialist allowlist", () => {
+  assert.equal(validateWorkerProposalPatch("vision-planning", VALID_VISION_PATCH), VALID_VISION_PATCH);
+  assert.throws(
+    () => validateWorkerProposalPatch("vision-planning", VALID_VISION_PATCH + "GIT binary patch\n"),
+    /Binary or invalid proposal patches/
+  );
+  assert.throws(
+    () => validateWorkerProposalPatch("vision-planning", VALID_VISION_PATCH.replace("development/planning/launch-readiness.md", "../main.js")),
+    /Unsafe repository path/
+  );
+  assert.throws(
+    () => validateWorkerProposalPatch("vision-planning", VALID_VISION_PATCH + "rename from old.md\nrename to new.md\n"),
+    /cannot rename or copy/
+  );
+  assert.throws(
+    () => validateWorkerProposalPatch("vision-planning", VALID_VISION_PATCH.replace("new file mode 100644", "new file mode 120000")),
+    /symbolic links or submodules/
+  );
+  assert.throws(
+    () => validateWorkerProposalPatch("vision-planning", "not a git patch"),
+    /Git diff file headers/
+  );
+  assert.throws(
+    () => validateWorkerProposalPatch("vision-planning", VALID_VISION_PATCH + "x".repeat(512 * 1024)),
+    /512 KB limit/
+  );
+});
+
+test("Living Contract proposals stay within exact target files plus authorized tests", () => {
+  const contractPatch = [
+    "diff --git a/conferenceCenterDistrict.js b/conferenceCenterDistrict.js",
+    "--- a/conferenceCenterDistrict.js",
+    "+++ b/conferenceCenterDistrict.js",
+    "@@ -1,1 +1,1 @@",
+    "-const oldValue = 1;",
+    "+const newValue = 1;",
+    "diff --git a/development/tests/convention-center.test.js b/development/tests/convention-center.test.js",
+    "new file mode 100644",
+    "--- /dev/null",
+    "+++ b/development/tests/convention-center.test.js",
+    "@@ -0,0 +1,1 @@",
+    "+import test from \"node:test\";",
+    ""
+  ].join("\n");
+  assert.equal(
+    validateWorkerProposalPatch("convention-center", contractPatch, ["conferenceCenterDistrict.js"]),
+    contractPatch
+  );
+  const outOfTaskScope = contractPatch.replace(
+    "diff --git a/conferenceCenterDistrict.js b/conferenceCenterDistrict.js",
+    "diff --git a/worldSystem.js b/worldSystem.js"
+  ).replace(
+    "--- a/conferenceCenterDistrict.js",
+    "--- a/worldSystem.js"
+  ).replace(
+    "+++ b/conferenceCenterDistrict.js",
+    "+++ b/worldSystem.js"
+  );
+  assert.throws(
+    () => validateWorkerProposalPatch("convention-center", outOfTaskScope, ["conferenceCenterDistrict.js"]),
+    /outside this task's exact targets/
+  );
+});
+
+test("task envelopes carry owner task and exact proposal base metadata", () => {
+  const result = validateWorkerTask(task({
+    workerId: "vision-planning",
+    ownerTaskId: "task_1764540000_ab12cd",
+    proposalPatch: VALID_VISION_PATCH,
+    proposalBaseSha: "a".repeat(40)
+  }));
+  assert.equal(result.ownerTaskId, "task_1764540000_ab12cd");
+  assert.equal(result.proposalBaseSha, "a".repeat(40));
+  assert.equal(result.proposalPatch, VALID_VISION_PATCH);
+  assert.equal(validateWorkerTask(task()).proposalPatch, null);
+  assert.throws(
+    () => validateWorkerTask(task({ workerId: "vision-planning", proposalPatch: VALID_VISION_PATCH })),
+    /exact main base SHA/
+  );
+  assert.throws(
+    () => validateWorkerTask(task({ workerId: "vision-planning", ownerTaskId: "../private" })),
+    /unsupported characters/
+  );
+  assert.throws(
+    () => validateWorkerTask(task({ workerId: "convention-center", referenceFiles: ["world.js"] })),
+    /outside its scope/
   );
 });
