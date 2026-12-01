@@ -173,8 +173,9 @@ test("a queued Living Contract task is written privately and only a non-sensitiv
     JSON.parse(publicWrite.init.body).content,
     "base64"
   ).toString("utf8"));
-  assert.deepEqual(Object.keys(publicPayload).sort(), ["id", "privateQueue"]);
+  assert.deepEqual(Object.keys(publicPayload).sort(), ["id", "privateQueue", "proposalRevision"]);
   assert.equal(publicPayload.id, result.taskId);
+  assert.equal(publicPayload.proposalRevision, 0);
   assert.ok(!JSON.stringify(publicPayload).includes("Convention Center glass realism"));
   assert.equal(JSON.parse(publicWrite.init.body).branch, PRIVATE_TASK_QUEUE_CONFIG.publicBranch);
 });
