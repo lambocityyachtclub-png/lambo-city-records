@@ -20,6 +20,9 @@ assert.match(premium, /_premiumCharacter\?\.update\?\.\(safeDelta\)/, "Face anim
 assert.match(premium, /existingModel\.visible = false/, "Procedural runway models must remain as hidden fallbacks");
 assert.match(premium, /keeping the existing cast/, "A failed premium model load must preserve the original runway");
 assert.match(premium, /TARGET_HEIGHT \/ height/, "Premium models must match the existing runway model scale");
+assert.match(premium, /distance <= 70/, "Premium character generation must wait until the player approaches the runway");
+assert.match(premium, /Waiting until the runway is nearby/, "The premium cast must remain deferred during initial world startup");
+assert.match(premium, /requestAnimationFrame\(\(\) => resolve\(\)\)/, "Character generation must yield to browser rendering between models");
 assert.match(premium, /THE MARINA ICON[\s\S]*THE PEARL CLUB[\s\S]*THE EMERALD DECK[\s\S]*THE AFTER HOURS/, "The four approved collection looks must remain present");
 assert.doesNotMatch(premium, /new THREE\.(PointLight|SpotLight|DirectionalLight)|setInterval\(|setTimeout\(/, "The character layer must not add lights or timer-driven work");
 
