@@ -99,6 +99,52 @@ export default {
 
     scene.add(promenade);
 
+    // Original LAMBO CITY checker inlay: a two-row violet-and-ivory
+    // fashion signature set into (not substituted for) the timber.
+    // Instancing keeps 192 visible tiles to one draw call.
+    const checkerCount = 96;
+    const checkerRows = 2;
+    const checkerGeometry = new THREE.BoxGeometry(2.42, 0.045, 0.76);
+    const checkerMaterial = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.7,
+      metalness: 0.025
+    });
+    const checkerBand = new THREE.InstancedMesh(
+      checkerGeometry,
+      checkerMaterial,
+      checkerCount * checkerRows
+    );
+    const checkerDummy = new THREE.Object3D();
+    const violet = new THREE.Color(0x6f35a5);
+    const ivory = new THREE.Color(0xe9d9b7);
+    let tileIndex = 0;
+
+    for (let row = 0; row < checkerRows; row++) {
+      const radius = 39.7 - row * 0.9;
+      for (let i = 0; i < checkerCount; i++) {
+        const angle = ((i + row * 0.5) / checkerCount) * Math.PI * 2;
+        checkerDummy.position.set(
+          PIER_X + Math.cos(angle) * radius,
+          1.205,
+          PIER_Z + Math.sin(angle) * radius
+        );
+        checkerDummy.rotation.set(0, Math.PI / 2 - angle, 0);
+        checkerDummy.scale.set(1, 1, 1);
+        checkerDummy.updateMatrix();
+        checkerBand.setMatrixAt(tileIndex, checkerDummy.matrix);
+        checkerBand.setColorAt(tileIndex, (i + row) % 2 === 0 ? violet : ivory);
+        tileIndex++;
+      }
+    }
+    checkerBand.instanceMatrix.needsUpdate = true;
+    if (checkerBand.instanceColor) checkerBand.instanceColor.needsUpdate = true;
+    checkerBand.name = "lamboCitySignatureCheckerInlay";
+    checkerBand.castShadow = false;
+    checkerBand.receiveShadow = false;
+    scene.add(checkerBand);
+
+
     // ============================================================
     // CIRCULAR PLANK BANDS
     //
