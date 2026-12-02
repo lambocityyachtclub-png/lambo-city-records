@@ -386,8 +386,11 @@ function addStorefront(scene, store) {
     addBox(root, "atelier-console-handle-" + store.id + "-" + side, [0.24, 0.045, 0.055],
       [x, 1.65, FRONT_Z + 0.75], brass);
     for (const footSide of [-1, 1]) {
-      addBox(root, "atelier-console-foot-" + store.id + "-" + side + "-" + footSide,
-        [0.11, 0.25, 0.11], [x + footSide * 0.72, 1.32, FRONT_Z + 0.25], brass);
+      for (const depthSide of [-1, 1]) {
+        addBox(root, "atelier-console-foot-" + store.id + "-" + side + "-" + footSide + "-" + depthSide,
+          [0.11, 0.25, 0.11],
+          [x + footSide * 0.72, 1.32, FRONT_Z + 0.26 + depthSide * 0.29], brass);
+      }
     }
     addTrunkShowcase(root, store, x, side, {
       leather, strap: caseStrap, brass, stitch: store.stitch
