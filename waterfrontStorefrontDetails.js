@@ -117,32 +117,30 @@ function makeLeatherPatternTexture(baseColor, motifColor) {
   ctx.fillStyle = baseColor;
   ctx.fillRect(0, 0, 512, 512);
 
-  // Original LAMBO CITY tidal-lattice embossing: an abstract craft texture,
-  // not a reproduction of a fashion-house monogram or signature pattern.
+  // Original LAMBO CITY atelier checker: bold alternating leather panels,
+  // tuned to each storefront's own color family rather than a copied monogram.
+  const checkerSize = 64;
   ctx.save();
-  ctx.strokeStyle = motifColor;
-  ctx.globalAlpha = 0.25;
-  ctx.lineWidth = 2;
-  for (let y = -32; y < 560; y += 64) {
-    for (let x = -32; x < 560; x += 64) {
-      ctx.beginPath();
-      ctx.moveTo(x + 32, y + 4);
-      ctx.lineTo(x + 60, y + 32);
-      ctx.lineTo(x + 32, y + 60);
-      ctx.lineTo(x + 4, y + 32);
-      ctx.closePath();
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(x + 32, y + 32, 12, Math.PI * 1.08, Math.PI * 1.92);
-      ctx.stroke();
+  ctx.globalAlpha = 0.78;
+  ctx.fillStyle = motifColor;
+  for (let row = 0; row < 8; row++) {
+    for (let column = 0; column < 8; column++) {
+      if ((row + column) % 2 === 0) {
+        ctx.fillRect(column * checkerSize, row * checkerSize, checkerSize, checkerSize);
+      }
     }
   }
-  ctx.globalAlpha = 0.08;
+  ctx.restore();
+
+  // Fine leather grain sits over the color blocks so the checker reads as
+  // crafted, tactile leather rather than a flat printed graphic.
+  ctx.save();
+  ctx.strokeStyle = "rgba(245, 226, 194, 0.12)";
   ctx.lineWidth = 1;
-  for (let y = 0; y < 512; y += 4) {
+  for (let y = 2; y < 512; y += 5) {
     ctx.beginPath();
     ctx.moveTo(0, y);
-    ctx.lineTo(512, y);
+    ctx.lineTo(512, y + 1);
     ctx.stroke();
   }
   ctx.restore();
