@@ -88,7 +88,7 @@ export async function createDevelopmentSystem(options = {}) {
     rootDir: projectRoot,
     catalogPath: projectCatalogPath
   });
-  const performanceAdvisor = createPerformanceAdvisor();
+  const performanceAdvisor = createPerformanceAdvisor({ projectRoot });
 
   const hasExecutionAdapters = workspaceAdapter !== null || reviewStore !== null || allowedPaths !== null;
   if (workerExecutor && hasExecutionAdapters) {
@@ -356,6 +356,13 @@ export async function createDevelopmentSystem(options = {}) {
     return projectDiscovery.getSnapshot();
   }
 
+  async function auditPerformance() {
+    if (status !== DEVELOPMENT_SYSTEM_STATUS.READY) {
+      throw new Error("The development system is disabled.");
+    }
+    return performanceAdvisor.auditProject();
+  }
+
   function submitWorldFinding(finding) {
     if (status !== DEVELOPMENT_SYSTEM_STATUS.READY) {
       throw new Error("The development system is disabled.");
@@ -397,6 +404,7 @@ export async function createDevelopmentSystem(options = {}) {
     evaluateAction,
     discoverProject,
     getProjectDiscoverySnapshot,
+    auditPerformance,
     planIntent,
     submitIntent,
     enable,
