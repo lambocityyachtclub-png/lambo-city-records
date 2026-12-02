@@ -1,3 +1,4 @@
+// Regression coverage for the contained Yacht Club fashion-show feature.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
