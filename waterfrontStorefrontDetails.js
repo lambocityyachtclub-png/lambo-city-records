@@ -358,11 +358,6 @@ function addStorefront(scene, store) {
     roughness: 0.72,
     metalness: 0.02
   });
-  const caseStitch = new THREE.LineBasicMaterial({
-    color: store.stitch,
-    transparent: true,
-    opacity: 0.9
-  });
 
   // Dark architectural field sits over the original solid storefront wall.
   addBox(root, "facade-" + store.id, [9.55, 4.95, 0.12], [0, 3.65, FRONT_Z], dark);
@@ -395,7 +390,7 @@ function addStorefront(scene, store) {
         [0.11, 0.25, 0.11], [x + footSide * 0.72, 1.32, FRONT_Z + 0.25], brass);
     }
     addTrunkShowcase(root, store, x, side, {
-      leather, strap: caseStrap, brass, stitch: caseStitch
+      leather, strap: caseStrap, brass, stitch: store.stitch
     });
     addBox(root, "window-accent-" + store.id + "-" + side, [0.045, 2.9, 0.045],
       [x + side * 1.18, 3.0, FRONT_Z + 0.19], accent);
