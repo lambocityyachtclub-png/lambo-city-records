@@ -123,8 +123,9 @@ async function signInWithPasskey() {
 
 function renderStatus(data) {
   $("system-title").textContent = "Owner-controlled ALIVE";
-  $("system-description").textContent = "Connected to the private development database. Directions are converted into contract-checked tasks.";
+  $("system-description").textContent = "ALIVE includes a local, deterministic performance advisor. It can analyze measurements without an external AI provider; all code changes and production releases remain behind their existing approval gates.";
   const cells = [
+    ["LOCAL PERFORMANCE ENGINE", data.developmentSystem?.performanceAdvisor?.status === "ready" ? "READY · NO AI SERVICE" : "UNAVAILABLE"],
     ["DATABASE", data.databaseConfigured ? "CONNECTED" : "NOT CONFIGURED"],
     ["TASK STORAGE", data.persistentTaskStorage ? "PERSISTENT" : "NOT READY"],
     ["AI PROVIDER", data.aiProviderConfigured ? "KEY PRESENT" : "NOT CONNECTED"],
@@ -140,7 +141,7 @@ function renderStatus(data) {
   $("run-alive-button").hidden = !data.aiExecutionEnabled || data.autoRunEnabled;
   $("intent-feedback").textContent = data.aiExecutionEnabled
     ? "ALIVE can prepare isolated proposals. Every release still follows its Living Contract and evidence gates."
-    : "The task queue is connected. AI proposal generation and isolated execution are the next connection; no source code or production deployment is changed by this console yet.";
+    : "The local contract and performance engines are available. External AI and sandbox execution are optional future capabilities; no source code or production deployment is changed by this console yet.";
 }
 
 function renderTasks(tasks) {
