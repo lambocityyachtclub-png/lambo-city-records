@@ -160,6 +160,8 @@ jobs:
         run: node --experimental-default-type=module scripts/test-hero-fashion-experience.mjs
       - name: Test premium rigged runway character integration
         run: node --experimental-default-type=module scripts/test-premium-fashion-characters.mjs
+      - name: Test ALIVE local performance advisor
+        run: node --experimental-default-type=module development/tests/test-performance-advisor.mjs
       - name: Test additive waterfront storefront integration
         run: node --experimental-default-type=module scripts/test-waterfront-storefront-details.mjs
       - name: Test dock, pier, and sidewalk material cohesion
