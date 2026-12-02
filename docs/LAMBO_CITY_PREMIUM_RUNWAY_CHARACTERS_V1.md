@@ -30,6 +30,7 @@ Each character is configured as an adult, with an individual body/face/hair prof
 - No changes to HERO, the Convention Center shell, player movement, camera, collision, input, city geography, music URL, or existing runway coordinates.
 - No new runtime lights, timers, backend services, paid APIs, or package/build-system dependency.
 - The page import map resolves Ara's three peer dependency to the exact Three.js 0.160.0 module already used by LAMBO CITY.
+- Premium generation is deferred until the player approaches the runway (70 world units); the existing procedural show remains visible during initial startup, and the browser gets a render/input opportunity between character generations.
 
 ## Performance and verification boundary
 
