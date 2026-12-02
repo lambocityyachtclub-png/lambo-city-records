@@ -129,7 +129,7 @@ export default {
           1.205,
           PIER_Z + Math.sin(angle) * radius
         );
-        checkerDummy.rotation.set(0, angle + Math.PI / 2, 0);
+        checkerDummy.rotation.set(0, Math.PI / 2 - angle, 0);
         checkerDummy.scale.set(1, 1, 1);
         checkerDummy.updateMatrix();
         checkerBand.setMatrixAt(tileIndex, checkerDummy.matrix);
