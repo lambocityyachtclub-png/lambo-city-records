@@ -165,6 +165,21 @@ function renderTasks(tasks) {
   }).join("");
 }
 
+function renderPerformanceAudit(audit) {
+  const root = $("performance-audit-results");
+  const checks = Array.isArray(audit?.checks) ? audit.checks : [];
+  const recommendations = Array.isArray(audit?.recommendations) ? audit.recommendations : [];
+  root.innerHTML = '<div class="meta">STATUS: ' + escapeHTML(audit?.status || "unknown") +
+    ' · MODE: LOCAL / READ-ONLY · FILES MODIFIED: NO</div>' +
+    checks.map(check => '<article class="item"><div class="item-head"><strong>' +
+      escapeHTML(check.id) + '</strong><span class="pill">' + (check.passed ? "PASS" : "REVIEW") +
+      '</span></div><p>' + escapeHTML(check.detail) + '</p></article>').join("") +
+    (audit?.remoteOrigins?.length ? '<p class="meta">REMOTE RUNTIME ORIGINS: ' +
+      audit.remoteOrigins.map(escapeHTML).join(" · ") + '</p>' : '<p class="meta">No remote runtime origins found in inspected entry files.</p>') +
+    (recommendations.length ? '<div class="stack">' + recommendations.map(item =>
+      '<p class="muted">' + escapeHTML(item) + '</p>').join("") + '</div>' : "");
+}
+
 function renderReviews(reviews) {
   const root = $("reviews-list");
   if (!Array.isArray(reviews) || reviews.length === 0) {
@@ -241,6 +256,20 @@ $("run-alive-button").addEventListener("click", async () => {
     const response = await request("run", { method: "POST", body: {} });
     notify(response.execution?.status || "ALIVE completed one worker cycle.");
     await refreshAll();
+  } catch (error) {
+    notify(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$("performance-audit-button").addEventListener("click", async () => {
+  const button = $("performance-audit-button");
+  button.disabled = true;
+  try {
+    const response = await request("performance");
+    renderPerformanceAudit(response.audit);
+    notify("ALIVE completed its local read-only performance audit.");
   } catch (error) {
     notify(error.message);
   } finally {
