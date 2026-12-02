@@ -28,6 +28,7 @@ assert.match(pier, /lamboCitySignatureCheckerInlay/, "The roundabout must carry 
 assert.match(pier, /new THREE\.InstancedMesh/, "Checker inlay tiles must be instanced");
 assert.match(pier, /0x6f35a5/);
 assert.match(pier, /0xe9d9b7/);
+assert.match(pier, /checkerDummy\.rotation\.set\(0, Math\.PI \/ 2 - angle, 0\)/, "Checker tiles must follow the circular pier tangent");
 assert.doesNotMatch(pier, /0xa0693a/, "The previous lighter roundabout plank material must not return");
 assert.match(dockPath, /DOCK_MATERIALS\.plankWood/, "HQ dock spur must share the walking-surface material");
 assert.match(estates, /premiumWood: DOCK_MATERIALS\.plankWood/, "Private estate/cabin entrances must share the same plank material");
