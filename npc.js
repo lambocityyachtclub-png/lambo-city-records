@@ -1,6 +1,6 @@
 import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
 import { createHeroModel } from "./hero-model.js";
-import { applyCharacterLook, CHARACTER_WARDROBE_PROFILES } from "./characterWardrobeSystem.js";
+import { applyCharacterLook, CHARACTER_IDENTITY_PROFILES, CHARACTER_WARDROBE_PROFILES } from "./characterWardrobeSystem.js";
 let heroMesh, crowdNPCs = [], time = 0, giftGiven = false, heroPresenceRig = null;
 let performanceMode = false;
 let welcomeShown = false;
@@ -112,6 +112,7 @@ export default {
       });
       // Appearance is an additive layer; the existing crowd rig and home position stay fixed.
       applyCharacterLook(THREE, crowdNPCs[crowdNPCs.length - 1],
+        CHARACTER_IDENTITY_PROFILES[i % CHARACTER_IDENTITY_PROFILES.length],
         CHARACTER_WARDROBE_PROFILES[i % CHARACTER_WARDROBE_PROFILES.length]);
     }
   },
