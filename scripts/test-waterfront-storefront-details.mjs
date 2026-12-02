@@ -32,7 +32,7 @@ assert.match(details, /canopy-soffit-/);
 assert.match(details, /sign-housing-/);
 assert.match(details, /Georgia, serif/);
 assert.match(details, /makeLeatherPatternTexture/);
-assert.match(details, /original LAMBO CITY atelier checker/);
+assert.match(details, /Original LAMBO CITY atelier checker/i);
 assert.match(details, /const checkerSize = 64/);
 assert.doesNotMatch(details, /tidal-lattice embossing/);
 assert.match(details, /makeRoundedCaseGeometry/);
