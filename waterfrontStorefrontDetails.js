@@ -12,7 +12,12 @@ const STOREFRONTS = [
     title: "CLUB VISTA",
     subtitle: "PRIVATE WATERFRONT CLUB",
     accent: 0x557f79,
-    accentCss: "#a9c1ad"
+    accentCss: "#a9c1ad",
+    leather: 0x31524b,
+    leatherBase: "#29443e",
+    motif: "#b9a078",
+    strap: 0x1c2925,
+    stitch: "#d0b98f"
   },
   {
     id: "music-store",
@@ -20,7 +25,12 @@ const STOREFRONTS = [
     title: "STORE",
     subtitle: "MUSIC • BEATS • RELEASES",
     accent: 0x8a5d50,
-    accentCss: "#c69b7c"
+    accentCss: "#c69b7c",
+    leather: 0x663b2e,
+    leatherBase: "#4e2b23",
+    motif: "#c59a72",
+    strap: 0x2b1915,
+    stitch: "#d7b08a"
   },
   {
     id: "producer-store",
@@ -28,7 +38,12 @@ const STOREFRONTS = [
     title: "STORE",
     subtitle: "SOUND KITS • PRESETS",
     accent: 0x9a8057,
-    accentCss: "#d5bd8d"
+    accentCss: "#d5bd8d",
+    leather: 0x775a36,
+    leatherBase: "#5b4329",
+    motif: "#d0b98a",
+    strap: 0x342719,
+    stitch: "#e0c99b"
   }
 ];
 
@@ -94,6 +109,202 @@ function addBox(parent, name, size, position, material) {
   return mesh;
 }
 
+function makeLeatherPatternTexture(baseColor, motifColor) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = baseColor;
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Original LAMBO CITY tidal-lattice embossing: an abstract craft texture,
+  // not a reproduction of a fashion-house monogram or signature pattern.
+  ctx.save();
+  ctx.strokeStyle = motifColor;
+  ctx.globalAlpha = 0.25;
+  ctx.lineWidth = 2;
+  for (let y = -32; y < 560; y += 64) {
+    for (let x = -32; x < 560; x += 64) {
+      ctx.beginPath();
+      ctx.moveTo(x + 32, y + 4);
+      ctx.lineTo(x + 60, y + 32);
+      ctx.lineTo(x + 32, y + 60);
+      ctx.lineTo(x + 4, y + 32);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x + 32, y + 32, 12, Math.PI * 1.08, Math.PI * 1.92);
+      ctx.stroke();
+    }
+  }
+  ctx.globalAlpha = 0.08;
+  ctx.lineWidth = 1;
+  for (let y = 0; y < 512; y += 4) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(512, y);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  return texture;
+}
+
+function makeRoundedCaseGeometry(width, height, depth) {
+  const radius = Math.min(0.11, width * 0.09, height * 0.12);
+  const shape = new THREE.Shape();
+  shape.moveTo(-width / 2 + radius, -height / 2);
+  shape.lineTo(width / 2 - radius, -height / 2);
+  shape.quadraticCurveTo(width / 2, -height / 2, width / 2, -height / 2 + radius);
+  shape.lineTo(width / 2, height / 2 - radius);
+  shape.quadraticCurveTo(width / 2, height / 2, width / 2 - radius, height / 2);
+  shape.lineTo(-width / 2 + radius, height / 2);
+  shape.quadraticCurveTo(-width / 2, height / 2, -width / 2, height / 2 - radius);
+  shape.lineTo(-width / 2, -height / 2 + radius);
+  shape.quadraticCurveTo(-width / 2, -height / 2, -width / 2 + radius, -height / 2);
+
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth,
+    steps: 1,
+    bevelEnabled: true,
+    bevelSegments: 3,
+    bevelSize: 0.025,
+    bevelThickness: 0.025,
+    curveSegments: 6
+  });
+  geometry.translate(0, 0, -depth / 2);
+  return geometry;
+}
+
+function addCaseStitching(parent, name, width, height, frontZ, color) {
+  const positions = [];
+  const inset = 0.105;
+  const addDash = (x1, y1, x2, y2) => {
+    positions.push(x1, y1, frontZ, x2, y2, frontZ);
+  };
+  const countX = Math.max(5, Math.floor(width * 15));
+  const countY = Math.max(4, Math.floor(height * 12));
+  for (let i = 0; i < countX; i++) {
+    const x = -width / 2 + inset + (width - inset * 2) * (i / (countX - 1));
+    addDash(x, height / 2 - inset, x + 0.018, height / 2 - inset);
+    addDash(x, -height / 2 + inset, x + 0.018, -height / 2 + inset);
+  }
+  for (let i = 0; i < countY; i++) {
+    const y = -height / 2 + inset + (height - inset * 2) * (i / (countY - 1));
+    addDash(-width / 2 + inset, y, -width / 2 + inset, y + 0.018);
+    addDash(width / 2 - inset, y, width / 2 - inset, y + 0.018);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  const stitches = new THREE.LineSegments(
+    geometry,
+    new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.9 })
+  );
+  stitches.name = name + "-hand-stitching";
+  parent.add(stitches);
+}
+
+function addTravelCase(parent, name, options) {
+  const { width, height, depth, position, leather, strap, brass, stitch, scale = 1 } = options;
+  const group = new THREE.Group();
+  group.name = name;
+  group.position.set(position[0], position[1], position[2]);
+  parent.add(group);
+
+  const body = new THREE.Mesh(makeRoundedCaseGeometry(width, height, depth), leather);
+  body.name = name + "-rounded-leather-shell";
+  body.castShadow = true;
+  body.receiveShadow = true;
+  group.add(body);
+
+  const front = depth / 2 + 0.045;
+  const strapWidth = 0.085 * scale;
+  for (const side of [-1, 1]) {
+    addBox(group, name + "-wraparound-strap-" + side,
+      [strapWidth, height * 0.9, 0.055 * scale],
+      [side * width * 0.27, 0, front], strap);
+    addBox(group, name + "-strap-anchor-" + side,
+      [strapWidth * 1.55, 0.11 * scale, 0.065 * scale],
+      [side * width * 0.27, -height * 0.2, front + 0.02], brass);
+  }
+
+  addBox(group, name + "-front-clasp",
+    [0.22 * scale, 0.17 * scale, 0.07 * scale],
+    [0, -0.015 * scale, front + 0.035], brass);
+  addBox(group, name + "-clasp-inset",
+    [0.105 * scale, 0.065 * scale, 0.012 * scale],
+    [0, -0.015 * scale, front + 0.075], strap);
+
+  for (const xSide of [-1, 1]) {
+    for (const ySide of [-1, 1]) {
+      addBox(group, name + "-corner-guard-" + xSide + "-" + ySide,
+        [0.15 * scale, 0.15 * scale, 0.065 * scale],
+        [xSide * (width / 2 - 0.075 * scale), ySide * (height / 2 - 0.075 * scale), front + 0.03], brass);
+      const rivet = new THREE.Mesh(
+        new THREE.SphereGeometry(0.025 * scale, 8, 6),
+        brass
+      );
+      rivet.name = name + "-corner-rivet-" + xSide + "-" + ySide;
+      rivet.position.set(
+        xSide * (width / 2 - 0.075 * scale),
+        ySide * (height / 2 - 0.075 * scale),
+        front + 0.072 * scale
+      );
+      group.add(rivet);
+    }
+  }
+
+  const handleMount = brass;
+  for (const side of [-1, 1]) {
+    addBox(group, name + "-handle-mount-" + side,
+      [0.11 * scale, 0.07 * scale, 0.075 * scale],
+      [side * 0.15 * scale, height / 2 + 0.025 * scale, 0], handleMount);
+  }
+  const handle = new THREE.Mesh(
+    new THREE.TorusGeometry(0.16 * scale, 0.027 * scale, 6, 14, Math.PI),
+    brass
+  );
+  handle.name = name + "-arched-carry-handle";
+  handle.position.set(0, height / 2 + 0.09 * scale, 0);
+  group.add(handle);
+
+  addCaseStitching(group, name, width, height, front + 0.055, stitch);
+  return group;
+}
+
+function addTrunkShowcase(parent, store, x, side, materials) {
+  const showcase = new THREE.Group();
+  showcase.name = "lcTrunkShowcase-" + store.id + "-" + side;
+  showcase.position.x = x;
+  parent.add(showcase);
+
+  addTravelCase(showcase, "lcHeritageTrunk-" + store.id + "-" + side, {
+    width: 1.34,
+    height: 0.78,
+    depth: 0.62,
+    position: [-0.2, 2.39, FRONT_Z + 0.54],
+    leather: materials.leather,
+    strap: materials.strap,
+    brass: materials.brass,
+    stitch: materials.stitch
+  });
+
+  addTravelCase(showcase, "lcVanityCase-" + store.id + "-" + side, {
+    width: 0.62,
+    height: 0.48,
+    depth: 0.43,
+    position: [0.49, 2.89, FRONT_Z + 0.56],
+    leather: materials.leather,
+    strap: materials.strap,
+    brass: materials.brass,
+    stitch: materials.stitch,
+    scale: 0.68
+  });
+}
+
 function addStorefront(scene, store) {
   const root = new THREE.Group();
   root.name = "lcStorefrontDetails-" + store.id;
@@ -133,6 +344,25 @@ function addStorefront(scene, store) {
     roughness: 0.34,
     metalness: 0.42
   });
+  const leatherTexture = makeLeatherPatternTexture(store.leatherBase, store.motif);
+  const leather = new THREE.MeshPhysicalMaterial({
+    color: store.leather,
+    map: leatherTexture,
+    roughness: 0.48,
+    metalness: 0.04,
+    clearcoat: 0.22,
+    clearcoatRoughness: 0.42
+  });
+  const caseStrap = new THREE.MeshStandardMaterial({
+    color: store.strap,
+    roughness: 0.72,
+    metalness: 0.02
+  });
+  const caseStitch = new THREE.LineBasicMaterial({
+    color: store.stitch,
+    transparent: true,
+    opacity: 0.9
+  });
 
   // Dark architectural field sits over the original solid storefront wall.
   addBox(root, "facade-" + store.id, [9.55, 4.95, 0.12], [0, 3.65, FRONT_Z], dark);
@@ -151,8 +381,22 @@ function addStorefront(scene, store) {
       [x, 4.82, FRONT_Z + 0.16], brass);
     addBox(root, "window-shelf-" + store.id + "-" + side, [2.2, 0.1, 0.42],
       [x, 2.0, FRONT_Z + 0.23], warmDisplay);
-    addBox(root, "window-display-plinth-" + store.id + "-" + side, [0.72, 0.72, 0.52],
-      [x, 1.55, FRONT_Z + 0.22], dark);
+    // A furniture-scale atelier console replaces the tiny generic plinth.
+    addBox(root, "window-display-plinth-" + store.id + "-" + side, [1.82, 0.46, 0.82],
+      [x, 1.68, FRONT_Z + 0.26], dark);
+    addBox(root, "atelier-console-front-" + store.id + "-" + side, [1.58, 0.25, 0.045],
+      [x, 1.67, FRONT_Z + 0.705], warmDisplay);
+    addBox(root, "atelier-console-drawer-line-" + store.id + "-" + side, [1.48, 0.025, 0.025],
+      [x, 1.75, FRONT_Z + 0.735], brass);
+    addBox(root, "atelier-console-handle-" + store.id + "-" + side, [0.24, 0.045, 0.055],
+      [x, 1.65, FRONT_Z + 0.75], brass);
+    for (const footSide of [-1, 1]) {
+      addBox(root, "atelier-console-foot-" + store.id + "-" + side + "-" + footSide,
+        [0.11, 0.25, 0.11], [x + footSide * 0.72, 1.32, FRONT_Z + 0.25], brass);
+    }
+    addTrunkShowcase(root, store, x, side, {
+      leather, strap: caseStrap, brass, stitch: caseStitch
+    });
     addBox(root, "window-accent-" + store.id + "-" + side, [0.045, 2.9, 0.045],
       [x + side * 1.18, 3.0, FRONT_Z + 0.19], accent);
   }
