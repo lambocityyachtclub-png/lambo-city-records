@@ -5,6 +5,8 @@
  * No network calls, AI provider, paid service, file writes, or auto-tuning.
  */
 import { getProjectContract } from "../../alive/contracts/projectContracts.js";
+import fs from "node:fs/promises";
+import path from "node:path";
 
 export const PERFORMANCE_ADVISOR_VERSION = "1.0.0";
 const CONTRACT_ID = "performance-quality";
@@ -105,11 +107,64 @@ export function analyzePerformanceEvidence(evidence = {}) {
   });
 }
 
-export function createPerformanceAdvisor() {
+export function createPerformanceAdvisor(options = {}) {
   const contract = getProjectContract(CONTRACT_ID);
   if (!contract) throw new Error("The canonical ALIVE performance contract is unavailable.");
+  const projectRoot = path.resolve(options.projectRoot || process.cwd());
+
+  async function auditProject() {
+    const names = ["main.js", "index.html", "premiumFashionCharacters.js", "performanceMonitor.js"];
+    const sources = {};
+    for (const name of names) {
+      try {
+        sources[name] = await fs.readFile(path.join(projectRoot, name), "utf8");
+      } catch {
+        sources[name] = "";
+      }
+    }
+    const startup = sources["main.js"];
+    const html = sources["index.html"];
+    const runway = sources["premiumFashionCharacters.js"];
+    const monitor = sources["performanceMonitor.js"];
+    const checks = [
+      { id: "staged-startup", passed: /startupStages/.test(startup) && /Promise\.all/.test(startup) && /yieldToRender/.test(startup),
+        detail: "Core startup is separated from optional world systems, with render yields between staged modules." },
+      { id: "deferred-runway", passed: /distance <= 70/.test(runway) && /import\(ARA3D_MODULE\)/.test(runway) && /Waiting until the runway is nearby/.test(runway),
+        detail: "Premium runway generation waits until the player approaches; the existing procedural cast remains available during initial startup." },
+      { id: "runway-fallback", passed: /existingModel\.visible = false/.test(runway) && /keeping the existing cast/.test(runway),
+        detail: "The original runway cast remains the fallback if premium character generation fails." },
+      { id: "runtime-telemetry", passed: /worldReadyMs/.test(monitor) && /resourceBytes/.test(monitor) && /longTasks/.test(monitor),
+        detail: "The runtime monitor records world-ready time, aggregate transfer size, frame pacing, and long-task counts." }
+    ];
+    const remoteOrigins = [...new Set(
+      (html + "\n" + runway).match(/https?:\/\/[^\s"'`<>]+/g) || []
+    )].map(value => {
+      try { return new URL(value).host; } catch { return null; }
+    }).filter(Boolean);
+    const recommendations = [];
+    if (checks.some(check => !check.passed)) recommendations.push("Complete the failed startup or fallback checks before changing production performance settings.");
+    if (remoteOrigins.length) recommendations.push("For stronger infrastructure independence, review and vendor the required open-source runtime assets under the LAMBO CITY repository, then replace remote CDN imports. Do not remove a dependency until its license, worker files, and assets are accounted for.");
+    recommendations.push("Collect a real iPad and desktop performance snapshot before changing renderer quality or world geometry.");
+    return Object.freeze({
+      version: PERFORMANCE_ADVISOR_VERSION,
+      contractId: CONTRACT_ID,
+      mode: "local-static-read-only",
+      status: checks.every(check => check.passed) ? (remoteOrigins.length ? "review_required" : "checks_passed") : "checks_failed",
+      checks: Object.freeze(checks.map(check => Object.freeze(check))),
+      remoteOrigins: Object.freeze(remoteOrigins),
+      recommendations: Object.freeze(recommendations),
+      sourceFilesInspected: Object.freeze(names),
+      sourceContentsReturned: false,
+      filesModified: false,
+      networkRequestsMade: false,
+      externalAIRequired: false,
+      productionDeploymentAuthorized: false
+    });
+  }
+
   return Object.freeze({
     analyze: analyzePerformanceEvidence,
+    auditProject,
     getSnapshot: () => Object.freeze({
       version: PERFORMANCE_ADVISOR_VERSION,
       status: "ready",
