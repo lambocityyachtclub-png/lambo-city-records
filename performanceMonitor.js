@@ -68,8 +68,41 @@ export default {
       deviceMemoryGB: navigator.deviceMemory ?? null,
       hardwareThreads: navigator.hardwareConcurrency ?? null,
       graphicsTier: graphics.tier || "unknown",
-      graphicsLabel: graphics.label || "Unspecified"
+      graphicsLabel: graphics.label || "Unspecified",
+      worldReadyMs: null,
+      resourceBytes: 0,
+      resourceCount: 0,
+      longTasks: 0,
+      loadMetricsSampledAt: null
     };
+
+    // Aggregate timings only; never retain URLs, query strings, or user content.
+    const navigation = performance.getEntriesByType?.("navigation")?.[0];
+    if (navigation) {
+      snapshot.domContentLoadedMs = Math.round(navigation.domContentLoadedEventEnd || 0);
+      snapshot.loadEventMs = Math.round(navigation.loadEventEnd || 0);
+    }
+    let worldReadyStartedAt = performance.now();
+    const readLoadMetrics = () => {
+      const resources = performance.getEntriesByType?.("resource") || [];
+      snapshot.resourceCount = resources.length;
+      snapshot.resourceBytes = resources.reduce((total, item) =>
+        total + (Number(item.transferSize) || Number(item.encodedBodySize) || 0), 0);
+      snapshot.loadMetricsSampledAt = Math.round(performance.now());
+      if (window.__lamboCityWorldReady && snapshot.worldReadyMs === null) {
+        snapshot.worldReadyMs = Math.round(performance.now() - worldReadyStartedAt);
+      }
+    };
+    readLoadMetrics();
+    this._readLoadMetrics = readLoadMetrics;
+    if (typeof PerformanceObserver !== "undefined") {
+      try {
+        this._longTaskObserver = new PerformanceObserver(list => {
+          snapshot.longTasks = (snapshot.longTasks || 0) + list.getEntries().length;
+        });
+        this._longTaskObserver.observe({ type: "longtask", buffered: true });
+      } catch {}
+    }
 
     window.__lamboCityPerformance = snapshot;
     return snapshot;
@@ -101,6 +134,7 @@ export default {
     snapshot.programs = stats.programs ?? 0;
     snapshot.pixelRatio = renderer.getPixelRatio();
     snapshot.viewport = window.innerWidth + "x" + window.innerHeight;
+    if (now - (snapshot.loadMetricsSampledAt || 0) >= 2000) this._readLoadMetrics?.();
 
     if (overlay) {
       overlay.textContent = [
@@ -114,6 +148,9 @@ export default {
         "TEXTURES     " + snapshot.textures,
         "PROGRAMS     " + snapshot.programs,
         "PIXEL RATIO  " + snapshot.pixelRatio,
+        "WORLD READY  " + (snapshot.worldReadyMs === null ? "pending" : snapshot.worldReadyMs + " ms"),
+        "TRANSFER     " + Math.round(snapshot.resourceBytes / 1024) + " KB / " + snapshot.resourceCount + " files",
+        "LONG TASKS   " + snapshot.longTasks,
         "VIEWPORT     " + snapshot.viewport
       ].join("\n");
     }
