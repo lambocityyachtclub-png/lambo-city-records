@@ -52,3 +52,10 @@ The focused tests cover:
 - Fail-closed handling of duplicate grants, missing references, unresolved models, malformed identities, and invalid roles.
 
 This is an Engine + Companion foundation slice, not a live world integration or a claim that HERO is already connected to an account. Physical iPad Safari acceptance and a host-specific HERO resolver remain separate work.
+
+## Exact-head verification — 2026-12-02
+
+- Branch head before this verification note: fd4c16c48fd8826ef968b465af94ab2952d70e0c.
+- Development Engine Tests: passed — run 46831472498. The run included the complete development engine and blueprint discovery checks.
+- The initial Change Scope Guard run 46831472427 failed because the PR body used a different heading for its exact file list. The PR description has been corrected to the required Authorized change scope and Founder authorization headings. A new commit updates this log to retrigger the guard against the corrected declaration; the guard must pass on the new exact head before this slice is considered fully verified.
+- Vercel Preview status for the initial head: success. This is a build status only, not physical iPad Safari acceptance or a live HERO binding.
