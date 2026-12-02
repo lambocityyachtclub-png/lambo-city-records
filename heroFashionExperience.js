@@ -44,6 +44,51 @@ function addInstanced(parent, name, geometry, material, positions) {
   return mesh;
 }
 
+function buildRunwayCraftDetails(root, materials) {
+  // The original runway footprint stays fixed; all details sit on its existing deck.
+  addBox(root, "heroFashionRunwaySatinInset",
+    new THREE.BoxGeometry(4.72, 0.018, 9.58), materials.satin, [0, 2.95, RUNWAY.centerZ]);
+  [-1, 1].forEach(side => {
+    addBox(root, "heroFashionRunwayCoutureInlay_" + side,
+      new THREE.BoxGeometry(0.026, 0.018, 9.46), materials.gold,
+      [side * 2.31, 2.966, RUNWAY.centerZ]);
+    addBox(root, "heroFashionRunwayPearlPinstripe_" + side,
+      new THREE.BoxGeometry(0.012, 0.014, 9.34), materials.pearl,
+      [side * 2.25, 2.978, RUNWAY.centerZ]);
+  });
+
+  // Small checker-woven brass-and-pearl tiles frame the runway without cluttering the walking lane.
+  const checkerPositions = [];
+  for (let row = 0; row < 22; row++) {
+    const z = 91.55 + row * 0.42;
+    for (const side of [-1, 1]) {
+      checkerPositions.push([side * 2.48, 2.977, z]);
+    }
+  }
+  addInstanced(root, "heroFashionRunwayCheckerCraft",
+    new THREE.BoxGeometry(0.075, 0.012, 0.075), materials.checkerGold, checkerPositions);
+
+  // Low, tailored velvet audience runners define the VIP seating zone; no new walls or overhead structures.
+  for (const side of [-1, 1]) {
+    addBox(root, "heroFashionVIPVelvetRunner_" + side,
+      new THREE.BoxGeometry(1.45, 0.025, 9.9), materials.velvet,
+      [side * 7.05, 2.215, RUNWAY.centerZ]);
+    addBox(root, "heroFashionVIPRunnerGoldEdge_" + side,
+      new THREE.BoxGeometry(0.025, 0.018, 9.65), materials.gold,
+      [side * 7.78, 2.235, RUNWAY.centerZ]);
+  }
+
+  // A discreet collection plaque gives the display plinths a finished gallery presentation.
+  [-7, 0, 7].forEach((x, index) => {
+    addBox(root, "heroFashionCollectionPlaque_" + index,
+      new THREE.BoxGeometry(0.78, 0.018, 0.28), materials.plaque,
+      [x, 3.285, 106.1]);
+    addBox(root, "heroFashionCollectionPlaqueGold_" + index,
+      new THREE.BoxGeometry(0.82, 0.012, 0.32), materials.gold,
+      [x, 3.27, 106.1]);
+  });
+}
+
 function buildAudienceSeating(root, materials) {
   const seatPositions = [];
   const backPositions = [];
@@ -174,10 +219,28 @@ export default {
       }),
       runway: new THREE.MeshPhysicalMaterial({
         color: 0x17191e,
-        metalness: 0.48,
-        roughness: 0.22,
-        clearcoat: 0.72,
-        clearcoatRoughness: 0.18
+        metalness: 0.42,
+        roughness: 0.19,
+        clearcoat: 0.92,
+        clearcoatRoughness: 0.12,
+        sheen: 0.24
+      }),
+      satin: new THREE.MeshPhysicalMaterial({
+        color: 0x252832, metalness: 0.22, roughness: 0.28,
+        clearcoat: 0.86, clearcoatRoughness: 0.16, sheen: 0.46
+      }),
+      checkerGold: new THREE.MeshStandardMaterial({
+        color: 0xb99a5d, metalness: 0.78, roughness: 0.28,
+        emissive: 0x241907, emissiveIntensity: 0.16
+      }),
+      velvet: new THREE.MeshStandardMaterial({
+        color: 0x171c27, metalness: 0.08, roughness: 0.94
+      }),
+      plaque: new THREE.MeshStandardMaterial({
+        color: 0x15191f, metalness: 0.58, roughness: 0.3
+      }),
+      pearl: new THREE.MeshStandardMaterial({
+        color: 0xe9dfca, metalness: 0.24, roughness: 0.3
       }),
       gold: new THREE.MeshStandardMaterial({
         color: 0xc6a45b,
@@ -298,6 +361,7 @@ export default {
       [0, 2.48, 90.93]
     );
 
+    buildRunwayCraftDetails(root, materials);
     buildAudienceSeating(root, materials);
     buildCollectionPedestals(root, materials);
 

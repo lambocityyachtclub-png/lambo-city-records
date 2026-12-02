@@ -54,6 +54,35 @@ function makeCheckerTexture() {
   return texture;
 }
 
+function makeCoutureFabricTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#f7f4ed";
+  ctx.fillRect(0, 0, 128, 128);
+  // Fine woven warp and weft: subtle enough to read as fabric, not noise.
+  for (let i = 0; i < 128; i += 3) {
+    ctx.fillStyle = i % 6 === 0 ? "rgba(70,64,54,0.055)" : "rgba(255,255,255,0.20)";
+    ctx.fillRect(i, 0, 1, 128);
+    ctx.fillRect(0, i, 128, 1);
+  }
+  ctx.strokeStyle = "rgba(112,91,58,0.08)";
+  ctx.lineWidth = 1;
+  for (let i = -128; i < 256; i += 12) {
+    ctx.beginPath();
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i + 128, 128);
+    ctx.stroke();
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(1.8, 1.8);
+  return texture;
+}
+
 function makeTextTexture() {
   const canvas = document.createElement("canvas");
   canvas.width = 1024;
@@ -109,6 +138,10 @@ function addRunwayFaceDetails(headPivot, skinMaterial, hairMaterial, shared, ind
 
   // Sculpted facial landmarks make the runway silhouettes read clearly at player distance.
   [-1, 1].forEach(side => {
+    // Ears, brows and a softly defined jawline help faces read as intentional editorial portraits.
+    addAccessory(headPivot, new THREE.SphereGeometry(0.082, 10, 8), skinMaterial, [side * 0.315, -0.025, 0.005]);
+    addAccessory(headPivot, new THREE.CapsuleGeometry(0.026, 0.105, 3, 7), hairMaterial,
+      [side * 0.108, 0.105, 0.286], [0, 0, side * 0.08]);
     addAccessory(headPivot, new THREE.SphereGeometry(0.078, 10, 8), skinMaterial, [side * 0.292, -0.015, 0.015]);
     addAccessory(headPivot, new THREE.SphereGeometry(0.061, 10, 8), lip, [side * 0.292, -0.015, 0.068]);
     addAccessory(headPivot, new THREE.SphereGeometry(0.055, 10, 8), eyeWhite, [side * 0.108, 0.035, 0.282]);
@@ -147,6 +180,39 @@ function addRunwayFaceDetails(headPivot, skinMaterial, hairMaterial, shared, ind
 function addTailoredGarmentDetails(model, outfit, accentMaterial, shared, index) {
   const seam = makeMaterial(outfit.accent, { roughness: 0.55, metalness: 0.18 });
   const dark = shared.dark;
+  const jacketShadow = makeMaterial(outfit.color * 0.82, { roughness: 0.48, metalness: 0.04 });
+  const lapel = makeMaterial(outfit.color, { roughness: 0.46, metalness: 0.03 });
+  const lapelShape = (points, name, x) => {
+    const shape = new THREE.Shape();
+    shape.moveTo(points[0][0], points[0][1]);
+    for (let i = 1; i < points.length; i++) shape.lineTo(points[i][0], points[i][1]);
+    shape.closePath();
+    const mesh = new THREE.Mesh(new THREE.ShapeGeometry(shape), lapel);
+    mesh.name = name;
+    mesh.position.set(x, 0, 0.405);
+    model.add(mesh);
+  };
+  // Sculpted overlapping lapels and a fitted waistcoat give the jacket a couture silhouette.
+  lapelShape([[0,0],[0.24,-0.08],[0.10,-0.42],[-0.015,-0.25]], "coutureLeftLapel", -0.16);
+  lapelShape([[0,0],[-0.24,-0.08],[-0.10,-0.42],[0.015,-0.25]], "coutureRightLapel", 0.16);
+  addAccessory(model, new THREE.CapsuleGeometry(0.205, 0.48, 4, 10), jacketShadow, [0, 1.54, 0.035]);
+  addAccessory(model, new THREE.BoxGeometry(0.035, 0.58, 0.025), seam, [0, 1.66, 0.417]);
+  [1.91,1.76,1.61,1.46].forEach((y, i) => addAccessory(model,
+    new THREE.SphereGeometry(0.027, 8, 6), i === 0 ? accentMaterial : shared.pearl, [0.025, y, 0.432]));
+  // Hand-finished cuffs, pocket square, lapel pin and tailored shoulder piping.
+  [-1,1].forEach(side => {
+    addAccessory(model, new THREE.TorusGeometry(0.12, 0.018, 5, 16), seam,
+      [side * 0.49, 1.43, 0], [Math.PI/2,0,0]);
+    addAccessory(model, new THREE.BoxGeometry(0.04, 0.54, 0.035), seam,
+      [side * 0.40, 1.76, 0.22]);
+    addAccessory(model, new THREE.SphereGeometry(0.042, 8, 7), accentMaterial,
+      [side * 0.24, 2.04, 0.405]);
+  });
+  addAccessory(model, new THREE.BoxGeometry(0.15, 0.12, 0.035), shared.pearl, [0.235, 1.83, 0.36], [0,0,-0.16]);
+  addAccessory(model, new THREE.SphereGeometry(0.038, 8, 6), accentMaterial, [-0.24, 1.96, 0.425]);
+  // Refined trouser piping and a visible metal watch face.
+  addAccessory(model, new THREE.BoxGeometry(0.024, 0.66, 0.022), seam, [-0.205, 0.49, 0.166]);
+  addAccessory(model, new THREE.BoxGeometry(0.024, 0.66, 0.022), seam, [0.205, 0.49, 0.166]);
   // A layered collar, front placket, buttons, pocket and hem make each look read as clothing.
   addAccessory(model, new THREE.BoxGeometry(0.19, 0.13, 0.055), shared.pearl, [-0.105, 2.12, 0.285], [0, 0, 0.28]);
   addAccessory(model, new THREE.BoxGeometry(0.19, 0.13, 0.055), shared.pearl, [0.105, 2.12, 0.285], [0, 0, -0.28]);
@@ -173,9 +239,16 @@ function createRunwayModel(index, outfit, checkerTexture, shared) {
   model.position.set(0, RUNWAY_Y, RUNWAY_START_Z);
   model.visible = index === 0;
 
-  const shirtMaterial = makeMaterial(outfit.color, {
-    roughness: 0.72,
-    map: outfit.check ? checkerTexture : null
+  const fabricTexture = shared.fabric;
+  const shirtMaterial = new THREE.MeshPhysicalMaterial({
+    color: outfit.color,
+    roughness: 0.56,
+    metalness: 0.025,
+    map: outfit.check ? checkerTexture : fabricTexture,
+    sheen: 0.38,
+    sheenRoughness: 0.72,
+    clearcoat: 0.16,
+    clearcoatRoughness: 0.42
   });
   const pantsMaterial = makeMaterial(outfit.pants, { roughness: 0.78 });
   const skinMaterial = makeMaterial(outfit.skin, { roughness: 0.86 });
@@ -243,7 +316,10 @@ function createRunwayModel(index, outfit, checkerTexture, shared) {
     pivot.add(hand);
   });
   // A watch is part of the outfit, not a floating UI or interaction control.
-  addAccessory(leftArm, new THREE.BoxGeometry(0.16, 0.055, 0.12), accentMaterial, [0, -0.66, 0.01]);
+  addAccessory(leftArm, new THREE.BoxGeometry(0.17, 0.07, 0.13), accentMaterial, [0, -0.66, 0.01]);
+  addAccessory(leftArm, new THREE.CylinderGeometry(0.052, 0.052, 0.018, 16), shared.pearl,
+    [0, -0.66, 0.083], [Math.PI/2,0,0]);
+  addAccessory(leftArm, new THREE.BoxGeometry(0.035, 0.018, 0.012), shared.dark, [0, -0.66, 0.096]);
 
   const leftLeg = new THREE.Group();
   leftLeg.position.set(-0.21, 0.91, 0);
@@ -348,8 +424,9 @@ export default {
 
     const checkerTexture = makeCheckerTexture();
     const shared = {
-      dark: makeMaterial(0x111419, { roughness: 0.35 }),
-      pearl: makeMaterial(0xf1eadb, { roughness: 0.42 })
+      dark: makeMaterial(0x111419, { roughness: 0.28, metalness: 0.22 }),
+      pearl: makeMaterial(0xf1eadb, { roughness: 0.34, metalness: 0.18 }),
+      fabric: makeCoutureFabricTexture()
     };
     const models = COLLECTION.map((outfit, index) => {
       const rig = createRunwayModel(index, outfit, checkerTexture, shared);
