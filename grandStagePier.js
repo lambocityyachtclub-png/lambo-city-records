@@ -99,16 +99,16 @@ export default {
 
     scene.add(promenade);
 
-    // Original LAMBO CITY checker inlay: a two-row violet-and-ivory
-    // fashion signature set into (not substituted for) the timber.
-    // Instancing keeps 192 visible tiles to one draw call.
-    const checkerCount = 96;
-    const checkerRows = 2;
-    const checkerGeometry = new THREE.BoxGeometry(2.42, 0.045, 0.76);
+    // Original LAMBO CITY checker inlay: a broad, square-tile fashion band
+    // set into the handcrafted timber, not a replacement for the wood floor.
+    // One instanced draw call keeps the larger signature pattern lightweight.
+    const checkerCount = 192;
+    const checkerRows = 4;
+    const checkerGeometry = new THREE.BoxGeometry(1.25, 0.05, 0.82);
     const checkerMaterial = new THREE.MeshStandardMaterial({
       color: 0xffffff,
-      roughness: 0.7,
-      metalness: 0.025
+      roughness: 0.68,
+      metalness: 0.035
     });
     const checkerBand = new THREE.InstancedMesh(
       checkerGeometry,
@@ -121,7 +121,7 @@ export default {
     let tileIndex = 0;
 
     for (let row = 0; row < checkerRows; row++) {
-      const radius = 39.7 - row * 0.9;
+      const radius = 42.0 - row * 0.95;
       for (let i = 0; i < checkerCount; i++) {
         const angle = ((i + row * 0.5) / checkerCount) * Math.PI * 2;
         checkerDummy.position.set(
