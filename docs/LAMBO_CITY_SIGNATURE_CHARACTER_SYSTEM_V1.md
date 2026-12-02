@@ -6,6 +6,8 @@
 **Targets:** iPad Safari and desktop  
 **Scope:** Additive character appearance only
 
+**Change authorization:** Founder-approved for this scoped implementation on 2026-12-02.
+
 ## What shipped in this stage
 
 - Sixteen stable identity profiles are assigned to the existing sixteen crowd rigs.
