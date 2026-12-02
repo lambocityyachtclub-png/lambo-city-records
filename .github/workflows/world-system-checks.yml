@@ -90,6 +90,8 @@ on:
       - "world.js"
       - "cityMap.js"
       - "conferenceCenterDistrict.js"
+      - "heroFashionRunwayShow.js"
+      - "scripts/test-hero-fashion-experience.mjs"
       - "dock.js"
       - "dockPath.js"
       - "dockLuxuryOverhaul.js"
