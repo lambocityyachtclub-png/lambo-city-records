@@ -96,6 +96,77 @@ function addAccessory(parent, geometry, material, position, rotation) {
   return mesh;
 }
 
+function addRunwayFaceDetails(headPivot, skinMaterial, hairMaterial, shared, index) {
+  const eyeWhite = makeMaterial(0xf5f0e8, { roughness: 0.34 });
+  const iris = makeMaterial(index % 2 ? 0x49352a : 0x292b31, { roughness: 0.28 });
+  const lip = makeMaterial(index % 2 ? 0x86534d : 0x754a43, { roughness: 0.62 });
+  const hairline = new THREE.Mesh(
+    new THREE.SphereGeometry(0.326, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.52),
+    hairMaterial
+  );
+  hairline.position.set(0, 0.085, -0.005);
+  headPivot.add(hairline);
+
+  // Sculpted facial landmarks make the runway silhouettes read clearly at player distance.
+  [-1, 1].forEach(side => {
+    addAccessory(headPivot, new THREE.SphereGeometry(0.078, 10, 8), skinMaterial, [side * 0.292, -0.015, 0.015]);
+    addAccessory(headPivot, new THREE.SphereGeometry(0.061, 10, 8), lip, [side * 0.292, -0.015, 0.068]);
+    addAccessory(headPivot, new THREE.SphereGeometry(0.055, 10, 8), eyeWhite, [side * 0.108, 0.035, 0.282]);
+    addAccessory(headPivot, new THREE.SphereGeometry(0.030, 9, 7), iris, [side * 0.108, 0.034, 0.331]);
+    addAccessory(headPivot, new THREE.SphereGeometry(0.014, 7, 6), eyeWhite, [side * 0.108 - 0.008, 0.045, 0.351]);
+    addAccessory(headPivot, new THREE.CapsuleGeometry(0.025, 0.105, 3, 6), hairMaterial,
+      [side * 0.108, 0.135, 0.282], [0, 0, side * -0.10]);
+    addAccessory(headPivot, new THREE.CapsuleGeometry(0.026, 0.11, 3, 6), hairMaterial,
+      [side * 0.292, -0.16, 0.005], [0, 0, side * 0.08]);
+  });
+
+  addAccessory(headPivot, new THREE.ConeGeometry(0.052, 0.15, 8), skinMaterial,
+    [0, -0.045, 0.318], [Math.PI / 2, 0, 0]);
+  addAccessory(headPivot, new THREE.CapsuleGeometry(0.018, 0.075, 3, 6), lip,
+    [0, -0.17, 0.291], [Math.PI / 2, 0, 0]);
+
+  // Four original hair silhouettes: close crop, soft curls, swept wave, and longer editorial shape.
+  if (index === 0) {
+    for (let i = 0; i < 7; i++) {
+      const angle = (i / 7) * Math.PI * 2;
+      addAccessory(headPivot, new THREE.SphereGeometry(0.105, 8, 7), hairMaterial,
+        [Math.cos(angle) * 0.22, 0.20 + Math.sin(i * 1.7) * 0.035, Math.sin(angle) * 0.19]);
+    }
+  } else if (index === 1) {
+    addAccessory(headPivot, new THREE.SphereGeometry(0.26, 12, 8), hairMaterial, [0, 0.20, -0.015]);
+  } else if (index === 2) {
+    addAccessory(headPivot, new THREE.SphereGeometry(0.30, 12, 8), hairMaterial, [0.015, 0.19, -0.035], [0.08, 0, -0.14]);
+    addAccessory(headPivot, new THREE.CapsuleGeometry(0.07, 0.22, 4, 7), hairMaterial, [-0.19, 0.08, 0.13], [0, 0, -0.28]);
+  } else {
+    [-1, 1].forEach(side => addAccessory(headPivot, new THREE.CapsuleGeometry(0.085, 0.32, 4, 7), hairMaterial,
+      [side * 0.245, -0.12, -0.005], [0, 0, side * 0.08]));
+    addAccessory(headPivot, new THREE.SphereGeometry(0.29, 12, 8), hairMaterial, [0, 0.17, -0.025]);
+  }
+}
+
+function addTailoredGarmentDetails(model, outfit, accentMaterial, shared, index) {
+  const seam = makeMaterial(outfit.accent, { roughness: 0.55, metalness: 0.18 });
+  const dark = shared.dark;
+  // A layered collar, front placket, buttons, pocket and hem make each look read as clothing.
+  addAccessory(model, new THREE.BoxGeometry(0.19, 0.13, 0.055), shared.pearl, [-0.105, 2.12, 0.285], [0, 0, 0.28]);
+  addAccessory(model, new THREE.BoxGeometry(0.19, 0.13, 0.055), shared.pearl, [0.105, 2.12, 0.285], [0, 0, -0.28]);
+  addAccessory(model, new THREE.BoxGeometry(0.045, 0.53, 0.025), seam, [0, 1.82, 0.382]);
+  [1.98, 1.83, 1.68].forEach(y => addAccessory(model, new THREE.SphereGeometry(0.022, 7, 6), accentMaterial, [0, y, 0.407]));
+  addAccessory(model, new THREE.BoxGeometry(0.24, 0.19, 0.035), seam, [0.235, 1.68, 0.345]);
+  addAccessory(model, new THREE.BoxGeometry(0.17, 0.025, 0.025), dark, [0.235, 1.77, 0.37]);
+  addAccessory(model, new THREE.TorusGeometry(0.405, 0.018, 5, 28), seam, [0, 1.15, 0], [Math.PI / 2, 0, 0]);
+
+  // Fine trouser seams and a subtle belt are shared across the collection.
+  addAccessory(model, new THREE.BoxGeometry(0.035, 0.62, 0.025), seam, [-0.205, 0.48, 0.158]);
+  addAccessory(model, new THREE.BoxGeometry(0.035, 0.62, 0.025), seam, [0.205, 0.48, 0.158]);
+  addAccessory(model, new THREE.BoxGeometry(0.47, 0.075, 0.035), dark, [0, 0.91, 0.13]);
+  addAccessory(model, new THREE.BoxGeometry(0.105, 0.09, 0.045), accentMaterial, [0, 0.91, 0.16]);
+
+  if (index === 2 || index === 3) {
+    addAccessory(model, new THREE.BoxGeometry(0.82, 0.045, 0.025), seam, [0, 1.29, 0.27]);
+  }
+}
+
 function createRunwayModel(index, outfit, checkerTexture, shared) {
   const model = new THREE.Group();
   model.name = "heroFashionModel_" + (index + 1);
@@ -117,10 +188,10 @@ function createRunwayModel(index, outfit, checkerTexture, shared) {
   torso.position.y = 1.55;
   model.add(torso);
 
-  // Tailored collar and a small, original Yacht Club chest detail.
-  addAccessory(model, new THREE.BoxGeometry(0.27, 0.075, 0.10), shared.pearl, [0, 2.17, 0.29]);
+  // Original Yacht Club tailoring details; no third-party logos or copied trade dress.
   addAccessory(model, new THREE.BoxGeometry(0.13, 0.11, 0.035), accentMaterial, [-0.23, 1.72, 0.37]);
   addAccessory(model, new THREE.BoxGeometry(0.055, 0.018, 0.02), shared.dark, [-0.23, 1.72, 0.392]);
+  addTailoredGarmentDetails(model, outfit, accentMaterial, shared, index);
 
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.22, 8), skinMaterial);
   neck.position.y = 2.13;
@@ -130,21 +201,11 @@ function createRunwayModel(index, outfit, checkerTexture, shared) {
   headPivot.name = "runwayHead";
   headPivot.position.y = 2.58;
   model.add(headPivot);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 12), skinMaterial);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 16), skinMaterial);
   head.scale.set(0.94, 1.08, 0.92);
   headPivot.add(head);
-  const hair = new THREE.Mesh(
-    new THREE.SphereGeometry(0.335, 14, 9, 0, Math.PI * 2, 0, Math.PI * 0.54),
-    hairMaterial
-  );
-  hair.position.y = 0.09;
-  headPivot.add(hair);
+  addRunwayFaceDetails(headPivot, skinMaterial, hairMaterial, shared, index);
 
-  const eyeMaterial = shared.dark;
-  [-0.105, 0.105].forEach(x => {
-    addAccessory(headPivot, new THREE.SphereGeometry(0.027, 8, 6), eyeMaterial, [x, 0.035, 0.286]);
-  });
-  addAccessory(headPivot, new THREE.SphereGeometry(0.035, 8, 6), skinMaterial, [0, -0.055, 0.30]);
 
   if (outfit.glasses) {
     [-0.105, 0.105].forEach(x => {
@@ -193,10 +254,14 @@ function createRunwayModel(index, outfit, checkerTexture, shared) {
     const trouser = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.14, 0.88, 9), pantsMaterial);
     trouser.position.y = -0.40;
     leg.add(trouser);
-    const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.31, 0.17, 0.48), shoeMaterial);
-    shoe.position.set(0, -0.84, 0.09);
+    const sole = new THREE.Mesh(new THREE.BoxGeometry(0.33, 0.055, 0.50), shared.pearl);
+    sole.position.set(0, -0.91, 0.09);
+    leg.add(sole);
+    const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.31, 0.15, 0.46), shoeMaterial);
+    shoe.position.set(0, -0.835, 0.09);
     leg.add(shoe);
     addAccessory(leg, new THREE.BoxGeometry(0.30, 0.025, 0.035), accentMaterial, [0, -0.77, 0.31]);
+    addAccessory(leg, new THREE.BoxGeometry(0.11, 0.035, 0.19), shared.pearl, [0, -0.78, 0.13]);
   });
 
   model.traverse(object => {
