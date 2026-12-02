@@ -1,0 +1,398 @@
+// heroFashionRunwayShow.js
+// LAMBO CITY — YACHT CLUB / HOUSE OF CULTURE
+// A lightweight, additive, continuously looping runway show.
+// Existing venue geometry, player controls, camera, collisions, and HERO are untouched.
+
+import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
+
+const ROOT_NAME = "heroFashionExperience";
+const SHOW_NAME = "heroFashionRunwayShow";
+const RUNWAY_START_Z = 91.65;
+const RUNWAY_END_Z = 100.25;
+const RUNWAY_Y = 2.94;
+const SHOW_RADIUS = 25;
+const WALK_SPEED = 1.12;
+const MUSIC_URL = "https://res.cloudinary.com/z99sdnqv/video/upload/v1788849538/Bounce_To_The_Oz_3_dyjluf.mp3";
+
+const COLLECTION = [
+  { name: "THE MARINA POLO", color: 0x172b43, pants: 0x15191f, skin: 0x9a6344, hair: 0x17120f, accent: 0xc6a45b, check: true, glasses: true, cap: false },
+  { name: "THE PEARL CLUB", color: 0xe8e0cf, pants: 0x252a31, skin: 0xc68655, hair: 0x2a1b16, accent: 0x9a7b4b, check: false, glasses: false, cap: true },
+  { name: "THE EMERALD DECK", color: 0x17483e, pants: 0xe2d8c5, skin: 0x75472f, hair: 0x171616, accent: 0xd3b36e, check: true, glasses: true, cap: false },
+  { name: "THE AFTER HOURS", color: 0x34233f, pants: 0x17191e, skin: 0xe0ac79, hair: 0x5a3425, accent: 0xd8c18d, check: false, glasses: false, cap: true }
+];
+
+function makeCheckerTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+  const tile = 16;
+  for (let y = 0; y < 8; y++) {
+    for (let x = 0; x < 8; x++) {
+      ctx.fillStyle = (x + y) % 2 === 0 ? "#f1eee7" : "#b9b4aa";
+      ctx.fillRect(x * tile, y * tile, tile, tile);
+    }
+  }
+  // A thin, original grid line gives the fabric a tailored woven finish.
+  ctx.strokeStyle = "rgba(25,31,38,0.16)";
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 8; i++) {
+    ctx.beginPath();
+    ctx.moveTo(i * tile, 0);
+    ctx.lineTo(i * tile, 128);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, i * tile);
+    ctx.lineTo(128, i * tile);
+    ctx.stroke();
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(1.4, 1.4);
+  return texture;
+}
+
+function makeTextTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1024;
+  canvas.height = 192;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#101317";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#c6a45b";
+  ctx.fillRect(0, 0, canvas.width, 5);
+  ctx.fillRect(0, canvas.height - 5, canvas.width, 5);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#f2ead8";
+  ctx.font = "700 58px Arial, sans-serif";
+  ctx.letterSpacing = "8px";
+  ctx.fillText("LAMBO CITY  /  YACHT CLUB", 512, 88);
+  ctx.fillStyle = "#c6a45b";
+  ctx.font = "500 23px Arial, sans-serif";
+  ctx.letterSpacing = "5px";
+  ctx.fillText("HOUSE OF CULTURE  •  COLLECTION 001", 512, 139);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+function makeMaterial(color, options = {}) {
+  return new THREE.MeshStandardMaterial({
+    color,
+    roughness: options.roughness ?? 0.62,
+    metalness: options.metalness ?? 0.08,
+    map: options.map ?? null
+  });
+}
+
+function addAccessory(parent, geometry, material, position, rotation) {
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.position.set(position[0], position[1], position[2]);
+  if (rotation) mesh.rotation.set(rotation[0], rotation[1], rotation[2]);
+  mesh.castShadow = false;
+  parent.add(mesh);
+  return mesh;
+}
+
+function createRunwayModel(index, outfit, checkerTexture, shared) {
+  const model = new THREE.Group();
+  model.name = "heroFashionModel_" + (index + 1);
+  model.position.set(0, RUNWAY_Y, RUNWAY_START_Z);
+  model.visible = index === 0;
+
+  const shirtMaterial = makeMaterial(outfit.color, {
+    roughness: 0.72,
+    map: outfit.check ? checkerTexture : null
+  });
+  const pantsMaterial = makeMaterial(outfit.pants, { roughness: 0.78 });
+  const skinMaterial = makeMaterial(outfit.skin, { roughness: 0.86 });
+  const hairMaterial = makeMaterial(outfit.hair, { roughness: 0.9 });
+  const accentMaterial = makeMaterial(outfit.accent, { roughness: 0.28, metalness: 0.78 });
+  const shoeMaterial = makeMaterial(0x090b0e, { roughness: 0.48, metalness: 0.12 });
+
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.39, 0.72, 4, 10), shirtMaterial);
+  torso.name = "runwayShirt";
+  torso.position.y = 1.55;
+  model.add(torso);
+
+  // Tailored collar and a small, original Yacht Club chest detail.
+  addAccessory(model, new THREE.BoxGeometry(0.27, 0.075, 0.10), shared.pearl, [0, 2.17, 0.29]);
+  addAccessory(model, new THREE.BoxGeometry(0.13, 0.11, 0.035), accentMaterial, [-0.23, 1.72, 0.37]);
+  addAccessory(model, new THREE.BoxGeometry(0.055, 0.018, 0.02), shared.dark, [-0.23, 1.72, 0.392]);
+
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.22, 8), skinMaterial);
+  neck.position.y = 2.13;
+  model.add(neck);
+
+  const headPivot = new THREE.Group();
+  headPivot.name = "runwayHead";
+  headPivot.position.y = 2.58;
+  model.add(headPivot);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 12), skinMaterial);
+  head.scale.set(0.94, 1.08, 0.92);
+  headPivot.add(head);
+  const hair = new THREE.Mesh(
+    new THREE.SphereGeometry(0.335, 14, 9, 0, Math.PI * 2, 0, Math.PI * 0.54),
+    hairMaterial
+  );
+  hair.position.y = 0.09;
+  headPivot.add(hair);
+
+  const eyeMaterial = shared.dark;
+  [-0.105, 0.105].forEach(x => {
+    addAccessory(headPivot, new THREE.SphereGeometry(0.027, 8, 6), eyeMaterial, [x, 0.035, 0.286]);
+  });
+  addAccessory(headPivot, new THREE.SphereGeometry(0.035, 8, 6), skinMaterial, [0, -0.055, 0.30]);
+
+  if (outfit.glasses) {
+    [-0.105, 0.105].forEach(x => {
+      addAccessory(headPivot, new THREE.BoxGeometry(0.17, 0.095, 0.035), shared.dark, [x, 0.045, 0.305]);
+    });
+    addAccessory(headPivot, new THREE.BoxGeometry(0.09, 0.025, 0.025), accentMaterial, [0, 0.045, 0.315]);
+  }
+
+  if (outfit.cap) {
+    const cap = new THREE.Group();
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(0.34, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.52), shirtMaterial);
+    crown.position.y = 0.13;
+    cap.add(crown);
+    addAccessory(cap, new THREE.BoxGeometry(0.48, 0.045, 0.24), shirtMaterial, [0, 0.07, 0.20]);
+    headPivot.add(cap);
+  }
+
+  const necklace = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.018, 6, 24), accentMaterial);
+  necklace.position.set(0, -0.23, 0.23);
+  necklace.rotation.x = Math.PI / 2;
+  headPivot.add(necklace);
+
+  const leftArm = new THREE.Group();
+  leftArm.position.set(-0.48, 1.98, 0);
+  const rightArm = new THREE.Group();
+  rightArm.position.set(0.48, 1.98, 0);
+  model.add(leftArm, rightArm);
+  [-1, 1].forEach((side, index) => {
+    const pivot = index === 0 ? leftArm : rightArm;
+    const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.14, 0.77, 9), shirtMaterial);
+    sleeve.position.y = -0.36;
+    pivot.add(sleeve);
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.105, 8, 7), skinMaterial);
+    hand.position.y = -0.79;
+    pivot.add(hand);
+  });
+  // A watch is part of the outfit, not a floating UI or interaction control.
+  addAccessory(leftArm, new THREE.BoxGeometry(0.16, 0.055, 0.12), accentMaterial, [0, -0.66, 0.01]);
+
+  const leftLeg = new THREE.Group();
+  leftLeg.position.set(-0.21, 0.91, 0);
+  const rightLeg = new THREE.Group();
+  rightLeg.position.set(0.21, 0.91, 0);
+  model.add(leftLeg, rightLeg);
+  [leftLeg, rightLeg].forEach(leg => {
+    const trouser = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.14, 0.88, 9), pantsMaterial);
+    trouser.position.y = -0.40;
+    leg.add(trouser);
+    const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.31, 0.17, 0.48), shoeMaterial);
+    shoe.position.set(0, -0.84, 0.09);
+    leg.add(shoe);
+    addAccessory(leg, new THREE.BoxGeometry(0.30, 0.025, 0.035), accentMaterial, [0, -0.77, 0.31]);
+  });
+
+  model.traverse(object => {
+    if (object.isMesh) {
+      object.castShadow = false;
+      object.receiveShadow = false;
+    }
+  });
+
+  return { model, leftArm, rightArm, leftLeg, rightLeg, headPivot, phase: index * 1.7 };
+}
+
+function buildShowSign(root) {
+  const texture = makeTextTexture();
+  const panel = new THREE.Mesh(
+    new THREE.PlaneGeometry(8.6, 1.62),
+    new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide })
+  );
+  panel.name = "heroFashionYachtClubTitle";
+  panel.position.set(0, 5.25, 101.15);
+  panel.rotation.y = Math.PI;
+  root.add(panel);
+
+  const frameMaterial = new THREE.MeshStandardMaterial({
+    color: 0xc6a45b,
+    metalness: 0.84,
+    roughness: 0.25,
+    emissive: 0x30220b,
+    emissiveIntensity: 0.2
+  });
+  const frame = [
+    [8.82, 0.055, 0.07, 0, 6.09, 101.18],
+    [8.82, 0.055, 0.07, 0, 4.41, 101.18],
+    [0.055, 1.68, 0.07, -4.39, 5.25, 101.18],
+    [0.055, 1.68, 0.07, 4.39, 5.25, 101.18]
+  ];
+  frame.forEach((item, index) => {
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(item[0], item[1], item[2]), frameMaterial);
+    bar.name = "heroFashionTitleFrame_" + index;
+    bar.position.set(item[3], item[4], item[5]);
+    root.add(bar);
+  });
+}
+
+function playFashionMusic(system) {
+  if (!system._audio || !system._inRange || system._context?.systems?.stageMusic?.isPlaying?.()) return;
+  const ambient = system._context?.systems?.ambientMusic;
+  if (ambient?.isPlaying?.()) ambient.pause();
+  if (!system._audio.paused) return;
+  const request = system._audio.play();
+  if (request?.catch) request.catch(() => {
+    // iOS Safari may require another real touch; the capture listener retries.
+  });
+}
+
+function enterShowRange(system, context) {
+  if (system._inRange) return;
+  system._inRange = true;
+  system._ambientWasPlaying = !!context?.systems?.ambientMusic?.isPlaying?.();
+  if (system._ambientWasPlaying) context.systems.ambientMusic.pause();
+}
+
+function leaveShowRange(system, context) {
+  if (!system._inRange) return;
+  system._inRange = false;
+  if (system._audio) {
+    system._audio.pause();
+    try { system._audio.currentTime = 0; } catch (error) {}
+  }
+  if (system._ambientWasPlaying && !context?.systems?.stageMusic?.isPlaying?.()) {
+    context?.systems?.ambientMusic?.resume?.();
+  }
+  system._ambientWasPlaying = false;
+}
+
+export default {
+  init(scene, context) {
+    const root = scene?.getObjectByName(ROOT_NAME);
+    if (!root || root.getObjectByName(SHOW_NAME)) return;
+
+    const showRoot = new THREE.Group();
+    showRoot.name = SHOW_NAME;
+    root.add(showRoot);
+
+    const checkerTexture = makeCheckerTexture();
+    const shared = {
+      dark: makeMaterial(0x111419, { roughness: 0.35 }),
+      pearl: makeMaterial(0xf1eadb, { roughness: 0.42 })
+    };
+    const models = COLLECTION.map((outfit, index) => {
+      const rig = createRunwayModel(index, outfit, checkerTexture, shared);
+      showRoot.add(rig.model);
+      return { ...rig, outfit };
+    });
+
+    buildShowSign(showRoot);
+
+    this._models = models;
+    this._activeIndex = 0;
+    this._phase = "approach";
+    this._phaseTime = 0;
+    this._direction = 1;
+    this._elapsed = 0;
+    this._context = context;
+    this._inRange = false;
+    this._ambientWasPlaying = false;
+    this._audioUnlocked = false;
+    this._audio = new Audio(MUSIC_URL);
+    this._audio.preload = "none";
+    this._audio.loop = true;
+    this._audio.volume = 0.42;
+
+    this._onUserGesture = () => {
+      if (!this._inRange) return;
+      this._audioUnlocked = true;
+      playFashionMusic(this);
+    };
+    window.addEventListener("pointerdown", this._onUserGesture, true);
+    window.addEventListener("touchend", this._onUserGesture, true);
+    window.addEventListener("keydown", this._onUserGesture, true);
+
+    console.info("[LAMBO CITY] Yacht Club fashion show initialized: four original runway looks, looping walk cycle, and proximity soundtrack.");
+  },
+
+  update(delta, context) {
+    if (!this._models?.length) return;
+    const safeDelta = Math.min(Math.max(delta || 0, 0), 0.05);
+    this._elapsed += safeDelta;
+    const active = this._models[this._activeIndex];
+    if (!active) return;
+
+    if (this._phase === "approach") {
+      active.model.position.z += WALK_SPEED * safeDelta;
+      if (active.model.position.z >= RUNWAY_END_Z) {
+        active.model.position.z = RUNWAY_END_Z;
+        active.model.rotation.y = Math.PI;
+        this._phase = "turn";
+        this._phaseTime = 0;
+      }
+    } else if (this._phase === "turn") {
+      this._phaseTime += safeDelta;
+      if (this._phaseTime >= 0.75) {
+        this._phase = "return";
+        this._phaseTime = 0;
+      }
+    } else if (this._phase === "return") {
+      active.model.position.z -= WALK_SPEED * safeDelta;
+      if (active.model.position.z <= RUNWAY_START_Z) {
+        active.model.position.z = RUNWAY_START_Z;
+        this._phase = "change";
+        this._phaseTime = 0;
+      }
+    } else if (this._phase === "change") {
+      this._phaseTime += safeDelta;
+      if (this._phaseTime >= 1.25) {
+        active.model.visible = false;
+        this._activeIndex = (this._activeIndex + 1) % this._models.length;
+        const next = this._models[this._activeIndex];
+        next.model.position.set(0, RUNWAY_Y, RUNWAY_START_Z);
+        next.model.rotation.y = 0;
+        next.model.visible = true;
+        this._phase = "approach";
+        this._phaseTime = 0;
+      }
+    }
+
+    const gait = this._elapsed * 8.2 + active.phase;
+    active.leftArm.rotation.x = Math.sin(gait) * 0.42;
+    active.rightArm.rotation.x = -Math.sin(gait) * 0.42;
+    active.leftLeg.rotation.x = -Math.sin(gait) * 0.58;
+    active.rightLeg.rotation.x = Math.sin(gait) * 0.58;
+    active.headPivot.rotation.y = Math.sin(this._elapsed * 0.8 + active.phase) * 0.045;
+    active.model.position.y = RUNWAY_Y + Math.abs(Math.sin(gait * 2)) * 0.025;
+
+    const player = context?.player;
+    if (player?.position) {
+      const distance = Math.hypot(player.position.x, player.position.z - 96);
+      if (distance <= SHOW_RADIUS) {
+        enterShowRange(this, context);
+        if (context?.systems?.stageMusic?.isPlaying?.()) {
+          this._audio.pause();
+        } else if (this._audioUnlocked) {
+          playFashionMusic(this);
+        }
+      } else {
+        leaveShowRange(this, context);
+      }
+    }
+  },
+
+  getShowState() {
+    return {
+      collection: COLLECTION.map(item => item.name),
+      activeLook: COLLECTION[this._activeIndex]?.name || null,
+      phase: this._phase,
+      musicPlaying: !!this._audio && !this._audio.paused
+    };
+  }
+};
