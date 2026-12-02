@@ -44,6 +44,7 @@ engine.registerSystems({
   conventionCenterMonumentalLuxury: undefined,
   heroFashionExperience: undefined,
   heroFashionRunwayShow: undefined,
+  premiumFashionCharacters: undefined,
   stageVideo: undefined,
   stageScreenMedia: undefined,
   stageBanner: undefined,
@@ -130,7 +131,8 @@ const startupStages = [
     ["conferenceCenterDistrict", () => import("./conferenceCenterDistrict.js"), "sceneContext"],
     ["conventionCenterMonumentalLuxury", () => import("./conventionCenterMonumentalLuxury.js"), "sceneContext"],
     ["heroFashionExperience", () => import("./heroFashionExperience.js"), "sceneContext"],
-    ["heroFashionRunwayShow", () => import("./heroFashionRunwayShow.js"), "sceneContext"]
+    ["heroFashionRunwayShow", () => import("./heroFashionRunwayShow.js"), "sceneContext"],
+    ["premiumFashionCharacters", () => import("./premiumFashionCharacters.js"), "sceneContext"]
   ],
   [
     ["stageVideo", () => import("./stageVideo.js")],
