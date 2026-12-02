@@ -248,6 +248,9 @@ test("Development System initializes all modules", async () => {
   assert.equal(snapshot.registry.enabledModules, 8);
   assert.equal(snapshot.studioRunner.id, "studio");
   assert.equal(snapshot.worldRunner.id, "world");
+  assert.equal(snapshot.performanceAdvisor.status, "ready");
+  assert.equal(snapshot.performanceAdvisor.externalAIRequired, false);
+  assert.equal(snapshot.registry.modules.some(module => module.id === "alive-local-performance-advisor"), true);
   assert.equal(snapshot.projectDiscovery.configured, true);
   assert.equal(snapshot.projectDiscovery.enabled, true);
   assert.equal(snapshot.livingContractEngine.enabled, true);
