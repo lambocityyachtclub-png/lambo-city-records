@@ -44,7 +44,7 @@ assert.match(runwayShow, /makeCoutureFabricTexture/);
 assert.match(runwayShow, /coutureLeftLapel/);
 assert.match(runwayShow, /coutureRightLapel/);
 assert.match(runwayShow, /sheenRoughness/);
-assert.match(runwayShow, /visible editorial portraits/);
+assert.match(runwayShow, /intentional editorial portraits/);
 assert.match(fashion, /buildRunwayCraftDetails/);
 assert.match(fashion, /heroFashionRunwaySatinInset/);
 assert.match(fashion, /heroFashionRunwayCheckerCraft/);
