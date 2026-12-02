@@ -1,7 +1,5 @@
 // characterSystem.js
 // LAMBO CITY — reusable character identity, personality and local crowd behavior.
-import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
-import { applyCharacterLook, CHARACTER_WARDROBE_PROFILES } from "./characterWardrobeSystem.js";
 // The original 16 stage positions and all approved world geometry remain fixed.
 // Characters can roam only within small, bounded areas on their original side
 // of the audience barrier. Collision checks prevent walking through barriers.
@@ -174,10 +172,7 @@ export default {
     elapsed = 0;
     const crowd = context?.systems?.npc?.getCrowdCharacters?.() || [];
     characters = crowd.map((character, index) => {
-      const baseProfile = CROWD_PERSONAS[index % CROWD_PERSONAS.length];
-      const look = CHARACTER_WARDROBE_PROFILES[index % CHARACTER_WARDROBE_PROFILES.length];
-      const profile = { ...baseProfile, lookId: look.id };
-      applyCharacterLook(THREE, character, look);
+      const profile = CROWD_PERSONAS[index % CROWD_PERSONAS.length];
       character.mesh.userData.lamboCityCharacter = {
         id: profile.id,
         name: profile.name,
