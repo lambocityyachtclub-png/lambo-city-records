@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [npc, characters, main, engine] = await Promise.all([
+const [npc, characters, main, engine, looks] = await Promise.all([
   readFile(new URL("../npc.js", import.meta.url), "utf8"),
   readFile(new URL("../characterSystem.js", import.meta.url), "utf8"),
   readFile(new URL("../main.js", import.meta.url), "utf8"),
-  readFile(new URL("../engine.js", import.meta.url), "utf8")
+  readFile(new URL("../engine.js", import.meta.url), "utf8"),
+  readFile(new URL("../characterWardrobeSystem.js", import.meta.url), "utf8")
 ]);
 
 const personaIds = [...characters.matchAll(/\{ id: "(crowd-\d{2})"/g)].map(match => match[1]);
@@ -61,7 +62,41 @@ assert.ok(engine.indexOf("this.systems.npc?.init") < engine.indexOf("this.system
   "Character system must initialize after the NPC rigs it controls");
 assert.match(engine, /characterSystem\?\.init\?\.\(this\.scene, this\.context\)/, "Engine must pass initialized systems context to the character system");
 
-console.log("LAMBO CITY Character System checks passed: 16 stable personas, four behavior styles, preserved crowd positions, bounded animation, and ordered integration.");
+
+assert.match(npc, /applyCharacterLook\(THREE, crowdNPCs\[crowdNPCs\.length - 1\]/,
+  "The existing crowd rigs must receive the new appearance layer");
+assert.match(npc, /CHARACTER_IDENTITY_PROFILES/,
+  "Crowd identity profiles must be separate from wardrobe profiles");
+assert.match(looks, /export function applyCharacterIdentity/,
+  "Stable face and hair identity must have its own update API");
+assert.match(looks, /export function applyCharacterWardrobe/,
+  "Outfits must be exchangeable without rebuilding identity");
+assert.match(looks, /root\.getObjectByName\("lamboCityWardrobe"\)/,
+  "Wardrobe replacement must target only the wardrobe group");
+assert.match(looks, /head\.getObjectByName\("lamboCityIdentityDetails"\)/,
+  "Identity replacement must target only the identity group");
+assert.match(looks, /character\.mesh\.userData\.lamboCityIdentity/,
+  "Stable identity metadata must be attached to the character");
+assert.match(looks, /character\.mesh\.userData\.lamboCityWardrobe/,
+  "Wardrobe metadata must be independently inspectable");
+assert.doesNotMatch(looks, /PointLight|SpotLight|DirectionalLight|setInterval\(|setTimeout\(/,
+  "The appearance layer must not add lights or timer-driven background work");
+const appearanceModule = await import("../characterWardrobeSystem.js");
+assert.equal(appearanceModule.CHARACTER_IDENTITY_PROFILES.length, 16,
+  "Every existing crowd persona must have a stable identity profile");
+assert.equal(appearanceModule.CHARACTER_WARDROBE_PROFILES.length, 16,
+  "Every existing crowd persona must have an initial wardrobe profile");
+assert.equal(new Set(appearanceModule.CHARACTER_IDENTITY_PROFILES.map(item => item.id)).size, 16,
+  "Character identity IDs must be unique");
+assert.equal(new Set(appearanceModule.CHARACTER_WARDROBE_PROFILES.map(item => item.id)).size, 16,
+  "Initial wardrobe IDs must be unique");
+assert.deepEqual(
+  new Set(appearanceModule.CHARACTER_IDENTITY_PROFILES.map(item => item.hair)),
+  new Set(["locs", "bun", "crop", "curl"]),
+  "The initial cast must include four distinct hair silhouettes"
+);
+
+console.log("LAMBO CITY Character System checks passed: 16 stable personas, 16 identity profiles, 16 separate wardrobe looks, preserved crowd positions, bounded animation, and ordered integration.");
 
 
 // Runtime movement regression: exercise the actual module with lightweight
