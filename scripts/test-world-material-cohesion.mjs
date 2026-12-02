@@ -16,12 +16,18 @@ const [palette, dock, pier, dockPath, estates, sidewalks, marina, district, stag
 ]);
 
 assert.match(palette, /color: 0x8b5e3c/, "Structural timber tone must be centralized");
-assert.match(palette, /color: 0x6d4327/, "Walking-surface plank tone must be centralized");
+assert.match(palette, /color: 0x80502f/, "Walking-surface plank tone must be centralized");
+assert.match(palette, /createWoodGrainTexture/, "Shared dock timber must have procedural grain detail");
+assert.match(palette, /bumpMap: woodGrainTexture/, "Timber must carry subtle surface relief");
 for (const [name, source] of [["dock", dock], ["roundabout", pier], ["HQ dock path", dockPath], ["private estate entries", estates]]) {
   assert.match(source, /dockMaterialPalette\.js/, name + " must use the shared dock material palette");
 }
 assert.match(dock, /DOCK_MATERIALS\.plankWood/);
 assert.match(pier, /DOCK_MATERIALS\.plankWood/, "Roundabout walking surface must match the main dock");
+assert.match(pier, /lamboCitySignatureCheckerInlay/, "The roundabout must carry the original LAMBO CITY checker signature");
+assert.match(pier, /new THREE\.InstancedMesh/, "Checker inlay tiles must be instanced");
+assert.match(pier, /0x6f35a5/);
+assert.match(pier, /0xe9d9b7/);
 assert.doesNotMatch(pier, /0xa0693a/, "The previous lighter roundabout plank material must not return");
 assert.match(dockPath, /DOCK_MATERIALS\.plankWood/, "HQ dock spur must share the walking-surface material");
 assert.match(estates, /premiumWood: DOCK_MATERIALS\.plankWood/, "Private estate/cabin entrances must share the same plank material");
