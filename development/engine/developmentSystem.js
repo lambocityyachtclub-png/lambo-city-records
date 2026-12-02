@@ -28,8 +28,9 @@ import { listProjectContracts, evaluateProjectAction } from "../../alive/contrac
 import { createProjectDiscoveryService, PROJECT_DISCOVERY_VERSION } from "../blueprints/projectDiscoveryService.js";
 import { createLivingContractEngine } from "../contracts/livingContractEngine.js";
 import { createPostgresDevelopmentStorage } from "../storage/postgresDevelopmentStorage.js";
+import { createPerformanceAdvisor, PERFORMANCE_ADVISOR_VERSION } from "../blueprints/performanceAdvisor.mjs";
 
-export const DEVELOPMENT_SYSTEM_VERSION = "1.5.0";
+export const DEVELOPMENT_SYSTEM_VERSION = "1.6.0";
 
 export const DEVELOPMENT_SYSTEM_STATUS = Object.freeze({
   READY: "ready",
@@ -87,6 +88,7 @@ export async function createDevelopmentSystem(options = {}) {
     rootDir: projectRoot,
     catalogPath: projectCatalogPath
   });
+  const performanceAdvisor = createPerformanceAdvisor();
 
   const hasExecutionAdapters = workspaceAdapter !== null || reviewStore !== null || allowedPaths !== null;
   if (workerExecutor && hasExecutionAdapters) {
@@ -195,6 +197,17 @@ export async function createDevelopmentSystem(options = {}) {
   });
 
   registry.registerModule({
+    id: "alive-local-performance-advisor",
+    name: "ALIVE Local Performance Advisor",
+    type: MODULE_TYPES.SERVICE,
+    version: PERFORMANCE_ADVISOR_VERSION,
+    path: "development/blueprints/performanceAdvisor.mjs",
+    enabled: true,
+    capabilities: ["local-performance-analysis", "device-budget-recommendations", "read-only-contract-audit"],
+    description: "Analyzes measured loading and rendering evidence locally without external AI, automatic code changes, or deployment authority."
+  });
+
+  registry.registerModule({
     id: WORLD_RUNNER_ID,
     name: "World Development Runner",
     type: MODULE_TYPES.RUNNER,
@@ -241,6 +254,7 @@ export async function createDevelopmentSystem(options = {}) {
       studioRunner: studioRunner.getProfile(),
       worldRunner: worldRunner.getProfile(),
       projectDiscovery: projectDiscovery.getSnapshot(),
+      performanceAdvisor: performanceAdvisor.getSnapshot(),
       livingContractEngine: livingContractEngine.getSnapshot(),
       worker: worker
         ? worker.getSnapshot()
@@ -376,6 +390,7 @@ export async function createDevelopmentSystem(options = {}) {
     studioRunner,
     worldRunner,
     projectDiscovery,
+    performanceAdvisor,
     livingContractEngine,
     getStatus,
     getSnapshot,
