@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 import { analyzePerformanceEvidence, createPerformanceAdvisor } from "../blueprints/performanceAdvisor.mjs";
 
 const healthy = {
@@ -32,4 +35,23 @@ const advisor = createPerformanceAdvisor();
 assert.equal(advisor.getSnapshot().status, "ready");
 assert.equal(advisor.getSnapshot().externalAIRequired, false);
 assert.equal(typeof advisor.analyze, "function");
+
+const root = await fs.mkdtemp(path.join(os.tmpdir(), "alive-performance-audit-"));
+try {
+  await Promise.all([
+    fs.writeFile(path.join(root, "main.js"), "const startupStages = []; await Promise.all([]); const yieldToRender = () => {};"),
+    fs.writeFile(path.join(root, "index.html"), '<script type="importmap">https://unpkg.com/three</script>'),
+    fs.writeFile(path.join(root, "premiumFashionCharacters.js"), 'const ARA3D_MODULE = "https://cdn.jsdelivr.net/npm/ara3d"; if (distance <= 70) import(ARA3D_MODULE); // Waiting until the runway is nearby\nexistingModel.visible = false; // keeping the existing cast'),
+    fs.writeFile(path.join(root, "performanceMonitor.js"), "worldReadyMs resourceBytes longTasks")
+  ]);
+  const audit = await createPerformanceAdvisor({ projectRoot: root }).auditProject();
+  assert.equal(audit.status, "review_required");
+  assert.equal(audit.checks.every(item => item.passed), true);
+  assert.ok(audit.remoteOrigins.includes("unpkg.com"));
+  assert.ok(audit.remoteOrigins.includes("cdn.jsdelivr.net"));
+  assert.equal(audit.filesModified, false);
+  assert.equal(audit.networkRequestsMade, false);
+} finally {
+  await fs.rm(root, { recursive: true, force: true });
+}
 console.log("ALIVE local performance advisor checks passed.");
