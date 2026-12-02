@@ -77,6 +77,49 @@ export default {
       scene.add(p);
     }
 
+    // A tailored checker runner is inlaid into the outer timber planks.
+    // Four columns form paired two-column borders while keeping the central
+    // walking lane clear. The whole pattern is one lightweight draw call.
+    const checkerColumns = [-5.15, -3.85, 3.85, 5.15];
+    const checkerRows = Math.ceil((DOCK_END_Z - DOCK_START_Z) / 2);
+    const dockCheckerGeometry = new THREE.BoxGeometry(1.12, 0.04, 0.9);
+    const dockCheckerMaterial = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.68,
+      metalness: 0.035
+    });
+    const dockChecker = new THREE.InstancedMesh(
+      dockCheckerGeometry,
+      dockCheckerMaterial,
+      checkerColumns.length * checkerRows
+    );
+    const checkerDummy = new THREE.Object3D();
+    const checkerViolet = new THREE.Color(0x6f35a5);
+    const checkerIvory = new THREE.Color(0xe9d9b7);
+    let checkerIndex = 0;
+    let plankRow = 0;
+
+    for (let z = DOCK_START_Z + 1; z < DOCK_END_Z; z += 2) {
+      checkerColumns.forEach((x, column) => {
+        checkerDummy.position.set(x, Y + 0.377, z);
+        checkerDummy.rotation.set(0, 0, 0);
+        checkerDummy.updateMatrix();
+        dockChecker.setMatrixAt(checkerIndex, checkerDummy.matrix);
+        dockChecker.setColorAt(
+          checkerIndex,
+          (plankRow + column) % 2 === 0 ? checkerViolet : checkerIvory
+        );
+        checkerIndex++;
+      });
+      plankRow++;
+    }
+    dockChecker.instanceMatrix.needsUpdate = true;
+    if (dockChecker.instanceColor) dockChecker.instanceColor.needsUpdate = true;
+    dockChecker.name = "lamboCityDockCheckerInlay";
+    dockChecker.castShadow = false;
+    dockChecker.receiveShadow = false;
+    scene.add(dockChecker);
+
     // ============================================================
     // SUPPORT POSTS
     // ============================================================
