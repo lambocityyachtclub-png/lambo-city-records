@@ -123,8 +123,9 @@ async function signInWithPasskey() {
 
 function renderStatus(data) {
   $("system-title").textContent = "Owner-controlled ALIVE";
-  $("system-description").textContent = "Connected to the private development database. Directions are converted into contract-checked tasks.";
+  $("system-description").textContent = "ALIVE includes a local, deterministic performance advisor. It can analyze measurements without an external AI provider; all code changes and production releases remain behind their existing approval gates.";
   const cells = [
+    ["LOCAL PERFORMANCE ENGINE", data.developmentSystem?.performanceAdvisor?.status === "ready" ? "READY · NO AI SERVICE" : "UNAVAILABLE"],
     ["DATABASE", data.databaseConfigured ? "CONNECTED" : "NOT CONFIGURED"],
     ["TASK STORAGE", data.persistentTaskStorage ? "PERSISTENT" : "NOT READY"],
     ["AI PROVIDER", data.aiProviderConfigured ? "KEY PRESENT" : "NOT CONNECTED"],
@@ -140,7 +141,7 @@ function renderStatus(data) {
   $("run-alive-button").hidden = !data.aiExecutionEnabled || data.autoRunEnabled;
   $("intent-feedback").textContent = data.aiExecutionEnabled
     ? "ALIVE can prepare isolated proposals. Every release still follows its Living Contract and evidence gates."
-    : "The task queue is connected. AI proposal generation and isolated execution are the next connection; no source code or production deployment is changed by this console yet.";
+    : "The local contract and performance engines are available. External AI and sandbox execution are optional future capabilities; no source code or production deployment is changed by this console yet.";
 }
 
 function renderTasks(tasks) {
@@ -162,6 +163,21 @@ function renderTasks(tasks) {
       (deps.length ? '<div class="task-deps">DEPENDENCIES: ' + deps.map(escapeHTML).join(" · ") + '</div>' : "") +
       '</article>';
   }).join("");
+}
+
+function renderPerformanceAudit(audit) {
+  const root = $("performance-audit-results");
+  const checks = Array.isArray(audit?.checks) ? audit.checks : [];
+  const recommendations = Array.isArray(audit?.recommendations) ? audit.recommendations : [];
+  root.innerHTML = '<div class="meta">STATUS: ' + escapeHTML(audit?.status || "unknown") +
+    ' · MODE: LOCAL / READ-ONLY · FILES MODIFIED: NO</div>' +
+    checks.map(check => '<article class="item"><div class="item-head"><strong>' +
+      escapeHTML(check.id) + '</strong><span class="pill">' + (check.passed ? "PASS" : "REVIEW") +
+      '</span></div><p>' + escapeHTML(check.detail) + '</p></article>').join("") +
+    (audit?.remoteOrigins?.length ? '<p class="meta">REMOTE RUNTIME ORIGINS: ' +
+      audit.remoteOrigins.map(escapeHTML).join(" · ") + '</p>' : '<p class="meta">No remote runtime origins found in inspected entry files.</p>') +
+    (recommendations.length ? '<div class="stack">' + recommendations.map(item =>
+      '<p class="muted">' + escapeHTML(item) + '</p>').join("") + '</div>' : "");
 }
 
 function renderReviews(reviews) {
@@ -240,6 +256,20 @@ $("run-alive-button").addEventListener("click", async () => {
     const response = await request("run", { method: "POST", body: {} });
     notify(response.execution?.status || "ALIVE completed one worker cycle.");
     await refreshAll();
+  } catch (error) {
+    notify(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$("performance-audit-button").addEventListener("click", async () => {
+  const button = $("performance-audit-button");
+  button.disabled = true;
+  try {
+    const response = await request("performance");
+    renderPerformanceAudit(response.audit);
+    notify("ALIVE completed its local read-only performance audit.");
   } catch (error) {
     notify(error.message);
   } finally {

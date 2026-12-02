@@ -106,6 +106,15 @@ export default async function aliveAction(req, res) {
     return send(res, 503, { error: "ALIVE hosted storage is not configured." });
   }
 
+  if (action === "performance" && method === "GET") {
+    try {
+      const audit = await control.withSystem({}, async ({ system }) => system.auditPerformance());
+      return send(res, 200, { audit });
+    } catch {
+      return send(res, 503, { error: "ALIVE could not complete its read-only performance audit." });
+    }
+  }
+
   if (action === "tasks" && method === "GET") {
     try {
       const result = await control.withSystem({}, async ({ system }) => ({

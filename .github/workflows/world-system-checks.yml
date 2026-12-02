@@ -43,6 +43,10 @@ on:
       - "conferenceCenterDistrict.js"
       - "heroFashionExperience.js"
       - "heroFashionRunwayShow.js"
+      - "premiumFashionCharacters.js"
+      - "index.html"
+      - "docs/LAMBO_CITY_PREMIUM_RUNWAY_CHARACTERS_V1.md"
+      - "scripts/test-premium-fashion-characters.mjs"
       - "conventionCenterMonumentalLuxury.js"
       - "scripts/test-hero-fashion-experience.mjs"
       - "dock.js"
@@ -93,6 +97,10 @@ on:
       - "cityMap.js"
       - "conferenceCenterDistrict.js"
       - "heroFashionRunwayShow.js"
+      - "premiumFashionCharacters.js"
+      - "index.html"
+      - "docs/LAMBO_CITY_PREMIUM_RUNWAY_CHARACTERS_V1.md"
+      - "scripts/test-premium-fashion-characters.mjs"
       - "scripts/test-hero-fashion-experience.mjs"
       - "dock.js"
       - "dockPath.js"
@@ -120,7 +128,7 @@ jobs:
           node-version: 22
       - name: Check world module syntax
         run: |
-          for file in main.js palms.js engine.js npc.js characterSystem.js characterWardrobeSystem.js dockLife.js stageMusic.js ambientMusic.js stageCrowdPulse.js stageSpotlights.js stageLasers.js stageLiveDrummer.js stageFireworks.js heroPerformance.js heroSecurityExperience.js input.js player.js marina.js waterfrontStorefrontDetails.js world.js cityMap.js conferenceCenterDistrict.js conventionCenterMonumentalLuxury.js heroFashionExperience.js heroFashionRunwayShow.js dock.js dockPath.js dockLuxuryOverhaul.js grandStagePier.js dockMaterialPalette.js sidewalkSurface.js water.js
+          for file in main.js palms.js engine.js npc.js characterSystem.js characterWardrobeSystem.js dockLife.js stageMusic.js ambientMusic.js stageCrowdPulse.js stageSpotlights.js stageLasers.js stageLiveDrummer.js stageFireworks.js heroPerformance.js heroSecurityExperience.js input.js player.js marina.js waterfrontStorefrontDetails.js world.js cityMap.js conferenceCenterDistrict.js conventionCenterMonumentalLuxury.js heroFashionExperience.js heroFashionRunwayShow.js premiumFashionCharacters.js dock.js dockPath.js dockLuxuryOverhaul.js grandStagePier.js dockMaterialPalette.js sidewalkSurface.js water.js
           do
             node --experimental-default-type=module --check "$file"
           done
@@ -150,6 +158,10 @@ jobs:
         run: node --experimental-default-type=module scripts/test-player-controller.mjs
       - name: Test HERO fashion experience integration and preservation
         run: node --experimental-default-type=module scripts/test-hero-fashion-experience.mjs
+      - name: Test premium rigged runway character integration
+        run: node --experimental-default-type=module scripts/test-premium-fashion-characters.mjs
+      - name: Test ALIVE local performance advisor
+        run: node --experimental-default-type=module development/tests/test-performance-advisor.mjs
       - name: Test additive waterfront storefront integration
         run: node --experimental-default-type=module scripts/test-waterfront-storefront-details.mjs
       - name: Test dock, pier, and sidewalk material cohesion
