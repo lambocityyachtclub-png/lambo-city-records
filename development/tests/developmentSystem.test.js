@@ -244,8 +244,8 @@ test("Development System initializes all modules", async () => {
     DEVELOPMENT_SYSTEM_STATUS.READY
   );
 
-  assert.equal(snapshot.registry.totalModules, 7);
-  assert.equal(snapshot.registry.enabledModules, 7);
+  assert.equal(snapshot.registry.totalModules, 8);
+  assert.equal(snapshot.registry.enabledModules, 8);
   assert.equal(snapshot.studioRunner.id, "studio");
   assert.equal(snapshot.worldRunner.id, "world");
   assert.equal(snapshot.projectDiscovery.configured, true);
