@@ -142,6 +142,8 @@ async function buildPremiumCast(system) {
     setCharacterAction(rig, index === runway._activeIndex ? "walk" : "idle");
     system._loadedCount = index + 1;
     system._progress = { character: COLLECTION[index].name, label: "Ready", fraction: 1 };
+    // Give Safari a paint/input opportunity between generated characters.
+    await new Promise(resolve => requestAnimationFrame(() => resolve()));
   }
 
   system._ready = system._loadedCount === COLLECTION.length;
@@ -161,17 +163,27 @@ export default {
     this._loadedCount = 0;
     this._ready = false;
     this._failed = false;
-    this._progress = { character: "LAMBO CITY COLLECTION 001", label: "Preparing premium models", fraction: 0 };
-    this._loadPromise = buildPremiumCast(this).catch(error => {
-      this._failed = true;
-      this._error = String(error?.message || error);
-      this._progress = { character: "Existing runway cast", label: "Premium models unavailable; original show preserved", fraction: 0 };
-      console.warn("[LAMBO CITY] Premium runway models unavailable; keeping the existing cast.", error);
-    });
+    this._progress = { character: "LAMBO CITY COLLECTION 001", label: "Waiting until the runway is nearby", fraction: 0 };
+    this._loadStarted = false;
   },
 
-  update(delta) {
-    if (!this._loadedCount || !this._runway?._models) return;
+  update(delta, context) {
+    if (!this._runway?._models) return;
+    const player = context?.player;
+    if (!this._loadStarted && player?.position) {
+      const distance = Math.hypot(player.position.x, player.position.z - 96);
+      if (distance <= 70) {
+        this._loadStarted = true;
+        this._progress = { character: "LAMBO CITY COLLECTION 001", label: "Loading nearby runway cast", fraction: 0 };
+        this._loadPromise = buildPremiumCast(this).catch(error => {
+          this._failed = true;
+          this._error = String(error?.message || error);
+          this._progress = { character: "Existing runway cast", label: "Premium models unavailable; original show preserved", fraction: 0 };
+          console.warn("[LAMBO CITY] Premium runway models unavailable; keeping the existing cast.", error);
+        });
+      }
+    }
+    if (!this._loadedCount) return;
     const safeDelta = Math.min(Math.max(delta || 0, 0), 0.05);
     const activeIndex = this._runway._activeIndex;
     const phase = this._runway._phase;
