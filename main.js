@@ -237,11 +237,18 @@ async function loadWorldInStages() {
       reportStartupProgress("Loading " + formatStartupLabel(name));
       await yieldToRender();
     }
+
+    // Let visitors enter once the core city, waterfront, and base environment
+    // are initialized. Remaining experiences continue loading in the background.
+    if (stageIndex === 2) {
+      window.__lamboCityPlayable = true;
+      reportStartupProgress("Your city is ready");
+      window.__lamboCityHideLoader?.();
+    }
   }
 
   window.__lamboCityWorldReady = true;
   reportStartupProgress("LAMBO CITY is ready");
-  window.__lamboCityHideLoader?.();
 }
 
 loadWorldInStages().catch(error => {
