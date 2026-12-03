@@ -36,6 +36,11 @@ assert.match(dock, /new THREE\.InstancedMesh/, "Dock checker details must remain
 assert.match(pier, /checkerDummy\.rotation\.set\(0, Math\.PI \/ 2 - angle, 0\)/, "Checker tiles must follow the circular pier tangent");
 assert.doesNotMatch(pier, /0xa0693a/, "The previous lighter roundabout plank material must not return");
 assert.match(dockPath, /DOCK_MATERIALS\.plankWood/, "HQ dock spur must share the walking-surface material");
+assert.match(dockPath, /lamboCityHQPathCheckerInlay/, "Records HQ approach must carry the signature checker inlay");
+assert.match(dockPath, /0x6f35a5/);
+assert.match(dockPath, /0xe9d9b7/);
+assert.match(estates, /lamboCityEstateWalkwayCheckerInlay/, "Every private estate walkway must carry the signature checker inlay");
+assert.match(estates, /theme\.name !== "GAMING ESTATE"/, "Gaming Estate must retain its quieter accent-light treatment");
 assert.match(estates, /premiumWood: DOCK_MATERIALS\.plankWood/, "Private estate/cabin entrances must share the same plank material");
 
 assert.match(sidewalks, /InstancedMesh/, "Sidewalk pavers must be instanced for performance");
