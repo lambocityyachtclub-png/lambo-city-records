@@ -978,6 +978,23 @@ function buildEstate(
   checker.receiveShadow = false;
   group.add(checker);
 
+  // Hairline champagne-brass rails finish both walkway edges, matching
+  // the brass detailing on the main dock and Records HQ approach.
+  const walkwayBrass = new THREE.MeshStandardMaterial({
+    color: 0xb78a42,
+    roughness: 0.28,
+    metalness: 0.8
+  });
+  const walkwayEdgeGeometry = new THREE.BoxGeometry(7.0, 0.025, 0.035);
+  [-1.43, 1.43].forEach((side, index) => {
+    const edge = new THREE.Mesh(walkwayEdgeGeometry, walkwayBrass);
+    edge.position.set(7.5, 0.19, side);
+    edge.name = `lamboCityEstateWalkwayBrassEdge_${index + 1}`;
+    edge.castShadow = false;
+    edge.receiveShadow = true;
+    group.add(edge);
+  });
+
   // Preserve the existing non-Gaming accent-light distinction.
   if (theme.name !== "GAMING ESTATE") {
     const walkwayGlow = new THREE.Mesh(geometries.walkwayAccent, accentMaterial);
