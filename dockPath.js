@@ -180,6 +180,35 @@ export default {
       group.add(board);
     }
 
+    // Signature LAMBO CITY checker inlays continue the dock pattern
+    // along both edges while leaving the central walking lane clear.
+    const checkerGeometry = new THREE.BoxGeometry(0.46, 0.018, 0.38);
+    const checker = new THREE.InstancedMesh(
+      checkerGeometry,
+      new THREE.MeshStandardMaterial({ roughness: 0.68, metalness: 0.035 }),
+      boardCount * 2
+    );
+    const checkerDummy = new THREE.Object3D();
+    const violet = new THREE.Color(0x6f35a5);
+    const ivory = new THREE.Color(0xe9d9b7);
+    let checkerIndex = 0;
+    for (let i = 0; i < boardCount; i++) {
+      const x = PATH.startX + (i + 0.5) * (length / boardCount);
+      [-0.78, 0.78].forEach((side, column) => {
+        checkerDummy.position.set(x, PATH.surfaceY + 0.006, PATH.centerZ + side);
+        checkerDummy.updateMatrix();
+        checker.setMatrixAt(checkerIndex, checkerDummy.matrix);
+        checker.setColorAt(checkerIndex, (i + column) % 2 === 0 ? violet : ivory);
+        checkerIndex++;
+      });
+    }
+    checker.instanceMatrix.needsUpdate = true;
+    if (checker.instanceColor) checker.instanceColor.needsUpdate = true;
+    checker.name = "lamboCityHQPathCheckerInlay";
+    checker.castShadow = false;
+    checker.receiveShadow = false;
+    group.add(checker);
+
     // Low dark-wood fascia ties the timber spur into the dock structure.
     [-1, 1].forEach(side => {
       const fascia = new THREE.Mesh(
