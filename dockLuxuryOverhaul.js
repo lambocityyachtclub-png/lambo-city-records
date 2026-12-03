@@ -939,44 +939,52 @@ function buildEstate(
   // intentionally disabled.
   // The two long dock LEDs remain untouched.
 
+  // Every estate receives the same physical timber approach. The
+  // Gaming Estate keeps its intentionally restrained lighting, but its
+  // walking surface now shares the LAMBO CITY checker craftsmanship.
+  const walkway = new THREE.Mesh(
+    geometries.walkway,
+    materials.premiumWood
+  );
+  walkway.position.set(7.5, 0.1, 0);
+  group.add(walkway);
+
+  // Small violet-and-ivory checker bands sit at the walkway edges;
+  // the center remains clear for comfortable pedestrian movement.
+  const checkerGeometry = new THREE.BoxGeometry(0.34, 0.018, 0.42);
+  const checker = new THREE.InstancedMesh(
+    checkerGeometry,
+    new THREE.MeshStandardMaterial({ roughness: 0.68, metalness: 0.035 }),
+    28
+  );
+  const checkerDummy = new THREE.Object3D();
+  const checkerViolet = new THREE.Color(0x6f35a5);
+  const checkerIvory = new THREE.Color(0xe9d9b7);
+  let checkerIndex = 0;
+  for (let row = 0; row < 14; row++) {
+    const localX = 4.0 + (row + 0.5) * 0.5;
+    [-0.92, 0.92].forEach((side, column) => {
+      checkerDummy.position.set(localX, 0.184, side);
+      checkerDummy.updateMatrix();
+      checker.setMatrixAt(checkerIndex, checkerDummy.matrix);
+      checker.setColorAt(checkerIndex, (row + column) % 2 === 0 ? checkerViolet : checkerIvory);
+      checkerIndex++;
+    });
+  }
+  checker.instanceMatrix.needsUpdate = true;
+  if (checker.instanceColor) checker.instanceColor.needsUpdate = true;
+  checker.name = "lamboCityEstateWalkwayCheckerInlay";
+  checker.castShadow = false;
+  checker.receiveShadow = false;
+  group.add(checker);
+
+  // Preserve the existing non-Gaming accent-light distinction.
   if (theme.name !== "GAMING ESTATE") {
-    const walkway = new THREE.Mesh(
-      geometries.walkway,
-      materials.premiumWood
-    );
-
-    walkway.position.set(
-      7.5,
-      0.1,
-      0
-    );
-
-    group.add(walkway);
-
-    const walkwayGlow = new THREE.Mesh(
-      geometries.walkwayAccent,
-      accentMaterial
-    );
-
-    walkwayGlow.position.set(
-      7.5,
-      0.19,
-      1.55
-    );
-
+    const walkwayGlow = new THREE.Mesh(geometries.walkwayAccent, accentMaterial);
+    walkwayGlow.position.set(7.5, 0.19, 1.55);
     group.add(walkwayGlow);
-
-    const walkwayGlow2 = new THREE.Mesh(
-      geometries.walkwayAccent,
-      accentMaterial
-    );
-
-    walkwayGlow2.position.set(
-      7.5,
-      0.19,
-      -1.55
-    );
-
+    const walkwayGlow2 = new THREE.Mesh(geometries.walkwayAccent, accentMaterial);
+    walkwayGlow2.position.set(7.5, 0.19, -1.55);
     group.add(walkwayGlow2);
   }
   // ----------------------------------------------------------
