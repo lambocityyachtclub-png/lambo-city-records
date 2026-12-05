@@ -1,4 +1,4 @@
-<!-- Preserved from feature/hero-glb-acceptance-pipeline-2026-11-18 at eb821f6da9b062714e72d596e6592cd1896c30ef; acceptance/review tooling, not a replacement for the active HERO model. -->
+/* Preserved from feature/hero-glb-acceptance-pipeline-2026-11-18 at eb821f6da9b062714e72d596e6592cd1896c30ef; acceptance/review tooling, not a replacement for the active HERO model. */
 
 #!/usr/bin/env node
 import { readFile } from "node:fs/promises";
