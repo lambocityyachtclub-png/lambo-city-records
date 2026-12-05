@@ -1,7 +1,7 @@
 # LAMBO CITY — Project Capability Ledger
 
 **Audit status:** IN PROGRESS. This is an evidence ledger, not a release approval.  
-**Last updated:** 2026-12-05 UTC (live aliases and deployment provenance rechecked).  
+**Last updated:** 2026-12-05 UTC (live aliases and deployment provenance rechecked).
 **Repository:** lambocityyachtclub-png/lambo-city-records.
 
 ## 1. Current production and recovery state
