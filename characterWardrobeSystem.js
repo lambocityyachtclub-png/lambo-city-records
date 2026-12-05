@@ -55,7 +55,7 @@ function material(THREE, color, roughness = 0.62, metalness = 0.04) {
   return new THREE.MeshStandardMaterial({ color, roughness, metalness });
 }
 
-function mesh(parent, geometry, mat, name, position, rotation) {
+function mesh(THREE, parent, geometry, mat, name, position, rotation) {
   const item = new THREE.Mesh(geometry, mat);
   item.name = name;
   item.position.set(position[0], position[1], position[2]);
@@ -110,25 +110,25 @@ export function applyCharacterIdentity(THREE, character, profile) {
   const lip = material(THREE, 0x875a55, 0.58);
 
   for (const side of [-1, 1]) {
-    mesh(identity, geometry.eye, eyeWhite, "eye-white", [side * 0.105, 0.025, 0.294]);
-    mesh(identity, geometry.iris, iris, "eye-iris", [side * 0.105, 0.024, 0.329]);
-    mesh(identity, geometry.brow, dark, "eyebrow", [side * 0.105, 0.105, 0.292], [0, 0, side * -0.08]);
+    mesh(THREE, identity, geometry.eye, eyeWhite, "eye-white", [side * 0.105, 0.025, 0.294]);
+    mesh(THREE, identity, geometry.iris, iris, "eye-iris", [side * 0.105, 0.024, 0.329]);
+    mesh(THREE, identity, geometry.brow, dark, "eyebrow", [side * 0.105, 0.105, 0.292], [0, 0, side * -0.08]);
   }
-  mesh(identity, geometry.nose, skin, "nose-detail", [0, -0.045, 0.315]);
-  mesh(identity, geometry.lip, lip, "lip-detail", [0, -0.145, 0.294]);
+  mesh(THREE, identity, geometry.nose, skin, "nose-detail", [0, -0.045, 0.315]);
+  mesh(THREE, identity, geometry.lip, lip, "lip-detail", [0, -0.145, 0.294]);
 
   if (profile.hair === "bun") {
-    mesh(identity, geometry.bun, hair, "hair-bun", [0, 0.27, -0.16]);
+    mesh(THREE, identity, geometry.bun, hair, "hair-bun", [0, 0.27, -0.16]);
   } else if (profile.hair === "curl") {
     for (let i = 0; i < 7; i++) {
       const angle = (i / 7) * Math.PI * 2;
-      mesh(identity, geometry.curl, hair, "curl-volume",
+      mesh(THREE, identity, geometry.curl, hair, "curl-volume",
         [Math.cos(angle) * 0.22, 0.16 + (i % 2) * 0.035, Math.sin(angle) * 0.17 - 0.015]);
     }
   } else if (profile.hair === "locs") {
     for (const side of [-1, 1]) {
       for (let i = 0; i < 3; i++) {
-        mesh(identity, geometry.hairLoc, hair, "framing-loc",
+        mesh(THREE, identity, geometry.hairLoc, hair, "framing-loc",
           [side * (0.24 + i * 0.025), -0.10 - i * 0.055, 0.015],
           [0, 0, side * -0.12]);
       }
@@ -157,27 +157,27 @@ export function applyCharacterWardrobe(THREE, character, profile) {
   const metal = material(THREE, palette.metal, 0.26, 0.78);
 
   for (const side of [-1, 1]) {
-    mesh(wardrobe, geometry.jacketPanel, jacket, "tailored-jacket-panel",
+    mesh(THREE, wardrobe, geometry.jacketPanel, jacket, "tailored-jacket-panel",
       [side * 0.145, 1.55, 0.345], [0, 0, side * -0.035]);
-    mesh(wardrobe, geometry.lapel, shirt, "contrasting-lapel",
+    mesh(THREE, wardrobe, geometry.lapel, shirt, "contrasting-lapel",
       [side * 0.075, 1.76, 0.378], [0, 0, side * -0.19]);
-    mesh(wardrobe, geometry.seam, accent, "jacket-piping", [side * 0.245, 1.55, 0.371]);
-    mesh(wardrobe, geometry.sleeve, jacket, "tailored-sleeve",
+    mesh(THREE, wardrobe, geometry.seam, accent, "jacket-piping", [side * 0.245, 1.55, 0.371]);
+    mesh(THREE, wardrobe, geometry.sleeve, jacket, "tailored-sleeve",
       [side * 0.52, 1.70, 0], [0, 0, side * -0.025]);
   }
-  mesh(wardrobe, geometry.shirtPanel, shirt, "layered-shirt", [0, 1.55, 0.373]);
+  mesh(THREE, wardrobe, geometry.shirtPanel, shirt, "layered-shirt", [0, 1.55, 0.373]);
   for (let i = 0; i < 3; i++) {
-    mesh(wardrobe, geometry.button, metal, "tailoring-button", [0, 1.76 - i * 0.17, 0.405]);
+    mesh(THREE, wardrobe, geometry.button, metal, "tailoring-button", [0, 1.76 - i * 0.17, 0.405]);
   }
-  mesh(wardrobe, geometry.belt, jacket, "tailored-waistband", [0, 1.12, 0.015]);
-  mesh(wardrobe, geometry.buckle, metal, "signature-buckle", [0, 1.12, 0.045]);
+  mesh(THREE, wardrobe, geometry.belt, jacket, "tailored-waistband", [0, 1.12, 0.015]);
+  mesh(THREE, wardrobe, geometry.buckle, metal, "signature-buckle", [0, 1.12, 0.045]);
 
   if (profile.eyewear) {
     for (const side of [-1, 1]) {
-      mesh(wardrobe, geometry.glasses, jacket, "editorial-eyewear",
+      mesh(THREE, wardrobe, geometry.glasses, jacket, "editorial-eyewear",
         [side * 0.105, 2.685, 0.322]);
     }
-    mesh(wardrobe, geometry.glassesBridge, metal, "eyewear-bridge", [0, 2.685, 0.33]);
+    mesh(THREE, wardrobe, geometry.glassesBridge, metal, "eyewear-bridge", [0, 2.685, 0.33]);
   }
   if (profile.jewelry === "chain") {
     const chain = mesh(wardrobe, geometry.chain, metal, "signature-chain",
@@ -185,7 +185,7 @@ export function applyCharacterWardrobe(THREE, character, profile) {
     chain.scale.set(1, 0.78, 1);
   } else {
     for (const side of [-1, 1]) {
-      mesh(wardrobe, geometry.earStud, metal, "signature-earring",
+      mesh(THREE, wardrobe, geometry.earStud, metal, "signature-earring",
         [side * 0.31, 2.62, 0.025]);
     }
   }
