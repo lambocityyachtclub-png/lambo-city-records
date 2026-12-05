@@ -189,6 +189,8 @@ const startupStages = [
     ["boardwalkOverlooks", () => import("./boardwalkOverlooks.js")]
   ],
   [
+    ["playerProgression", () => import("./playerProgression.js"), "none"],
+    ["playerPhone", () => import("./playerPhone.js"), "none"],
     ["hud", () => import("./hud.js"), "none"]
   ]
 ];
