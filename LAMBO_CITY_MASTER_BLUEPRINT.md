@@ -1,56 +1,95 @@
 # LAMBO CITY — Master City Blueprint
 
-**Status:** Arena District master-plan revision; geometry implementation pending visual validation.
-**Coordinate system:** Three.js world units; +X east/right, -X west/left, +Z inland/north, -Z ocean/stage.
+**Status:** Active scene baseline reconciled against `cityMap.js` and the currently registered runtime modules. This document supersedes older provisional coordinates that conflict with the implemented city.
 
 ## Design intent
-LAMBO CITY is a modular luxury coastal entertainment city. Districts must be planned as connected infrastructure before buildings are added. Every district module consumes the shared `cityMap.js` registry and declares land, roads, sidewalks, buildings, entrances, water edges, and collision together.
 
-## Protected existing anchors
-| Feature | Position / extent | Planning treatment |
+LAMBO CITY is an original luxury coastal culture and entertainment destination: a believable place for music, fashion, creative work, live events, social discovery, and future creator opportunities. The current game remains a single-player browser experience. Do not make multiplayer, accounts, crypto, payments, or a third-party AI service a prerequisite for the core world.
+
+The active runtime is Three.js 0.160.0 with native JavaScript ES modules. Keep it iPad/Safari-compatible and preserve staged startup, controls, camera, collision, and the existing feature lifecycle.
+
+## Coordinate system
+
+- Three.js world units.
+- +X east/right; -X west/left.
+- +Z inland/north; -Z ocean/stage.
+- Shared coordinates are defined in `cityMap.js`. That file and the active scene modules are authoritative over older planning text.
+
+## Protected active anchors
+
+| Feature | Active location / extent | Rule |
 |---|---|---|
-| Marina / boardwalk street | X -45 to +45; Z 42–50; center Z 46; 8 units wide | Preserve; pedestrian-priority; ordinary cars restricted |
-| Boardwalk sidewalks | Centerlines Z 39.5 and 52.5 | Preserve and connect pedestrian circulation |
+| Marina / boardwalk street | X -55 to +55; Z 42–50; center Z 46; width 8 | Preserve; pedestrian-priority; ordinary driving restricted |
+| Boardwalk sidewalks | Centerlines Z 39.5 and 52.5 | Preserve continuous pedestrian access |
 | Existing north land | Z 10–45 | Preserve |
 | Records HQ | Center (28, 22) | Protected private label / executive destination |
-| Grand Stage | Center (0, -74) | Protected live-performance destination |
-| Existing Conference Center | Center (-43, 97); footprint 28 x 24 | Interim structure; replace as one coordinated design, not by stacking duplicate geometry |
+| Grand Stage | Center (0, -74); active stage deck 44 × 18 | Protected performance destination; preserve stage footprint, HERO entry/exit, and camera |
+| Convention Center / Arena | Center (0, 97); active footprint 66 × 52; south-facing main entrance | Protected cultural destination; do not replace with the older 28 × 24 or (-43, 97) concept |
 
-## Approved Arena District concept
-The Conference Center becomes the dominant arena-scale landmark, inspired by the urban presence of Crypto.com Arena without copying its protected design. The building sits at the center of a complete square-block street loop. LAMBO CITY Villa Apartments occupy outward-facing parcels around the outside of that boulevard. The arena is the visual and social heart of the neighborhood.
+**Legacy note:** Older blueprint revisions described a smaller Conference Center around (-43, 97). Those coordinates and dimensions are superseded. The active registry is `cityMap.js`; the live scene implementation is `conferenceCenterDistrict.js`.
 
-### Provisional spatial planning envelope
-- District planning origin: (-43, 97).
-- Reserve continuous land approximately X -105 to +19 and Z 48 to 158.
-- Arena planning footprint: approximately 54 x 44 units, centered at (-43, 97), with its grand public entrance facing south toward the boardwalk approach.
-- Square boulevard: continuous four-sided, two-way loop around the arena, approximately 84 x 74 units overall. All four corners, curb returns, sidewalks, crossings, and vehicle circulation must connect.
-- Villa parcels: low-rise parcels outside the boulevard on the west, north, and east edges. Keep the south approach and primary arena sightline open; do not put homes between the boardwalk approach and arena entrance.
-- Villa architecture: premium Santa Monica / Dana Point coastal apartments, outward-facing balconies and ocean-view orientation, customizable resident interiors. Villa heights remain subordinate to the arena.
-- Public realm: landscaped pedestrian promenades, safe crossings, grand arrival plaza, and active gathering spaces facing the arena.
-- Expansion: reserve outer-street attachment points for future neighborhoods and named towns.
+## Active Arena District envelope
 
-These dimensions are a planning envelope, not a claim that the land is already built or collision-free. Final coordinates must be checked against active geometry, terrain, water, roads, and player boundaries before construction.
+The active `cityMap.js` registry defines:
 
-## Street and shoreline standards
-- **Class A — city streets:** continuous two-way pavement, lane geometry, curb returns, connected intersections, sidewalks, crossings, and matching collision boundaries.
-- **Class B — pedestrian routes:** boardwalks, promenades, plazas, and building walkways; ordinary vehicles are excluded.
-- **Class C — waterfront access:** piers, ramps, overlooks, and shoreline paths; each explicitly meets land, dock, or building thresholds.
-- **Water rule:** water is not usable ground. Roads and buildings require continuous land foundations; a crossing over water must be intentionally modeled as a bridge or pier.
-- **Loop rule:** a boulevard described as a loop must connect all four sides and corners; no floating slabs, visual-only junctions, or unexplained road endings.
-- **Entrance rule:** every building entrance meets a walkable plaza or sidewalk, with matching open collision.
-- **Sightline rule:** the arena remains the dominant landmark; villas frame rather than hide it.
-- **Expansion rule:** no district may silently move or overwrite a protected landmark or another district parcel.
+- District center approximately (0, 96.5), with surveyed planning bounds X -80 to +80 and Z 36 to 170.
+- Continuous district ground centered at (0, 103), 160 × 134 units, top Y 0.65.
+- Four-sided square boulevard centered at (0, 96.5), outer dimensions 110 × 110, road width 9, sidewalks 3.
+- South approach connects to the existing boardwalk street. Do not create a second parallel south street.
+- The Convention Center remains the central landmark with its entrance facing south.
 
-## Required district module contract
-Each module declares district ID/name/bounds/origin; ground footprints/elevation; road centerlines/widths/endpoints/junctions/class; pedestrian links/entrances; shoreline/water crossings; building footprints/sightlines; collision boundaries/openings; and a cleanup/ownership root.
+The active `conferenceCenterDistrict.js` already builds the arena landmark, arrival plaza, connected boulevard/public realm, landscape, collision boundaries, and eight low-rise villa exteriors on west, north, and east parcels. These are not merely planned parcels. Villa interiors, resident customization, and full property gameplay are still incomplete.
 
-## Implementation sequence
-1. Survey current district geometry and adjacent land/water/collision boundaries.
-2. Reconcile the narrow conference approach with a continuous square boulevard and complete land foundation.
-3. Replace the interim conference building with one arena-scale landmark, not overlapping duplicate buildings.
-4. Add outer villa parcels and low-rise apartment modules only after the loop road and pedestrian network are verified.
-5. Run syntax/build checks and inspect the production scene before deployment.
-6. Preserve the marina, central dock approach, boardwalk, Records HQ, and Grand Stage throughout.
+## Active runtime ownership
 
-## Validation gate
-Production is not complete until the road loop is visually continuous, all four corners connect, the arena entrance is reachable, villa parcels do not block the approach or ocean sightlines, collision matches visible architecture, and protected landmarks remain unchanged.
+- `main.js` stages and initializes `world.js`, water, dock, marina, waterfront storefront details, `conferenceCenterDistrict.js`, Convention Center luxury, fashion/runway, stage systems, Records HQ, and Floor 2 Studio systems.
+- `heroPerformance.js` uses the existing HERO root and stage-audio clock; keep its performance and exit choreography intact.
+- `npc.js` creates HERO through `hero-model.js`; the procedural model is the current fallback/runtime visual.
+- `player.js` owns the playable character and movement; `input.js`, `camera.js`, and `collision.js` remain authoritative.
+- `conferenceCenterDistrict.js` is the active Arena District scene module. Do not activate an alternative World System or duplicate the district geometry without a reviewed integration.
+- The separate World System draft (district factory, terrain/parcel builders, streaming, navigation, vehicle-road controller) is not the same thing as the active `conferenceCenterDistrict.js`. It must be reconciled before registration.
+
+## Creative direction — permanent quality standard
+
+LAMBO CITY is **THE HOUSE OF CULTURE**.
+
+1. **Automotive precision and presence** — confident proportions, purposeful geometry, engineered silhouettes, performance, and cinematic arrival.
+2. **Luxury craftsmanship and cultural presentation** — exceptional materials, joinery, tailored finishes, walnut/cognac wood, warm stone, champagne metal, reflective glass, considered signage, hospitality, and product presentation.
+3. **Art, imagination, and expressive culture** — original characters, expressive color, collectible identity, and selective moments of playful art.
+
+Pharrell Williams' cross-disciplinary fashion/music/art/architecture direction informs how experiences combine into one cultural moment. Translate the coastal/wave runway inspiration into original LAMBO CITY forms and experiences. References are private creative inspiration only; do not imply partnerships or copy trademarks, monograms, signature artwork, products, or trade dress. The LAMBO CITY checker is original.
+
+**Operating principle:** Luxury is the foundation. Art is the expression. Performance is the engine. ALIVE connects the work under owner control.
+
+## Non-negotiable preservation rules
+
+- Never reset, replace, or rebuild the city to solve a local problem.
+- Preserve all approved geometry and positions: Convention Center, runway, Grand Stage, marina, docks, boardwalk, stores, Records HQ, roundabout, camera, and player movement.
+- Do not move approved land or buildings to make a new feature fit.
+- Keep the Convention Center runway visible from the actual player camera. Check ceilings, slabs, balconies, and rooflines; prefer camera-aware fade/cutaway over moving approved geometry.
+- The boardwalk is pedestrian/VIP access, not a public driving lane. Vehicle features must use the verified road network and access rules.
+- Avoid black cones, cluttered sidewalk objects, duplicate geometry, excessive real-time lights, and heavy post-processing.
+- Keep feature modules additive, testable, and removable. Preserve the current runtime fallback when adding a higher-quality asset.
+
+## Completion gates
+
+The game is not complete merely because files or blueprints exist. Every feature must be registered, initialized, reachable in the actual game, tested, and visually reviewed on desktop and iPad.
+
+1. **World and navigation:** protected landmarks, continuous walkable surfaces, connected roads/sidewalks, accurate collision, and clear sightlines.
+2. **Characters and social believability:** approved HERO asset, player appearance, fashion characters, animation, and meaningful NPC interactions.
+3. **Signature experiences:** Convention Center fashion/culture events, HERO performance and invitation journey, Yacht Club access, storefront discovery, and Records HQ/Studio.
+4. **Creator experiences:** functional music-production workflow, portable projects, creator identity, and future commerce/property surfaces behind separate product boundaries.
+5. **Release quality:** automated tests, successful build, browser runtime checks, and physical iPad/Safari review before a new recovery point is accepted.
+
+## Known unfinished items
+
+- The approved HERO reference requires a 4.0-unit high-quality rigged GLB. The repository currently contains a procedural fallback and GLB validation/review tools, but no production HERO GLB asset.
+- The active Arena District has villa exteriors; customizable residential interiors and property gameplay remain open.
+- Vehicle driving / Grand Prix are not part of the active runtime; `cars.js` and the separate vehicle-road foundation must not be enabled without full integration and tests.
+- Studio reliability has improved, but a complete end-to-end iPad microphone/touch/export acceptance run is still required.
+- Remaining signature experiences (such as sports, skate, golf, arcade/cinema, and expanded social features) are roadmap items until implemented and verified.
+- No crypto, wallet, token, payment, or multiplayer dependency is authorized for the core Phase 1 game.
+
+## Change control
+
+Before every project change, inspect the current production alias, source commit, active runtime registrations, relevant code, branch history, and this blueprint. Never assume `main`, a branch name, or a READY preview is the complete project. Preserve prior work, use an isolated integration branch, run focused regression checks, and record the exact source/deployment SHA. The founder decides when a deployment becomes the new recovery point.
