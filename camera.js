@@ -22,6 +22,7 @@ let cameraPitch = 0.18;
 let cinTime = 0;
 let lastOrbitInputAt = 0;
 let initialized = false;
+let removeOrbitControls = null;
 let currentMode = "world";
 
 const FOLLOW_DISTANCE = 8.2;
@@ -445,6 +446,17 @@ export default {
       context.systems?.npc,
       this._hasMovedSinceStart
     );
+  },
+
+  dispose() {
+    removeOrbitControls?.();
+    removeOrbitControls = null;
+    if (resizeHandler) window.removeEventListener("resize", resizeHandler);
+    resizeHandler = null;
+    camera = null;
+    scene = null;
+    initialized = false;
+    currentMode = "world";
   },
 
   getCamera() {
