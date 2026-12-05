@@ -194,7 +194,7 @@ const startupStages = [
 ];
 
 const yieldToRender = () =>
-  new Promise(resolve => requestAnimationFrame(() => resolve()));
+  new Promise(resolve => setTimeout(resolve, 0));
 
 function recordStartupFailure(name, phase, error) {
   window.__lamboCityStartupFailures ||= [];
@@ -218,6 +218,14 @@ async function loadWorldInStages() {
 
   for (let stageIndex = 0; stageIndex < startupStages.length; stageIndex++) {
     const stage = startupStages[stageIndex];
+    window.__lamboCityStartupProgress = {
+      stage: stageIndex + 1,
+      totalStages: startupStages.length,
+      phase: "importing",
+      modules: stage.map(([name]) => name),
+      currentModule: null,
+      completedModules: 0
+    };
     const loaded = await Promise.all(
       stage.map(async ([name, load, initMode = "scene"]) => {
         try {
@@ -245,6 +253,8 @@ async function loadWorldInStages() {
     // feature is isolated so later destinations still get their own attempt.
     for (const item of loaded) {
       const { name, system, initMode, failed } = item;
+      window.__lamboCityStartupProgress.currentModule = name;
+      window.__lamboCityStartupProgress.phase = "initializing";
       if (!failed && system && !engine.failedSystems.has(name)) {
         try {
           if (initMode === "sceneContext") system.init(engine.scene, engine.context);
@@ -256,10 +266,12 @@ async function loadWorldInStages() {
           if (initMode !== null) engine.context.startupPending.delete(name);
         }
       }
+      window.__lamboCityStartupProgress.completedModules += 1;
       await yieldToRender();
     }
   }
 
+  window.__lamboCityStartupProgress = { stage: startupStages.length, totalStages: startupStages.length, phase: "complete", completed: true };
   window.__lamboCityWorldReady = true;
   window.__lamboCityStartupStatus =
     window.__lamboCityStartupFailures.length > 0 ? "degraded" : "ready";
