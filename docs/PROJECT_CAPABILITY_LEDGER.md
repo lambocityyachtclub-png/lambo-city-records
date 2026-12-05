@@ -1,22 +1,27 @@
 # LAMBO CITY — Project Capability Ledger
 
 **Audit status:** IN PROGRESS. This is an evidence ledger, not a release approval.  
-**Last updated:** 2026-12-04 (repository activity may display 2026-12-05 UTC).  
+**Last updated:** 2026-12-05 UTC (live aliases and deployment provenance rechecked).  
 **Repository:** lambocityyachtclub-png/lambo-city-records.
 
 ## 1. Current production and recovery state
 
 **There is currently no owner-approved rollback point identified. Do not treat the live site or commit 08c4633 as the correct recovery point.**
 
-- The three public aliases currently resolve to deployment dpl_6eMo3AiXjk9KzpbMRhPdst841PR2, built from commit 08c463335de6ea4d12cbffb625714c2b47bc8f23:
+- **Current live alias assignment (rechecked 2026-12-05 UTC):** all three public aliases currently resolve to deployment dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC, built from the unapproved integration branch integration/complete-project-reconciliation-2026-12-04 at commit 582b1390114ba54b5183cb3f4e7489c0403abc33:
   - www.lambocityrecords.com
-  - lambocityrecords.com
+  - lambocityrecords.com (redirects to www)
   - lambo-city-records.vercel.app
-- The owner explicitly rejected this deployment as the correct rollback point. It is a preserved live snapshot only, not an approved recovery target.
-- Current GitHub main is c35358f0788be4c22d70c4d518018d40ebda2ced. Its application runtime source is unchanged from 08c4633; the intervening main commit is documentation-only.
-- Vercel deployment dpl_B8fh8iGBpvm3NY5EvKpqWoHKqcGZ is a READY production-target build of that documentation-only main commit. It was not assigned to the public aliases and contains no new application runtime.
-- **Production incident:** deployment dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC was created with target=production from integration/complete-project-reconciliation-2026-12-04 at commit 582b1390114ba54b5183cb3f4e7489c0403abc33. The three public aliases were briefly assigned to it even though this was an assistant-generated, unapproved integration branch. That assignment was reversed; all three aliases were verified back on dpl_6eMo3AiXjk9KzpbMRhPdst841PR2. Preserve dpl_Da4q and its branch for investigation, but never treat it as an approved release.
-- safety/approved-pre-walk-of-fame-2026-12-04 points to 08c4633. safety/production-baseline-2026-12-04 points to ccaf7ba. Both are preserved snapshots only; neither is an owner-approved rollback point.
+- This is an assistant-generated integration snapshot, not an owner-approved release or recovery point. The deployment is READY and has target=production; its READY status does not establish visual or gameplay correctness.
+- The previously live deployment dpl_6eMo3AiXjk9KzpbMRhPdst841PR2 (commit 08c463335de6ea4d12cbffb625714c2b47bc8f23) is no longer assigned to the public aliases. The owner explicitly rejected it as the correct rollback point; preserve it only as historical evidence.
+- Current GitHub main at the time of this update is db8bd17da79a0b49656e217a106afacdc7e8752f. Its runtime base must be treated separately from the current live integration deployment.
+- Vercel deployment dpl_B8fh8iGBpvm3NY5EvKpqWoHKqcGZ is a READY production-target build of an earlier documentation-only main commit and is not assigned to the public aliases.
+- The source diff from deployed commit 582b139 to current main includes 46 changed files, with 5,082 deletions on the deployed integration snapshot relative to main. It removes ALIVE identity/Companion sources, HERO GLB review tooling, archived creator prototypes, and other source; the world.js diff also removes the newer HERO stage side-stair work. Do not use this deployment as a complete source baseline.
+- The current live source also contains two confirmed runtime defects: camera.js assigns pointer-listener cleanup through unbound `this`, which throws during the camera update loop before rendering; characterWardrobeSystem.js calls a mesh helper that references `THREE` without receiving it, which throws during the staged NPC initialization and prevents later stages (including marina/boardwalk, storefront detail, Convention Center, and Records HQ) from completing.
+- Safety refs created during this audit:
+  - safety/verified-main-before-first-experience-2026-12-05 -> db8bd17da79a0b49656e217a106afacdc7e8752f
+  - safety/live-unapproved-integration-snapshot-2026-12-05 -> 582b1390114ba54b5183cb3f4e7489c0403abc33
+  These refs preserve both snapshots; neither is an owner-approved rollback point.
 - The earlier Walk-of-Fame deployment dpl_34WFv77bu6MQFqLVEq3uZaGzan4P is not assigned to the public aliases. Do not reintroduce the stars.
 - No complete, reconciled project candidate has been deployed to the public aliases.
 
