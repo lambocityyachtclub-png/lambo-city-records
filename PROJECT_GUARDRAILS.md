@@ -85,3 +85,75 @@ In **Settings → Rules → Rulesets** (or Branch protection rules), create an a
 - Keep production changes flowing through reviewed pull requests only.
 
 Until that repository rule is active, the workflow can report unauthorized scope but GitHub may still allow a merge or direct push. Treat this enforcement setting as a required final setup item, not as completed.
+
+
+## Critical rule: complete-project preservation, branch reconciliation, and recovery
+
+**This section supersedes any older baseline reference above when the recorded baseline conflicts with the latest verified production deployment or an owner-approved recovery record.** Always verify the actual current refs and deployment aliases before acting.
+
+### The project is larger than `main`
+
+The default branch, current production deployment, and any single feature branch are NOT assumed to contain the complete project. LAMBO CITY has accumulated substantial work across parallel feature, fix, integration, planning, creative, documentation, and ALIVE branches. A branch may contain work that is absent from production even when production is currently healthy.
+
+Before any restoration, integration, major implementation, or claim that the project has been fully inspected:
+
+1. Read this file and the canonical North Star, master blueprint, five-step roadmap, creative direction, department catalog, dependency graph, and relevant department/feature blueprints.
+2. Enumerate **all pages** of repository branches and tags; do not stop at the first 100 branches or a convenient subset.
+3. Inventory recent and historically relevant deployments, their commit SHAs, branch names, timestamps, build state, and aliases.
+4. Compare the current production SHA, current `main`, the last owner-approved recovery point, and every relevant branch head. Inspect commit histories and changed-file lists, not only branch names.
+5. Search for work by product area and capability: world/map, Convention Center, waterfront/marina/docks/boardwalk, Records HQ, Grand Stage/HERO, characters/wardrobe, Studio/MPC/vocals, creator ecosystem, ALIVE identity/companion/accounts, blueprints, tests, and documentation.
+6. Classify every discovered item as **implemented and runtime-connected**, **implemented but not runtime-connected**, **partial**, **documentation/plan only**, **experimental**, **superseded**, or **unverified**. A branch existing or a test passing does not prove its feature is active in the current world.
+7. Record provenance: source branch, commit SHA, changed paths, dependencies, tests, deployment evidence, and any conflicting implementation.
+
+### Never restore from one snapshot without a completeness audit
+
+- A known-good production deployment is a safety anchor, not proof that it contains every feature ever built.
+- Never reset, replace, or simplify the world to an older commit merely because it builds or was once deployed.
+- Never assume that a branch with a promising name is the latest or complete implementation.
+- Never merge every branch wholesale. Branches may be divergent, stale, experimental, mutually incompatible, or based on different generations of the project.
+- Never discard, overwrite, force-push, delete, or silently abandon a branch containing unique work.
+- Preserve every original branch and known-good deployment while reconciling. Create a separate integration branch from the verified current baseline.
+- Reconcile by capability and dependency, using focused cherry-picks or carefully authored integrations only after examining full diffs and conflicts. Preserve the best compatible implementation and retain provenance.
+- If two branches implement the same capability differently, compare behavior, tests, deployment evidence, and blueprint intent. Do not decide based on commit date or branch name alone.
+- Do not call the project "fully restored" until the inventory shows which work is integrated, intentionally deferred, superseded, or blocked, with reasons.
+
+### Protected world invariants
+
+Unless the owner explicitly approves a specific change, preserve:
+- The existing Three.js/browser-native world architecture, map geography, land, district layout, road and sidewalk network, building footprints, docks, marina, Yacht Club, yacht, Records HQ, Convention Center, Grand Stage, and Jumbotron.
+- Convention Center architecture and interior/runway experience, including clear camera sightlines; do not allow ceilings, slabs, balconies, or decorative structures to hide the runway.
+- Player spawn, camera, movement, joystick/WASD controls, collision behavior, and existing navigation.
+- HERO identity and approved performance, music, timing, stage behavior, guards, and established presentation.
+- Existing Studio production core, Floor 2 workflows, saved project behavior, and working audio features.
+- Existing ALIVE and account/identity contracts, owner boundaries, privacy, and safety gates.
+- iPad/mobile Safari compatibility and performance.
+- Existing visual work and content that the owner has approved. No feature may be removed simply because it is absent from a selected branch.
+
+### Mandatory change and recovery procedure
+
+Before changing code:
+1. Confirm the current production aliases resolve to the expected deployment and record its SHA.
+2. Confirm `main` and recovery branches; create a new immutable safety branch if needed without moving existing safety refs.
+3. Read the relevant source, blueprints, tests, and all branch candidates for the requested capability.
+4. Produce a file-level inventory and dependency map; identify additions, modifications, deletions, and conflicts.
+5. State the exact scope and preservation checks. Do not change production during audit or reconciliation.
+
+During integration:
+1. Work only on a dedicated integration branch, never directly on production or the recovery branch.
+2. Integrate one coherent capability at a time; retain source branch/commit provenance in the integration log.
+3. Resolve conflicts deliberately. No broad reset, force push, mass merge, or deletion to make a build pass.
+4. Run relevant unit, integration, world-system, syntax, build, and regression checks available. Inspect the complete diff and verify protected paths/behaviors.
+5. Verify the actual integrated runtime, not just documentation or isolated modules. Clearly report unverified manual iPad/Safari checks.
+6. Keep production unchanged until the integration inventory is complete, checks pass, and the owner approves the exact release.
+
+After recovery:
+1. Record the recovered commit, branch, deployment ID, and aliases.
+2. Keep the prior production and recovery points available.
+3. Ask the owner to visually verify the world on device.
+4. Only create a new owner-approved recovery point when the owner explicitly says the result is accepted/saved.
+
+### Mandatory ChatGPT / AI agent startup instruction
+
+Any ChatGPT, coding agent, automated worker, or future contributor working in this repository MUST read `PROJECT_GUARDRAILS.md` and `docs/PROJECT_RECOVERY_AND_RECONCILIATION_PROTOCOL.md` before planning or editing. It must then read the applicable canonical blueprints and inspect the live project and relevant branch history. It must not treat chat memory, a prior assistant summary, a single branch, or a successful deployment as a substitute for repository inspection.
+
+**Default when uncertain: preserve all existing work, make no destructive change, and continue the audit.**
