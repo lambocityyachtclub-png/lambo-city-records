@@ -2,16 +2,14 @@
 
 **Owner direction:** LAMBO CITY is a continuously improving world and platform. Existing approved work is the protected foundation. Development should make it richer, more cinematic, more detailed, more capable, and more reliable — not repeatedly replace completed work.
 
-## Current production state — NOT AN APPROVED ROLLBACK POINT
+## Protected production baseline
 
-- The public aliases currently resolve to deployment `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` at commit `08c463335de6ea4d12cbffb625714c2b47bc8f23`.
-- The owner explicitly rejected this deployment as the correct rollback point. Preserve it, but do not restore, reset, promote, or reassign aliases to it as a recovery decision.
-- Current GitHub main is `c35358f0788be4c22d70c4d518018d40ebda2ced`; its application runtime is unchanged from 08c4633 and the intervening commit is documentation-only.
-- Vercel deployment `dpl_B8fh8iGBpvm3NY5EvKpqWoHKqcGZ` is a documentation-only production-target build and is not assigned to the public aliases.
-- `safety/approved-pre-walk-of-fame-2026-12-04` and `safety/production-baseline-2026-12-04` are preserved snapshots only. Neither is an owner-approved recovery point.
-- **No owner-approved rollback point has been identified. No fully reconciled project candidate has been deployed.**
-- Production must never be used as an experimental workspace. Do not deploy, promote, or change aliases until the capability ledger is complete and the owner approves the exact integrated commit.
-- Use current main only as a source tree for a clean integration branch after checking all relevant branches and blueprints. It is not a claim that main or the live site contains every approved feature.
+- Current production deployment candidate (visual confirmation by owner pending): commit `08c463335de6ea4d12cbffb625714c2b47bc8f23`, deployment `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2`.
+- Preserved safety branch for that candidate: `safety/approved-pre-walk-of-fame-2026-12-04`.
+- Prior independent-project milestone: `64d98dab5a0e3cd01dc77572674b391c7e3ada8e`.
+- Historical baseline `1a8ce6d...` is superseded; never use it as the current production reference.
+- Production must never be used as an experimental workspace.
+- Every feature change starts from the latest verified production commit and is developed on its own branch.
 
 ## Non-negotiable development rules
 
@@ -128,6 +126,12 @@ Unless the owner explicitly approves a specific change, preserve:
 - Convention Center architecture and interior/runway experience, including clear camera sightlines; do not allow ceilings, slabs, balconies, or decorative structures to hide the runway.
 - Player spawn, camera, movement, joystick/WASD controls, collision behavior, and existing navigation.
 - HERO identity and approved performance, music, timing, stage behavior, guards, and established presentation.
+- HERO's approved off-stage look and performance transition, including the business bowtie behavior.
+- Exactly the two original security escorts; paparazzi remain disabled unless the owner explicitly re-approves them.
+- GRAND STAGE side stairs and clear entrances aligned to the current HERO exit route; stage-side trim must leave both stair openings unobstructed.
+- Convention Center runway sightline from the actual player camera; no overhead slabs, ceilings, balconies, or decorative objects may block it.
+- Boardwalk, marina, and dock sidewalk continuity, curb clearance, and walkable connections; do not reintroduce clutter or disconnected sidewalk geometry.
+- Records HQ's six removed street-side pillars remain removed, and the unused waterfront promenade helper remains unattached.
 - Existing Studio production core, Floor 2 workflows, saved project behavior, and working audio features.
 - Existing ALIVE and account/identity contracts, owner boundaries, privacy, and safety gates.
 - iPad/mobile Safari compatibility and performance.
