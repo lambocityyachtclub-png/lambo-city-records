@@ -371,3 +371,16 @@ The deployment source is integration commit `582b1390114ba54b5183cb3f4e7489c0403
 ### Release rule
 
 Do not label the game complete until every approved core feature is integrated into the actual runtime, tests pass, the exact candidate builds, and desktop plus iPad/Safari visual/gameplay acceptance is completed. The current production deployment remains the recovery point; the owner decides when a later deployment becomes the new recovery point.
+
+
+## 19. Full integration-branch verification — December 5, 2026
+
+The isolated integration branch `integration/complete-game-reconciliation-2026-12-05` was cloned into a clean Vercel sandbox and checked locally after installing the repository's declared dependencies.
+
+- JavaScript syntax check across root-level `.js` modules: **passed**.
+- `scripts/test-*.mjs`: **44 passed**.
+- `development/tests/*.test.js`: **31 passed**.
+- Total automated tests: **75 passed, 0 failed**.
+- The initial run of `hostedAliveRoutes.test.js` was blocked only because the sandbox had not installed the declared `pg` dependency; after `npm install`, that test passed. No source changes were needed to obtain the passing result.
+
+This evidence is for the isolated integration branch only. It does not verify the current production aliases, desktop/iPad visual acceptance, live audio input permissions, or real-device gameplay. Do not mark the full game complete or deploy solely on this test result.
