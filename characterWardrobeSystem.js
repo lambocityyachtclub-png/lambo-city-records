@@ -1,3 +1,5 @@
+import * as THREE from "three";
+
 // LAMBO CITY — Signature Character Identity & Wardrobe Layer
 // Identity and clothing are intentionally independent: changing an outfit must
 // never replace a character's face, skin, hair silhouette, or stable identity.
