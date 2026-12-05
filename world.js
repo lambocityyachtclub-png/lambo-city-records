@@ -68,6 +68,71 @@ export default {
 
 
     // ============================================================
+    // GRAND STAGE — SIDE ACCESS STAIRS (ALIGNED TO HERO EXIT ROUTE)
+    // ============================================================
+    // Preserve the approved stage footprint. The stair run matches the
+    // current HERO exit controller (x 22.15 -> 29.55, y 1.68 -> 0.67).
+    // Ground, landing, and treads are additive; no existing geometry moves.
+    const stairGroundY = 0.65;
+    const stairTopX = 22.15;
+    const stairBottomX = 29.55;
+    const stairTopY = 1.68;
+    const stairBottomY = 0.67;
+    const stairDepth = 6.4;
+    const stairStepCount = 5;
+    const stairStartX = stairTopX + 0.25;
+    const stairRun = (stairBottomX - stairStartX) / stairStepCount;
+    const stairRise = (stairTopY - stairBottomY) / stairStepCount;
+    const stairTreadWidth = stairRun + 0.06;
+    const stairTreadMaterial = new THREE.MeshStandardMaterial({
+      color: 0x1b1a1d,
+      roughness: 0.52,
+      metalness: 0.34
+    });
+    const stairNosingMaterial = new THREE.MeshStandardMaterial({
+      color: 0xb18a58,
+      roughness: 0.3,
+      metalness: 0.68
+    });
+
+    [-1, 1].forEach(side => {
+      const landing = new THREE.Mesh(
+        new THREE.BoxGeometry(0.5, 0.12, stairDepth + 0.12),
+        stairTreadMaterial
+      );
+      landing.position.set(side * stairTopX, stairTopY - 0.06, -74);
+      landing.name = `grandStageSideStair_${side > 0 ? "right" : "left"}_landing`;
+      landing.receiveShadow = true;
+      landing.castShadow = true;
+      scene.add(landing);
+
+      for (let step = 0; step < stairStepCount; step++) {
+        const stepTopY = stairTopY - (step + 1) * stairRise;
+        const stepHeight = Math.max(0.02, stepTopY - stairGroundY);
+        const stepCenterX = side * (stairStartX + (step + 0.5) * stairRun);
+        const tread = new THREE.Mesh(
+          new THREE.BoxGeometry(stairTreadWidth, stepHeight, stairDepth),
+          stairTreadMaterial
+        );
+        tread.position.set(stepCenterX, stairGroundY + stepHeight / 2, -74);
+        tread.name = `grandStageSideStair_${side > 0 ? "right" : "left"}_${step + 1}`;
+        tread.receiveShadow = true;
+        tread.castShadow = true;
+        scene.add(tread);
+
+        const nosingX = side * (stairStartX + (step + 1) * stairRun - 0.03);
+        const nosing = new THREE.Mesh(
+          new THREE.BoxGeometry(0.06, 0.035, stairDepth + 0.08),
+          stairNosingMaterial
+        );
+        nosing.position.set(nosingX, stepTopY + 0.0175, -74);
+        nosing.name = `grandStageSideStairNosing_${side > 0 ? "right" : "left"}_${step + 1}`;
+        scene.add(nosing);
+      }
+    });
+
+
+    // ============================================================
     // STAGE BACK WALL
     // ============================================================
 
