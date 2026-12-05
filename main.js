@@ -198,6 +198,21 @@ const startupStages = [
 const yieldToRender = () =>
   new Promise(resolve => requestAnimationFrame(() => resolve()));
 
+const startupModuleCount = startupStages.reduce((count, stage) => count + stage.length, 0);
+let startupModulesReady = 0;
+const formatStartupLabel = name =>
+  name.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/^./, letter => letter.toUpperCase());
+
+function reportStartupProgress(label) {
+  window.__lamboCitySetLoadingProgress?.({
+    loaded: startupModulesReady,
+    total: startupModuleCount,
+    label
+  });
+}
+
+reportStartupProgress("Preparing your world");
+
 async function loadWorldInStages() {
   for (let stageIndex = 0; stageIndex < startupStages.length; stageIndex++) {
     const stage = startupStages[stageIndex];
@@ -220,15 +235,27 @@ async function loadWorldInStages() {
       else if (initMode === "none") system.init();
       else if (initMode !== null) system.init(engine.scene);
       if (initMode !== null) engine.context.startupPending.delete(name);
+      startupModulesReady += 1;
+      reportStartupProgress("Loading " + formatStartupLabel(name));
       await yieldToRender();
+    }
+
+    // Let visitors enter once the core city, waterfront, and base environment
+    // are initialized. Remaining experiences continue loading in the background.
+    if (stageIndex === 2) {
+      window.__lamboCityPlayable = true;
+      reportStartupProgress("Your city is ready");
+      window.__lamboCityHideLoader?.();
     }
   }
 
   window.__lamboCityWorldReady = true;
+  reportStartupProgress("LAMBO CITY is ready");
 }
 
 loadWorldInStages().catch(error => {
   window.__lamboCityStartupError = String(error?.message || error);
+  window.__lamboCityLoadingError?.(window.__lamboCityStartupError);
   console.error("LAMBO CITY staged startup stopped:", error);
 });
 
