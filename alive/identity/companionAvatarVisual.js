@@ -3,7 +3,7 @@ const SKIN = Object.freeze({
 });
 const HAIR = Object.freeze({ black: 0x171411, brown: 0x4a2c1d, blonde: 0xc7a45d, auburn: 0x783b27, silver: 0xaeb4bb });
 const EYES = Object.freeze({ brown: 0x59331f, blue: 0x4b8fbf, green: 0x4f8766, hazel: 0x9b7b42, gray: 0x929ba3 });
-const OUTFITS = Object.freeze({ streetwear: 0x1b1b1f, classic: 0x34302a, minimal: 0x50545a, creative: 0x253b55 });
+const OUTFITS = Object.freeze({ streetwear: 0x1b1b1f, classic: 0x34302a, minimal: 0x50545a, creative: 0x253b55, checker: 0x6f4a2e });
 const ACCENTS = Object.freeze({ gold: 0xffd700, blue: 0x4d91d8, violet: 0x9565c9, silver: 0xb9c2cc });
 
 export function resolveCompanionAvatarDesign(companion) {
@@ -17,7 +17,7 @@ export function resolveCompanionAvatarDesign(companion) {
     eyes: EYES[source.eyeColor] ?? EYES.brown,
     hairStyle: ["short", "curly", "long", "braids", "buzz", "none"].includes(source.hairStyle) ? source.hairStyle : "short",
     outfit: OUTFITS[source.outfit] ?? OUTFITS.streetwear,
-    outfitStyle: ["streetwear", "classic", "minimal", "creative"].includes(source.outfit) ? source.outfit : "streetwear",
+    outfitStyle: ["streetwear", "classic", "minimal", "creative", "checker"].includes(source.outfit) ? source.outfit : "streetwear",
     accent: ACCENTS[source.accentColor] ?? ACCENTS.gold
   });
 }
@@ -28,6 +28,47 @@ function disposeTree(root) {
     if (Array.isArray(item.material)) item.material.forEach(entry => entry.dispose?.());
     else item.material?.dispose?.();
   });
+}
+
+function createLamboCheckerTexture(THREE) {
+  if (typeof document === "undefined" || typeof THREE.CanvasTexture !== "function") return null;
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 256;
+  const context = canvas.getContext("2d");
+  if (!context) return null;
+
+  const cell = 32;
+  const colors = ["#2b211b", "#8a6240"];
+  for (let y = 0; y < 8; y++) {
+    for (let x = 0; x < 8; x++) {
+      context.fillStyle = colors[(x + y) % 2];
+      context.fillRect(x * cell, y * cell, cell, cell);
+    }
+  }
+
+  // Original LAMBO CITY checker: warm walnut/cognac blocks with fine champagne seams.
+  context.strokeStyle = "rgba(218,184,129,0.34)";
+  context.lineWidth = 1;
+  for (let n = 0; n <= 8; n++) {
+    const offset = n * cell + 0.5;
+    context.beginPath();
+    context.moveTo(offset, 0);
+    context.lineTo(offset, 256);
+    context.stroke();
+    context.beginPath();
+    context.moveTo(0, offset);
+    context.lineTo(256, offset);
+    context.stroke();
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(1, 1);
+  if ("colorSpace" in texture && THREE.SRGBColorSpace) texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  return texture;
 }
 
 function material(THREE, color, roughness = 0.72, metalness = 0) {
@@ -122,6 +163,13 @@ export function createCompanionAvatar(THREE, playerRoot, originalParts, initialC
   playerRoot.add(group);
 
   const bodyMat = material(THREE, OUTFITS.streetwear, 0.68);
+  const checkerTexture = createLamboCheckerTexture(THREE);
+  const setBodyStyle = design => {
+    const useChecker = design?.outfitStyle === "checker" && !hoodieActive && Boolean(checkerTexture);
+    bodyMat.map = useChecker ? checkerTexture : null;
+    bodyMat.color.setHex(hoodieActive ? 0x1a0040 : useChecker ? 0xffffff : design.outfit);
+    bodyMat.needsUpdate = true;
+  };
   const trimMat = material(THREE, ACCENTS.gold, 0.32, 0.45);
   const shirtMat = material(THREE, 0xe9e5dc, 0.82);
   const seamMat = material(THREE, 0x111318, 0.86);
@@ -168,6 +216,14 @@ export function createCompanionAvatar(THREE, playerRoot, originalParts, initialC
       addPanel(0.25, 0.88, 0.035, shirtMat, [0, 0.04, 0.38]);
       addPanel(0.018, 0.72, 0.02, seamMat, [0, 0.02, 0.406]);
       addPanel(0.18, 0.025, 0.02, trimMat, [0, -0.38, 0.405]);
+    } else if (design.outfitStyle === "checker") {
+      addPanel(0.46, 0.76, 0.045, bodyMat, [0, 0.02, 0.386]);
+      addPanel(0.12, 0.56, 0.035, trimMat, [-0.17, 0.08, 0.414], -0.08);
+      addPanel(0.12, 0.56, 0.035, trimMat, [0.17, 0.08, 0.414], 0.08);
+      addPanel(0.42, 0.045, 0.025, trimMat, [0, -0.35, 0.418]);
+      for (const side of [-1, 1]) {
+        addPanel(0.11, 0.16, 0.035, seamMat, [side * 0.19, -0.25, 0.414]);
+      }
     } else {
       addPanel(0.31, 0.8, 0.04, shirtMat, [0, 0.08, 0.378]);
       addPanel(0.22, 0.58, 0.05, trimMat, [-0.12, 0.23, 0.41], 0.24);
@@ -227,7 +283,7 @@ export function createCompanionAvatar(THREE, playerRoot, originalParts, initialC
   const apply = companion => {
     const design = resolveCompanionAvatarDesign(companion);
     currentDesign = design;
-    bodyMat.color.setHex(hoodieActive ? 0x1a0040 : design.outfit);
+    setBodyStyle(design);
     rebuildWardrobe(design);
     trimMat.color.setHex(design.accent);
     trimMat.emissive?.setHex(design.accent);
@@ -284,6 +340,7 @@ export function createCompanionAvatar(THREE, playerRoot, originalParts, initialC
     if (!disposed) {
       disposed = true;
       disposeTree(group);
+      checkerTexture?.dispose?.();
       group.removeFromParent();
     }
   };
@@ -301,7 +358,7 @@ export function createCompanionAvatar(THREE, playerRoot, originalParts, initialC
       if (disposed) return;
       hoodieActive = Boolean(active);
       hoodie.visible = hoodieActive;
-      bodyMat.color.setHex(hoodieActive ? 0x1a0040 : currentDesign.outfit);
+      setBodyStyle(currentDesign);
     },
     restoreOriginals
   };
