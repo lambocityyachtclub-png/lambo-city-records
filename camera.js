@@ -123,7 +123,7 @@ function attachOrbitControls(renderer) {
   canvas.addEventListener("pointercancel", endPointer);
   canvas.addEventListener("lostpointercapture", endPointer);
 
-  this._removeOrbitControls = () => {
+  removeOrbitControls = () => {
     canvas?.removeEventListener("pointerdown", onPointerDown);
     canvas?.removeEventListener("pointermove", onPointerMove);
     canvas?.removeEventListener("pointerup", endPointer);
