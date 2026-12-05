@@ -126,6 +126,12 @@ Unless the owner explicitly approves a specific change, preserve:
 - Convention Center architecture and interior/runway experience, including clear camera sightlines; do not allow ceilings, slabs, balconies, or decorative structures to hide the runway.
 - Player spawn, camera, movement, joystick/WASD controls, collision behavior, and existing navigation.
 - HERO identity and approved performance, music, timing, stage behavior, guards, and established presentation.
+- HERO's approved off-stage look and performance transition, including the business bowtie behavior.
+- Exactly the two original security escorts; paparazzi remain disabled unless the owner explicitly re-approves them.
+- GRAND STAGE side stairs and clear entrances aligned to the current HERO exit route; stage-side trim must leave both stair openings unobstructed.
+- Convention Center runway sightline from the actual player camera; no overhead slabs, ceilings, balconies, or decorative objects may block it.
+- Boardwalk, marina, and dock sidewalk continuity, curb clearance, and walkable connections; do not reintroduce clutter or disconnected sidewalk geometry.
+- Records HQ's six removed street-side pillars remain removed, and the unused waterfront promenade helper remains unattached.
 - Existing Studio production core, Floor 2 workflows, saved project behavior, and working audio features.
 - Existing ALIVE and account/identity contracts, owner boundaries, privacy, and safety gates.
 - iPad/mobile Safari compatibility and performance.
