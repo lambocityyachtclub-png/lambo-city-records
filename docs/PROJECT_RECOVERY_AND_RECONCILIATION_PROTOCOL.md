@@ -44,7 +44,7 @@ Create a capability ledger with these fields:
 | Verification | Tests and real-device checks actually performed |
 | Integration decision | Integrate / retain separately / defer / superseded, with reason |
 
-The ledger must distinguish source-code existence from runtime activation. A passing isolated test is not proof of a working in-world experience.
+The ledger must distinguish source-code existence from runtime activation. A passing isolated test is not proof of a working in-world experience. Keep the canonical ledger at docs/PROJECT_CAPABILITY_LEDGER.md and update it before each integration and release decision.
 
 ## Reconciliation rules
 
