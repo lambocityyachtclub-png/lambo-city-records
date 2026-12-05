@@ -1,6 +1,6 @@
 import { loadGuestIdentity, saveGuestIdentity, saveGuestCompanion, exportGuestIdentity, importGuestIdentity } from "./alive/identity/guestIdentity.js";
 
-let panel = null;
+const ACCOUNT_SYNC_ENABLED = false; // Guest-first release: cloud sync stays off until the player identity API is verified.\n\nlet panel = null;
 let keyHandler = null;
 let restorePreview = null;
 let accountModuleInitialized = false;
@@ -8,6 +8,11 @@ let accountConnectedHandler = null;
 let accountDisconnectedHandler = null;
 
 async function syncCompanionIdentity(identity) {
+  if (!ACCOUNT_SYNC_ENABLED) {
+    window.__aliveAccountConnected = false;
+    window.__aliveCloudSyncStatus = "Saved on this device. Cross-device account sync is not enabled yet.";
+    return false;
+  }
   if (!identity?.companion) return false;
   const companion = identity.companion;
   const response = await fetch("/api/alive/identity", {
@@ -34,6 +39,12 @@ async function syncCompanionIdentity(identity) {
 }
 
 async function reconcileCloudIdentity(statusNode, onRestore) {
+  if (!ACCOUNT_SYNC_ENABLED) {
+    window.__aliveAccountConnected = false;
+    window.__aliveCloudSyncStatus = "Saved on this device. Cross-device account sync is not enabled yet.";
+    if (statusNode) statusNode.textContent = window.__aliveCloudSyncStatus;
+    return false;
+  }
   const response = await fetch("/api/alive/identity", {
     credentials: "same-origin",
     headers: { Accept: "application/json" }
