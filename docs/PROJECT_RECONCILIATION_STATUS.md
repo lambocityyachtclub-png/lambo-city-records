@@ -99,9 +99,37 @@ These are planning sources, not evidence that every described feature is impleme
 - Imported the strategic blueprints listed above.
 - Opened draft PR #241 for the Companion candidate as an audit record only.
 
-**No application runtime source has been changed on this integration branch so far. No production deployment, production database, or live alias has been changed.**
+**Application runtime source now includes the isolated local-first Companion integration described below. No production deployment, production database, or live custom-domain alias has been changed by this integration.**
 
-## 7. Remaining work — do not mark complete until done
+## 7. Local-first ALIVE Companion integration
+
+PR #242 was merged into the isolated reconciliation branch only:
+- PR: https://github.com/lambocityyachtclub-png/lambo-city-records/pull/242
+- Source: `alive/guest-first-companion-current-main` at `474f8a5266976cedd74c97548a7da1d643a45c48`
+- Integration merge commit: `06192d82c232df04cf239f0eb969d82649cb6cd6`
+- Target branch: `integration/complete-project-reconciliation-2026-12-04`
+
+Restored locally:
+- Guest identity validation and localStorage save/load.
+- Companion appearance and procedural avatar visual modules.
+- Player appearance adapter that preserves the existing base player rig and applies the saved Companion appearance.
+- In-world phone ALIVE app entry that opens the Companion panel.
+- Export/import profile backup controls.
+- Player input lock while the Companion panel is open.
+- Focused guest identity and appearance tests.
+
+Validation on PR head `d4fc870d00d05ac9a6ba7dc37b6e6a34344d1627`:
+- Development Engine Tests: success, including all `development/tests/*.test.js` and read-only blueprint discovery.
+- World System Checks: success, including existing movement, HERO, runway, waterfront, material, and character regressions.
+
+Scope limits:
+- Cross-device account sync is deliberately not enabled in this integration. The connect-account control was removed from the local-only panel until the API, database isolation, environment variables, and account flow are reviewed separately.
+- The account/API/migration work remains preserved on `alive/guest-first-companion-current-main` and draft PR #241; it has not been merged.
+- Photo-based avatar generation is not implemented by this local Companion module.
+- Automated checks passed, but the panel and avatar have not yet been visually verified on iPad Safari.
+- This merge did not change the world map, Convention Center, dock, marina, HQ, stage, HERO performance, music, camera, or collision geometry.
+
+## 8. Remaining work — do not mark complete until done
 
 1. Inspect all remaining branch heads and group them by unique capability, ancestry, changed paths, and duplicate implementations.
 2. Compare every candidate that may contain unique approved work, including all relevant world, HQ, Studio, HERO, water, character, creator, and ALIVE branches.
