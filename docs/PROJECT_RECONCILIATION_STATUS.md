@@ -239,7 +239,29 @@ Safety:
 - The module does not create branches, merge pull requests, or deploy on its own.
 - No autonomous production release capability has been enabled.
 
-## 13. Remaining work — do not mark complete until done
+## 13. GRAND STAGE side stairs restored against current HERO exit route
+
+PR #248 was merged into the isolated reconciliation branch:
+- Source evidence: `feature/hero-stage-side-stairs-exit`.
+- Integration merge commit: `85f841a1bf2ce4788f81f813a7096f20af5fa608`.
+
+Audit finding:
+- Current `heroPerformance.js` already animates HERO down a right-side route from x=22.15/y=1.68 to x=29.55/y=0.67 at z=-74.
+- Current `world.js` had no matching side-stair geometry.
+- The old feature branch's original stairs used older coordinates and did not align with the current exit controller, so that geometry was not copied blindly.
+
+Restored:
+- Mirrored left/right side stairs added to the existing stage without moving the stage platform, stage ground, back wall, or other landmarks.
+- Five stair treads and top landing per side, aligned to the current HERO exit coordinates.
+- Restrained graphite and champagne-bronze materials, with no added real-time lights.
+- Regression test `scripts/test-grand-stage-side-stairs.mjs` and registration in World System Checks.
+
+Validation:
+- World System Checks passed, including the new stair/exit alignment test.
+- Festival Main Stage Upgrade Checks passed.
+- No production deployment or custom-domain alias was changed. This is in the integration branch only.
+
+## 14. Remaining work — do not mark complete until done
 
 1. Inspect all remaining branch heads and group them by unique capability, ancestry, changed paths, and duplicate implementations.
 2. Compare every candidate that may contain unique approved work, including all relevant world, HQ, Studio, HERO, water, character, creator, and ALIVE branches.
