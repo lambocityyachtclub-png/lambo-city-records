@@ -174,7 +174,25 @@ It is **not safe to merge wholesale**:
 
 Draft PR #243 remains open as an audit record only. The next Studio step is a selective, additive integration that preserves current Talkback, Voice Notes, and working controls while porting verified saved-session, Beat Lab, MIDI-take, cycle-recording, and non-destructive recording improvements. Do not merge PR #243 wholesale.
 
-## 10. Remaining work — do not mark complete until done
+## 10. HERO creator-advancement prototype preservation
+
+PR #245 was merged into the isolated reconciliation branch:
+- PR: https://github.com/lambocityyachtclub-png/lambo-city-records/pull/245
+- Source branches: `feature/first-floor-hero-career-center` and `feature/hero-career-evidence-workflow`
+- Integration merge commit: `dc6bd2b0bf38e4fa24b469c690e9b07745d96398`
+
+Preserved under `prototypes/hero-artist-campaign/`:
+- Standalone HERO artist campaign prototype.
+- Local evidence-submission and review demonstration.
+- Floor 1 Career Center front-end module.
+- Floor 1 placement/integration notes.
+
+Boundaries:
+- The Career Center module is intentionally not registered in the live world. Its interaction coordinates and Floor 1 placement must be checked against the current Records HQ before activation.
+- The campaign prototype stores records in browser localStorage and uses manually entered metrics. It is not a secure multi-user system, does not verify evidence independently, and does not connect to streaming, royalty, or distribution APIs.
+- Do not present prototype milestones or figures as verified achievements or real royalty amounts.
+
+## 11. Remaining work — do not mark complete until done
 
 1. Inspect all remaining branch heads and group them by unique capability, ancestry, changed paths, and duplicate implementations.
 2. Compare every candidate that may contain unique approved work, including all relevant world, HQ, Studio, HERO, water, character, creator, and ALIVE branches.
