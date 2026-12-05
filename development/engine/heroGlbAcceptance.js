@@ -1,4 +1,4 @@
-<!-- Preserved from feature/hero-glb-acceptance-pipeline-2026-11-18 at 96868a4ef3800acda0f36b1e62c2d13a9dd5dae9; acceptance/review tooling, not a replacement for the active HERO model. -->
+/* Preserved from feature/hero-glb-acceptance-pipeline-2026-11-18 at 96868a4ef3800acda0f36b1e62c2d13a9dd5dae9; acceptance/review tooling, not a replacement for the active HERO model. */
 
 const GLB_MAGIC = 0x46546c67;
 const JSON_CHUNK = 0x4e4f534a;
