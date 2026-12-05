@@ -37,6 +37,8 @@ on:
       - "input.js"
       - "player.js"
       - "marina.js"
+      - "walkOfFame.js"
+      - "scripts/test-walk-of-fame.mjs"
       - "waterfrontStorefrontDetails.js"
       - "world.js"
       - "cityMap.js"
@@ -55,6 +57,8 @@ on:
       - "grandStagePier.js"
       - "dockMaterialPalette.js"
       - "sidewalkSurface.js"
+      - "walkOfFame.js"
+      - "scripts/test-walk-of-fame.mjs"
       - "scripts/test-world-material-cohesion.mjs"
       - "scripts/test-street-sidewalk-clearance.mjs"
       - "water.js"
@@ -128,7 +132,7 @@ jobs:
           node-version: 22
       - name: Check world module syntax
         run: |
-          for file in main.js palms.js engine.js npc.js characterSystem.js characterWardrobeSystem.js dockLife.js stageMusic.js ambientMusic.js stageCrowdPulse.js stageSpotlights.js stageLasers.js stageLiveDrummer.js stageFireworks.js heroPerformance.js heroSecurityExperience.js input.js player.js marina.js waterfrontStorefrontDetails.js world.js cityMap.js conferenceCenterDistrict.js conventionCenterMonumentalLuxury.js heroFashionExperience.js heroFashionRunwayShow.js premiumFashionCharacters.js dock.js dockPath.js dockLuxuryOverhaul.js grandStagePier.js dockMaterialPalette.js sidewalkSurface.js water.js
+          for file in main.js palms.js engine.js npc.js characterSystem.js characterWardrobeSystem.js dockLife.js stageMusic.js ambientMusic.js stageCrowdPulse.js stageSpotlights.js stageLasers.js stageLiveDrummer.js stageFireworks.js heroPerformance.js heroSecurityExperience.js input.js player.js marina.js walkOfFame.js waterfrontStorefrontDetails.js world.js cityMap.js conferenceCenterDistrict.js conventionCenterMonumentalLuxury.js heroFashionExperience.js heroFashionRunwayShow.js premiumFashionCharacters.js dock.js dockPath.js dockLuxuryOverhaul.js grandStagePier.js dockMaterialPalette.js sidewalkSurface.js water.js
           do
             node --experimental-default-type=module --check "$file"
           done
@@ -168,6 +172,8 @@ jobs:
         run: node --experimental-default-type=module scripts/test-world-material-cohesion.mjs
       - name: Test street sidewalk and curb roadway clearance
         run: node --experimental-default-type=module scripts/test-street-sidewalk-clearance.mjs
+      - name: Test LAMBO CITY Walk of Fame footprint and preservation
+        run: node --experimental-default-type=module scripts/test-walk-of-fame.mjs
       - name: Test LAMBO CITY character identities and crowd behavior
         run: node --experimental-default-type=module scripts/test-character-system.mjs
       - name: Test concert crowd song synchronization
