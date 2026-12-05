@@ -38,6 +38,7 @@ test("unknown or missing visual choices resolve to stable defaults", () => {
     accent: 0xffd700
   });
   assert.equal(resolveCompanionAvatarDesign({ appearanceProfile: { hairStyle: "invented" } }).hairStyle, "short");
+  assert.equal(resolveCompanionAvatarDesign({ appearanceProfile: { outfit: "checker" } }).outfitStyle, "checker");
 });
 
 test("avatar design resolution does not mutate saved identity data", () => {
@@ -164,7 +165,7 @@ test("Companion wardrobe styles build distinct garment details", async () => {
   const torso = avatar.group.children[0];
   const wardrobe = torso.children.find(child => child.name === "companionWardrobe");
   const counts = [];
-  for (const outfit of ["streetwear", "classic", "minimal", "creative"]) {
+  for (const outfit of ["streetwear", "classic", "minimal", "creative", "checker"]) {
     avatar.apply({ displayName: "Nova", appearanceProfile: { outfit } });
     counts.push(wardrobe.children.length);
   }
