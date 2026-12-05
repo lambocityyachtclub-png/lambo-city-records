@@ -169,6 +169,6 @@ test("Companion wardrobe styles build distinct garment details", async () => {
     avatar.apply({ displayName: "Nova", appearanceProfile: { outfit } });
     counts.push(wardrobe.children.length);
   }
-  assert.equal(new Set(counts).size, 4, "each outfit has its own garment detail layout");
+  assert.equal(new Set(counts).size, 5, "each of the five outfits has its own garment detail layout");
   avatar.restoreOriginals();
 });
