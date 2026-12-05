@@ -223,11 +223,13 @@ const PlayerProgression = {
       progress.studioSessionStarted = true;
     }
 
-    if (JSON.stringify(progress) !== before) {
+    const progressChanged = JSON.stringify(progress) !== before;
+    if (progressChanged) {
       saveProgress();
     }
 
-    publish();
+    // Publish state changes even when the visible HUD milestone is unchanged.
+    publish(progressChanged);
   },
 
   getSnapshot() {
