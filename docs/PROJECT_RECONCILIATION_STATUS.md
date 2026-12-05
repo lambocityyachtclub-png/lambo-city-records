@@ -7,6 +7,15 @@
 **Production deployment:** `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` (READY; visual confirmation by owner still pending)  
 **Current integration branch:** `integration/complete-project-reconciliation-2026-12-04`
 
+
+## 0. Production/deployment boundary update
+
+The documentation-only fast-forward to `main` at `c35358f0788be4c22d70c4d518018d40ebda2ced` automatically triggered a Vercel Production-target build:
+- Deployment: `dpl_B8fh8iGBpvm3NY5EvKpqWoHKqcGZ` — READY.
+- It contains the same application runtime source as the `08c4633` recovery baseline; only repository documentation/agent instructions changed.
+- Its Git-main deployment alias is separate from the public custom domains. The public aliases `www.lambocityrecords.com` and `lambocityrecords.com` remain assigned to `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` at `08c4633`.
+- No manual promotion or custom-domain reassignment was made. All new application code remains on the isolated integration branch and its Preview deployments.
+
 ## 1. Exhaustive branch enumeration
 
 GitHub branch pagination was exhausted:
@@ -99,7 +108,7 @@ These are planning sources, not evidence that every described feature is impleme
 - Imported the strategic blueprints listed above.
 - Opened draft PR #241 for the Companion candidate as an audit record only.
 
-**Application runtime source now includes the isolated local-first Companion integration described below. No production deployment, production database, or live custom-domain alias has been changed by this integration.**
+**Application runtime source now includes the isolated local-first Companion and ALIVE blueprint-discovery integrations described below. No production database or live custom-domain alias has been changed by this integration.**
 
 ## 7. Local-first ALIVE Companion integration
 
