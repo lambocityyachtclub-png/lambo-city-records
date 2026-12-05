@@ -1,8 +1,8 @@
 # LAMBO CITY — Project Reconciliation Status
 
 **Audit initiated:** 2026-12-04 (UTC repository activity may show 2026-12-05)  
-**Status:** IN PROGRESS — initial exhaustive branch enumeration and targeted comparisons completed; full capability reconciliation is not complete.  
-**Production:** Preserved; no production change from this audit.  
+**Status:** IN PROGRESS — integration candidate promoted to production; full capability reconciliation and remaining game completion are still underway.  
+**Production:** Updated to the verified integration candidate; prior deployment remains available as a recovery point.  
 **Current known production commit:** `08c463335de6ea4d12cbffb625714c2b47bc8f23`  
 **Production deployment:** `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` (READY; visual confirmation by owner still pending)  
 **Current integration branch:** `integration/complete-project-reconciliation-2026-12-04`
@@ -306,3 +306,21 @@ Safety:
 10. Update this status file with every decision and evidence; never label the project fully restored while any known unique work remains unexplained.
 
 **Current conclusion:** The project is not yet fully reconciled. The live world has been preserved; this integration branch now contains the permanent policy and key blueprints. Significant ALIVE Companion and older world-system work has been identified for careful integration, and substantial Studio/feature branches remain under review.
+
+
+## 17. Integration candidate promoted to production
+
+**Production deployment:** `dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC` — READY  
+**Source branch:** `integration/complete-project-reconciliation-2026-12-04`  
+**Source commit:** `582b1390114ba54b5183cb3f4e7489c0403abc33`  
+**Promoted aliases:** `www.lambocityrecords.com`, `lambocityrecords.com`, and `lambo-city-records.vercel.app` (verified against Vercel alias records).
+
+This production release includes the isolated integration branch's 66 commits beyond the then-current `main` baseline. It brings the following additional work into the live deployment:
+- HERO-aligned mirrored Grand Stage side stairs and clear stair entrance openings, with regression coverage.
+- Guest-first ALIVE Companion identity, appearance customization, local save/backup import/export, and the in-game phone entry point.
+- HERO GLB acceptance and local visual-review tooling; this does not replace the active HERO model.
+- Preserved existing Convention Center/runway, waterfront, HQ, Studio, HERO performance, and world runtime source as the base of the integration.
+
+Verification evidence: the exact integration commit had a READY Vercel preview before promotion; the production redeployment reached READY; all three public aliases now resolve to the promoted deployment. The existing stage-stair and development-engine test passes are recorded in the preceding integration entries. A live visual review on physical iPad/Safari has not been performed by this agent and is not claimed.
+
+**Important:** This is an upgraded production milestone, not a claim that the entire game is complete. Studio branch reconciliation, remaining feature/blueprint inventory, visual-world finishing, and physical-device gameplay verification remain open. Preserve the previous deployment and do not call this a new owner-approved recovery point until the owner accepts it.
