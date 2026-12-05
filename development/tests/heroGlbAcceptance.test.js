@@ -1,4 +1,4 @@
-<!-- Preserved from feature/hero-glb-acceptance-pipeline-2026-11-18 at 088f782c02e7e919719cb7af61a25e63f25e4c76; acceptance/review tooling, not a replacement for the active HERO model. -->
+/* Preserved from feature/hero-glb-acceptance-pipeline-2026-11-18 at 088f782c02e7e919719cb7af61a25e63f25e4c76; acceptance/review tooling, not a replacement for the active HERO model. */
 
 import test from "node:test";
 import assert from "node:assert/strict";
