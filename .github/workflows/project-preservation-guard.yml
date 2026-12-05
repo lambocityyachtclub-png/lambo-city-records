@@ -4,7 +4,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, edited, labeled, unlabeled]
   push:
-    branches: [main]
+    branches: [main, 'integration/**']
 
 permissions:
   contents: read
@@ -133,3 +133,60 @@ jobs:
             exit 1
           fi
           echo "main advanced by fast-forward; project history preserved."
+
+      - name: Reject unapproved destructive changes on direct pushes to main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const before = context.payload.before;
+            const after = context.payload.after;
+            if (!before || /^0+$/.test(before)) {
+              core.info("Initial push; protected-file diff check skipped.");
+              return;
+            }
+            const comparison = await github.rest.repos.compareCommits({
+              owner,
+              repo,
+              base: before,
+              head: after
+            });
+            const files = comparison.data.files || [];
+            const protectedPaths = new Set([
+              "AGENTS.md", "PROJECT_GUARDRAILS.md", "README.md",
+              "main.js", "engine.js", "world.js", "player.js", "input.js",
+              "camera.js", "collision.js", "cityMap.js", "conferenceCenterDistrict.js",
+              "marina.js", "recordsHQ.js", "heroPerformance.js", "heroPostPerformance.js",
+              "stageMusic.js", "characterSystem.js", "characterWardrobeSystem.js",
+              "premiumFashionCharacters.js", "npc.js", "water.js", "dock.js",
+              "dockPath.js", "sidewalkSurface.js", "floor2StudioApp.js",
+              "studioDAWApp.js", "studioAudioEngine.js",
+              "docs/PROJECT_RECOVERY_AND_RECONCILIATION_PROTOCOL.md",
+              "docs/PROJECT_RECONCILIATION_STATUS.md"
+            ]);
+            const removed = files.filter(file => {
+              const oldPath = file.previous_filename || file.filename;
+              return (file.status === "removed" || file.status === "renamed")
+                && protectedPaths.has(oldPath);
+            });
+            const largeRewrites = files.filter(file => {
+              if (!protectedPaths.has(file.filename)) return false;
+              const total = (file.additions || 0) + (file.deletions || 0);
+              return (file.deletions || 0) >= 120
+                && total > 0
+                && (file.deletions || 0) / total >= 0.60;
+            });
+            const message = context.payload.head_commit?.message || "";
+            const approved = message.includes("OWNER-APPROVED-PROTECTED-CHANGE: YES");
+            if ((removed.length || largeRewrites.length) && !approved) {
+              core.setFailed(
+                "Direct push removes or broadly rewrites protected project work. " +
+                "Use a reviewed PR or include the exact owner-approval marker in the commit message " +
+                "only after explicit owner approval.\n" +
+                [...removed.map(file => "removed/renamed: " + (file.previous_filename || file.filename)),
+                 ...largeRewrites.map(file => "large deletion: " + file.filename)].join("\n")
+              );
+            } else {
+              core.info("Direct push contains no unapproved destructive changes to protected files.");
+            }
