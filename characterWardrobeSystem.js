@@ -134,7 +134,7 @@ export function applyCharacterIdentity(THREE, character, profile) {
       }
     }
   } else {
-    const crop = mesh(identity, geometry.hairCap, hair, "close-crop", [0, 0.13, -0.025]);
+    const crop = mesh(THREE, identity, geometry.hairCap, hair, "close-crop", [0, 0.13, -0.025]);
     crop.scale.set(0.30, 0.19, 0.27);
   }
   head.add(identity);
@@ -180,7 +180,7 @@ export function applyCharacterWardrobe(THREE, character, profile) {
     mesh(THREE, wardrobe, geometry.glassesBridge, metal, "eyewear-bridge", [0, 2.685, 0.33]);
   }
   if (profile.jewelry === "chain") {
-    const chain = mesh(wardrobe, geometry.chain, metal, "signature-chain",
+    const chain = mesh(THREE, wardrobe, geometry.chain, metal, "signature-chain",
       [0, 2.19, 0.245], [Math.PI / 2, 0, 0]);
     chain.scale.set(1, 0.78, 1);
   } else {
