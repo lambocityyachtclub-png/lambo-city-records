@@ -7,6 +7,7 @@ on:
     paths:
       - "main.js"
       - "engine.js"
+      - "camera.js"
       - "palms.js"
       - "scripts/test-palm-canopy.mjs"
       - "npc.js"
@@ -33,6 +34,7 @@ on:
       - "scripts/test-live-stage-drummer.mjs"
       - "scripts/test-hero-finale-fireworks.mjs"
       - "scripts/test-character-system.mjs"
+      - "scripts/test-startup-isolation.mjs"
       - "scripts/test-crowd-song-synchronization.mjs"
       - "input.js"
       - "player.js"
@@ -67,6 +69,7 @@ on:
       - "palms.js"
       - "scripts/test-palm-canopy.mjs"
       - "engine.js"
+      - "camera.js"
       - "npc.js"
       - "characterSystem.js"
       - "characterWardrobeSystem.js"
@@ -89,6 +92,7 @@ on:
       - "scripts/test-hero-song-choreography.mjs"
       - "scripts/test-live-stage-drummer.mjs"
       - "scripts/test-character-system.mjs"
+      - "scripts/test-startup-isolation.mjs"
       - "input.js"
       - "player.js"
       - "marina.js"
@@ -128,7 +132,7 @@ jobs:
           node-version: 22
       - name: Check world module syntax
         run: |
-          for file in main.js palms.js engine.js npc.js characterSystem.js characterWardrobeSystem.js dockLife.js stageMusic.js ambientMusic.js stageCrowdPulse.js stageSpotlights.js stageLasers.js stageLiveDrummer.js stageFireworks.js heroPerformance.js heroSecurityExperience.js input.js player.js marina.js waterfrontStorefrontDetails.js world.js cityMap.js conferenceCenterDistrict.js conventionCenterMonumentalLuxury.js heroFashionExperience.js heroFashionRunwayShow.js premiumFashionCharacters.js dock.js dockPath.js dockLuxuryOverhaul.js grandStagePier.js dockMaterialPalette.js sidewalkSurface.js water.js
+          for file in main.js palms.js engine.js camera.js npc.js characterSystem.js characterWardrobeSystem.js dockLife.js stageMusic.js ambientMusic.js stageCrowdPulse.js stageSpotlights.js stageLasers.js stageLiveDrummer.js stageFireworks.js heroPerformance.js heroSecurityExperience.js input.js player.js marina.js waterfrontStorefrontDetails.js world.js cityMap.js conferenceCenterDistrict.js conventionCenterMonumentalLuxury.js heroFashionExperience.js heroFashionRunwayShow.js premiumFashionCharacters.js dock.js dockPath.js dockLuxuryOverhaul.js grandStagePier.js dockMaterialPalette.js sidewalkSurface.js water.js
           do
             node --experimental-default-type=module --check "$file"
           done
@@ -172,3 +176,5 @@ jobs:
         run: node --experimental-default-type=module scripts/test-character-system.mjs
       - name: Test concert crowd song synchronization
         run: node --experimental-default-type=module scripts/test-crowd-song-synchronization.mjs
+      - name: Test staged startup and runtime failure isolation
+        run: node --experimental-default-type=module scripts/test-startup-isolation.mjs
