@@ -1,11 +1,11 @@
 # LAMBO CITY — Project Reconciliation Status
 
 **Audit initiated:** 2026-12-04 (UTC repository activity may show 2026-12-05)  
-**Status:** IN PROGRESS — integration candidate promoted to production; full capability reconciliation and remaining game completion are still underway.  
-**Production:** Updated to the verified integration candidate; prior deployment remains available as a recovery point.  
+**Status:** IN PROGRESS — production alias correction completed; full game reconciliation and remaining feature completion are underway on an isolated integration branch.  
+**Production:** Public aliases now explicitly assigned to the READY integration deployment; the newer full-reconciliation branch is not yet deployed.  
 **Current known production commit:** `582b1390114ba54b5183cb3f4e7489c0403abc33`  
 **Production deployment:** `dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC` (READY; public aliases verified; visual confirmation by owner still pending)  
-**Current integration branch:** `integration/complete-project-reconciliation-2026-12-04`
+**Current integration branch:** `integration/complete-game-reconciliation-2026-12-05`
 
 
 ## 0. Production/deployment boundary update
@@ -310,7 +310,7 @@ Safety:
 
 ## 17. Integration candidate promoted to production
 
-**Production deployment:** `dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC` — READY  
+**Production deployment:** `dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC` — READY; aliases explicitly reassigned and re-verified  
 **Source branch:** `integration/complete-project-reconciliation-2026-12-04`  
 **Source commit:** `582b1390114ba54b5183cb3f4e7489c0403abc33`  
 **Promoted aliases:** `www.lambocityrecords.com`, `lambocityrecords.com`, and `lambo-city-records.vercel.app` (verified against Vercel alias records).
@@ -324,3 +324,50 @@ This production release includes the isolated integration branch's 66 commits be
 Verification evidence: the exact integration commit had a READY Vercel preview before promotion; the production redeployment reached READY; all three public aliases now resolve to the promoted deployment. The existing stage-stair and development-engine test passes are recorded in the preceding integration entries. A live visual review on physical iPad/Safari has not been performed by this agent and is not claimed.
 
 **Important:** This is an upgraded production milestone, not a claim that the entire game is complete. Studio branch reconciliation, remaining feature/blueprint inventory, visual-world finishing, and physical-device gameplay verification remain open. Preserve the previous deployment and do not call this a new owner-approved recovery point until the owner accepts it.
+
+
+## 18. Full-game reconciliation — December 5, 2026
+
+**Owner direction:** Build one coherent, fullest-complete version from the full repository, blueprint, approved creative direction, and existing project history. Preserve the approved world and do not treat this as permission to rebuild from scratch.
+
+### Production delivery correction
+
+A prior promotion request did not move the public custom-domain aliases. Direct alias inspection showed all three still assigned to the older deployment `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2`, despite a newer READY deployment existing. This was the reason the owner did not see the recovered integration work on the public domains. The aliases were explicitly reassigned to `dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC` and verified afterward:
+
+- `www.lambocityrecords.com`
+- `lambocityrecords.com`
+- `lambo-city-records.vercel.app`
+
+The deployment source is integration commit `582b1390114ba54b5183cb3f4e7489c0403abc33`. The deployment returns HTTP 200 for the game entry HTML. This verifies routing and the correct source deployment, not a complete visual/game acceptance test.
+
+### New isolated working branch
+
+`integration/complete-game-reconciliation-2026-12-05` was created from the recovered integration baseline. It is the working branch for the complete-game pass. It is separate from production and preserves the prior deployment.
+
+### Additional work integrated on the branch
+
+- Merged PR #98: Studio cycle-recording/session reliability, MIDI take lanes, pitch-correction state restoration, input-monitor cleanup, and approved Edit transport restoration.
+- Integrated `playerPhone.js` and `playerProgression.js` with the existing staged startup, existing citizen phone, and HUD. HERO's Studio invitation is delivered to the in-game phone when the performance begins; local inbox state is deduplicated and persisted.
+- Added Node regression tests for phone persistence/deduplication/read state and HERO progression timing.
+- Merged PR #236: responsive startup/loading overlay, Three.js module preload, and staged progress reporting. The core city becomes playable while optional experiences continue loading.
+- Reconciled `LAMBO_CITY_MASTER_BLUEPRINT.md` to the active runtime coordinates and clarified which separate World System work is still only a draft.
+
+### Automated verification
+
+- Development Engine Tests run #1956: **SUCCESS** (phone/progression tests included).
+- Floor 2 Studio Checks run #2246: **SUCCESS** (shared Studio regression suite).
+- Vercel deployment check: **FAILURE due to account deployment-rate limit** (`api-deployments-free-per-day`, over 100 deployments in 24 hours). This is not a code-build failure. No new production deployment has been created from the new working branch.
+
+### Current source-backed completion gaps
+
+- The approved HERO visual reference images are available in the Library, and the repository has a procedural HERO plus GLB validation/review tools. The repository tree contains no production GLB/GLTF model asset; the high-fidelity rigged HERO asset remains incomplete.
+- The playable player avatar remains a procedural low-detail model; Companion appearance controls are not a substitute for a complete high-fidelity avatar asset.
+- The Arena District is implemented in `conferenceCenterDistrict.js` at the active `cityMap.js` coordinates (center X=0, Z=97; 66 × 52 footprint), with the boulevard, arrival/public realm, landscaping, collision, and eight low-rise villa exteriors. Customizable villa interiors/property gameplay remain incomplete.
+- The separate World System/vehicle foundation in the draft PR #19/#68 is not registered in the active runtime. Its proposed `world.js` patch changes the Grand Stage width from 44 to 34 units; do not merge it as-is because that violates the protected stage footprint. Port only after preserving the current stage geometry and running the full district/collision suite.
+- `cars.js` is not active in `main.js`; live vehicle driving and Grand Prix remain incomplete.
+- Sports court, skate park, golf range, arcade/cinema, broader creator/social systems, and future digital-property features remain roadmap items unless their code is integrated and verified.
+- Core Phase 1 remains single-player; no crypto, wallet, token, payment, or multiplayer dependency is to be introduced as part of this game-completion pass.
+
+### Release rule
+
+Do not label the game complete until every approved core feature is integrated into the actual runtime, tests pass, the exact candidate builds, and desktop plus iPad/Safari visual/gameplay acceptance is completed. The current production deployment remains the recovery point; the owner decides when a later deployment becomes the new recovery point.
