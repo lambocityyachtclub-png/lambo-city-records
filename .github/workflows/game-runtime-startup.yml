@@ -1,0 +1,57 @@
+name: LAMBO CITY runtime startup smoke test
+
+on:
+  pull_request:
+    branches:
+      - main
+      - integration/complete-game-reconciliation-2026-12-05
+    paths:
+      - "index.html"
+      - "main.js"
+      - "engine.js"
+      - "camera.js"
+      - "characterWardrobeSystem.js"
+      - "npc.js"
+      - "characterSystem.js"
+      - "scripts/test-live-runtime-startup.browser.mjs"
+      - ".github/workflows/game-runtime-startup.yml"
+  push:
+    branches:
+      - integration/complete-game-finish-2026-12-05
+
+permissions:
+  contents: read
+
+jobs:
+  browser-startup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Chromium
+        run: |
+          npm install --prefix /tmp/lc-browser playwright
+          /tmp/lc-browser/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Start local static server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/lambo-city-http.log 2>&1 &
+          echo $! > /tmp/lambo-city-http.pid
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/index.html > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/lambo-city-http.log
+          exit 1
+
+      - name: Verify all staged world modules initialize in a browser
+        run: node scripts/test-live-runtime-startup.browser.mjs
