@@ -55,7 +55,7 @@ Source inspection confirms current `main` includes and registers:
 - Current Convention Center district and monumental luxury layer.
 - HERO performance, fashion experience, runway show, character system, wardrobe and premium runway characters.
 - Dock, marina, waterfront storefront, checker/timber material systems, stage and fireworks systems.
-- Records HQ floors, elevator, executive experience and rooftop VIP.
+- Records HQ floors, elevator, executive experience and rooftop VIP. Current `recordsHQ.js` already removes the six decorative street-side pillars; its separate waterfront promenade overlay is intentionally not attached. Do not reattach that dead helper or reintroduce the removed pillars from older branches.
 - Extensive Floor 2 Studio modules and shared audio/DAW files.
 
 This matters because some older branches contain earlier versions of these modules. Their presence in branch history does not mean their older code should replace the newer current implementation.
