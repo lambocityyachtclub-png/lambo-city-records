@@ -12,7 +12,7 @@ const WALK = {
   xStart: 19.2,
   xPitch: 2.4,
   plaqueRowsZ: [38.18, 40.82],
-  borderRowsZ: [37.28, 41.72],
+  borderRowsZ: [37.28, 41.35],
   starCount: 8
 };
 
@@ -64,16 +64,6 @@ export default {
       roughness: 0.24,
       metalness: 0.88
     });
-    const violet = new THREE.MeshStandardMaterial({
-      color: 0x49305f,
-      roughness: 0.42,
-      metalness: 0.24
-    });
-    const ivory = new THREE.MeshStandardMaterial({
-      color: 0xe9e2d5,
-      roughness: 0.68,
-      metalness: 0.04
-    });
 
     // Two understated star rows frame a clear central pedestrian lane.
     const plaqueGeometry = new THREE.BoxGeometry(0.98, 0.018, 0.98);
@@ -120,18 +110,22 @@ export default {
       }
     }
 
-    const checker = new THREE.InstancedMesh(tileGeometry, [violet, ivory], tilePositions.length);
+    const checkerMaterial = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.62,
+      metalness: 0.08
+    });
+    const checker = new THREE.InstancedMesh(tileGeometry, checkerMaterial, tilePositions.length);
     checker.name = "walkOfFameVioletIvoryCheckerInlays";
     const tileTransform = new THREE.Object3D();
     tilePositions.forEach((position, index) => {
       tileTransform.position.set(position.x, position.y, position.z);
       tileTransform.updateMatrix();
       checker.setMatrixAt(index, tileTransform.matrix);
-      checker.setColorAt(index, new THREE.Color(tileColors[index] === 0 ? 0xffffff : 0xffffff));
+      checker.setColorAt(index, new THREE.Color(tileColors[index] === 0 ? 0x49305f : 0xe9e2d5));
     });
-    // Material selection alternates by assigning the instance color to
-    // the two original materials through a compact geometry group.
-    // A per-instance color tint preserves the same lightweight draw path.
+    // Per-instance colors alternate the original violet and ivory tones
+    // in one lightweight draw call.
     checker.instanceMatrix.needsUpdate = true;
     checker.instanceColor.needsUpdate = true;
     group.add(checker);
@@ -143,7 +137,7 @@ export default {
       roughness: 0.3,
       metalness: 0.78
     });
-    [37.02, 41.98].forEach((z, index) => {
+    [37.03, 41.55].forEach((z, index) => {
       const line = new THREE.Mesh(
         new THREE.BoxGeometry(20.7, 0.012, 0.025),
         pinstripe
