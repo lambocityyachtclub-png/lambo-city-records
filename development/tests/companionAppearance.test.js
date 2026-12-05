@@ -28,3 +28,10 @@ test("appearance resolver does not mutate the saved Companion profile", () => {
   resolveCompanionMaterials(companion);
   assert.equal(JSON.stringify(companion), before);
 });
+
+test("LAMBO CITY checker is an available original luxury outfit material", () => {
+  const result = resolveCompanionMaterials({
+    appearanceProfile: { skinTone: "medium", outfit: "checker", accentColor: "gold" }
+  });
+  assert.equal(result.outfit, 0x6f4a2e);
+});
