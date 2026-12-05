@@ -101,3 +101,5 @@ test("the first-visit journey unlocks Records HQ, Floor 2, and the Studio in ord
     else globalThis.window = previousWindow;
   }
 });
+
+// Regression: persisted state changes must publish even when the HUD milestone is unchanged.
