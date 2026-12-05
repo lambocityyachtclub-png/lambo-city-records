@@ -56,18 +56,38 @@ Do not expand the map as a substitute for finishing the current experience. Impr
 
 These are roadmap priorities, not claims that the features currently exist or are complete.
 
-## 5. Alignment with the existing company and product architecture
+## 5. The three creative pillars — permanent LAMBO CITY identity
 
-Use the repository's existing documents as the source of truth. Do not invent or rename a competing pillar taxonomy.
+The three pillars are the private creative foundation for LAMBO CITY's art direction. They are inspirations and quality standards, not public brand endorsements, sponsorship claims, or permission to reproduce another company's protected identity.
 
-The current canonical documents describe several related but distinct layers:
+### Pillar 1 — Lamborghini: automotive precision and presence
+- Dramatic silhouettes, confident proportions, purposeful geometry, precision, performance, and unmistakable presence.
+- Apply to vehicle design language, architectural massing, arrival sequences, stage structures, and the visual rhythm of the world.
+- Use restraint: every form should feel engineered and intentional, not simply aggressive or oversized.
 
-- **North Star:** the immersive luxury coastal destination and its connected places, experiences, and protected existing world.
-- **Product ecosystem:** the LAMBO CITY World, Studio, Commerce, and Digital Real Estate. The ecosystem plan describes these as four connected product surfaces with explicit interfaces, not a newly named three-pillar model.
-- **Company divisions:** LAMBO CITY Records, Touring, Fashion, Digital, Gaming, and Entertainment. These are strategic business capabilities, not interchangeable with the product surfaces.
-- **Development system:** ALIVE / the Autonomous Development Engine supports planning, implementation, verification, and safe evolution of the ecosystem; it is not a replacement name for one of the product surfaces.
+### Pillar 2 — Louis Vuitton: luxury craftsmanship and cultural presentation
+- Exceptional material choices, proportion, construction, stitching, joinery, hardware, finish, packaging, presentation, exclusivity, and hospitality.
+- Apply through walnut/cognac wood where wood belongs, crafted docks and walkways, tailored leather and fabric, stone and marble, considered glass and metal, refined signage, fashion retail, luggage-inspired architecture, and complete guest experiences.
+- The LAMBO CITY checker is an original geometric identity. Never copy LV monograms, trademarks, signature patterns, protected product designs, or trade dress.
 
-If the founder maintains a separate three-pillar model outside these checked documents, add or identify that canonical source before using its exact names in implementation plans. Until then, preserve the existing terms above and do not claim the repository defines a three-pillar taxonomy.
+### Pillar 3 — Takashi Murakami: art, imagination, and expressive culture
+- Original character art, expressive color, playful visual moments, collectible creative identity, and unexpected cultural details.
+- Apply selectively to original LAMBO CITY companions, clothing, skins, stage moments, art installations, and event graphics.
+- Keep the world premium and believable; do not turn the entire environment into a cartoon or copy recognizable existing artwork or characters.
+
+**Creative operating principle:** Luxury is the foundation. Art is the expression. Performance is the engine. ALIVE connects everything.
+
+### Pharrell Williams creative direction
+Use Pharrell's cross-disciplinary approach and the cultural energy of his Louis Vuitton fashion presentations as a reference for how fashion, music, architecture, art, storytelling, and spectacle can become one experience. The Spring–Summer 2027 coastal/wave runway reference informs a monumental wave-inspired silhouette, sand-and-water atmosphere, coastal color, tactile weathered surfaces, and a runway that feels integrated with a shared waterfront destination.
+
+Translate the feeling into original LAMBO CITY design: a signature wave or ocean-inspired architectural gesture, a clear fashion-show arrival and front-row experience, cinematic views across water, expressive but controlled color, and handcrafted details. Apply this to the existing Convention Center, marina, boardwalk, docks, and fashion experiences without moving approved geography or blocking the runway sightline.
+
+### Relationship to the product and company architecture
+Keep these creative pillars distinct from the product surfaces and business divisions:
+- **Product surfaces:** LAMBO CITY World, Studio, Commerce, and Digital Real Estate.
+- **Company divisions:** Records, Touring, Fashion, Digital, Gaming, and Entertainment.
+- **Development system:** ALIVE is the separate owner-governed software/development layer. LAMBO CITY is a project that runs on ALIVE; ALIVE must not acquire authority beyond the owner's explicit permissions.
+
 
 ## 6. Parallel development: world design and ALIVE
 
