@@ -14,10 +14,25 @@ try {
 
   const pageErrors = [];
   const failedModuleRequests = [];
+  const requestedModules = [];
+  const badModuleResponses = [];
+  const consoleErrors = [];
 
+  const isModuleRequest = url => /\.(?:js|mjs)(?:\?|$)/i.test(url);
   page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+  page.on("request", request => {
+    if (isModuleRequest(request.url())) requestedModules.push(request.url());
+  });
+  page.on("response", response => {
+    if (isModuleRequest(response.url()) && response.status() >= 400) {
+      badModuleResponses.push({ url: response.url(), status: response.status() });
+    }
+  });
   page.on("requestfailed", request => {
-    if (/\.(?:js|mjs)(?:\?|$)/i.test(request.url())) {
+    if (isModuleRequest(request.url())) {
       failedModuleRequests.push({
         url: request.url(),
         error: request.failure()?.errorText || "request failed"
@@ -45,9 +60,18 @@ try {
     const state = await page.evaluate(() => ({
       startupError: window.__lamboCityStartupError || null,
       worldReady: window.__lamboCityWorldReady ?? null,
-      canvas: !!document.querySelector("canvas")
+      canvas: !!document.querySelector("canvas"),
+      loadingStatus: document.querySelector("#lambo-loading-status")?.textContent || null,
+      loadingProgress: document.querySelector("#lambo-loading-progress")?.style.width || null
     }));
-    throw new Error("LAMBO CITY startup did not reach world-ready state: " + JSON.stringify(state));
+    throw new Error("LAMBO CITY startup did not reach world-ready state: " + JSON.stringify({
+      state,
+      requestedModules: requestedModules.slice(-24),
+      badModuleResponses,
+      failedModuleRequests,
+      consoleErrors: consoleErrors.slice(0, 30),
+      pageErrors
+    }));
   }
 
   const result = await startup.jsonValue();
@@ -68,7 +92,14 @@ try {
   assert.deepEqual(failedModuleRequests, [], "one or more JavaScript modules failed to load");
   assert.deepEqual(pageErrors, [], "browser reported uncaught runtime errors");
 
-  console.log(JSON.stringify({ status: "PASS", state, pageErrors, failedModuleRequests }, null, 2));
+  console.log(JSON.stringify({
+    status: "PASS",
+    state,
+    pageErrors,
+    failedModuleRequests,
+    badModuleResponses,
+    consoleErrors
+  }, null, 2));
 } finally {
   await browser.close();
 }
