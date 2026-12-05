@@ -222,7 +222,24 @@ Boundaries:
 - Before activation, reconcile with current ALIVE owner sessions and test invitation expiry/replay, session ownership, same-origin protections, cookie flags, and every protected action.
 - Preserve current HERO performance, HQ access, and input behavior until a focused integration passes those checks.
 
-## 12. Remaining work — do not mark complete until done
+## 12. ALIVE contract-checked release gate preservation
+
+PR #246 was merged into the isolated reconciliation branch:
+- Source: `alive/contract-checked-release-gate` at the branch candidate containing `contractCheckedReleasePublisher.js`.
+- Integration merge commit: `70c7e54c3f7338df49e11d3bf88cf82047f5747a`.
+
+The gate requires canonical contract version, allowlisted changed paths, low risk, passing automated tests, runtime smoke evidence, visual review, resource metrics, explicit proof that protected scope was untouched, rollback readiness, and idempotency before an injected publisher can act.
+
+Validation:
+- Development Engine Tests passed, including the release-gate tests.
+
+Safety:
+- The publisher is disabled by default.
+- No GitHub/Vercel publisher adapter is connected.
+- The module does not create branches, merge pull requests, or deploy on its own.
+- No autonomous production release capability has been enabled.
+
+## 13. Remaining work — do not mark complete until done
 
 1. Inspect all remaining branch heads and group them by unique capability, ancestry, changed paths, and duplicate implementations.
 2. Compare every candidate that may contain unique approved work, including all relevant world, HQ, Studio, HERO, water, character, creator, and ALIVE branches.
