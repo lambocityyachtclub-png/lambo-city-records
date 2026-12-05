@@ -17,7 +17,7 @@ try {
 
   page.on("pageerror", error => pageErrors.push(error.message));
   page.on("requestfailed", request => {
-    if (/\\.(?:js|mjs)(?:\\?|$)/i.test(request.url())) {
+    if (/\.(?:js|mjs)(?:\?|$)/i.test(request.url())) {
       failedModuleRequests.push({
         url: request.url(),
         error: request.failure()?.errorText || "request failed"
