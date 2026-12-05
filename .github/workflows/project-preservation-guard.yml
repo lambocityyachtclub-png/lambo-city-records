@@ -1,0 +1,135 @@
+name: Project Preservation Guard
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  preservation:
+    name: Protect project history and core files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out complete history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Require agent instructions and recovery protocol
+        run: |
+          set -euo pipefail
+          for file in \
+            AGENTS.md \
+            PROJECT_GUARDRAILS.md \
+            docs/PROJECT_RECOVERY_AND_RECONCILIATION_PROTOCOL.md \
+            docs/PROJECT_RECONCILIATION_STATUS.md; do
+            if [ ! -s "$file" ]; then
+              echo "::error::Required project preservation file is missing: $file"
+              exit 1
+            fi
+          done
+
+      - name: Reject unapproved destructive changes to protected files
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pull = context.payload.pull_request;
+            const files = await github.paginate(
+              github.rest.pulls.listFiles,
+              { owner, repo, pull_number: pull.number, per_page: 100 }
+            );
+
+            const protectedPaths = new Set([
+              "AGENTS.md",
+              "PROJECT_GUARDRAILS.md",
+              "README.md",
+              "main.js",
+              "engine.js",
+              "world.js",
+              "player.js",
+              "input.js",
+              "camera.js",
+              "collision.js",
+              "cityMap.js",
+              "conferenceCenterDistrict.js",
+              "marina.js",
+              "recordsHQ.js",
+              "heroPerformance.js",
+              "heroPostPerformance.js",
+              "stageMusic.js",
+              "characterSystem.js",
+              "characterWardrobeSystem.js",
+              "premiumFashionCharacters.js",
+              "npc.js",
+              "water.js",
+              "dock.js",
+              "dockPath.js",
+              "sidewalkSurface.js",
+              "floor2StudioApp.js",
+              "studioDAWApp.js",
+              "studioAudioEngine.js",
+              "docs/PROJECT_RECOVERY_AND_RECONCILIATION_PROTOCOL.md",
+              "docs/PROJECT_RECONCILIATION_STATUS.md"
+            ]);
+
+            const removed = files.filter(file => {
+              const oldPath = file.previous_filename || file.filename;
+              return (file.status === "removed" || file.status === "renamed")
+                && protectedPaths.has(oldPath);
+            });
+
+            const largeRewrites = files.filter(file => {
+              if (!protectedPaths.has(file.filename)) return false;
+              const total = (file.additions || 0) + (file.deletions || 0);
+              const ratio = total ? (file.deletions || 0) / total : 0;
+              return (file.deletions || 0) >= 120 && ratio >= 0.60;
+            });
+
+            const approved = (pull.body || "")
+              .split("\n")
+              .some(line => line.trim() === "OWNER-APPROVED-PROTECTED-CHANGE: YES");
+
+            if ((removed.length || largeRewrites.length) && !approved) {
+              const details = [
+                ...removed.map(file => "removed/renamed: " + (file.previous_filename || file.filename)),
+                ...largeRewrites.map(file => "large deletion: " + file.filename + " (-" + file.deletions + "/+" + file.additions + ")")
+              ];
+              core.setFailed(
+                "Protected project work appears to be removed or broadly rewritten. " +
+                "Preserve the existing implementation or obtain explicit owner approval. " +
+                "If the owner has explicitly approved this exact destructive change, add " +
+                "the exact PR body line OWNER-APPROVED-PROTECTED-CHANGE: YES.\n" +
+                details.join("\n")
+              );
+            } else {
+              core.info("No unapproved destructive changes to protected project files detected.");
+            }
+
+      - name: Detect non-fast-forward updates to main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$BEFORE_SHA" =~ ^0+$ ]]; then
+            echo "Initial branch creation; ancestry check skipped."
+            exit 0
+          fi
+          git fetch origin "$BEFORE_SHA" --depth=1 || true
+          if ! git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
+            echo "::error::Previous main commit is unavailable; possible history rewrite."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$BEFORE_SHA" "$AFTER_SHA"; then
+            echo "::error::Non-fast-forward update detected on main. Do not reset or rewrite project history."
+            exit 1
+          fi
+          echo "main advanced by fast-forward; project history preserved."
