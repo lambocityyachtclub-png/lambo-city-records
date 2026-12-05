@@ -20,7 +20,7 @@ assert.match(marina, /position: \[innerSquareSide \? 0 : STREET_X_MID, 0\.55/);
 // inside the existing sidewalk's Z=37..42 and HQ frontage X=19..37.
 assert.match(walk, /plaqueRowsZ: \[38\.18, 40\.82\]/);
 assert.match(walk, /borderRowsZ: \[37\.28, 41\.35\]/);
-assert.match(walk, /xStart: 19\.2/);
+assert.match(walk, /xStart: 19\.5/);
 assert.match(walk, /xPitch: 2\.4/);
 assert.match(walk, /starCount: 8/);
 assert.match(walk, /walkOfFameVioletIvoryCheckerInlays/);
