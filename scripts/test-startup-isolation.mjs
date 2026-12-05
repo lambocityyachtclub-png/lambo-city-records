@@ -41,7 +41,7 @@ try {
   assert.match(wardrobe, /function mesh\(THREE, parent,/);
   assert.doesNotMatch(wardrobe, /function mesh\(parent,/);
   assert.match(wardrobe, /mesh\(THREE, identity,/);
-  assert.match(wardrobe, /mesh\(THREE, wardrobe,/);
+  assert.match(wardrobe, /mesh\(THREE, wardrobe,/);\n  assert.doesNotMatch(wardrobe, /\\bmesh\\((?!THREE,\\s)/, "every mesh helper call must pass the Three.js namespace explicitly");
 
   console.log("LAMBO CITY startup isolation checks passed: runtime update errors are contained, staged initialization continues, and camera/wardrobe repairs are present.");
 } finally {
