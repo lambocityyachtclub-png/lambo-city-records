@@ -1,0 +1,117 @@
+# LAMBO CITY — Project Reconciliation Status
+
+**Audit initiated:** 2026-12-04 (UTC repository activity may show 2026-12-05)  
+**Status:** IN PROGRESS — initial exhaustive branch enumeration and targeted comparisons completed; full capability reconciliation is not complete.  
+**Production:** Preserved; no production change from this audit.  
+**Current known production commit:** `08c463335de6ea4d12cbffb625714c2b47bc8f23`  
+**Production deployment:** `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` (READY; visual confirmation by owner still pending)  
+**Current integration branch:** `integration/complete-project-reconciliation-2026-12-04`
+
+## 1. Exhaustive branch enumeration
+
+GitHub branch pagination was exhausted:
+- Page 1: 100 branches
+- Page 2: 100 branches
+- Page 3: 65 branches
+- Page 4: 0 branches
+
+**Total enumerated: 265 branch refs.** This confirms that earlier audits limited to the first 100 branches were incomplete. Enumeration is exhaustive for the current repository state; not every branch has yet received a full commit/file comparison.
+
+## 2. Important comparison findings
+
+All ahead/behind counts below compare each branch head against `main` at `08c463335de6ea4d12cbffb625714c2b47bc8f23`.
+
+| Branch | Ahead / behind | Changed files | Initial finding |
+|---|---:|---:|---|
+| `alive/guest-first-companion-current-main` | 132 / 24 | 50 | Significant unique guest-first Companion, appearance, identity API, player account, migrations, and tests. Requires selective reconciliation; not safe to merge wholesale. |
+| `planning/lambo-city-alive-blueprint` | 469 / 139 | 35 | Contains older world-system architecture and major blueprints. Its `main.js`, `cityMap.js`, and `conferenceCenterDistrict.js` are older/different from current main; do not replace current runtime with it. |
+| `feature/convention-center-world-core-mainline` | 29 / 117 | 26 | Older world-system implementation and district infrastructure; inspect module-by-module before integration. |
+| `feature/convention-center-luxury-detail` | 12 / 53 | 3 | Older Convention Center/map changes; current main has a substantially larger/different district implementation. |
+| `feature/convention-center-monumental-luxury` | 3 / 21 | 3 | Its monumental module and registration are already present in current main; likely superseded for those paths, but verify full diff. |
+| `feature/hero-fashion-experience-release` | 18 / 22 | 12 | Older fashion experience and tests; current main has a larger implementation and an additional runway-show module. |
+| `feature/hero-fashion-runway-show` | 7 / 12 | 4 | Runway-show source and registration are present in current main; compare exact source/tests before marking superseded. |
+| `feature/lambo-city-signature-checker-craft-2026-12-01` | 8 / 13 | 6 | Unique dock/material palette, stage pier, waterfront-storefront and cohesion-test changes need file-level review. |
+| `feature/lambocity-checker-timber-signature` | 6 / 14 | 3 | Checker/timber material and pier changes; compare against the later dock/checker cohesion baseline. |
+| `feature/luxury-waterfront-cohesion` | 4 / 23 | 2 | Water and design-direction changes; inspect exact runtime and test evidence. |
+| `feature/waterfront-storefront-luxury-finish` | 2 / 16 | 2 | Storefront module/test changes; verify current main's implementation and test coverage. |
+| `studio/complete-one-stop-production` | 26 / 154 | 11 | Divergent Studio workflow work; compare actual shared-core and interface behavior. |
+| `studio/final-unified-workflow` | 102 / 97 | 19 | Significant divergent Studio work. `studioDAWApp.js` differs from current main (73 KB vs 69 KB); inspect full diff and workflows before selecting improvements. |
+| `studio/finish-shared-core` | 147 / 232 | 36 | Large, highly divergent Studio branch; do not merge wholesale. |
+| `feature/floor2-studio-station-wiring` | 0 / 100 | 0 | No unique commits/files relative to current main in this comparison. |
+
+## 3. Current main already contains substantial approved world work
+
+Source inspection confirms current `main` includes and registers:
+- Current world runtime and staged startup.
+- Current Convention Center district and monumental luxury layer.
+- HERO performance, fashion experience, runway show, character system, wardrobe and premium runway characters.
+- Dock, marina, waterfront storefront, checker/timber material systems, stage and fireworks systems.
+- Records HQ floors, elevator, executive experience and rooftop VIP.
+- Extensive Floor 2 Studio modules and shared audio/DAW files.
+
+This matters because some older branches contain earlier versions of these modules. Their presence in branch history does not mean their older code should replace the newer current implementation.
+
+## 4. Significant work not present on current main / requiring reconciliation
+
+### ALIVE guest-first Companion
+The companion branch contains unique files including:
+- `aliveWorldCompanion.js`
+- `alive/identity/guestIdentity.js`
+- `alive/identity/companionAppearance.js`
+- `alive/identity/companionAvatarVisual.js`
+- `server/aliveIdentityApi.js`
+- `api/alive/identity.js`
+- player account/auth routes and database migrations
+- associated identity, appearance, auth, and account tests
+- guest-first product and setup documentation
+
+Its documentation says guests can enter the world and save a Companion locally without registration, with account sync optional. It also says photo-to-avatar generation is not complete and that cloud account setup still needs real-device testing. The code is not wired into current main's world player runtime: current main's `player.js` does not contain the Companion appearance adapter, and current main has no `aliveWorldCompanion.js` or guest identity modules. This is real missing work, but integration must include the runtime adapter, UI entry point, tests, and correct account/database boundaries.
+
+Draft PR #241 was opened against the isolated integration branch to record the source candidate. GitHub reports it is not mergeable as a whole. It remains draft/open and must not be merged without selective conflict resolution.
+
+### Older world-system architecture
+The planning/world-core branches contain files such as `worldBuilder.js`, `worldConnectionBuilder.js`, `worldDistrictFactory.js`, `worldSystemRuntime.js`, `worldTerrainBuilder.js`, and related district schemas, streaming, access, and tests. These are not present in current main's root tree. Their current compatibility with the newer current map and district code is unverified. Preserve these branches and inspect their contracts/dependencies before deciding whether to port selected capabilities or keep them as a separate architecture.
+
+### Studio
+Some Studio branches contain different DAW workflow revisions. Current main already has a large shared Studio implementation; the task is to identify genuinely missing workflow improvements, not replace the shared core or regress current interfaces.
+
+## 5. Blueprint/document preservation
+
+The integration branch now carries copies of important source-branch documents with source branch and blob provenance comments:
+- Five-step master roadmap.
+- Creative direction and hard-rollout brief.
+- Creator advancement ecosystem.
+- ALIVE master product/platform blueprint.
+- Guest-first account/Companion sync specification.
+- Autonomous Development Engine, commerce, digital real estate, entertainment ecosystem, and world plans.
+- Conference Center completion blueprint and world-system guide.
+- System direction questionnaire.
+
+These are planning sources, not evidence that every described feature is implemented. The existing North Star and master city blueprint remain present in current main.
+
+## 6. Integration work completed so far
+
+- Created isolated branch `integration/complete-project-reconciliation-2026-12-04` from the current production commit.
+- Added the full-project preservation and reconciliation rules to `PROJECT_GUARDRAILS.md`.
+- Added `docs/PROJECT_RECOVERY_AND_RECONCILIATION_PROTOCOL.md`.
+- Linked the protocol from `README.md`.
+- Added root `AGENTS.md` so coding agents have an explicit mandatory startup instruction.
+- Imported the strategic blueprints listed above.
+- Opened draft PR #241 for the Companion candidate as an audit record only.
+
+**No application runtime source has been changed on this integration branch so far. No production deployment, production database, or live alias has been changed.**
+
+## 7. Remaining work — do not mark complete until done
+
+1. Inspect all remaining branch heads and group them by unique capability, ancestry, changed paths, and duplicate implementations.
+2. Compare every candidate that may contain unique approved work, including all relevant world, HQ, Studio, HERO, water, character, creator, and ALIVE branches.
+3. Build the capability ledger required by `docs/PROJECT_RECOVERY_AND_RECONCILIATION_PROTOCOL.md`.
+4. Reconcile the guest-first Companion in isolation, including runtime player appearance binding, panel entry point, guest local save/export/import, optional account path, database migration safety, and tests.
+5. Audit older world-system modules for reusable functionality without replacing the current map or Convention Center.
+6. Audit Studio divergent changes at file and workflow level; preserve current shared core.
+7. Run the full current CI suite and relevant branch-specific tests after each capability integration.
+8. Verify the integrated world in a real browser/device. READY build status is not visual verification.
+9. Obtain owner review before merging to main or deploying.
+10. Update this status file with every decision and evidence; never label the project fully restored while any known unique work remains unexplained.
+
+**Current conclusion:** The project is not yet fully reconciled. The live world has been preserved; this integration branch now contains the permanent policy and key blueprints. Significant ALIVE Companion and older world-system work has been identified for careful integration, and substantial Studio/feature branches remain under review.
