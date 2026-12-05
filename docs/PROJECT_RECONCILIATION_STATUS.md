@@ -261,7 +261,16 @@ Validation:
 - Festival Main Stage Upgrade Checks passed.
 - No production deployment or custom-domain alias was changed. This is in the integration branch only.
 
-## 14. Remaining work — do not mark complete until done
+## 14. Stage stair entrance clearance verified
+
+PR #249 was merged into the isolated reconciliation branch:
+- Integration merge commit: `24208909084a0da936064dfb525f1ad28544eabf`.
+- Split the continuous stage-side trim into upper/lower returns at x=±22.1, leaving a 7-unit center opening around the 6.4-unit stair run.
+- Preserved the front/back trim and existing stage dimensions.
+- Extended `scripts/test-grand-stage-side-stairs.mjs` to assert the side openings remain clear.
+- World System Checks and Festival Main Stage Upgrade Checks both passed.
+
+## 15. Remaining work — do not mark complete until done
 
 1. Inspect all remaining branch heads and group them by unique capability, ancestry, changed paths, and duplicate implementations.
 2. Compare every candidate that may contain unique approved work, including all relevant world, HQ, Studio, HERO, water, character, creator, and ALIVE branches.
