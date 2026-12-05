@@ -196,38 +196,79 @@ const startupStages = [
 const yieldToRender = () =>
   new Promise(resolve => requestAnimationFrame(() => resolve()));
 
+function recordStartupFailure(name, phase, error) {
+  window.__lamboCityStartupFailures ||= [];
+  const record = {
+    system: name,
+    phase,
+    message: String(error?.message || error),
+    timestamp: Date.now()
+  };
+  window.__lamboCityStartupFailures.push(record);
+  window.__lamboCityStartupError ||= name + " " + phase + ": " + record.message;
+  engine.disableSystem?.(name, phase, error);
+  if (!engine.disableSystem) {
+    console.error("[LAMBO CITY] " + name + "." + phase + " failed.", error);
+  }
+}
+
 async function loadWorldInStages() {
+  window.__lamboCityStartupFailures = [];
+  window.__lamboCityStartupStatus = "loading";
+
   for (let stageIndex = 0; stageIndex < startupStages.length; stageIndex++) {
     const stage = startupStages[stageIndex];
     const loaded = await Promise.all(
-      stage.map(async ([name, load, initMode = "scene"]) => [name, (await load()).default, initMode])
+      stage.map(async ([name, load, initMode = "scene"]) => {
+        try {
+          return { name, system: (await load()).default, initMode, failed: false };
+        } catch (error) {
+          recordStartupFailure(name, "import", error);
+          return { name, system: null, initMode, failed: true };
+        }
+      })
     );
 
-    for (const [name, system, initMode] of loaded) {
+    for (const item of loaded) {
+      const { name, system, initMode, failed } = item;
+      if (failed) continue;
       if (!system || (initMode !== null && typeof system.init !== "function")) {
-        throw new Error("LAMBO CITY startup module is invalid: " + name);
+        recordStartupFailure(name, "validation", new Error("Startup module is invalid"));
+        item.failed = true;
+        continue;
       }
       if (initMode !== null) engine.context.startupPending.add(name);
       engine.systems[name] = system;
     }
 
-    // Preserve the original module initialization order. Yield between
-    // modules so the browser can render and process keyboard input.
-    for (const [name, system, initMode] of loaded) {
-      if (initMode === "sceneContext") system.init(engine.scene, engine.context);
-      else if (initMode === "none") system.init();
-      else if (initMode !== null) system.init(engine.scene);
-      if (initMode !== null) engine.context.startupPending.delete(name);
+    // Preserve the original module initialization order. A failed optional
+    // feature is isolated so later destinations still get their own attempt.
+    for (const item of loaded) {
+      const { name, system, initMode, failed } = item;
+      if (!failed && system && !engine.failedSystems.has(name)) {
+        try {
+          if (initMode === "sceneContext") system.init(engine.scene, engine.context);
+          else if (initMode === "none") system.init();
+          else if (initMode !== null) system.init(engine.scene);
+        } catch (error) {
+          recordStartupFailure(name, "init", error);
+        } finally {
+          if (initMode !== null) engine.context.startupPending.delete(name);
+        }
+      }
       await yieldToRender();
     }
   }
 
   window.__lamboCityWorldReady = true;
+  window.__lamboCityStartupStatus =
+    window.__lamboCityStartupFailures.length > 0 ? "degraded" : "ready";
 }
 
 loadWorldInStages().catch(error => {
+  window.__lamboCityStartupStatus = "failed";
   window.__lamboCityStartupError = String(error?.message || error);
-  console.error("LAMBO CITY staged startup stopped:", error);
+  console.error("LAMBO CITY staged startup failed unexpectedly:", error);
 });
 
 const destinationLoads = new Map();
