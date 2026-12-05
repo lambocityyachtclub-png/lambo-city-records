@@ -260,8 +260,11 @@ export default {
     [
       { w: 44.3, d: 0.15, x: 0, z: -65.1 },
       { w: 44.3, d: 0.15, x: 0, z: -82.9 },
-      { w: 0.15, d: 18, x: -22.1, z: -74 },
-      { w: 0.15, d: 18, x: 22.1, z: -74 },
+      // Split side trim leaves the stair entrances open on both sides.
+      { w: 0.15, d: 5.5, x: -22.1, z: -80.25 },
+      { w: 0.15, d: 5.5, x: -22.1, z: -67.75 },
+      { w: 0.15, d: 5.5, x: 22.1, z: -80.25 },
+      { w: 0.15, d: 5.5, x: 22.1, z: -67.75 },
     ].forEach(e => {
 
       const trim = new THREE.Mesh(
