@@ -3,8 +3,8 @@
 **Audit initiated:** 2026-12-04 (UTC repository activity may show 2026-12-05)  
 **Status:** IN PROGRESS — integration candidate promoted to production; full capability reconciliation and remaining game completion are still underway.  
 **Production:** Updated to the verified integration candidate; prior deployment remains available as a recovery point.  
-**Current known production commit:** `08c463335de6ea4d12cbffb625714c2b47bc8f23`  
-**Production deployment:** `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` (READY; visual confirmation by owner still pending)  
+**Current known production commit:** `582b1390114ba54b5183cb3f4e7489c0403abc33`  
+**Production deployment:** `dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC` (READY; public aliases verified; visual confirmation by owner still pending)  
 **Current integration branch:** `integration/complete-project-reconciliation-2026-12-04`
 
 
