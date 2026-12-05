@@ -39,6 +39,7 @@ on:
       - "marina.js"
       - "waterfrontStorefrontDetails.js"
       - "world.js"
+      - "scripts/test-grand-stage-side-stairs.mjs"
       - "cityMap.js"
       - "conferenceCenterDistrict.js"
       - "heroFashionExperience.js"
@@ -148,6 +149,8 @@ jobs:
         run: node --experimental-default-type=module scripts/test-stage-music-lifecycle.mjs
       - name: Test HERO stage visibility during audio startup
         run: node --experimental-default-type=module scripts/test-hero-stage-presence.mjs
+      - name: Test aligned GRAND STAGE side stairs and HERO exit route
+        run: node --experimental-default-type=module scripts/test-grand-stage-side-stairs.mjs
       - name: Test HERO security escort scale
         run: node --experimental-default-type=module scripts/test-hero-security-scale.mjs
       - name: Test live stage drummer
