@@ -30,7 +30,7 @@ try {
   assert.match(main, /recordStartupFailure\(name, "import", error\)/);
   assert.match(main, /recordStartupFailure\(name, "init", error\)/);
   assert.match(main, /finally\s*\{\s*if \(initMode !== null\) engine\.context\.startupPending\.delete\(name\);/);
-  assert.match(main, /__lamboCityStartupStatus\s*=\s*window\.__lamboCityStartupFailures\.length > 0 \? "degraded" : "ready"/);
+  assert.match(main, /__lamboCityStartupStatus\s*=\s*window\.__lamboCityStartupFailures\.length > 0 \? "degraded" : "ready"/);\n  assert.match(main, /new Promise\(resolve => setTimeout\(resolve, 0\)\)/, "startup must yield without depending on animation-frame delivery");\n  assert.match(main, /__lamboCityStartupProgress/);
 
   const camera = await fs.readFile(new URL("../camera.js", import.meta.url), "utf8");
   assert.doesNotMatch(camera, /this\._removeOrbitControls/);
