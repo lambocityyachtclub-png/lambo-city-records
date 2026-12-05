@@ -4,17 +4,19 @@ Before inspecting, planning, editing, testing, merging, restoring, or deploying 
 
 1. `PROJECT_GUARDRAILS.md`
 2. `docs/PROJECT_RECOVERY_AND_RECONCILIATION_PROTOCOL.md`
-3. `LAMBO_CITY_NORTHSTAR.md`
-4. `LAMBO_CITY_MASTER_BLUEPRINT.md`
-5. `docs/LAMBO_CITY_FIVE_STEP_MASTER_ROADMAP.md`
-6. `docs/LAMBO_CITY_CREATIVE_DIRECTION_AND_HARD_ROLLOUT.md`
-7. `development/blueprints/departmentCatalog.json`
-8. `development/blueprints/dependencyGraph.mjs`
-9. The relevant department blueprints, source modules, tests, and change history.
+3. `docs/PROJECT_CAPABILITY_LEDGER.md`
+4. `docs/PROJECT_RECONCILIATION_STATUS.md`
+5. `LAMBO_CITY_NORTHSTAR.md`
+6. `LAMBO_CITY_MASTER_BLUEPRINT.md`
+7. `docs/LAMBO_CITY_FIVE_STEP_MASTER_ROADMAP.md`
+8. `docs/LAMBO_CITY_CREATIVE_DIRECTION_AND_HARD_ROLLOUT.md`
+9. `development/blueprints/departmentCatalog.json`
+10. `development/blueprints/dependencyGraph.mjs`
+11. The relevant department blueprints, source modules, tests, and change history.
 
 ## Never assume one branch is the whole project
 
-The current production deployment and `main` are safety anchors, not proof that all previously built work is present. Enumerate every page of Git branches and relevant deployments. Compare branch heads, commit ancestry, unique changed files, and deployment evidence. Preserve unique work even when it is not ready to merge.
+The current production deployment at 08c4633 has been explicitly rejected by the owner as the correct rollback point. No owner-approved rollback point is currently identified. Current `main` is a source tree for integration, not proof that all previously built work is present. Enumerate every page of Git branches, open pull requests, relevant tags, and deployments; record the total page counts and whether each inventory is complete. Compare branch heads, commit ancestry, unique changed files, and deployment evidence. Preserve unique work even when it is not ready to merge.
 
 ## Never make destructive recovery decisions
 
