@@ -39,6 +39,7 @@ engine.registerSystems({
   worldSkin: undefined,
   dockCore: undefined,
   marina: undefined,
+  walkOfFame: undefined,
   waterfrontStorefrontDetails: undefined,
   conferenceCenterDistrict: undefined,
   conventionCenterMonumentalLuxury: undefined,
@@ -127,6 +128,7 @@ const startupStages = [
   [
     ["dockCore", () => import("./cinematicDockCore.js")],
     ["marina", () => import("./marina.js")],
+    ["walkOfFame", () => import("./walkOfFame.js")],
     ["waterfrontStorefrontDetails", () => import("./waterfrontStorefrontDetails.js"), "sceneContext"],
     ["conferenceCenterDistrict", () => import("./conferenceCenterDistrict.js"), "sceneContext"],
     ["conventionCenterMonumentalLuxury", () => import("./conventionCenterMonumentalLuxury.js"), "sceneContext"],
