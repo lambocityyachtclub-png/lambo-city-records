@@ -115,7 +115,7 @@ const OPTIONS = {
   hairStyle: [["short", "Short"], ["curly", "Curly"], ["long", "Long"], ["braids", "Braids"], ["buzz", "Buzz"], ["none", "None"]],
   hairColor: [["black", "Black"], ["brown", "Brown"], ["blonde", "Blonde"], ["auburn", "Auburn"], ["silver", "Silver"]],
   eyeColor: [["brown", "Brown"], ["blue", "Blue"], ["green", "Green"], ["hazel", "Hazel"], ["gray", "Gray"]],
-  outfit: [["streetwear", "Streetwear"], ["classic", "Classic"], ["minimal", "Minimal"], ["creative", "Creative"]],
+  outfit: [["streetwear", "Streetwear"], ["classic", "Classic"], ["minimal", "Minimal"], ["creative", "Creative"], ["checker", "LAMBO CITY Checker"]],
   accentColor: [["gold", "Gold"], ["blue", "Blue"], ["violet", "Violet"], ["silver", "Silver"]]
 };
 
