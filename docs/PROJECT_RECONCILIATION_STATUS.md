@@ -1,65 +1,89 @@
 # LAMBO CITY — Project Reconciliation Status
 
-**Audit status:** IN PROGRESS — full-project reconciliation is not complete.  
-**Last checked:** 2026-12-04 (repository activity may display 2026-12-05 UTC).  
-**Branch inventory:** 274 unique branch refs enumerated across all pages.  
-**Open pull requests:** 94.  
-**Branch-head comparison:** targeted comparisons completed for major capability branches; not every relevant head has been fully compared.  
-**Tag inventory:** not yet verified.  
-**Production aliases:** all three public aliases currently resolve to dpl_6eMo3AiXjk9KzpbMRhPdst841PR2 at 08c4633.  
-**Rollback status:** the owner explicitly rejected 08c4633 as the correct rollback point. No owner-approved rollback point is currently identified.  
-**Release status:** no fully reconciled project candidate has been deployed to the public aliases.
+**Status:** IN PROGRESS — full-game candidate being assembled from verified source capabilities.  
+**Working branch:** `integration/lambo-city-full-game-2026-12-05`  
+**Base commit:** `db8bd17da79a0b49656e217a106afacdc7e8752f` (main at branch creation)  
+**Production aliases:** `dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC` (READY; assigned and verified)  
+**Recovery status:** no new owner-accepted recovery point has been declared.
 
-## 1. Current live state is not the recovery point
+## 1. What happened to production delivery
 
-The public domains currently resolve to dpl_6eMo3AiXjk9KzpbMRhPdst841PR2 (commit 08c463335de6ea4d12cbffb625714c2b47bc8f23). The owner has explicitly said this is not the correct version and must not be treated as the rollback point.
+The previous assistant submitted a Vercel promotion request but did not explicitly move the three custom-domain aliases. Direct alias inspection showed the public domains were still resolving to the older `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` deployment. That is why the recovered integration work was not visible at the public domains.
 
-Current main is c35358f0788be4c22d70c4d518018d40ebda2ced. The application runtime is unchanged from 08c4633; the intervening commit is documentation-only. A separate READY production-target build dpl_B8fh8iGBpvm3NY5EvKpqWoHKqcGZ was created from that docs-only commit, but it is not assigned to the public aliases.
+The aliases were then explicitly reassigned to `dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC` and verified again:
 
-The safety branches at 08c4633 and ccaf7ba are preserved snapshots, not owner-approved recovery points. Do not promote, reset, or reassign aliases until a new integrated candidate is reviewed and explicitly approved.
+- `www.lambocityrecords.com`
+- `lambocityrecords.com`
+- `lambo-city-records.vercel.app`
 
-## 2. Inventory facts
+The deployment's `main.js` was fetched directly and confirmed to contain the integrated Convention Center/Arena District, fashion experience, and runway modules. The game entry route returns HTTP 200. This confirms the deployment source and routing, not full visual acceptance.
 
-- All branch-list pages were enumerated: 100 + 100 + 74 + 0 = 274 unique refs.
-- GitHub reports 94 open pull requests.
-- Branch names are enumerated, but branch-head SHA/ancestry/unique-commit comparison is still in progress for the relevant feature families.
-- Tag inventory has not been verified.
-- Do not repeat the earlier incorrect 265-branch count or claim the audit is complete.
+The current production deployment is a partial integration milestone. It is not the finished game and is not a newly accepted recovery point.
 
-## 3. What current main already contains
+## 2. Clean integration strategy
 
-Current main includes the newer staged world runtime, Convention Center and monumental layer, Grand Stage/HERO performance, dock/marina/boardwalk checker and timber work, Records HQ, fashion/runway/character systems, active Career Center, and a substantial shared Floor 2 Studio implementation.
+The project capability ledger identified the prior integration branch as assistant-generated and unsuitable as the final release base. A new working branch was therefore created directly from current `main`. The integration is being ported by capability and file, not by mass-merging the old branch.
 
-It also includes the ALIVE owner console, hosted development foundation, Living Contract/development system, department/dependency blueprint files, project discovery method, and personal identity domain contract.
+The new branch retains the current production runtime as its base and ports only selected compatible work. It deliberately excludes assistant-generated stage-stair/trim geometry, archived prototypes, autonomous release publishing, and the separate World System draft.
 
-See docs/PROJECT_CAPABILITY_LEDGER.md for file-level status and exact gaps. Do not replace these systems with older branch versions.
+## 3. Integrated into the clean branch
 
-## 4. Major capabilities still requiring reconciliation
+### Core game and first-visit journey
 
-- World System: district factory, parcel generator, schema validation, streaming, access gates, navigation, and vehicle-road controller exist on separate older branches; they are not connected to current main. Older versions change the Convention Center and map, so only compatible additive capabilities may be ported.
-- Residential capacity: the 300-home requirement is a blueprint direction, not a completed runtime feature. The older parcel factory caps a district at 256 parcels and the documented Conference Center district currently describes six villas.
-- Visual Engine 2.0: adaptive quality and optional water-reflection code exist on a separate branch; not in current main.
-- Studio: current shared workflows already include session handling, Beat Lab persistence, drum recording, and vocal processing. The unified-workflow branch has additional MIDI cycle-take/input-monitor behavior; port selectively and preserve Talkback/Voice Notes.
-- ALIVE identity/Companion: current main has a pure identity contract and an unregistered playerAccounts module, but no working player profile API or live Companion runtime. Guest-first Companion and identity/account code remain on separate branches.
-- ALIVE project discovery: the discovery method exists, but the current owner API/UI does not expose the full read-only blueprint scan.
-- ALIVE no-paid proposal queue and contract release gate: candidate branches exist; not enabled in current main. Keep paid AI, autonomous merge, and auto-deploy disabled.
-- Creator advancement: the Career Center is active; the broader evidence/marketplace/royalty system remains a roadmap/prototype, not a production multi-user platform.
-- Company boundary: founder-approved ALIVE/LAMBO CITY company-separation document remains in PR #239 and is not yet in main.
-- Master city blueprint: current main copy is materially shorter and outdated; the fuller branch version contains important owner-approved intent but stale geometry coordinates. Reconcile against current source.
+- Guest-first ALIVE Companion identity and local save/backup import/export.
+- Companion appearance profile and player-avatar appearance adapter.
+- In-game phone inbox with persisted, deduplicated messages and read state.
+- HERO-led progression: reach the stage, receive the Studio invitation when the performance begins, visit Records HQ, reach Floor 2, discover the Studio, and begin a Studio session.
+- HUD objectives now reflect the actual progression state rather than placeholder objectives.
+- Phone UI is scrollable on mobile and mounts the message inbox in the existing phone.
+- Cross-device Companion sync is intentionally disabled until a verified player identity API exists; local guest use remains functional.
 
-## 5. Prior integration branch is not a candidate
+### Studio
 
-integration/complete-project-reconciliation-2026-12-04 was created from 08c and then modified by the previous assistant. It contains assistant-generated partial Companion, ALIVE owner-console, prototype, release-gate, and stage-stair changes. PRs #244–#249 were merged into that integration branch only. PR #243 remains a separate Studio candidate. None of this is the public production release, and the branch must not be promoted as the complete restoration.
+- Ported the reconciled Studio shared-session changes from the integration source: MIDI cycle takes, input monitoring, Beat Lab pattern persistence/export, and related shared transport/session behavior.
+- Preserved the existing Studio workspaces, Voice Notes, Talkback, vocal workflow, MPC, Beat Lab, City Synth, export, and session interfaces.
+- Updated the Studio regression workflow and relevant tests.
 
-## 6. Required next work
+### HERO asset pipeline
 
-1. Complete the capability ledger and remaining branch/PR triage.
-2. Reconcile the master city blueprint against current cityMap.js and Convention Center source; preserve current geometry.
-3. Create a clean integration branch from current main, not from the previous assistant-generated integration branch.
-4. Port World System, Visual Engine, Studio, and ALIVE capabilities one at a time, with source provenance and protected-world regression tests.
-5. Keep guest/local Companion usable without registration; make account sync optional and verify APIs, database boundaries, recovery, and device behavior.
-6. Keep ALIVE proposal handoff owner-controlled and no-paid. Do not enable paid AI or automatic production deployment.
-7. Run exact-candidate CI and a real iPad Safari review.
-8. Deploy only after the owner approves the exact integrated commit. Do not call the project restored until every known unique contribution has an explicit disposition.
+- Added the approved HERO reference specifications, GLB acceptance checks, local review page, and validation script.
+- The current procedural HERO remains the runtime fallback. No production GLB/GLTF model asset is present in the repository, so the final high-fidelity rigged asset is still incomplete.
 
-**This status is intentionally marked IN PROGRESS. The live 08c deployment is not an approved rollback point, and no complete restoration has been deployed.**
+### Creative and city blueprint
+
+- Added the three private creative pillars and Pharrell Williams cross-disciplinary/coastal runway direction to the canonical creative brief.
+- Reconciled the master city blueprint to active runtime coordinates and preserved the Convention Center, Grand Stage, marina, boardwalk, Records HQ, camera, and movement invariants.
+
+## 4. Deliberately not integrated
+
+- `world.js` Grand Stage side-stair/trim experiments from the previous assistant integration. They alter protected stage geometry and are excluded.
+- The disabled-by-default contract-checked release publisher.
+- Archived creator-safe Studio-access and HERO artist-campaign prototypes.
+- The separate World System/vehicle draft PR #19/#68. Its current patch changes protected stage dimensions and must be ported only after a separate geometry/collision review.
+- Crypto, wallets, tokens, payments, paid AI services, autonomous merge, and autonomous production deployment.
+
+## 5. Automated verification
+
+- Development Engine Tests: **SUCCESS** on the clean branch after Companion, phone, progression, and HERO GLB acceptance files were ported. The earlier failed run was caused by a stale progression-state publication bug; that bug was fixed and the rerun passed.
+- Floor 2 Studio Checks: **SUCCESS** on the clean branch after the reconciled Studio files and workflow were ported.
+- The Studio workflow also verifies the existing Voice Notes/Talkback and shared transport paths.
+- World System checks are not being used to justify activating the separate World System draft.
+- Vercel deployment of the new clean branch is currently blocked by the account's `api-deployments-free-per-day` limit (over 100 deployments in 24 hours). This is an account rate limit, not a source-code build failure.
+- Physical iPad/Safari visual and gameplay review has not yet been performed and is not claimed.
+
+## 6. Remaining game completion work
+
+- Complete the production-quality rigged HERO GLB using the approved reference; validate silhouette, clothing, accessories, 4-unit height, skeleton, animation, and mobile performance.
+- Upgrade the playable character and NPC visual quality without replacing the current runtime fallback or changing approved movement/camera behavior.
+- Finish villa interiors, furniture/material editing, resident access, and property gameplay.
+- Reconcile and implement drivable vehicles, access-controlled roads, and Grand Prix without opening the VIP boardwalk to public driving.
+- Build and connect remaining signature experiences: sports court, skate park, golf range, arcade/cinema, expanded fashion/event interactions, and social discovery.
+- Complete end-to-end Studio acceptance on iPad: touch controls, microphone permission, recording, monitoring, cycle takes, save/restore, mix, and export.
+- Verify all in-world phone, Companion, invitation, Records HQ, elevator, and Studio progression interactions on desktop and iPad.
+- Preserve the single-player Phase 1 experience; multiplayer, crypto, wallet, token, payments, and account sync remain separate future decisions.
+
+## 7. Release gate
+
+The owner has authorized the full-game build and production deployment once the candidate is complete and verified. Do not ask the owner to choose between historical branches. Continue the file-level reconciliation and testing on the clean branch, preserve the current production deployment as a temporary live state, and deploy the completed candidate when automated checks pass and Vercel permits a new deployment.
+
+Do not call the game complete until the core features are runtime-connected, the candidate builds, regression checks pass, and real desktop plus iPad/Safari gameplay acceptance has been completed. Do not mark a new recovery point without the owner's acceptance.
