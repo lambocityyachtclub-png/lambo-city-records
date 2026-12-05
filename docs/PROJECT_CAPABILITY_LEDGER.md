@@ -173,28 +173,28 @@ These changes are not in current main. They were briefly included in the unappro
 
 ## 6. Runtime repair candidate — 2026-12-05 verification update
 
-**Candidate branch:** \`integration/runtime-repair-candidate-2026-12-05\`  
-**Current candidate commit:** \`612d566a20ee9730553dcd3fbcc95dd15b17a238\`  
+**Candidate branch:** `integration/runtime-repair-candidate-2026-12-05`  
+**Runtime and regression-test candidate commit:** `612d566a20ee9730553dcd3fbcc95dd15b17a238` (the ledger update is a documentation-only follow-up on the same branch).  
 **Draft review:** PR #255 — https://github.com/lambocityyachtclub-png/lambo-city-records/pull/255  
 **Release status:** NOT APPROVED FOR PRODUCTION.
 
 ### Confirmed fixes in the candidate
-- \`camera.js\`: pointer-control cleanup no longer assigns through unbound \`this\`; a disposer is included.
-- \`characterWardrobeSystem.js\`: the shared mesh helper receives the Three.js namespace explicitly. Browser verification exposed two additional call sites that still omitted it (the signature-chain and close-crop details); both are now corrected.
-- \`engine.js\`: runtime update/render exceptions are recorded and isolated so one feature does not terminate unrelated systems.
-- \`main.js\`: staged imports and initialization are isolated per module; startup reports \`loading\`, \`ready\`, \`degraded\`, or \`failed\`, with progress by stage/module. The loader yields with a zero-delay timer rather than waiting for animation-frame delivery, avoiding a startup stall when requestAnimationFrame is throttled.
-- \`scripts/test-startup-isolation.mjs\`: regression checks cover camera cleanup, isolated runtime failures, startup progress/yield behavior, and every wardrobe mesh-helper call passing \`THREE\`.
+- `camera.js`: pointer-control cleanup no longer assigns through unbound `this`; a disposer is included.
+- `characterWardrobeSystem.js`: the shared mesh helper receives the Three.js namespace explicitly. Browser verification exposed two additional call sites that still omitted it (the signature-chain and close-crop details); both are now corrected.
+- `engine.js`: runtime update/render exceptions are recorded and isolated so one feature does not terminate unrelated systems.
+- `main.js`: staged imports and initialization are isolated per module; startup reports `loading`, `ready`, `degraded`, or `failed`, with progress by stage/module. The loader yields with a zero-delay timer rather than waiting for animation-frame delivery, avoiding a startup stall when requestAnimationFrame is throttled.
+- `scripts/test-startup-isolation.mjs`: regression checks cover camera cleanup, isolated runtime failures, startup progress/yield behavior, and every wardrobe mesh-helper call passing `THREE`.
 
 ### Verification evidence
-- GitHub Actions **World System Checks** passed on candidate commit \`612d566a20ee9730553dcd3fbcc95dd15b17a238\` (run #1738).
+- GitHub Actions **World System Checks** passed on candidate commit `612d566a20ee9730553dcd3fbcc95dd15b17a238` (run #1738).
 - **Floor 2 Studio Checks** passed on the same candidate commit (run #2266).
 - **Festival Main Stage Upgrade Checks** passed on the same candidate commit (run #235).
 - **LAMBO CITY Change Scope Guard** passed after the PR body recorded the exact authorized file scope and founder approval (run #961).
-- A Chromium browser test with WebGL enabled loaded the existing preview's world modules while substituting the latest candidate \`main.js\`. It reached all 16 startup stages, reported \`ready\`, recorded zero startup failures, and produced no console or failed-network errors. This validates the patched startup path against the existing module set; it is **not** a substitute for a deployment of the exact candidate or a visual/iPad acceptance test.
+- A Chromium browser test with WebGL enabled loaded the existing preview's world modules while substituting the latest candidate `main.js`. It reached all 16 startup stages, reported `ready`, recorded zero startup failures, and produced no console or failed-network errors. This validates the patched startup path against the existing module set; it is **not** a substitute for a deployment of the exact candidate or a visual/iPad acceptance test.
 
 ### Deployment and remaining release gates
-- The most recent Vercel preview deployment is still commit \`b1cd46b62e94774a623f37e671c3f5912411c6ce\`; it predates the latest staged-loader change in commit \`334c7afc8c320175bd9567652b2b2c2159e99083\` and the corrected regression test in the current head.
-- A fresh preview deployment request was blocked by Vercel's \`api-deployments-free-per-day\` limit (100 deployments per 24 hours; retry window 86,400 seconds). No CLI deployment fallback was available in the sandbox. Do not attempt to evade the quota.
+- The most recent Vercel preview deployment is still commit `b1cd46b62e94774a623f37e671c3f5912411c6ce`; it predates the latest staged-loader change in commit `334c7afc8c320175bd9567652b2b2c2159e99083` and the corrected regression test in the current head.
+- A fresh preview deployment request was blocked by Vercel's `api-deployments-free-per-day` limit (100 deployments per 24 hours; retry window 86,400 seconds). No CLI deployment fallback was available in the sandbox. Do not attempt to evade the quota.
 - Preview deployments are protected by Vercel SSO. A READY deployment or successful build alone does not prove that the owner can open the world or that it renders correctly.
 - After the deployment quota resets: deploy the exact current candidate to preview only; verify the real deployed build in Chromium and iPad Safari; inspect actual screenshots and player movement; confirm the marina, boardwalk, storefronts, five VIP waterfront estates, eight district villas, Convention Center/runway, Records HQ/Floor 2 Studio, Grand Stage, and full HERO performance.
 - Keep PR #255 draft and unmerged until those checks pass. Do not change production aliases, use the live deployment as a rollback point, or declare the first-open experience complete before owner review.
