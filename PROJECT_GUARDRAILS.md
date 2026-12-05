@@ -4,8 +4,10 @@
 
 ## Protected production baseline
 
-- Current production baseline at the time these rules were introduced: `1a8ce6d015010595bad2ba2687be09b2b728e019`.
+- Current production deployment candidate (visual confirmation by owner pending): commit `08c463335de6ea4d12cbffb625714c2b47bc8f23`, deployment `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2`.
+- Preserved safety branch for that candidate: `safety/approved-pre-walk-of-fame-2026-12-04`.
 - Prior independent-project milestone: `64d98dab5a0e3cd01dc77572674b391c7e3ada8e`.
+- Historical baseline `1a8ce6d...` is superseded; never use it as the current production reference.
 - Production must never be used as an experimental workspace.
 - Every feature change starts from the latest verified production commit and is developed on its own branch.
 
