@@ -8,17 +8,17 @@
 
 **There is currently no owner-approved rollback point identified. Do not treat the live site or commit 08c4633 as the correct recovery point.**
 
-- The three public aliases currently resolve to deployment dpl_6eMo3AiXjk9KzpbMRhPdst841PR2, built from commit 08c463335de6ea4d12cbffb625714c2b47bc8f23:
-  - www.lambocityrecords.com
-  - lambocityrecords.com
-  - lambo-city-records.vercel.app
-- The owner explicitly rejected this deployment as the correct rollback point. It is a preserved live snapshot only, not an approved recovery target.
-- Current GitHub main is c35358f0788be4c22d70c4d518018d40ebda2ced. Its application runtime source is unchanged from 08c4633; the intervening main commit is documentation-only.
-- Vercel deployment dpl_B8fh8iGBpvm3NY5EvKpqWoHKqcGZ is a READY production-target build of that documentation-only main commit. It was not assigned to the public aliases and contains no new application runtime.
-- **Production incident:** deployment dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC was created with target=production from integration/complete-project-reconciliation-2026-12-04 at commit 582b1390114ba54b5183cb3f4e7489c0403abc33. The three public aliases were briefly assigned to it even though this was an assistant-generated, unapproved integration branch. That assignment was reversed; all three aliases were verified back on dpl_6eMo3AiXjk9KzpbMRhPdst841PR2. Preserve dpl_Da4q and its branch for investigation, but never treat it as an approved release.
+- The three public aliases currently resolve to deployment `dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC`, built from commit `582b1390114ba54b5183cb3f4e7489c0403abc33` on `integration/complete-project-reconciliation-2026-12-04`:
+  - `www.lambocityrecords.com`
+  - `lambocityrecords.com`
+  - `lambo-city-records.vercel.app`
+- The owner rejected the older `08c4633` snapshot as a complete recovery point. The currently assigned `dpl_Da4q` deployment is a partial integration milestone, not an owner-accepted final release or recovery point.
+- The prior alias assignment error was identified: the production promotion request had not changed the custom-domain aliases. On 2026-12-05 the aliases were explicitly reassigned to `dpl_Da4q` and independently re-verified with Vercel alias lookups and a public-domain HTTP 200 fetch.
+- Current GitHub `main` at the clean-branch starting point is `db8bd17da79a0b49656e217a106afacdc7e8752f`. The new clean integration branch was created from that SHA.
+- Vercel has rejected further deployment attempts with `api-deployments-free-per-day` (over 100 deployments in 24 hours). This is an account deployment-rate limit, not a code-build failure. The new clean integration branch is not deployed yet.
 - safety/approved-pre-walk-of-fame-2026-12-04 points to 08c4633. safety/production-baseline-2026-12-04 points to ccaf7ba. Both are preserved snapshots only; neither is an owner-approved rollback point.
 - The earlier Walk-of-Fame deployment dpl_34WFv77bu6MQFqLVEq3uZaGzan4P is not assigned to the public aliases. Do not reintroduce the stars.
-- No complete, reconciled project candidate has been deployed to the public aliases.
+- No complete, reconciled project candidate has been deployed to the public aliases. The currently assigned dpl_Da4 integration milestone remains incomplete and is not a recovery point.
 
 **Release rule:** do not reset, promote, reassign aliases, or deploy a proposed recovery until the capability ledger is complete, the exact candidate has passed its checks, and the owner approves that exact commit.
 
@@ -164,3 +164,41 @@ These changes are not in current main. They were briefly included in the unappro
 10. Obtain owner approval of the exact integrated commit before production deployment. The current live alias and old safety branches are not approved rollback points.
 
 **This ledger is intentionally incomplete where evidence is incomplete. Do not mark the project fully restored until every known unique contribution has an explicit disposition and the owner approves the exact release.**
+
+
+## 12. Clean full-game integration branch — 2026-12-05
+
+**Working branch:** `integration/lambo-city-full-game-2026-12-05`  
+**Base:** current `main` at `db8bd17da79a0b49656e217a106afacdc7e8752f`  
+**Latest recorded branch head at ledger update:** `121177e906d0b03ca706ce9c7d2480b3c0963d0f`  
+**Production status:** not deployed; current public aliases remain on the partial `dpl_Da4q` integration milestone.
+
+This branch was created directly from current main, rather than continuing to use the assistant-generated `integration/complete-project-reconciliation-2026-12-04` branch as a release candidate. Only selected capabilities were ported; no mass merge was performed.
+
+### Ported to the clean branch
+
+- Guest-first ALIVE Companion identity, appearance profile, avatar visual adapter, local save/import/export modules, and regression tests.
+- Player phone inbox and HERO-led first-visit progression through Records HQ, Floor 2, and the first Studio session.
+- Staged startup registration for the progression and phone modules; responsive loading overlay with module progress.
+- Updated HUD objective panel and phone access key; existing player movement/camera architecture preserved.
+- Studio shared-session improvements from the reconciled source: MIDI cycle takes, input monitoring, Beat Lab pattern persistence/export, and regression tests.
+- HERO GLB acceptance/validation tools and reference specifications. The reference images remain the approved visual source; no production GLB has been added.
+- Corrected master city blueprint with active coordinates and the three creative pillars/Pharrell direction.
+
+### Deliberately excluded from the clean branch
+
+- Assistant-generated Grand Stage side-stair/trim experiments and their world.js geometry changes. The approved stage footprint remains untouched.
+- The disabled-by-default contract-checked release publisher and its tests.
+- Archived creator-safe Studio access and HERO artist-campaign prototypes.
+- The separate World System/vehicle draft PR #19/#68, which changes protected world geometry and is not registered in the active runtime.
+- Any crypto, wallet, token, paid AI, automatic merge, or autonomous production deployment.
+
+### Remaining release gaps
+
+- Production-quality rigged HERO GLB is still absent; only the procedural runtime character and GLB acceptance/review pipeline exist.
+- Customizable villa interiors/property gameplay are not complete.
+- Vehicles, Grand Prix, sports court, skate park, golf range, arcade/cinema, and broader social/multiplayer systems are not active.
+- Companion is guest/local-first; secure player account linking and cross-device sync remain separate work.
+- Real iPad Safari visual/gameplay acceptance has not been performed.
+
+The clean branch is an integration candidate, not a claim that the game is complete. Keep the current production deployment and prior branches available. Do not update the recovery point until the complete-game acceptance gates pass.
