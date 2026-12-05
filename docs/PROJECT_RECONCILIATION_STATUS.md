@@ -158,7 +158,7 @@ Validation on PR head `ef626099954c2dc878a835f9119c5561bda9c8f3`:
 
 Important environment boundary:
 - Vercel currently has the dedicated `ALIVE_DATABASE_URL` configured for the isolated guest-first Preview branch, not for Production. Production continues using the legacy `DATABASE_URL` fallback until the owner explicitly approves a separate production database migration and environment setup.
-- No production environment variables or database were changed.
+- No production environment variables or database were changed. The integration branch currently has no branch-scoped Vercel Preview environment variables; the ALIVE owner console can build, but authenticated database-backed owner actions may not connect in its Preview until a dedicated branch-scoped configuration is approved. I did not copy secrets from another branch.
 - The blueprint scan is evidence gathering, not proof that every feature is complete or runtime-connected.
 - The owner-console scan and review controls have not yet been manually verified in Safari.
 
