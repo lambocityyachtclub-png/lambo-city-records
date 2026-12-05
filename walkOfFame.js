@@ -9,7 +9,7 @@ const WALK = {
   centerX: 28,
   centerZ: 39.5,
   surfaceY: 0.702,
-  xStart: 19.2,
+  xStart: 19.5,
   xPitch: 2.4,
   plaqueRowsZ: [38.18, 40.82],
   borderRowsZ: [37.28, 41.35],
@@ -95,8 +95,8 @@ export default {
     const tileGeometry = new THREE.BoxGeometry(0.43, 0.016, 0.43);
     const tilePositions = [];
     const tileColors = [];
-    const tileCount = 28;
-    const tileStartX = 18.25;
+    const tileCount = 25;
+    const tileStartX = 19.25;
     const tilePitch = 0.72;
 
     for (let row = 0; row < WALK.borderRowsZ.length; row++) {
@@ -139,7 +139,7 @@ export default {
     });
     [37.03, 41.55].forEach((z, index) => {
       const line = new THREE.Mesh(
-        new THREE.BoxGeometry(20.7, 0.012, 0.025),
+        new THREE.BoxGeometry(17.2, 0.012, 0.025),
         pinstripe
       );
       line.name = "walkOfFameEdgePinstripe_" + index;
@@ -147,7 +147,7 @@ export default {
       group.add(line);
     });
 
-    // Preserve exact existing sidewalk footprint: x 19.2–36.0,
+    // Preserve exact existing sidewalk footprint: x 19.5–36.3,
     // z 37–42. All details are shallow, non-colliding visual overlays.
     scene.add(group);
     window.__lamboCityWalkOfFameReady = true;
