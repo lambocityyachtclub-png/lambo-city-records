@@ -3,7 +3,16 @@ import { chromium } from "/tmp/lc-browser/node_modules/playwright/index.mjs";
 
 const browser = await chromium.launch({
   headless: true,
-  args: ["--no-sandbox", "--disable-dev-shm-usage"]
+  args: [
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--enable-webgl",
+      "--ignore-gpu-blocklist",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
+      "--disable-gpu-sandbox"
+    ]
 });
 
 try {
