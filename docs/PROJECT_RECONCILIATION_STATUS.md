@@ -129,7 +129,52 @@ Scope limits:
 - Automated checks passed, but the panel and avatar have not yet been visually verified on iPad Safari.
 - This merge did not change the world map, Convention Center, dock, marina, HQ, stage, HERO performance, music, camera, or collision geometry.
 
-## 8. Remaining work — do not mark complete until done
+## 8. ALIVE blueprint discovery and owner-review integration
+
+PR #244 was merged into the isolated reconciliation branch:
+- PR: https://github.com/lambocityyachtclub-png/lambo-city-records/pull/244
+- Source: `alive/guest-first-companion-current-main` at `474f8a5266976cedd74c97548a7da1d643a45c48`
+- Integration merge commit: `9758e222889b746c5e47f7f2b985b130eccc695b`
+
+Restored:
+- A read-only `GET /api/alive/blueprint` action using the existing `developmentSystem.discoverProject()` capability.
+- A private ALIVE owner-console Department Systems panel showing scanned files, department counts, statically connected sources, tests, and unresolved local links.
+- Owner proposal approve/reject controls with explicit no-deploy messaging.
+- Database target helpers that prefer `ALIVE_DATABASE_URL` for ALIVE and `PLAYER_DATABASE_URL` for player accounts, with legacy `DATABASE_URL` fallback.
+- Tests for database routing and owner-console integration.
+
+Validation on PR head `ef626099954c2dc878a835f9119c5561bda9c8f3`:
+- Development Engine Tests: success.
+- Read-only blueprint discovery report generated and uploaded successfully.
+
+Important environment boundary:
+- Vercel currently has the dedicated `ALIVE_DATABASE_URL` configured for the isolated guest-first Preview branch, not for Production. Production continues using the legacy `DATABASE_URL` fallback until the owner explicitly approves a separate production database migration and environment setup.
+- No production environment variables or database were changed.
+- The blueprint scan is evidence gathering, not proof that every feature is complete or runtime-connected.
+- The owner-console scan and review controls have not yet been manually verified in Safari.
+
+## 9. Studio unified-workflow candidate — preserved, not merged
+
+Branch `studio/final-unified-workflow` (`4b266ef06cc7c67f1b93edd2e35880fc1c59c31d`) was compared against current main:
+- 102 commits ahead / 97 behind.
+- 19 changed files; approximately 915 additions and 119 deletions.
+- Its Floor 2 Studio Checks workflow passed on branch head (run #2124).
+
+Unique candidate improvements include:
+- Saved session creation and recent-session reopening.
+- Beat Lab pattern persistence and integration into multitrack export.
+- MIDI take grouping, cycle recording, and drum input-source support.
+- Non-destructive dry vocal recording with session effects applied in playback/export.
+
+It is **not safe to merge wholesale**:
+- The branch removes the existing Talkback control binding from the DAW.
+- It removes existing Voice Notes / quick-note UI and related assertions from current tests.
+- It changes the Vocal Booth controls and other recording paths.
+- It is substantially divergent from current main, so a direct merge is not clean.
+
+Draft PR #243 remains open as an audit record only. The next Studio step is a selective, additive integration that preserves current Talkback, Voice Notes, and working controls while porting verified saved-session, Beat Lab, MIDI-take, cycle-recording, and non-destructive recording improvements. Do not merge PR #243 wholesale.
+
+## 10. Remaining work — do not mark complete until done
 
 1. Inspect all remaining branch heads and group them by unique capability, ancestry, changed paths, and duplicate implementations.
 2. Compare every candidate that may contain unique approved work, including all relevant world, HQ, Studio, HERO, water, character, creator, and ALIVE branches.
