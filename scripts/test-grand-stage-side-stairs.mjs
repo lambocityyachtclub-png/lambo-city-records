@@ -33,4 +33,10 @@ test("side stair geometry includes mirrored sides and reaches the existing stage
   assert.match(world, /stage\.position\.set\(0, 1\.1, -74\)/);
   assert.match(world, /new THREE\.BoxGeometry\(130, 0\.5, 55\)/);
   assert.match(world, /sg\.position\.set\(0, 0\.4, -72\)/);
+  assert.match(world, /d: 5\.5, x: -22\.1, z: -80\.25/);
+  assert.match(world, /d: 5\.5, x: -22\.1, z: -67\.75/);
+  assert.match(world, /d: 5\.5, x: 22\.1, z: -80\.25/);
+  assert.match(world, /d: 5\.5, x: 22\.1, z: -67\.75/);
+  assert.doesNotMatch(world, /d: 18, x: 22\.1, z: -74/);
+  assert.doesNotMatch(world, /d: 18, x: -22\.1, z: -74/);
 });
