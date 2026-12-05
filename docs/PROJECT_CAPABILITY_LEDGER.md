@@ -14,7 +14,8 @@
   - lambo-city-records.vercel.app
 - The owner explicitly rejected this deployment as the correct rollback point. It is a preserved live snapshot only, not an approved recovery target.
 - Current GitHub main is c35358f0788be4c22d70c4d518018d40ebda2ced. Its application runtime source is unchanged from 08c4633; the intervening main commit is documentation-only.
-- Vercel deployment dpl_B8fh8iGBpvm3NY5EvKpqWoHKqcGZ is a READY production-target build of that documentation-only main commit. It has not been assigned to the public aliases and contains no new application runtime.
+- Vercel deployment dpl_B8fh8iGBpvm3NY5EvKpqWoHKqcGZ is a READY production-target build of that documentation-only main commit. It was not assigned to the public aliases and contains no new application runtime.
+- **Production incident:** deployment dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC was created with target=production from integration/complete-project-reconciliation-2026-12-04 at commit 582b1390114ba54b5183cb3f4e7489c0403abc33. The three public aliases were briefly assigned to it even though this was an assistant-generated, unapproved integration branch. That assignment was reversed; all three aliases were verified back on dpl_6eMo3AiXjk9KzpbMRhPdst841PR2. Preserve dpl_Da4q and its branch for investigation, but never treat it as an approved release.
 - safety/approved-pre-walk-of-fame-2026-12-04 points to 08c4633. safety/production-baseline-2026-12-04 points to ccaf7ba. Both are preserved snapshots only; neither is an owner-approved rollback point.
 - The earlier Walk-of-Fame deployment dpl_34WFv77bu6MQFqLVEq3uZaGzan4P is not assigned to the public aliases. Do not reintroduce the stars.
 - No complete, reconciled project candidate has been deployed to the public aliases.
@@ -147,7 +148,7 @@ It contains assistant-generated integrations/prototypes including:
 - PR #248 and #249: assistant-generated stage stairs and trim openings.
 - PR #243 remains a separate Studio workflow candidate.
 
-These changes are not in current main or the public production aliases. Their presence in an integration branch does not make them owner-approved or complete. Use a fresh clean integration branch from current main for the eventual reconciled candidate; do not build the final release on this contaminated branch.
+These changes are not in current main. They were briefly included in the unapproved dpl_Da4q production deployment described in Section 1; that alias assignment has been reversed and the public aliases now point back to dpl_6eMo3AiXjk9KzpbMRhPdst841PR2. Their presence in an integration branch or past deployment does not make them owner-approved or complete. Use a fresh clean integration branch from current main for the eventual reconciled candidate; do not build the final release on this contaminated branch.
 
 ## 11. Required next sequence
 
