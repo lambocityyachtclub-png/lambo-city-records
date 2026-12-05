@@ -201,7 +201,28 @@ Boundaries:
 - The campaign prototype stores records in browser localStorage and uses manually entered metrics. It is not a secure multi-user system, does not verify evidence independently, and does not connect to streaming, royalty, or distribution APIs.
 - Do not present prototype milestones or figures as verified achievements or real royalty amounts.
 
-## 11. Remaining work — do not mark complete until done
+## 11. Creator-safe Studio invitation and owner-session prototype preservation
+
+PR #247 was merged into the isolated reconciliation branch:
+- Source: `feature/creator-safe-hero-studio-invite` at `1b7125a6d2c8e5f16c04fd34a45e25e0d58eb139`
+- Integration merge commit: `773ee59f103fcde9ef1720cd7a1028c315e8145a`
+- Preserved under `prototypes/creator-safe-studio-access/`.
+
+Included:
+- HERO HQ invitation token module.
+- Studio access gate.
+- ALIVE owner-session security helpers and prototype API endpoint.
+- The branch's alternate post-performance and input implementations.
+- Original syntax-check workflow as a reference file.
+
+Boundaries:
+- The source branch is 11 ahead / 134 behind current main and rewrites `heroPostPerformance.js` substantially while also carrying an older divergent `input.js`.
+- All files are archived under `prototypes/`; no active API endpoint, import, or runtime gate was added.
+- Its branch workflow passed syntax checks only. Security behavior and complete end-to-end authorization are not proven.
+- Before activation, reconcile with current ALIVE owner sessions and test invitation expiry/replay, session ownership, same-origin protections, cookie flags, and every protected action.
+- Preserve current HERO performance, HQ access, and input behavior until a focused integration passes those checks.
+
+## 12. Remaining work — do not mark complete until done
 
 1. Inspect all remaining branch heads and group them by unique capability, ancestry, changed paths, and duplicate implementations.
 2. Compare every candidate that may contain unique approved work, including all relevant world, HQ, Studio, HERO, water, character, creator, and ALIVE branches.
