@@ -270,7 +270,29 @@ PR #249 was merged into the isolated reconciliation branch:
 - Extended `scripts/test-grand-stage-side-stairs.mjs` to assert the side openings remain clear.
 - World System Checks and Festival Main Stage Upgrade Checks both passed.
 
-## 15. Remaining work — do not mark complete until done
+## 15. HERO GLB acceptance and local visual-review pipeline restored
+
+PR #250 was merged into the isolated reconciliation branch:
+- Acceptance source: `feature/hero-glb-acceptance-pipeline-2026-11-18`.
+- Visual-review source: `feature/hero-glb-visual-review-2026-11-18`.
+- Integration merge commit: `96633610e44f4e991cd8142dbd1d1ef1dd6638ed`.
+
+Restored:
+- `development/engine/heroGlbAcceptance.js` and focused acceptance tests.
+- CLI validator `scripts/validate-hero-glb.mjs`.
+- HERO reference/acceptance specifications.
+- Local browser review page at `development/hero-review/index.html` and its guide.
+
+Validation:
+- Development Engine Tests passed after correcting provenance headers in JavaScript files (219 tests).
+- The first test attempt correctly failed on an HTML comment accidentally placed at the top of a JavaScript test; it was fixed to a valid JavaScript comment and the suite was rerun successfully.
+
+Safety:
+- This is development-only tooling. It does not replace or register a new HERO model.
+- The active HERO model, identity, outfit, performance, choreography, and music remain unchanged.
+- A candidate GLB must pass the acceptance checks and local visual/animation review before any runtime integration.
+
+## 16. Remaining work — do not mark complete until done
 
 1. Inspect all remaining branch heads and group them by unique capability, ancestry, changed paths, and duplicate implementations.
 2. Compare every candidate that may contain unique approved work, including all relevant world, HQ, Studio, HERO, water, character, creator, and ALIVE branches.
