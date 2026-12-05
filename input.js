@@ -698,7 +698,8 @@ export default {
       z-index:400;
       pointer-events:all;
       box-shadow:0 0 60px rgba(153,0,255,0.4);
-      overflow:hidden;
+      max-height:calc(100vh - 24px);
+      overflow-y:auto;
       font-family:Arial,sans-serif;
     `;
 
@@ -843,6 +844,9 @@ export default {
     document.body.appendChild(
       phone
     );
+
+    // Add the persistent inbox without changing ownership of phone navigation.
+    window.__lamboCityPlayerPhone?.mount?.(phone);
 
     const aliveApp = phone.querySelector('[data-app="alive"]');
     const openAliveCompanion = async () => {
