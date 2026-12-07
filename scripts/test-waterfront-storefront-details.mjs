@@ -52,4 +52,6 @@ assert.doesNotMatch(details, /emissiveIntensity:\s*(?:1\.[0-9]+|[2-9])/);
 assert.doesNotMatch(details, /PointLight|SpotLight|DirectionalLight/);
 assert.doesNotMatch(details, /player\.position|addEventListener|registerCollider|addCollider/);
 
+await import("./test-creative-district-venue-visuals.mjs");
+
 console.log("Waterfront storefront luxury finish checks passed: original positions, identity, and controls preserved.");
