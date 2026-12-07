@@ -12,18 +12,20 @@ assert.match(main, /\["waterfrontStorefrontDetails",\s*\(\) => import\("\.\/wate
 assert.match(main, /waterfrontStorefrontDetails:\s*undefined/);
 assert.match(engine, /this\.systems\.marina\?\.init\?\.\(this\.scene\);[\s\S]*?this\.systems\.waterfrontStorefrontDetails\?\.init\?\.\(this\.scene, this\.context\);/);
 
-for (const [x, label] of [[-20, "CLUB VISTA"], [-32, "STORE"], [-44, "STORE"]]) {
+for (const [x, label] of [[-20, "LAMBO CITY ARCADE"], [-32, "STORE"], [-44, "STORE"]]) {
   assert.ok(marina.includes("x: " + x));
   assert.ok(marina.includes('label: "' + label + '"'));
 }
 assert.match(marina, /const STREET_Z = 46/);
 assert.match(marina, /this\._buildStores\(scene\)/);
 assert.match(details, /const FRONT_Z = 37\.085/);
-assert.match(details, /id: "club-vista",[\s\S]*?x: -20/);
+assert.match(details, /id: "club-vista",[\s\S]*?x: -20[\s\S]*?title: "LAMBO CITY ARCADE"[\s\S]*?CHESS • SOCIAL GAMES • CHALLENGES/);
 assert.match(details, /id: "music-store",[\s\S]*?x: -32/);
 assert.match(details, /id: "producer-store",[\s\S]*?x: -44/);
 assert.match(details, /scene\.getObjectByName\("lcWaterfrontStorefrontDetails"\)/);
 assert.match(details, /MUSIC • BEATS • RELEASES/);
+assert.match(details, /addArcadeChessDisplay/);
+assert.match(details, /static-chess-pieces/);
 assert.match(details, /SOUND KITS • PRESETS/);
 assert.match(details, /new THREE\.MeshPhysicalMaterial/);
 assert.match(details, /clearcoat: 0\.96/);
