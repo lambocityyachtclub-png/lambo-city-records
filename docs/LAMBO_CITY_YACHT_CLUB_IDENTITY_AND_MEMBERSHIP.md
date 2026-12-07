@@ -211,6 +211,6 @@ Acceptance criteria:
 
 ## 10. Release state
 
-Current state: **Designed**. No account runtime, inventory, passport UI, hoodie asset, VIP entitlement, membership engine, domain, or trademark has been changed or released by this document.
+Current state: **Owner-approved blueprint saved in the project documentation; runtime implementation pending separate account/presence reconciliation.** No account runtime, inventory, passport UI, hoodie asset, VIP entitlement, membership engine, domain, or trademark has been changed or released by this document.
 
 Move to **Building** only after the account/profile audit identifies the existing implementation and exact files. Move to **Ready** only after automated checks and relevant device review. Move to **Released** only after the owner approves the exact candidate and production change.
