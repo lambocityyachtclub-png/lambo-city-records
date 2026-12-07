@@ -64,6 +64,7 @@ engine.registerSystems({
   dockLuxuryOverhaul: undefined,
   recordsHQ: undefined,
   recordsHQFoundation: undefined,
+  recordsHQRooftopVIP: undefined,
   recordsHQFloor1: undefined,
   recordsHQFloor2Studio: undefined,
   floor2StudioApp: undefined,
@@ -161,6 +162,8 @@ const startupStages = [
   [
     ["recordsHQ", () => import("./recordsHQ.js")],
     ["recordsHQFoundation", () => import("./recordsHQFoundation.js")],
+    // Keep the complete VIP rooftop present in the world, not hidden until elevator use.
+    ["recordsHQRooftopVIP", () => import("./recordsHQRooftopVIP.js")],
     ["elevator", () => import("./elevator.js")],
     ["recordsHQFloor1", () => import("./recordsHQFloor1.js")]
   ],
