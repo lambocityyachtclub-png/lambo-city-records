@@ -25,6 +25,11 @@ const HQ_X = 28;
 const HQ_Z = 22;
 const ROOFTOP_Y = 26.30;
 
+// The rooftop is initialized during staged world startup and may also be
+// requested by the elevator. Keep initialization idempotent so that the
+// second request never duplicates rooftop geometry or lighting.
+let rooftopGroup = null;
+
 
 // =============================================================
 // MATERIAL HELPERS
@@ -109,6 +114,8 @@ function label() {
 export default {
 
   init(scene) {
+
+    if (rooftopGroup) return rooftopGroup;
 
     const group =
       new THREE.Group();
@@ -1015,6 +1022,7 @@ export default {
     // =========================================================
 
     scene.add(group);
+    rooftopGroup = group;
 
     return group;
   },
