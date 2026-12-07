@@ -193,6 +193,50 @@ export default {
       });
 
 
+    // A restrained fashion-show arrival inlay: original LAMBO CITY
+    // checker language in warm ivory and walnut, framed in brushed gold.
+    // It is a surface detail only; it does not change collision or access.
+    const checkerIvory = material(0xe7ddc9, {
+      roughness: 0.42,
+      metalness: 0.08
+    });
+    const checkerWalnut = material(0x302117, {
+      roughness: 0.34,
+      metalness: 0.22
+    });
+    const checkerGold = material(0xc7a36a, {
+      roughness: 0.24,
+      metalness: 0.82
+    });
+    const fashionArrival = new THREE.Group();
+    fashionArrival.name = "rooftopFashionArrivalInlay";
+    fashionArrival.position.set(-5.0, 0.13, -5.15);
+    const tileSize = 0.40;
+    for (let row = 0; row < 4; row++) {
+      for (let column = 0; column < 4; column++) {
+        const tile = new THREE.Mesh(
+          new THREE.BoxGeometry(tileSize, 0.035, tileSize),
+          (row + column) % 2 === 0 ? checkerIvory : checkerWalnut
+        );
+        tile.position.set(
+          (column - 1.5) * tileSize,
+          0,
+          (row - 1.5) * tileSize
+        );
+        fashionArrival.add(tile);
+      }
+    }
+    const checkerFrame = new THREE.Mesh(
+      new THREE.BoxGeometry(1.72, 0.035, 1.72),
+      checkerGold
+    );
+    checkerFrame.position.y = -0.012;
+    checkerFrame.scale.set(1, 0.55, 1);
+    fashionArrival.add(checkerFrame);
+    // Keep the inlay above the rooftop deck and below the checker tiles.
+    checkerFrame.position.y = -0.035;
+
+
     // =========================================================
     // VIP ARRIVAL / IDENTITY
     // =========================================================
@@ -205,6 +249,8 @@ export default {
       6.6,
       5.8
     );
+
+    group.add(fashionArrival);
 
     // =========================================================
     // CENTRAL VIP LOUNGE
