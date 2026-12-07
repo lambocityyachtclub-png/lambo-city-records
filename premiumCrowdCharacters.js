@@ -313,6 +313,8 @@ function setFallbackVisible(rig, visible) {
   for (const part of [rig.body, rig.headPivot, rig.leftArm, rig.rightArm, rig.leftLeg, rig.rightLeg]) {
     if (part) part.visible = visible;
   }
+  const wardrobe = rig.mesh?.getObjectByName?.("lamboCityWardrobe");
+  if (wardrobe) wardrobe.visible = visible;
 }
 
 async function buildPremiumCrowd(system) {
