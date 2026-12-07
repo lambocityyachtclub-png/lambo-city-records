@@ -84,7 +84,7 @@ const DOCK_DECOR_START_Z = -41;
 const DOCK_DECOR_END_Z = 25;
 
 const THEMES = [
-  { name: "MOVIE ESTATE",     color: 0xffd700 },
+  { name: "LAMBO CITY CINEMA", color: 0xb78a42, subtitle: "FILM • MUSIC • CULTURE" },
   { name: "GAMING ESTATE",    color: 0x9900ff },
   { name: "MUSIC ESTATE",     color: 0xff00aa },
   { name: "CREATOR ESTATE",   color: 0x00ffff },
@@ -631,7 +631,7 @@ function buildDockPlanters(scene, materials, geometries) {
 // ESTATE PLAQUE
 // ============================================================
 
-function createPlaqueTexture(name, color) {
+function createPlaqueTexture(name, color, subtitle = "") {
   const w = 768;
   const h = 180;
 
@@ -678,20 +678,26 @@ function createPlaqueTexture(name, color) {
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
 
-  ctx.font =
-    "bold 44px Arial, sans-serif";
-
   ctx.fillStyle =
     "#" +
     color
       .toString(16)
       .padStart(6, "0");
 
+  ctx.font = subtitle
+    ? "bold 36px Arial, sans-serif"
+    : "bold 44px Arial, sans-serif";
+
   ctx.fillText(
     name,
     w / 2,
-    h / 2
+    subtitle ? 72 : h / 2
   );
+
+  if (subtitle) {
+    ctx.font = "600 18px Arial, sans-serif";
+    ctx.fillText(subtitle, w / 2, 128);
+  }
 
   return canvas;
 }
@@ -753,6 +759,139 @@ function buildEstateLandscaping(
 // ============================================================
 // ESTATE
 // ============================================================
+
+function createCinemaPosterTexture(accentColor) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 384;
+  const ctx = canvas.getContext("2d");
+  const gradient = ctx.createLinearGradient(0, 0, 256, 384);
+  gradient.addColorStop(0, "#182333");
+  gradient.addColorStop(1, "#080d15");
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 256, 384);
+  ctx.strokeStyle = "#b78a42";
+  ctx.lineWidth = 5;
+  ctx.strokeRect(10, 10, 236, 364);
+  ctx.fillStyle = accentColor;
+  ctx.fillRect(26, 36, 204, 7);
+  ctx.globalAlpha = 0.82;
+  ctx.fillStyle = accentColor;
+  ctx.beginPath();
+  ctx.moveTo(128, 92);
+  ctx.lineTo(206, 214);
+  ctx.lineTo(128, 286);
+  ctx.lineTo(50, 214);
+  ctx.closePath();
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "#f1e7d4";
+  ctx.textAlign = "center";
+  ctx.font = "bold 24px Arial, sans-serif";
+  ctx.fillText("LAMBO CITY", 128, 322);
+  ctx.font = "600 17px Arial, sans-serif";
+  ctx.fillText("FILM  •  MUSIC  •  CULTURE", 128, 348);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  return texture;
+}
+
+function buildCinemaFacadeDressing(group) {
+  const dark = new THREE.MeshStandardMaterial({
+    color: 0x151c27,
+    roughness: 0.62,
+    metalness: 0.16
+  });
+  const red = new THREE.MeshStandardMaterial({ color: 0x7d2634, roughness: 0.68 });
+  const blue = new THREE.MeshStandardMaterial({ color: 0x294d82, roughness: 0.62 });
+  const ivory = new THREE.MeshStandardMaterial({ color: 0xe8ddc8, roughness: 0.58 });
+  const brass = new THREE.MeshStandardMaterial({
+    color: 0xb78a42,
+    roughness: 0.3,
+    metalness: 0.78
+  });
+  const marqueeGlow = new THREE.MeshStandardMaterial({
+    color: 0xf1d29b,
+    emissive: 0xc58b45,
+    emissiveIntensity: 0.32,
+    roughness: 0.38,
+    metalness: 0.12
+  });
+  const add = (name, size, position, material) => {
+    const mesh = new THREE.Mesh(
+      new THREE.BoxGeometry(size[0], size[1], size[2]),
+      material
+    );
+    mesh.name = "lamboCityCinema-" + name;
+    mesh.position.set(position[0], position[1], position[2]);
+    mesh.castShadow = false;
+    mesh.receiveShadow = true;
+    group.add(mesh);
+    return mesh;
+  };
+
+  // Shallow canopy stays attached to the existing facade and below the roofline.
+  add("awning-canopy", [8.35, 0.16, 0.82], [0, 5.48, 3.98], dark);
+  add("awning-brass-front", [8.4, 0.07, 0.08], [0, 5.36, 4.4], brass);
+  for (let i = 0; i < 9; i++) {
+    const x = -3.56 + i * 0.89;
+    add("awning-stripe-" + i, [0.86, 0.22, 0.065],
+      [x, 5.23, 4.43], i % 2 === 0 ? red : blue);
+    if (i < 8) {
+      add("awning-ivory-separator-" + i, [0.035, 0.22, 0.07],
+        [x + 0.445, 5.23, 4.44], ivory);
+    }
+  }
+
+  // Warm marquee points are emissive meshes only; no dynamic lights are added.
+  const bulbGeometry = new THREE.SphereGeometry(0.035, 8, 6);
+  const bulbs = new THREE.InstancedMesh(bulbGeometry, marqueeGlow, 13);
+  const bulbDummy = new THREE.Object3D();
+  for (let i = 0; i < 13; i++) {
+    bulbDummy.position.set(-3.6 + i * 0.6, 5.08, 4.46);
+    bulbDummy.updateMatrix();
+    bulbs.setMatrixAt(i, bulbDummy.matrix);
+  }
+  bulbs.name = "lamboCityCinema-marquee-emissive-points";
+  bulbs.instanceMatrix.needsUpdate = true;
+  group.add(bulbs);
+
+  // Original LAMBO CITY poster artwork, mounted beside the existing facade.
+  for (const [side, color] of [[-1, "#9b3947"], [1, "#3d6595"]]) {
+    const x = side * 3.35;
+    add("poster-case-" + side, [0.98, 1.52, 0.14], [x, 3.02, 3.72], dark);
+    for (const edge of [-1, 1]) {
+      add("poster-frame-vertical-" + side + "-" + edge,
+        [0.045, 1.48, 0.055], [x + edge * 0.47, 3.02, 3.82], brass);
+    }
+    for (const edge of [-1, 1]) {
+      add("poster-frame-horizontal-" + side + "-" + edge,
+        [0.98, 0.045, 0.055], [x, 3.02 + edge * 0.72, 3.82], brass);
+    }
+    const poster = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.86, 1.38),
+      new THREE.MeshBasicMaterial({
+        map: createCinemaPosterTexture(color),
+        toneMapped: false
+      })
+    );
+    poster.name = "lamboCityCinema-poster-art-" + side;
+    poster.position.set(x, 3.02, 3.84);
+    group.add(poster);
+  }
+
+  // Compact, non-interactive ticket-window dressing integrated into the facade.
+  add("ticket-window-housing", [1.18, 0.82, 0.14], [2.12, 2.05, 3.76], dark);
+  add("ticket-window-top-frame", [1.22, 0.055, 0.08], [2.12, 2.47, 3.86], brass);
+  add("ticket-window-bottom-frame", [1.22, 0.055, 0.08], [2.12, 1.63, 3.86], brass);
+  add("ticket-window-left-frame", [0.055, 0.82, 0.08], [1.53, 2.05, 3.86], brass);
+  add("ticket-window-right-frame", [0.055, 0.82, 0.08], [2.71, 2.05, 3.86], brass);
+  add("ticket-window-counter-slot", [0.58, 0.055, 0.045], [2.12, 1.88, 3.91], ivory);
+
+  // The current estate body is a solid architectural volume, not a hollow
+  // screening room. No false interior or playback system is added in this pass.
+}
 
 function buildEstate(
   x,
@@ -899,7 +1038,8 @@ function buildEstate(
     new THREE.CanvasTexture(
       createPlaqueTexture(
         theme.name,
-        theme.color
+        theme.color,
+        theme.subtitle
       )
     );
 
@@ -931,6 +1071,10 @@ function buildEstate(
   );
 
   group.add(plaque);
+
+  if (theme.name === "LAMBO CITY CINEMA") {
+    buildCinemaFacadeDressing(group);
+  }
 
     // ----------------------------------------------------------
   // PRIVATE WALKWAY
