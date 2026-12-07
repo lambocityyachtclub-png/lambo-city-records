@@ -30,6 +30,7 @@ engine.registerSystems({
   yacht: undefined,
   npc: undefined,
   characterSystem: undefined,
+  premiumCrowdCharacters: undefined,
   dockLife: undefined,
   heroPerformance: undefined,
   heroPostPerformance: undefined,
@@ -114,6 +115,7 @@ const startupStages = [
   [
     ["npc", () => import("./npc.js")],
     ["characterSystem", () => import("./characterSystem.js"), "sceneContext"],
+    ["premiumCrowdCharacters", () => import("./premiumCrowdCharacters.js"), "sceneContext"],
     ["dockLife", () => import("./dockLife.js"), "sceneContext"],
     ["heroPerformance", () => import("./heroPerformance.js")]
   ],
