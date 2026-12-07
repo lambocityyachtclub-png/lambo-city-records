@@ -109,7 +109,38 @@ Suggested passport distinctions:
 - **LCYC Member:** formally admitted and awarded the seal.
 - **LCYC Founding / Special distinctions:** future owner-approved designations only; do not create automatically.
 
-## 6. Digital ownership roadmap — no crypto required at launch
+## 6. LCYC seal — the verified-player signal
+
+The LCYC membership seal is LAMBO CITY's own earned-recognition signal: conceptually as instantly recognizable as a verification check, but expressed through the original Yacht Club crest/seal rather than copying another platform's blue-check graphic.
+
+### Where it appears
+- Beside the player's display name in supported in-world player labels / interaction prompts.
+- At the top of the player's public profile card when another player selects or taps their character.
+- On the member's own passport and membership record.
+- In approved community directories or event listings, if those surfaces are later introduced.
+
+### What it means
+- The seal means the player has been formally admitted as an LCYC Member under the published membership rules.
+- It is not a generic identity verification badge, a popularity score, a paid tier, or proof of wealth.
+- Passport Holder, First-Day VIP, Applicant, and other achievements never display the LCYC member seal.
+- The seal must be issued, suspended, or revoked only through an authorized server-side membership decision with an auditable reason and timestamp.
+- Client-side profile edits, avatar cosmetics, purchased items, and local storage must never be able to create or imitate an authoritative membership status.
+
+### Player-to-player profile interaction
+The intended social flow is: approach another player's character → select/tap the character → open a compact public profile card → see the player's avatar, display name, approved bio, public achievements, and LCYC seal if earned → open the full passport/profile only where the player has chosen to share those details.
+
+This interaction depends on verified multiplayer presence / networked player-character support. Do not simulate other real players with existing NPCs, do not modify the current single-player world runtime to fake the feature, and do not introduce multiplayer infrastructure as part of the passport documentation task. First audit the actual multiplayer/presence roadmap and interaction systems. The existing character and NPC systems are not proof that real player presence already exists.
+
+Public profile privacy:
+- Only expose fields explicitly designated public by the player and approved by the product.
+- Never expose email, authentication state, internal account IDs, private inventory, recovery data, private messages, or private reputation/moderation records.
+- Provide a way to hide optional bio / achievements and block or report abusive interactions when social features are implemented.
+- Public status should be read from a trusted server response, not from client-supplied profile JSON.
+
+### Future recognition, separate from LCYC membership
+Additional recognition may be introduced later (for example, creator, event host, founder-approved special distinction, or community contribution recognition). These must be separate, clearly explained designations with their own criteria. They must not resemble or dilute the LCYC seal, imply Yacht Club membership, or be purchasable by default. The LCYC seal remains the single mark of admitted Yacht Club membership.
+
+## 7. Digital ownership roadmap — no crypto required at launch
 
 ### Phase 1 — ALIVE account inventory (launch foundation)
 - Store cosmetic ownership and item metadata against the player's existing authenticated ALIVE account.
@@ -131,7 +162,7 @@ Suggested passport distinctions:
 
 This approach keeps LAMBO CITY's launch independent of crypto-market volatility and keeps ALIVE's account and inventory layer useful even if blockchain is never adopted.
 
-## 7. Trademark, naming, and domain diligence
+## 8. Trademark, naming, and domain diligence
 
 “LAMBO CITY YACHT CLUB” and “LCYC” are promising brand candidates, but **availability and ownership are not yet verified**.
 
@@ -152,7 +183,7 @@ Candidate domains to investigate (not represented as available):
 
 Do not purchase, register, transfer, or spend money on any domain or trademark service without explicit owner approval. Do not announce that a domain or mark is owned until registration and control are verified.
 
-## 8. Implementation boundaries and acceptance criteria
+## 9. Implementation boundaries and acceptance criteria
 
 This document is a design contract, not a claim that the feature already exists.
 
@@ -178,7 +209,7 @@ Acceptance criteria:
 - No crypto wallet or NFT is needed for launch.
 - Existing world and account functionality remains intact.
 
-## 9. Release state
+## 10. Release state
 
 Current state: **Designed**. No account runtime, inventory, passport UI, hoodie asset, VIP entitlement, membership engine, domain, or trademark has been changed or released by this document.
 
