@@ -12,6 +12,7 @@ on:
       - "scripts/test-palm-canopy.mjs"
       - "npc.js"
       - "characterSystem.js"
+      - "premiumCrowdCharacters.js"
       - "characterWardrobeSystem.js"
       - "dockLife.js"
       - "stageMusic.js"
@@ -34,6 +35,8 @@ on:
       - "scripts/test-live-stage-drummer.mjs"
       - "scripts/test-hero-finale-fireworks.mjs"
       - "scripts/test-character-system.mjs"
+      - "scripts/test-premium-crowd-characters.mjs"
+      - "docs/LAMBO_CITY_REALISTIC_CROWD_CHARACTERS_V1.md"
       - "scripts/test-startup-isolation.mjs"
       - "scripts/test-crowd-song-synchronization.mjs"
       - "input.js"
@@ -72,6 +75,7 @@ on:
       - "camera.js"
       - "npc.js"
       - "characterSystem.js"
+      - "premiumCrowdCharacters.js"
       - "characterWardrobeSystem.js"
       - "dockLife.js"
       - "stageMusic.js"
@@ -92,6 +96,8 @@ on:
       - "scripts/test-hero-song-choreography.mjs"
       - "scripts/test-live-stage-drummer.mjs"
       - "scripts/test-character-system.mjs"
+      - "scripts/test-premium-crowd-characters.mjs"
+      - "docs/LAMBO_CITY_REALISTIC_CROWD_CHARACTERS_V1.md"
       - "scripts/test-startup-isolation.mjs"
       - "input.js"
       - "player.js"
@@ -132,7 +138,7 @@ jobs:
           node-version: 22
       - name: Check world module syntax
         run: |
-          for file in main.js palms.js engine.js camera.js npc.js characterSystem.js characterWardrobeSystem.js dockLife.js stageMusic.js ambientMusic.js stageCrowdPulse.js stageSpotlights.js stageLasers.js stageLiveDrummer.js stageFireworks.js heroPerformance.js heroSecurityExperience.js input.js player.js marina.js waterfrontStorefrontDetails.js world.js cityMap.js conferenceCenterDistrict.js conventionCenterMonumentalLuxury.js heroFashionExperience.js heroFashionRunwayShow.js premiumFashionCharacters.js dock.js dockPath.js dockLuxuryOverhaul.js grandStagePier.js dockMaterialPalette.js sidewalkSurface.js water.js
+          for file in main.js palms.js engine.js camera.js npc.js characterSystem.js premiumCrowdCharacters.js characterWardrobeSystem.js dockLife.js stageMusic.js ambientMusic.js stageCrowdPulse.js stageSpotlights.js stageLasers.js stageLiveDrummer.js stageFireworks.js heroPerformance.js heroSecurityExperience.js input.js player.js marina.js waterfrontStorefrontDetails.js world.js cityMap.js conferenceCenterDistrict.js conventionCenterMonumentalLuxury.js heroFashionExperience.js heroFashionRunwayShow.js premiumFashionCharacters.js dock.js dockPath.js dockLuxuryOverhaul.js grandStagePier.js dockMaterialPalette.js sidewalkSurface.js water.js
           do
             node --experimental-default-type=module --check "$file"
           done
@@ -174,6 +180,8 @@ jobs:
         run: node --experimental-default-type=module scripts/test-street-sidewalk-clearance.mjs
       - name: Test LAMBO CITY character identities and crowd behavior
         run: node --experimental-default-type=module scripts/test-character-system.mjs
+      - name: Test premium realistic crowd character integration
+        run: node --experimental-default-type=module scripts/test-premium-crowd-characters.mjs
       - name: Test concert crowd song synchronization
         run: node --experimental-default-type=module scripts/test-crowd-song-synchronization.mjs
       - name: Test staged startup and runtime failure isolation
