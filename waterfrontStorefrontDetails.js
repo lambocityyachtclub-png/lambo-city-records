@@ -1,23 +1,24 @@
 import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
 
 // Additive architectural detailing for the three existing west-side storefronts.
-// The original buildings, positions, street, sidewalks, Club Vista identity and
-// marina geometry remain owned by marina.js and are not rebuilt here.
+// The original buildings, positions, street, sidewalks, and marina geometry
+// remain owned by marina.js and are not rebuilt here. The Club Vista facade
+// is visually converted to the LAMBO CITY Arcade; other storefronts stay intact.
 // These are presentation meshes only; store interaction and collision stay separate.
 
 const STOREFRONTS = [
   {
     id: "club-vista",
     x: -20,
-    title: "CLUB VISTA",
-    subtitle: "PRIVATE WATERFRONT CLUB",
-    accent: 0x557f79,
-    accentCss: "#a9c1ad",
-    leather: 0x31524b,
-    leatherBase: "#29443e",
-    motif: "#b9a078",
-    strap: 0x1c2925,
-    stitch: "#d0b98f"
+    title: "LAMBO CITY ARCADE",
+    subtitle: "CHESS • SOCIAL GAMES • CHALLENGES",
+    accent: 0x315b85,
+    accentCss: "#d6e0ec",
+    leather: 0x253343,
+    leatherBase: "#202b38",
+    motif: "#b58b52",
+    strap: 0x151d27,
+    stitch: "#e2d1b1"
   },
   {
     id: "music-store",
@@ -303,6 +304,70 @@ function addTrunkShowcase(parent, store, x, side, materials) {
   });
 }
 
+
+function addArcadeChessDisplay(parent, name, x) {
+  // Static presentation only: a crafted chess display, not a playable game.
+  const boardBase = addBox(
+    parent,
+    name + "-chess-table",
+    [0.98, 0.07, 0.98],
+    [x, 2.075, FRONT_Z + 0.29],
+    new THREE.MeshStandardMaterial({ color: 0x242a32, roughness: 0.58, metalness: 0.18 })
+  );
+
+  const squareGeometry = new THREE.BoxGeometry(0.105, 0.035, 0.105);
+  const squareMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.76 });
+  const squares = new THREE.InstancedMesh(squareGeometry, squareMaterial, 64);
+  const dummy = new THREE.Object3D();
+  const ivory = new THREE.Color(0xe8ddc8);
+  const graphite = new THREE.Color(0x283342);
+  let index = 0;
+  for (let row = 0; row < 8; row++) {
+    for (let column = 0; column < 8; column++) {
+      dummy.position.set(
+        x + (column - 3.5) * 0.105,
+        2.13,
+        FRONT_Z + 0.29 + (row - 3.5) * 0.105
+      );
+      dummy.updateMatrix();
+      squares.setMatrixAt(index, dummy.matrix);
+      squares.setColorAt(index, (row + column) % 2 === 0 ? ivory : graphite);
+      index++;
+    }
+  }
+  squares.name = name + "-checkerboard";
+  squares.instanceMatrix.needsUpdate = true;
+  if (squares.instanceColor) squares.instanceColor.needsUpdate = true;
+  parent.add(squares);
+
+  const pieceGeometry = new THREE.CylinderGeometry(0.035, 0.055, 0.12, 6);
+  const pieceMaterial = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    roughness: 0.48,
+    metalness: 0.12
+  });
+  const pieces = new THREE.InstancedMesh(pieceGeometry, pieceMaterial, 16);
+  let pieceIndex = 0;
+  for (const row of [1, 6]) {
+    for (let column = 0; column < 8; column++) {
+      dummy.position.set(
+        x + (column - 3.5) * 0.105,
+        2.22,
+        FRONT_Z + 0.29 + (row - 3.5) * 0.105
+      );
+      dummy.updateMatrix();
+      pieces.setMatrixAt(pieceIndex, dummy.matrix);
+      pieces.setColorAt(pieceIndex, row === 1 ? ivory : graphite);
+      pieceIndex++;
+    }
+  }
+  pieces.name = name + "-static-chess-pieces";
+  pieces.instanceMatrix.needsUpdate = true;
+  if (pieces.instanceColor) pieces.instanceColor.needsUpdate = true;
+  parent.add(pieces);
+  return boardBase;
+}
+
 function addStorefront(scene, store) {
   const root = new THREE.Group();
   root.name = "lcStorefrontDetails-" + store.id;
@@ -390,9 +455,13 @@ function addStorefront(scene, store) {
           [x + footSide * 0.72, 1.32, FRONT_Z + 0.26 + depthSide * 0.29], brass);
       }
     }
-    addTrunkShowcase(root, store, x, side, {
-      leather, strap: caseStrap, brass, stitch: store.stitch
-    });
+    if (store.id === "club-vista") {
+      addArcadeChessDisplay(root, "arcade-chess-" + side, x);
+    } else {
+      addTrunkShowcase(root, store, x, side, {
+        leather, strap: caseStrap, brass, stitch: store.stitch
+      });
+    }
     addBox(root, "window-accent-" + store.id + "-" + side, [0.045, 2.9, 0.045],
       [x + side * 1.18, 3.0, FRONT_Z + 0.19], accent);
   }
