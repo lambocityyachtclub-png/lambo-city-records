@@ -18,7 +18,7 @@ Bring the existing crowd closer to believable, well-dressed people at a luxury m
 - Keep the current procedural face/wardrobe/body rigs as visible fallbacks until an individual generated model is fully built and validated.
 - Preserve the phone-recording persona by moving its phone prop to a generated right-hand bone when one is available.
 - If a generated character fails, keep that character's existing visual and continue with the remaining cast.
-- No new lights, timers, world geometry, collision, camera, player input, HERO performance, HQ, or Studio changes.
+- No new lights, timers, world geometry, collision, camera, player input, HERO performance, HQ, or Studio changes. No world coordinates, collision boundaries, camera, player controls, HERO choreography, or Studio files are changed.
 
 ## Files in scope
 
