@@ -118,7 +118,58 @@ Keep the experience in separate, testable modules. Exact filenames and registrat
 - `feature/premium-ipad-graphics-profile` contains an adaptive graphics profile experiment. It is not part of the production startup and requires file-level compatibility and device testing before any use.
 - No repository commit-search results were returned for “jet ski”, “jetski”, “watercraft”, “personal watercraft”, or “wave runner”. Historical prototypes may still exist in branches or assets and must be checked before building a duplicate.
 
-## 8. Explicit exclusions
+## 8. ALIVE Water System — long-term living-system charter
+
+The beach and jet-ski experience is the first consumer-facing slice of a larger **ALIVE Water System**. Water is a persistent world system with its own state, rules, visual presentation, and upgrade path—not a one-off effect attached to the beach.
+
+### System ownership
+
+ALIVE owns the water experience as a coordinated set of independent capabilities:
+
+1. **Water world state:** shared definitions for water level, broad wave conditions, local disturbance, and future environmental conditions. Start with a small deterministic state model; do not introduce a costly simulation service.
+2. **Ocean and surface presentation:** the renderer turns water state into waves, reflections, depth cues, shoreline response, and surface detail. Rendering can improve without changing gameplay rules.
+3. **Shoreline and beach:** land/water transitions, sand response, shallow-water cues, and approved access points.
+4. **Watercraft and interaction:** craft movement, buoyancy feel, boarding, dismounting, and recovery.
+5. **Disturbance and wakes:** craft-generated wakes and local surface disturbance, designed so future boats or events can use the same interface.
+6. **Navigation and boundaries:** the approved riding area, destination routing hooks, and gradual return guidance.
+7. **Environmental response:** later capabilities may include wind, changing conditions, rain, tides, lighting response, and ambient audio—but only when they improve the experience at an acceptable browser cost.
+
+These capabilities should communicate through small, documented interfaces. The renderer must not own vehicle physics; a jet ski must not hard-code ocean visual details; navigation must not depend on mesh dimensions; and the beach must not become the owner of the entire water system.
+
+### Progressive upgrade path
+
+ALIVE should be able to improve water in stages while preserving the same system contracts:
+
+- **Stage 1 — believable launch experience:** coherent ocean surface, one convincing beach entrance, shallow-to-deep transition, one responsive jet ski, and a visible wake. This is the initial consumer standard.
+- **Stage 2 — richer water behavior:** more layered wave motion, better reflections and depth, shoreline foam, stronger turn/speed-based wakes, and more convincing craft response.
+- **Stage 3 — living conditions:** coordinated wind/current/weather cues, changing surface character, environmental audio, and water interaction that responds to world conditions.
+- **Stage 4 — shared activities and destinations:** group riding, verified synchronized craft state, races/events, and additional destinations or islands when separately approved.
+
+Stages are a roadmap, not a promise that every capability ships in the first release. Each stage must remain useful on its own and must not require a rewrite of earlier stages.
+
+### Browser-first visual and performance standard
+
+The target is **credible, polished, responsive water in a browser**, not a research-grade ocean simulator. LAMBO CITY can compete through focused quality in its compact world rather than trying to reproduce the scale of a much larger open-world game.
+
+- Prioritize what players actually see: stable wave motion, convincing light/reflection response, believable shoreline transitions, readable wakes, and responsive watercraft.
+- Use layered visual techniques where they provide the strongest quality-to-cost result. Measure expensive reflections and simulation before adopting them.
+- Keep high-quality visual intent; adapt optional rendering cost to the device rather than redesigning the art direction downward.
+- Detect browser/device capabilities and provide a graceful fallback. The experience must not require WebGPU or a high-end desktop GPU to start.
+- Verify real frame pacing and interaction on desktop browsers and the owner's iPad Safari before calling a stage ready. Record device, browser, test scene, and observed performance rather than promising an untested frame rate.
+- Keep water-system loading staged and isolated so a water failure cannot prevent the rest of LAMBO CITY from starting.
+
+### Upgrade and safety rules
+
+- Give the system a stable module boundary and versioned data contracts. New capabilities should be additive where practical.
+- Keep a known-good baseline and a way to disable or fall back from each optional visual/behavioral upgrade.
+- Test a candidate against the previous baseline before adopting it. A visual improvement is not an improvement if it breaks startup, movement, camera sightlines, or another district.
+- Do not let an automatic or future self-improvement process edit production or promote changes. ALIVE may propose and test upgrades in isolation; human review and explicit owner approval remain required for any release.
+- Keep diagnostics lightweight and useful: capability availability, selected quality tier, water-module startup status, and relevant performance observations.
+- Do not add paid services, external simulation dependencies, crypto, or token mechanics as part of this water-system roadmap.
+
+**Definition of success:** players experience water as a coherent, responsive part of LAMBO CITY; ALIVE can make it more convincing over time through isolated, testable upgrades; and the rest of the world remains stable throughout those upgrades.
+
+## 9. Explicit exclusions
 
 This feature does not authorize:
 
@@ -130,6 +181,6 @@ This feature does not authorize:
 - Enabling paid AI services, crypto, wallets, tokens, or external paid rendering services.
 - Claiming multiplayer races, advanced ocean simulation, or device performance is complete before verification.
 
-## 9. Status
+## 10. Status
 
 This document records the owner-approved design direction and the source survey performed for the feature. The feature remains **Designed**. No runtime code has been changed, no pull request has been merged, and no deployment has been created by this design step.
