@@ -75,7 +75,26 @@ A deeper read of the production geometry and pedestrian collision source confirm
 - `collision.js` defines the current pedestrian-safe waterfront surfaces around the existing left/right land plates, central dock, stage pier, HQ spur, and boardwalk. It has no watercraft launch envelope or beach-to-ocean transition.
 - The map registry itself marks the arena district's master-plan coordinates provisional until a full geometry and collision audit. The active renderer does build the district and villas, so the live implementation—not the planning status alone—must be the source of truth for siting.
 
-**Survey conclusion:** no existing villa is currently proven to have a continuous, direct rear path to the ocean. The owner's clarification resolves the intended area: the properties along the outside street around the Convention Center, with the beach behind the relevant property on its ocean-facing/back side. The remaining survey is technical, not a request for the owner to identify the area again: inspect the rendered production scene, map the exterior-street property row to the actual water edge, and select the single safe access opening and shoreline coordinates. No coordinates should be committed until that geometry check is complete.
+**Survey conclusion:** the intended zone is the property row along the Convention Center's outside street. The source code provides enough geometry to identify a strong first candidate, but it does not contain a surveyed natural coastline. The recommended parcel and preliminary beach envelope are recorded below; the shoreline remains a design proposal until a running-scene review confirms the water presentation and sightlines.
+
+### Parcel-level siting recommendation
+
+**Recommended first candidate: southwest/west-side villa, `arenaDistrictVilla_0`.**
+
+- Villa center: **X = -68, Z = 78**; footprint approximately X -74 to -62 and Z 73 to 83.
+- It sits directly outside the west leg of the Convention Center loop, along the exterior street the owner described.
+- Its public entry faces east toward the boulevard; its outward balcony/rear side faces west.
+- The district ground slab ends at X = -80, leaving approximately **6 world units** between the villa's rear wall and the slab edge.
+- The existing 800-by-800 water plane extends beyond that slab edge, so this parcel has the clearest code-defined rear-side route to water without moving the villa, Convention Center, boulevard, or Boardwalk.
+- It is the first west-side villa encountered near the southwest corner when approaching from the Boardwalk and following the outside street.
+
+**Proposed pedestrian route:** Boardwalk → west exterior sidewalk → the south end of the recommended villa → around its west/rear side → a private beach threshold. Keep the route outside the villa shell; do not cut a new door through the building or turn the street into a launch ramp. The current villa collision walls remain intact because the route passes around the building's south end.
+
+**Preliminary beach envelope:** use the open-water area immediately beyond the west edge of the district ground, aligned with the rear of this villa. Reserve a narrow access apron in the existing 6-unit rear strip, then create a shaped sand landform beyond X = -80 with a dry-sand shelf, wet-sand band, shallow-water slope, and deeper-water transition. Keep the shoreline length local to this property rather than extending it into a second public beach or a new district. Final polygon vertices and the exact waterline must be set in the implementation plan after the scene-level visual check; the current water plane is a broad visual surface, not a surveyed shoreline.
+
+**Orientation caveat:** the shared map registry labels -Z as the city's primary ocean/stage direction, while this villa's architectural rear faces -X. The existing water plane spans the west side as well, but the source does not prove that the west-side water reads as the intended open ocean in the rendered scene. This is why the west villa is a geometry-backed *candidate*, not a claim that the final coastline has already been visually verified. Do not silently rotate the site to the south side: that would put the beach into the protected south arrival/Boardwalk circulation zone. Preserve the candidate in design, and validate the actual view and water continuity before any runtime work.
+
+**Protection rules for this candidate:** no changes to the villa footprint, road/sidewalk alignment, Convention Center ground slab outside the approved beach cutout design, Boardwalk, dock, HQ, stage, camera, or runway sightlines. Do not add a public launch at any marina dock. The beach remains a single private access point associated with this property.
 
 ## 5. ALIVE system boundaries
 
