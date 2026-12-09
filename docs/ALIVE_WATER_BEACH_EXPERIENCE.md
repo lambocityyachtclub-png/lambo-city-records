@@ -46,20 +46,23 @@ These observations were read from the source at the production deployment SHA ab
 - `main.js` loads water as a staged module. No jet-ski/watercraft controller was found registered in the production startup sequence or among the initial direct source-path checks. This does not prove that no historical prototype exists; relevant branch and commit search found no jet-ski/watercraft commit matches in the repository at the time of this design.
 - The production Vercel deployment record returned at design time identifies the public aliases on the READY deployment built from this SHA. The repository's capability ledger and guardrail documents contain older/conflicting deployment notes; those records must be reconciled before any release decision.
 
-## 4. Beach siting — deliberately unresolved
+## 4. Beach siting — owner clarification recorded; parcel survey still required
 
-The map confirms villa locations, but it does not yet establish a surveyed, continuous ocean shoreline behind any one of those properties. The map registry also calls the Arena District coordinates provisional and requires a geometry/collision audit.
+The owner has clarified the intended location in plain language: the beach belongs behind the properties/villas along the **outside street that runs around the Convention Center**—the properties a player passes when walking from the Boardwalk and continuing around the Convention Center's exterior. The beach is on the back side of that property row, creating a private beach discovery behind the buildings. A screenshot is not required to understand this design intent.
+
+The production source confirms the villa locations, but it does not yet establish a surveyed, continuous ocean shoreline behind a particular parcel. The map registry also calls the Arena District coordinates provisional and requires a geometry/collision audit. So the **location concept is now settled; the exact property-side opening, shoreline points, and beach bounds still need to be mapped against the rendered production scene before coding**.
 
 Therefore:
 
-- Do not infer that a north-facing villa is automatically ocean-facing; the map defines +Z as inland and -Z as ocean.
-- Do not pick a villa solely because its name or position sounds suitable.
-- Do not carve a beach into the Convention Center's south-facing arrival plaza or the protected boardwalk/dock system.
-- Before placing beach geometry, inspect the actual rendered production scene and reconcile the ground footprint, terrain, water edge, property walls, entrance, and collision.
-- Select one property only after its rear/side yard can connect to the actual water edge without moving the property or blocking arena circulation and sightlines.
+- Treat the exterior-street property row around the Convention Center as the intended beach frontage zone; do not reinterpret this as the marina docks, boardwalk storefronts, or the Convention Center's public arrival plaza.
+- Place the beach on the rear/ocean side of the relevant property in that row, with a natural sand-to-water transition.
+- Keep the marina docks as scenery/private marina infrastructure; they are not public jet-ski launch points.
+- Do not select a parcel from compass labels alone; the map defines +Z as inland and -Z as ocean, and the active scene must be reconciled with that orientation.
+- Before placing beach geometry, inspect the rendered production scene and reconcile the ground footprint, terrain, water edge, property walls, rear access, and collision.
+- Choose the single approved pedestrian/watercraft access opening along that property row only after confirming a continuous route to the actual water edge without moving buildings or blocking arena circulation and sightlines.
 - Record the chosen property ID, world-space shoreline points, beach bounds, waterline elevation, and collision openings in the implementation plan before coding.
 
-**Acceptance condition:** a player can walk from the selected property's private/rear outdoor area onto sand and then wade/ride into water, with no gap, floating slab, building relocation, or dock-based shortcut.
+**Acceptance condition:** a player can walk around the Convention Center on its outside street, reach the rear side of the intended property, step onto a private sandy beach, and wade/ride into the ocean with no gap, floating slab, building relocation, or dock-based shortcut.
 
 ### Follow-up production geometry survey
 
@@ -72,7 +75,7 @@ A deeper read of the production geometry and pedestrian collision source confirm
 - `collision.js` defines the current pedestrian-safe waterfront surfaces around the existing left/right land plates, central dock, stage pier, HQ spur, and boardwalk. It has no watercraft launch envelope or beach-to-ocean transition.
 - The map registry itself marks the arena district's master-plan coordinates provisional until a full geometry and collision audit. The active renderer does build the district and villas, so the live implementation—not the planning status alone—must be the source of truth for siting.
 
-**Survey conclusion:** no existing villa is currently proven to have a continuous, direct rear path to the ocean. The next siting task is to inspect the rendered production scene and determine whether the owner's intended “backside property” means a specific existing villa/parcel or a property/yard area adjacent to the south edge of the Convention Center district. No coordinates should be committed until that visual/geometry check is complete.
+**Survey conclusion:** no existing villa is currently proven to have a continuous, direct rear path to the ocean. The owner's clarification resolves the intended area: the properties along the outside street around the Convention Center, with the beach behind the relevant property on its ocean-facing/back side. The remaining survey is technical, not a request for the owner to identify the area again: inspect the rendered production scene, map the exterior-street property row to the actual water edge, and select the single safe access opening and shoreline coordinates. No coordinates should be committed until that geometry check is complete.
 
 ## 5. ALIVE system boundaries
 
