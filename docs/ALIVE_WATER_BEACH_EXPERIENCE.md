@@ -61,6 +61,19 @@ Therefore:
 
 **Acceptance condition:** a player can walk from the selected property's private/rear outdoor area onto sand and then wade/ride into water, with no gap, floating slab, building relocation, or dock-based shortcut.
 
+### Follow-up production geometry survey
+
+A deeper read of the production geometry and pedestrian collision source confirms that the beach cannot yet be assigned to one of the eight villas:
+
+- `conferenceCenterDistrict.js` creates a single `arenaDistrictGround` box using the registry's 160-by-134 dimensions centered at (0, 103). Its south edge is Z 36. This is a large district platform, not a surveyed natural shoreline.
+- The eight active villas are at (-68,78), (-68,112), (68,78), (68,112), (-36,164), (-12,164), (12,164), and (36,164). Their entries face the boulevard; their balconies face outward. The villa builder registers architectural wall collision, but no beach gate or water access.
+- `world.js` creates two existing land plates, each 44-by-35, centered at (-43, 0.4, 27.5) and (43, 0.4, 27.5). These support the Records HQ/stores/boardwalk-side area; they are not proof of a beach behind a villa.
+- `water.js` creates a single 800-by-800 plane at Y 0.3. It visually spans beneath multiple districts; it does not describe the true shoreline or establish where land ends.
+- `collision.js` defines the current pedestrian-safe waterfront surfaces around the existing left/right land plates, central dock, stage pier, HQ spur, and boardwalk. It has no watercraft launch envelope or beach-to-ocean transition.
+- The map registry itself marks the arena district's master-plan coordinates provisional until a full geometry and collision audit. The active renderer does build the district and villas, so the live implementation—not the planning status alone—must be the source of truth for siting.
+
+**Survey conclusion:** no existing villa is currently proven to have a continuous, direct rear path to the ocean. The next siting task is to inspect the rendered production scene and determine whether the owner's intended “backside property” means a specific existing villa/parcel or a property/yard area adjacent to the south edge of the Convention Center district. No coordinates should be committed until that visual/geometry check is complete.
+
 ## 5. ALIVE system boundaries
 
 Keep the experience in separate, testable modules. Exact filenames and registration points are to be decided only after dependency inspection.
