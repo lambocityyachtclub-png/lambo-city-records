@@ -1,0 +1,135 @@
+# ALIVE Water & Beach Experience
+
+**Lifecycle:** Designed — implementation not started  
+**Owner direction:** Approved feature concept; no production or deployment authorization  
+**Design branch:** `feature/alive-water-beach-experience-design-2026-12-08`  
+**Source baseline:** Production deployment `dpl_4PSFdLjrhaRpx4zPfCydHjALAXYS`, commit `6ff83d52a3881f83f2c40a4837ce4569eb3f9608`  
+**Scope:** One private beach entrance behind one Convention Center-area property, open-water jet-ski recreation, and a future-expandable water navigation layer.
+
+## 1. Owner-approved experience
+
+LAMBO CITY's public water activity is entered from one designated sandy beach behind one of the properties around the Convention Center.
+
+- The marina docks remain marina scenery and private dock infrastructure. They are not public jet-ski launch points.
+- The beach is the only public watercraft entry/exit point in this feature.
+- Sand transitions naturally through wet sand and shallow water into deeper ocean.
+- Players can launch, accelerate, steer, turn, ride together, race, and create wakes.
+- The riding area feels open. There is no abrupt invisible wall, forced teleport, or sudden loss of control at an arbitrary radius.
+- Farther offshore, ALIVE uses gradual, diegetic return cues that invite players back toward LAMBO CITY.
+- The same navigation layer may later add approved island or destination routes without redesigning the beach or replacing the water renderer.
+
+## 2. Preservation invariants
+
+The implementation must be additive and isolated. Preserve:
+
+- Existing production source and deployment until a separately approved release.
+- Existing map geography, Convention Center footprint and runway sightlines, marina, dock structures, yacht, boardwalk, Records HQ, Grand Stage, roads, and approved property geometry.
+- Existing camera, player movement, keyboard/joystick input, collision, scene startup order, and staged loading behavior.
+- Existing music, HERO performance, Studio, HQ, and other registered experiences.
+- Three.js 0.160.0 browser-native ES-module architecture and iPad/mobile Safari support.
+- The existing water surface as a protected baseline until a replacement/refinement is validated against it.
+
+Do not move buildings, extend roads across water, turn dock edges into launch ramps, replace the world engine, or import a whole divergent feature branch.
+
+## 3. Verified production-source observations
+
+These observations were read from the source at the production deployment SHA above:
+
+- `cityMap.js` defines world axes as +X east, -X west, +Z inland/north, and -Z ocean/stage. It places the boardwalk road at Z 46 and the Convention Center/Arena District around Z 97.
+- The active `conferenceCenterDistrict.js` builds eight low-rise villas outside the boulevard:
+  - West parcels: (-68, 78) and (-68, 112), facing west.
+  - East parcels: (68, 78) and (68, 112), facing east.
+  - North parcels: (-36, 164), (-12, 164), (12, 164), and (36, 164), facing north.
+- The Convention Center district's ground footprint is defined in `cityMap.js` as 160 by 134 units centered at (0, 103), with a documented planning envelope from Z 36 to 170.
+- The arena is centered at (0, 97), has a 66-by-52-unit footprint, and its main public entrance faces south.
+- The active `water.js` creates an 800-by-800 plane at Y 0.3 with a 48-by-48 segment grid. It animates restrained broad waves and adds a lightweight view-angle sheen. This is a visual water surface, not a complete shoreline, watercraft, or navigation implementation.
+- `main.js` loads water as a staged module. No jet-ski/watercraft controller was found registered in the production startup sequence or among the initial direct source-path checks. This does not prove that no historical prototype exists; relevant branch and commit search found no jet-ski/watercraft commit matches in the repository at the time of this design.
+- The production Vercel deployment record returned at design time identifies the public aliases on the READY deployment built from this SHA. The repository's capability ledger and guardrail documents contain older/conflicting deployment notes; those records must be reconciled before any release decision.
+
+## 4. Beach siting — deliberately unresolved
+
+The map confirms villa locations, but it does not yet establish a surveyed, continuous ocean shoreline behind any one of those properties. The map registry also calls the Arena District coordinates provisional and requires a geometry/collision audit.
+
+Therefore:
+
+- Do not infer that a north-facing villa is automatically ocean-facing; the map defines +Z as inland and -Z as ocean.
+- Do not pick a villa solely because its name or position sounds suitable.
+- Do not carve a beach into the Convention Center's south-facing arrival plaza or the protected boardwalk/dock system.
+- Before placing beach geometry, inspect the actual rendered production scene and reconcile the ground footprint, terrain, water edge, property walls, entrance, and collision.
+- Select one property only after its rear/side yard can connect to the actual water edge without moving the property or blocking arena circulation and sightlines.
+- Record the chosen property ID, world-space shoreline points, beach bounds, waterline elevation, and collision openings in the implementation plan before coding.
+
+**Acceptance condition:** a player can walk from the selected property's private/rear outdoor area onto sand and then wade/ride into water, with no gap, floating slab, building relocation, or dock-based shortcut.
+
+## 5. ALIVE system boundaries
+
+Keep the experience in separate, testable modules. Exact filenames and registration points are to be decided only after dependency inspection.
+
+### A. Beach access and shoreline
+- Build a bounded sandy landform that meets the surveyed land edge and waterline.
+- Create dry sand, damp sand, shallow-water transition, and deeper-water transition using coherent material/height cues.
+- Preserve the property's building shell and existing walls; add only the approved entrance/path and collision opening.
+- The shoreline must not look like a flat tan rectangle or a ramp floating above the water.
+- No other property or dock becomes an unapproved public launch.
+
+### B. Ocean rendering
+- Keep visual rendering independent from the gameplay riding envelope.
+- Evaluate multi-scale wave motion, view-dependent Fresnel response, environment reflections, depth/absorption cues, shoreline foam, and wake interaction.
+- Compare candidate reflection paths by measured GPU/frame cost and visual result; do not assume a high-cost full-scene planar reflection is appropriate.
+- Avoid neon color overlays and avoid adding extra real-time lights as a shortcut.
+- Maintain a baseline/off switch and a safe fallback renderer path.
+
+### C. Watercraft and wakes
+- Introduce a jet-ski system only after checking all relevant historical branches and assets for a usable prototype.
+- Define acceleration, top speed, steering response, turning radius, pitch/roll, buoyancy, boarding, dismount, and recovery.
+- Wake response should follow the craft's speed and turn, remain visually attached to the craft, and fade naturally.
+- Multiplayer/group riding and racing must not be assumed complete until synchronized state and collisions are verified.
+
+### D. Water navigation and return guidance
+- Keep the visible water mesh size separate from the playable water envelope.
+- Start with a generous recreational area and tune distances from actual craft speed and playtesting, not guessed travel-time targets.
+- Use soft outer-zone cues such as changing wave character, distant city framing, subtle audio, horizon/navigation hints, or a gentle reduction in outward progress only if needed.
+- No abrupt boundary collision, invisible wall, forced teleport, or punitive reset.
+- Reserve future destination slots for islands/routes, but do not build islands in this scope.
+
+### E. Access and collision rules
+- Beach is the single public entry/exit point for watercraft.
+- Marina dock surfaces remain separate and do not become public watercraft launch points.
+- Walking access, craft access, waterline transition, and property privacy must be checked together.
+- Collision must match visible sand, walls, water access, and craft movement.
+
+## 6. Implementation sequence
+
+1. **Survey:** inspect production rendering, property parcels, terrain/ground, water edge, collision, camera sightlines, and any existing vehicle prototypes. Reconcile conflicting map/blueprint coordinates.
+2. **Siting decision:** identify the single eligible property and produce a coordinate drawing/plan. Do not code the beach before this passes review.
+3. **Feature contract:** define module interfaces, cleanup/ownership, startup stage, collision IDs, watercraft state, navigation envelope, and fallback behavior.
+4. **Beach slice:** implement only the beach landform, property access path, waterline transition, and collision. Verify the marina and all protected locations remain unchanged.
+5. **Watercraft slice:** implement one craft and single-player movement first; then wakes and boarding/dismount.
+6. **Navigation slice:** add the soft riding envelope and gradual return cues, tuned through actual playtests.
+7. **Water visual slice:** evaluate renderer improvements independently, then integrate only the measured, compatible option.
+8. **Verification:** run syntax, startup-isolation, collision, geometry bounds, and regression checks. Verify the preview on desktop and real iPad Safari. Check camera, joystick/WASD, stage/runway visibility, HQ, Studio, marina, and startup completion.
+9. **Owner review:** provide exact changed files, commit SHA, preview URL, test results, known limitations, and before/after evidence. Production remains unchanged until the owner approves that exact candidate.
+
+## 7. Related branch research and disposition
+
+- `feature/luxury-water-surface-response` has a water module matching the current production water implementation; it does not justify replacing the production file.
+- `feature/luxury-waterfront-cohesion` and `release/natural-marina-water-current-main` contain a simpler water implementation and are substantially behind/diverged from the production source. Do not replace current production water with them.
+- `feature/lambo-city-visual-engine-foundation` contains an older, divergent visual-engine experiment with opt-in cube-map and throttled planar reflection paths. Treat as research material only; do not merge wholesale.
+- `feature/premium-ipad-graphics-profile` contains an adaptive graphics profile experiment. It is not part of the production startup and requires file-level compatibility and device testing before any use.
+- No repository commit-search results were returned for “jet ski”, “jetski”, “watercraft”, “personal watercraft”, or “wave runner”. Historical prototypes may still exist in branches or assets and must be checked before building a duplicate.
+
+## 8. Explicit exclusions
+
+This feature does not authorize:
+
+- Production deployment, alias changes, or promotion.
+- Replacing `water.js`, `engine.js`, `main.js`, or the renderer wholesale.
+- Moving the Convention Center, villas, marina, docks, boardwalk, HQ, stage, roads, or camera.
+- Public jet-ski access from the marina docks.
+- Adding islands, new land districts, or unrelated waterfront redesign.
+- Enabling paid AI services, crypto, wallets, tokens, or external paid rendering services.
+- Claiming multiplayer races, advanced ocean simulation, or device performance is complete before verification.
+
+## 9. Status
+
+This document records the owner-approved design direction and the source survey performed for the feature. The feature remains **Designed**. No runtime code has been changed, no pull request has been merged, and no deployment has been created by this design step.
