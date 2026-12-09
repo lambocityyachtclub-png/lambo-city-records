@@ -12,6 +12,21 @@ The architecture, fashion, furniture, lighting, storefronts, music, advertising,
 
 Working identity: **LAMBO CITY — THE HOUSE OF CULTURE.**
 
+## Competitive strategy — concentrated quality over map scale
+
+LAMBO CITY's advantage is focus. It is not trying to reproduce the geographic scale of a massive open-world game. It is building a compact, recognizable luxury entertainment world where each existing district can receive more visual attention, interaction, and polish.
+
+The development rule is: **deepen the experience before expanding the map.**
+
+- Prioritize the quality and believability of the existing marina, waterfront, boardwalk, Convention Center, villas, Records HQ, Grand Stage, storefronts, and social spaces.
+- Make the world feel alive through responsive environments, believable characters, meaningful interactions, events, and carefully finished materials.
+- Target a polished, realistic-feeling browser experience for the consumer. The goal is not to simulate every real-world detail; it is to make the details players see and interact with feel convincing and responsive.
+- Build reusable ALIVE systems that can improve over time without repeatedly replacing the underlying world or breaking working features.
+- Expand geography only when the current world has earned it through quality, stability, and a clear experience need.
+- Measure success by the strength of the experience in the existing footprint—not by land area, feature count, or promises of future scale.
+
+This is a creative and product strategy, not permission to reduce visual ambition. Keep the premium quality target; use focused scope and efficient browser-native implementation to reach it.
+
 ## Creative inspiration and originality
 
 Use the design thinking behind Pharrell Williams' Louis Vuitton presentations as inspiration: fashion-show environments where architecture, products, furniture, staging, lighting, and storytelling operate as one complete creative world. DROPHAUS and the water-oriented architectural approach are useful reference points for thinking about the waterfront.
