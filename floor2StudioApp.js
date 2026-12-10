@@ -144,6 +144,15 @@ this.noiseBuffer = null;
         -((event.clientY - rect.top) / rect.height) * 2 + 1;
 
       this.raycaster.setFromCamera(this.pointer, this.camera);
+
+      // The physical MPC is nested inside the Beat Lab cockpit group.
+      // Route taps on that dedicated hardware to Floor 2 Studio Navigation,
+      // rather than letting this legacy Beat Lab listener claim the click.
+      const mpcHardware = studio.getObjectByName("floor2MPCClickable");
+      if (mpcHardware && this.raycaster.intersectObject(mpcHardware, true).length) {
+        return;
+      }
+
       const hits = this.raycaster.intersectObject(beatLab, true);
       if (!hits.length) return;
 
