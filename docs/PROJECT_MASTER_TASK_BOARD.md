@@ -158,6 +158,8 @@
 
 ## Initial audit findings — not final completion claims
 
+- Repository branch enumeration returned 304 branch refs across four pages (100 + 100 + 100 + 4). Only the highest-priority candidate branches have been compared so far; the full branch-by-branch capability inventory remains open.
+
 - The protected production deployment is identified as dpl_4PSFdLjrhaRpx4zPfCydHjALAXYS at commit 6ff83d52a3881f83f2c40a4837ce4569eb3f9608.
 - The live startup code has staged optional-system loading and failure isolation. This is a useful foundation, but it does not prove the full world has loaded successfully.
 - The live ALIVE API/control-plane exists, but the live status response and exact enabled capabilities must be checked against the deployed environment. A code module alone does not prove its worker, model provider, sandbox, or release adapter is active.
