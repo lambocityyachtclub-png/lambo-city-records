@@ -7,7 +7,7 @@ function createWoodGrainTexture() {
   canvas.width = 768;
   canvas.height = 384;
   const context = canvas.getContext("2d");
-  context.fillStyle = "#4b2b1b";
+  context.fillStyle = "#a96a38";
   context.fillRect(0, 0, canvas.width, canvas.height);
 
   for (let i = 0; i < 148; i++) {
@@ -21,10 +21,10 @@ function createWoodGrainTexture() {
       canvas.width, y + Math.sin(phase * 0.41) * 5
     );
     context.strokeStyle = i % 8 === 0
-      ? "rgba(20, 9, 5, 0.42)"
+      ? "rgba(62, 29, 10, 0.30)"
       : i % 3 === 0
-        ? "rgba(31, 14, 8, 0.24)"
-        : "rgba(226, 169, 112, 0.10)";
+        ? "rgba(76, 38, 15, 0.18)"
+        : "rgba(255, 218, 158, 0.22)";
     context.lineWidth = i % 9 === 0 ? 2.8 : 1.15;
     context.stroke();
   }
@@ -38,7 +38,7 @@ function createWoodGrainTexture() {
       x + Math.cos(i * 0.9) * 32, 270,
       x + Math.sin(i * 0.6) * 18, canvas.height
     );
-    context.strokeStyle = "rgba(20, 9, 5, 0.12)";
+    context.strokeStyle = "rgba(72, 37, 15, 0.10)";
     context.lineWidth = 3.5;
     context.stroke();
   }
@@ -50,7 +50,7 @@ function createWoodGrainTexture() {
     for (let ring = 0; ring < 3; ring++) {
       context.beginPath();
       context.ellipse(0, 0, knot[2] * (1 - ring * 0.24), knot[3] * (1 - ring * 0.2), 0, 0, Math.PI * 2);
-      context.strokeStyle = ring === 0 ? "rgba(20, 9, 5, 0.34)" : "rgba(226, 169, 112, 0.17)";
+      context.strokeStyle = ring === 0 ? "rgba(72, 37, 15, 0.26)" : "rgba(255, 225, 174, 0.25)";
       context.lineWidth = 1.5;
       context.stroke();
     }
@@ -74,18 +74,18 @@ function createBespokeRunnerTexture() {
   canvas.width = 256;
   canvas.height = 256;
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#4b0718";
+  ctx.fillStyle = "#c8102e";
   ctx.fillRect(0, 0, 256, 256);
 
   // Fine woven grain gives the burgundy runner a textile, not painted, finish.
   for (let y = 0; y < 256; y += 3) {
-    ctx.fillStyle = y % 6 === 0 ? "rgba(255,220,190,.035)" : "rgba(12,0,4,.045)";
+    ctx.fillStyle = y % 6 === 0 ? "rgba(255,245,220,.10)" : "rgba(80,0,8,.055)";
     ctx.fillRect(0, y, 256, 1);
   }
 
   // Original LAMBO CITY decorative language: four-point compass blooms,
   // orbit rings and diamonds. Deliberately not a copy of any fashion-house mark.
-  ctx.strokeStyle = "rgba(218,174,104,.72)";
+  ctx.strokeStyle = "rgba(255,218,112,.96)";
   ctx.lineWidth = 2;
   ctx.lineJoin = "round";
   for (const [cx, cy] of [[64,64],[192,64],[64,192],[192,192]]) {
@@ -105,10 +105,10 @@ function createBespokeRunnerTexture() {
     ctx.stroke();
     ctx.beginPath();
     ctx.arc(cx, cy, 3, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(238,198,133,.85)";
+    ctx.fillStyle = "rgba(255,232,150,1)";
     ctx.fill();
   }
-  ctx.strokeStyle = "rgba(218,174,104,.38)";
+  ctx.strokeStyle = "rgba(255,218,112,.62)";
   ctx.lineWidth = 1;
   ctx.strokeRect(8, 8, 240, 240);
   ctx.strokeRect(13, 13, 230, 230);
@@ -130,14 +130,14 @@ const runnerTexture = createBespokeRunnerTexture();
 
 export const DOCK_MATERIALS = Object.freeze({
   structuralWood: new THREE.MeshStandardMaterial({
-    color: 0x694027,
+    color: 0xb77a43,
     map: woodGrainTexture,
     bumpMap: woodGrainTexture,
     bumpScale: 0.045,
     roughness: 0.72
   }),
   plankWood: new THREE.MeshStandardMaterial({
-    color: 0x75452a,
+    color: 0xc18a50,
     map: woodGrainTexture,
     bumpMap: woodGrainTexture,
     bumpScale: 0.055,
@@ -145,14 +145,14 @@ export const DOCK_MATERIALS = Object.freeze({
     metalness: 0.025
   }),
   supportPostWood: new THREE.MeshStandardMaterial({
-    color: 0x402719,
+    color: 0x85502c,
     map: woodGrainTexture,
     bumpMap: woodGrainTexture,
     bumpScale: 0.04,
     roughness: 0.82
   }),
   railWood: new THREE.MeshStandardMaterial({
-    color: 0x2c1a12,
+    color: 0x654020,
     map: woodGrainTexture,
     bumpMap: woodGrainTexture,
     bumpScale: 0.035,
@@ -167,8 +167,10 @@ export const DOCK_MATERIALS = Object.freeze({
     metalness: 0
   }),
   champagneBrass: new THREE.MeshStandardMaterial({
-    color: 0xc29a5b,
-    roughness: 0.26,
-    metalness: 0.84
+    color: 0xffc928,
+    emissive: 0x7a3d00,
+    emissiveIntensity: 0.22,
+    roughness: 0.24,
+    metalness: 0.76
   })
 });
