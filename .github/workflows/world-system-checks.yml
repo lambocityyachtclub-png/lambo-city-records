@@ -52,6 +52,9 @@ on:
       - "dock.js"
       - "dockPath.js"
       - "dockLuxuryOverhaul.js"
+      - "collision.js"
+      - "fashionAtelier.js"
+      - "scripts/test-creator-estate-fashion-atelier.mjs"
       - "grandStagePier.js"
       - "dockMaterialPalette.js"
       - "sidewalkSurface.js"
@@ -105,6 +108,9 @@ on:
       - "dock.js"
       - "dockPath.js"
       - "dockLuxuryOverhaul.js"
+      - "collision.js"
+      - "fashionAtelier.js"
+      - "scripts/test-creator-estate-fashion-atelier.mjs"
       - "grandStagePier.js"
       - "dockMaterialPalette.js"
       - "sidewalkSurface.js"
@@ -128,7 +134,7 @@ jobs:
           node-version: 22
       - name: Check world module syntax
         run: |
-          for file in main.js palms.js engine.js npc.js characterSystem.js characterWardrobeSystem.js dockLife.js stageMusic.js ambientMusic.js stageCrowdPulse.js stageSpotlights.js stageLasers.js stageLiveDrummer.js stageFireworks.js heroPerformance.js heroSecurityExperience.js input.js player.js marina.js waterfrontStorefrontDetails.js world.js cityMap.js conferenceCenterDistrict.js conventionCenterMonumentalLuxury.js heroFashionExperience.js heroFashionRunwayShow.js premiumFashionCharacters.js dock.js dockPath.js dockLuxuryOverhaul.js grandStagePier.js dockMaterialPalette.js sidewalkSurface.js water.js
+          for file in main.js collision.js fashionAtelier.js palms.js engine.js npc.js characterSystem.js characterWardrobeSystem.js dockLife.js stageMusic.js ambientMusic.js stageCrowdPulse.js stageSpotlights.js stageLasers.js stageLiveDrummer.js stageFireworks.js heroPerformance.js heroSecurityExperience.js input.js player.js marina.js waterfrontStorefrontDetails.js world.js cityMap.js conferenceCenterDistrict.js conventionCenterMonumentalLuxury.js heroFashionExperience.js heroFashionRunwayShow.js premiumFashionCharacters.js fashionAtelier.js collision.js dock.js dockPath.js dockLuxuryOverhaul.js grandStagePier.js dockMaterialPalette.js sidewalkSurface.js water.js
           do
             node --experimental-default-type=module --check "$file"
           done
@@ -158,6 +164,8 @@ jobs:
         run: node --experimental-default-type=module scripts/test-player-controller.mjs
       - name: Test HERO fashion experience integration and preservation
         run: node --experimental-default-type=module scripts/test-hero-fashion-experience.mjs
+      - name: Test Creator Estate Fashion Atelier
+        run: node --experimental-default-type=module scripts/test-creator-estate-fashion-atelier.mjs
       - name: Test premium rigged runway character integration
         run: node --experimental-default-type=module scripts/test-premium-fashion-characters.mjs
       - name: Test ALIVE local performance advisor
