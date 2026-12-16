@@ -959,8 +959,7 @@ function buildEstate(
     28
   );
   const checkerDummy = new THREE.Object3D();
-  const runnerBurgundy = new THREE.Color(0x6b1028);
-  const runnerOxblood = new THREE.Color(0x8a1834);
+  const runnerTint = new THREE.Color(0xffffff);
   let checkerIndex = 0;
   for (let row = 0; row < 14; row++) {
     const localX = 4.0 + (row + 0.5) * 0.5;
@@ -968,7 +967,7 @@ function buildEstate(
       checkerDummy.position.set(localX, 0.184, side);
       checkerDummy.updateMatrix();
       checker.setMatrixAt(checkerIndex, checkerDummy.matrix);
-      checker.setColorAt(checkerIndex, (row + column) % 2 === 0 ? runnerBurgundy : runnerOxblood);
+      checker.setColorAt(checkerIndex, runnerTint);
       checkerIndex++;
     });
   }
