@@ -83,11 +83,7 @@ export default {
     const checkerColumns = [-5.15, -3.85, 3.85, 5.15];
     const checkerRows = Math.ceil((DOCK_END_Z - DOCK_START_Z) / 2);
     const dockCheckerGeometry = new THREE.BoxGeometry(1.12, 0.04, 0.9);
-    const dockCheckerMaterial = new THREE.MeshStandardMaterial({
-      color: 0xffffff,
-      roughness: 0.68,
-      metalness: 0.035
-    });
+    const dockCheckerMaterial = DOCK_MATERIALS.burgundyRunner;
     const dockChecker = new THREE.InstancedMesh(
       dockCheckerGeometry,
       dockCheckerMaterial,
