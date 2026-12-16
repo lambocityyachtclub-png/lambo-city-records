@@ -69,6 +69,20 @@ function isOutsideSafeWaterfrontSurface(x, z, radius) {
     x + radius <= 20.7 &&
     Math.abs(z - 13.75) + radius <= 1.2;
 
+  // The approved Creator Estate walkway and its interior form one
+  // connected pedestrian surface. Building walls still govern entry.
+  const onCreatorEstateWalkway =
+    x - radius >= -13 &&
+    x + radius <= -4.5 &&
+    z - radius >= -6.6 &&
+    z + radius <= -3.4;
+
+  const insideCreatorEstate =
+    x - radius >= -21 &&
+    x + radius <= -11 &&
+    z - radius >= -9 &&
+    z + radius <= -1;
+
   const atHQElevatorThreshold =
     x - radius >= 19.5 &&
     x + radius <= 25.3 &&
@@ -87,6 +101,8 @@ function isOutsideSafeWaterfrontSurface(x, z, radius) {
     onMainDock ||
     onDockBoardwalkConnector ||
     onHQDockSpur ||
+    onCreatorEstateWalkway ||
+    insideCreatorEstate ||
     atHQElevatorThreshold ||
     onStreetWalkway;
 
