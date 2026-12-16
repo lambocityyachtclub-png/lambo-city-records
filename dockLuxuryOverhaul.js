@@ -754,6 +754,45 @@ function buildEstateLandscaping(
 // ESTATE
 // ============================================================
 
+function buildCreatorEstateShell(group, materials) {
+  // Preserve the existing 9 x 7 footprint and upper-floor placement.
+  // The ground floor is opened only at the east-side walkway entrance.
+  const floor = new THREE.Mesh(
+    new THREE.BoxGeometry(9, 0.28, 7),
+    materials.estateBody
+  );
+  floor.position.y = 0.14;
+  group.add(floor);
+
+  const wallGeometry = new THREE.BoxGeometry(0.36, 4.5, 7);
+  const westWall = new THREE.Mesh(wallGeometry, materials.estateBody);
+  westWall.position.set(-4.32, 2.25, 0);
+  group.add(westWall);
+
+  const eastSegment = new THREE.BoxGeometry(0.36, 4.5, 2.55);
+  [-2.225, 2.225].forEach(z => {
+    const wall = new THREE.Mesh(eastSegment, materials.estateBody);
+    wall.position.set(4.32, 2.25, z);
+    group.add(wall);
+  });
+
+  const eastHeader = new THREE.Mesh(
+    new THREE.BoxGeometry(0.36, 0.55, 1.9),
+    materials.estateBody
+  );
+  eastHeader.position.set(4.32, 4.225, 0);
+  group.add(eastHeader);
+
+  const rearWall = new THREE.Mesh(
+    new THREE.BoxGeometry(9, 4.5, 0.36),
+    materials.estateBody
+  );
+  rearWall.position.set(0, 2.25, -3.32);
+  group.add(rearWall);
+
+  // The existing lower glass panel remains the front facade.
+}
+
 function buildEstate(
   x,
   z,
@@ -768,14 +807,16 @@ function buildEstate(
   // MAIN STRUCTURE
   // ----------------------------------------------------------
 
-  const floor1 = new THREE.Mesh(
-    geometries.estateBase,
-    materials.estateBody
-  );
-
-  floor1.position.y = 2.25;
-
-  group.add(floor1);
+  if (theme.name === "CREATOR ESTATE") {
+    buildCreatorEstateShell(group, materials);
+  } else {
+    const floor1 = new THREE.Mesh(
+      geometries.estateBase,
+      materials.estateBody
+    );
+    floor1.position.y = 2.25;
+    group.add(floor1);
+  }
 
   // ----------------------------------------------------------
   // LOWER GLASS

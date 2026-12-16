@@ -62,6 +62,7 @@ engine.registerSystems({
   yachtLuxuryDetails: undefined,
   dockEntranceLuxury: undefined,
   dockLuxuryOverhaul: undefined,
+  fashionAtelier: undefined,
   recordsHQ: undefined,
   recordsHQFoundation: undefined,
   recordsHQFloor1: undefined,
@@ -156,7 +157,8 @@ const startupStages = [
     ["grandStagePier", () => import("./grandStagePier.js")],
     ["yachtLuxuryDetails", () => import("./yachtLuxuryDetails.js")],
     ["dockEntranceLuxury", () => import("./dockEntranceLuxury.js")],
-    ["dockLuxuryOverhaul", () => import("./dockLuxuryOverhaul.js")]
+    ["dockLuxuryOverhaul", () => import("./dockLuxuryOverhaul.js")],
+    ["fashionAtelier", () => import("./fashionAtelier.js"), "sceneContext"]
   ],
   [
     ["recordsHQ", () => import("./recordsHQ.js")],

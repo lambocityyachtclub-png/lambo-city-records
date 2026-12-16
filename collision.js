@@ -69,6 +69,20 @@ function isOutsideSafeWaterfrontSurface(x, z, radius) {
     x + radius <= 20.7 &&
     Math.abs(z - 13.75) + radius <= 1.2;
 
+  // The approved Creator Estate walkway and its interior form one
+  // connected pedestrian surface. Building walls still govern entry.
+  const onCreatorEstateWalkway =
+    x - radius >= -13 &&
+    x + radius <= -4.5 &&
+    z - radius >= -6.6 &&
+    z + radius <= -3.4;
+
+  const insideCreatorEstate =
+    x - radius >= -21 &&
+    x + radius <= -11 &&
+    z - radius >= -9 &&
+    z + radius <= -1;
+
   const atHQElevatorThreshold =
     x - radius >= 19.5 &&
     x + radius <= 25.3 &&
@@ -87,6 +101,8 @@ function isOutsideSafeWaterfrontSurface(x, z, radius) {
     onMainDock ||
     onDockBoardwalkConnector ||
     onHQDockSpur ||
+    onCreatorEstateWalkway ||
+    insideCreatorEstate ||
     atHQElevatorThreshold ||
     onStreetWalkway;
 
@@ -845,9 +861,8 @@ export default {
     // WATERFRONT ESTATES
     // ========================================================
 
-    [-50, -35, -20, -5].forEach(
+    [-50, -35, -20].forEach(
       z => {
-
         this.registerBox(
           `estate_${z}`,
           {
@@ -857,9 +872,29 @@ export default {
             depth: 7
           }
         );
-
       }
     );
+
+    // Creator Estate retains its original footprint. Split its ground-floor
+    // wall colliders around the approved east-side entry so the atelier is walk-in.
+    [
+      { name: "creatorEstateWestWall", x: -20.32, z: -5, width: 0.36, depth: 7 },
+      { name: "creatorEstateRearWall", x: -16, z: -8.32, width: 9, depth: 0.36 },
+      { name: "creatorEstateFrontGlass", x: -16, z: -1.68, width: 9, depth: 0.36 },
+      { name: "creatorEstateEastWallNorth", x: -11.68, z: -7.225, width: 0.36, depth: 2.55 },
+      { name: "creatorEstateEastWallSouth", x: -11.68, z: -2.775, width: 0.36, depth: 2.55 },
+      { name: "creatorEstateEastHeader", x: -11.68, z: -5, width: 0.36, depth: 1.9 }
+    ].forEach(wall => {
+      this.registerBox(wall.name, {
+        x: wall.x,
+        z: wall.z,
+        width: wall.width,
+        depth: wall.depth,
+        minY: wall.name === "creatorEstateEastHeader" ? 3.95 : 0,
+        maxY: 4.5,
+        level: "creator-estate"
+      });
+    });
 
 
     // ========================================================
