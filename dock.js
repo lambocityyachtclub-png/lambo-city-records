@@ -94,8 +94,8 @@ export default {
       checkerColumns.length * checkerRows
     );
     const checkerDummy = new THREE.Object3D();
-    const checkerViolet = new THREE.Color(0x6f35a5);
-    const checkerIvory = new THREE.Color(0xe9d9b7);
+    const runnerBurgundy = new THREE.Color(0x6b1028);
+    const runnerOxblood = new THREE.Color(0x8a1834);
     let checkerIndex = 0;
     let plankRow = 0;
 
@@ -107,7 +107,7 @@ export default {
         dockChecker.setMatrixAt(checkerIndex, checkerDummy.matrix);
         dockChecker.setColorAt(
           checkerIndex,
-          (plankRow + column) % 2 === 0 ? checkerViolet : checkerIvory
+          (plankRow + column) % 2 === 0 ? runnerBurgundy : runnerOxblood
         );
         checkerIndex++;
       });
