@@ -119,7 +119,7 @@
 - [ ] P6.2 Define how Radio relates to ambientMusic.js, stageMusic.js, Studio, Records HQ, Jumbotron, and any future broadcast service without duplicating audio players.
 - [ ] P6.3 Create a rights-aware track metadata schema: composition, master recording, writers, publishers, performers, labels, ownership/control, territories, licenses, and usage permissions.
 - [ ] P6.4 Define performance/playback event records: track ID, event ID, start/end, duration, playback type, audience metrics only where appropriate, and review status.
-- [ ] [ ] P6.5 Define the royalty/reporting blueprint, including eligible use cases, rights-holder responsibilities, collection/reporting organizations, audit evidence, statements, splits, fees, and dispute handling.
+- [ ] P6.5 Define the royalty/reporting blueprint, including eligible use cases, rights-holder responsibilities, collection/reporting organizations, audit evidence, statements, splits, fees, and dispute handling.
 - [ ] P6.6 Distinguish composition/public-performance rights from sound-recording/master rights and other applicable rights.
 - [ ] P6.7 Confirm actual licensing and reporting requirements with relevant rights organizations and qualified counsel before any commercial radio/royalty operation.
 - [ ] P6.8 Do not promise royalties, payment, or eligibility from an in-game play log alone.
