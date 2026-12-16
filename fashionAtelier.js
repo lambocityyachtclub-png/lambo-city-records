@@ -152,9 +152,10 @@ export default {
     const design=buildRoom(root,state);
     const panel=makePanel(state,next=>{
       design.garment.color.setHex(next.color);
+      if (design.garment.map) design.garment.map.dispose();
       design.garment.map=weave(next.fabric);
       design.garment.needsUpdate=true;
-      design.garment.roughness=next.fabric==="satin"?.3:next.fabric==="denim"?.82:.66;
+      design.garment.roughness=next.fabric==="satin" ? 0.3 : next.fabric==="denim" ? 0.82 : 0.66;
       design.trim.color.setHex(next.trim);
       if(design.trim.emissive)design.trim.emissive.setHex(next.trim);
     });
