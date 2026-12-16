@@ -723,13 +723,7 @@ export default {
     patioWalk.position.set(3.75, .12, -7.85);
     group.add(patioWalk);
 
-    const patioWalkGold = new THREE.MeshStandardMaterial({
-      color: 0xffd700,
-      emissive: 0xffb000,
-      emissiveIntensity: .65,
-      metalness: .72,
-      roughness: .3
-    });
+    const patioWalkGold = DOCK_MATERIALS.champagneBrass;
 
     [-1.82, 1.82].forEach(offset => {
       const inlay = new THREE.Mesh(
@@ -867,13 +861,7 @@ export default {
         48
       ),
 
-      new THREE.MeshStandardMaterial({
-
-        color: 0xffd700,
-        emissive: 0xffd700,
-        emissiveIntensity: 1.5
-
-      })
+      DOCK_MATERIALS.champagneBrass
 
     );
 
