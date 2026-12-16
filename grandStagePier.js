@@ -112,8 +112,7 @@ export default {
       checkerCount * checkerRows
     );
     const checkerDummy = new THREE.Object3D();
-    const runnerBurgundy = new THREE.Color(0x6b1028);
-    const runnerOxblood = new THREE.Color(0x8a1834);
+    const runnerTint = new THREE.Color(0xffffff);
     let tileIndex = 0;
 
     for (let row = 0; row < checkerRows; row++) {
@@ -129,7 +128,7 @@ export default {
         checkerDummy.scale.set(1, 1, 1);
         checkerDummy.updateMatrix();
         checkerBand.setMatrixAt(tileIndex, checkerDummy.matrix);
-        checkerBand.setColorAt(tileIndex, (i + row) % 2 === 0 ? runnerBurgundy : runnerOxblood);
+        checkerBand.setColorAt(tileIndex, runnerTint);
         tileIndex++;
       }
     }
