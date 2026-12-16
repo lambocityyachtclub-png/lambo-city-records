@@ -133,8 +133,8 @@ export default {
     const premiumWood = DOCK_MATERIALS.plankWood;
 
     const brass = new THREE.MeshStandardMaterial({
-      color: 0xc29a5b,
-      metalness: 0.84,
+      color: 0xffd23f,
+      metalness: 0.82,
       roughness: 0.28
     });
 
@@ -145,9 +145,9 @@ export default {
     });
 
     const glow = new THREE.MeshStandardMaterial({
-      color: 0xffd58a,
-      emissive: 0xffad42,
-      emissiveIntensity: 1.35,
+      color: 0xffedb0,
+      emissive: 0xffb000,
+      emissiveIntensity: 1.8,
       roughness: 0.24
     });
 
