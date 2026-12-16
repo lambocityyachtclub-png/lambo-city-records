@@ -90,8 +90,7 @@ export default {
       checkerColumns.length * checkerRows
     );
     const checkerDummy = new THREE.Object3D();
-    const runnerBurgundy = new THREE.Color(0x6b1028);
-    const runnerOxblood = new THREE.Color(0x8a1834);
+    const runnerTint = new THREE.Color(0xffffff);
     let checkerIndex = 0;
     let plankRow = 0;
 
@@ -103,7 +102,7 @@ export default {
         dockChecker.setMatrixAt(checkerIndex, checkerDummy.matrix);
         dockChecker.setColorAt(
           checkerIndex,
-          (plankRow + column) % 2 === 0 ? runnerBurgundy : runnerOxblood
+          runnerTint
         );
         checkerIndex++;
       });
