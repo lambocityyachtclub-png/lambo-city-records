@@ -189,8 +189,7 @@ export default {
       boardCount * 2
     );
     const checkerDummy = new THREE.Object3D();
-    const runnerBurgundy = new THREE.Color(0x6b1028);
-    const runnerOxblood = new THREE.Color(0x8a1834);
+    const runnerTint = new THREE.Color(0xffffff);
     let checkerIndex = 0;
     for (let i = 0; i < boardCount; i++) {
       const x = PATH.startX + (i + 0.5) * (length / boardCount);
@@ -198,7 +197,7 @@ export default {
         checkerDummy.position.set(x, PATH.surfaceY + 0.006, PATH.centerZ + side);
         checkerDummy.updateMatrix();
         checker.setMatrixAt(checkerIndex, checkerDummy.matrix);
-        checker.setColorAt(checkerIndex, (i + column) % 2 === 0 ? runnerBurgundy : runnerOxblood);
+        checker.setColorAt(checkerIndex, runnerTint);
         checkerIndex++;
       });
     }
