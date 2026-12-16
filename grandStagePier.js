@@ -41,9 +41,9 @@ export default {
 
     // Warm champagne-gold LAMBO CITY waterfront accent.
     const neonMat = new THREE.MeshStandardMaterial({
-      color: 0xc49a5a,
-      emissive: 0x8b5c25,
-      emissiveIntensity: 0.85
+      color: 0xffd23f,
+      emissive: 0xff9f00,
+      emissiveIntensity: 1.45
     });
 
     // ============================================================
