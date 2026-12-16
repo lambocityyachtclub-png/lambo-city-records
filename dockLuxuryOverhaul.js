@@ -85,7 +85,7 @@ const DOCK_DECOR_END_Z = 25;
 
 const THEMES = [
   { name: "MOVIE ESTATE",     color: 0xffd700 },
-  { name: "GAMING ESTATE",    color: 0x9900ff },
+  { name: "GAMING ESTATE",    color: 0xff2bd6 },
   { name: "MUSIC ESTATE",     color: 0xff00aa },
   { name: "CREATOR ESTATE",   color: 0x00ffff },
   { name: "EXECUTIVE ESTATE", color: 0xffffff },
@@ -101,13 +101,13 @@ let time = 0;
 function createMaterials() {
   return {
     dockTrim: new THREE.MeshStandardMaterial({
-      color: 0x24150d,
+      color: 0x70421f,
       roughness: 0.72,
       metalness: 0.05,
     }),
 
     darkWood: new THREE.MeshStandardMaterial({
-      color: 0x3a2415,
+      color: 0xa96a38,
       roughness: 0.82,
       metalness: 0.02,
     }),
@@ -115,21 +115,21 @@ function createMaterials() {
     premiumWood: DOCK_MATERIALS.plankWood,
 
     metal: new THREE.MeshStandardMaterial({
-      color: 0x191919,
-      roughness: 0.35,
-      metalness: 0.75,
+      color: 0xb77b25,
+      roughness: 0.28,
+      metalness: 0.78,
     }),
 
     brass: new THREE.MeshStandardMaterial({
-      color: 0xb78a42,
-      roughness: 0.28,
-      metalness: 0.8,
+      color: 0xffc928,
+      roughness: 0.24,
+      metalness: 0.78,
     }),
 
     lanternBody: new THREE.MeshStandardMaterial({
-      color: 0x17130f,
-      roughness: 0.42,
-      metalness: 0.7,
+      color: 0x9b641e,
+      roughness: 0.32,
+      metalness: 0.72,
     }),
 
     lanternGlow: new THREE.MeshStandardMaterial({
@@ -547,9 +547,9 @@ function buildLanterns(scene, materials, geometries) {
 function buildUnderglow(scene) {
   const material =
     new THREE.MeshStandardMaterial({
-      color: 0x9a713d,
-      emissive: 0x6f431d,
-      emissiveIntensity: 0.65,
+      color: 0xffc928,
+      emissive: 0xff8a00,
+      emissiveIntensity: 1.15,
       roughness: 0.5,
       metalness: 0.55,
     });
@@ -981,8 +981,8 @@ function buildEstate(
   // Hairline champagne-brass rails finish both walkway edges, matching
   // the brass detailing on the main dock and Records HQ approach.
   const walkwayBrass = new THREE.MeshStandardMaterial({
-    color: 0xc29a5b,
-    roughness: 0.26,
+    color: 0xffd23f,
+    roughness: 0.22,
     metalness: 0.8
   });
   const walkwayEdgeGeometry = new THREE.BoxGeometry(7.0, 0.025, 0.035);
