@@ -874,7 +874,7 @@ export default {
         z: wall.z,
         width: wall.width,
         depth: wall.depth,
-        minY: 0,
+        minY: wall.name === "creatorEstateEastHeader" ? 3.95 : 0,
         maxY: 4.5,
         level: "creator-estate"
       });
