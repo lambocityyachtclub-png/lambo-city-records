@@ -161,14 +161,14 @@
 - Repository branch enumeration returned 304 branch refs across four pages (100 + 100 + 100 + 4). Only the highest-priority candidate branches have been compared so far; the full branch-by-branch capability inventory remains open.
 
 - The protected production deployment is identified as dpl_4PSFdLjrhaRpx4zPfCydHjALAXYS at commit 6ff83d52a3881f83f2c40a4837ce4569eb3f9608.
-- The live startup code has staged optional-system loading and failure isolation. This is a useful foundation, but it does not prove the full world has loaded successfully.
+- The live startup code has staged optional-system loading and failure isolation. It reports degraded startup when optional modules fail, but the quality gate still needs to decide which failures mean the preview is incomplete and must be blocked.
 - The live ALIVE API/control-plane exists, but the live status response and exact enabled capabilities must be checked against the deployed environment. A code module alone does not prove its worker, model provider, sandbox, or release adapter is active.
-- Player accounts and guest-first Companion implementation exist on divergent branches. They require selective reconciliation and runtime/device verification before being treated as part of the current production experience.
-- A standalone studio.html / studioStandalone.js entry point and broader shared DAW implementation exist on the isolated complete-game reconciliation branch. Verify whether these were subsequently integrated before porting them.
+- The protected production baseline contains a playerAccounts.js client, but the inspected baseline does not contain the matching player auth/profile API routes or player-account migration files. Complete account registration is therefore not verified and appears incomplete in this production snapshot. Guest-first Companion modules and the in-world Companion integration are present on divergent branches, not in this baseline; they require selective reconciliation.
+- The protected production baseline already contains studio.html, studioStandalone.js, studioDAWApp.js, and studioProjectPackage.js. The standalone Studio is therefore not merely branch-only; its actual route, workflow, and project round-trip still need runtime verification.
 - The Floor 2 Studio is registered in the protected production runtime. Preserve the existing room and workflow; fix only specifically approved gaps.
 - The Radio catalog currently appears in the department blueprint/discovery system as a discovery draft with no path-matched runtime module in that scan. Existing ambient city music is not proof of a full Radio product or royalty system.
 - Royalty concepts are blueprint scope until rights, licensing, reporting, accounting, and payment requirements are established. Event logging alone is not proof of royalties.
-- The active Master Blueprint identifies the Convention Center/Arena, connected boulevard/public realm, and eight villa exteriors as implemented; villa interiors/customization/property gameplay remain unfinished.
+- The protected production cityMap.js still labels villa parcels planned-not-built and carries interim/arena planning language, while conferenceCenterDistrict.js contains code that builds eight villa exteriors. This is a source-of-truth contradiction that must be reconciled by checking the actual rendered scene. A newer integration-branch Master Blueprint documents the active arena and eight villa exteriors, but that document must not be mistaken for the protected production file.
 - The project has multiple historical and divergent branches. Never assume branch name or “ahead” count means it is safe to merge.
 
 ## Next execution order
