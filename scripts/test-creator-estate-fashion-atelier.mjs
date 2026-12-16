@@ -30,7 +30,7 @@ assert.match(atelier, /ESTATE = \{ x: -16, z: -5 \}/);
 assert.match(atelier, /lamboCityCreatorEstateFashionAtelier/);
 assert.match(atelier, /atelier active design mannequin/);
 assert.match(atelier, /data-a="save"/);
-assert.match(atelier, /data-a="load"/);
+assert.match(atelier, /dataset\.a="load"/);
 assert.match(atelier, /data-a="copy"/);
 assert.match(atelier, /localStorage\.setItem/);
 assert.match(atelier, /touch-action:manipulation/);
