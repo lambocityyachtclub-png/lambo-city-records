@@ -1,21 +1,17 @@
 import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
 
-// Shared timber finish for the main dock, circular stage pier, HQ dock spur,
-// and private estate/cabin walkways. The grain is generated locally: no
-// external texture request, paid asset, or additional dependency.
+// Locally generated, shared luxury marine finishes. No remote assets or
+// runtime dependencies: safe for the existing Three.js 0.160 / iPad stack.
 function createWoodGrainTexture() {
   const canvas = document.createElement("canvas");
   canvas.width = 768;
   canvas.height = 384;
   const context = canvas.getContext("2d");
-
-  context.fillStyle = "#f5eee3";
+  context.fillStyle = "#4b2b1b";
   context.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Richer, hand-finished walnut/cognac grain: broad flowing figure first,
-  // fine pores second. This is shared by every approved timber surface.
-  for (let i = 0; i < 132; i++) {
-    const y = (i / 132) * canvas.height;
+  for (let i = 0; i < 148; i++) {
+    const y = (i / 148) * canvas.height;
     const phase = i * 1.37;
     context.beginPath();
     context.moveTo(0, y);
@@ -25,15 +21,14 @@ function createWoodGrainTexture() {
       canvas.width, y + Math.sin(phase * 0.41) * 5
     );
     context.strokeStyle = i % 8 === 0
-      ? "rgba(64, 35, 18, 0.23)"
+      ? "rgba(20, 9, 5, 0.42)"
       : i % 3 === 0
-        ? "rgba(87, 52, 28, 0.13)"
-        : "rgba(112, 76, 48, 0.075)";
+        ? "rgba(31, 14, 8, 0.24)"
+        : "rgba(226, 169, 112, 0.10)";
     context.lineWidth = i % 9 === 0 ? 2.8 : 1.15;
     context.stroke();
   }
 
-  // Long cathedral-grain sweeps give the timber a crafted furniture finish.
   for (let i = 0; i < 18; i++) {
     const x = (i / 18) * canvas.width;
     context.beginPath();
@@ -43,12 +38,11 @@ function createWoodGrainTexture() {
       x + Math.cos(i * 0.9) * 32, 270,
       x + Math.sin(i * 0.6) * 18, canvas.height
     );
-    context.strokeStyle = "rgba(74, 43, 23, 0.055)";
+    context.strokeStyle = "rgba(20, 9, 5, 0.12)";
     context.lineWidth = 3.5;
     context.stroke();
   }
 
-  // Subtle knots and growth rings keep the surface from reading as printed paint.
   for (const knot of [[116, 82, 24, 8], [382, 236, 30, 9], [646, 56, 17, 6]]) {
     context.save();
     context.translate(knot[0], knot[1]);
@@ -56,7 +50,7 @@ function createWoodGrainTexture() {
     for (let ring = 0; ring < 3; ring++) {
       context.beginPath();
       context.ellipse(0, 0, knot[2] * (1 - ring * 0.24), knot[3] * (1 - ring * 0.2), 0, 0, Math.PI * 2);
-      context.strokeStyle = ring === 0 ? "rgba(72, 42, 22, 0.2)" : "rgba(92, 57, 32, 0.12)";
+      context.strokeStyle = ring === 0 ? "rgba(20, 9, 5, 0.34)" : "rgba(226, 169, 112, 0.17)";
       context.lineWidth = 1.5;
       context.stroke();
     }
@@ -75,38 +69,106 @@ function createWoodGrainTexture() {
   return texture;
 }
 
-const woodGrainTexture = createWoodGrainTexture();
+function createBespokeRunnerTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#4b0718";
+  ctx.fillRect(0, 0, 256, 256);
 
-// One shared material palette keeps every approved timber walking surface
-// visually connected while preserving the separate structural/trim tones.
+  // Fine woven grain gives the burgundy runner a textile, not painted, finish.
+  for (let y = 0; y < 256; y += 3) {
+    ctx.fillStyle = y % 6 === 0 ? "rgba(255,220,190,.035)" : "rgba(12,0,4,.045)";
+    ctx.fillRect(0, y, 256, 1);
+  }
+
+  // Original LAMBO CITY decorative language: four-point compass blooms,
+  // orbit rings and diamonds. Deliberately not a copy of any fashion-house mark.
+  ctx.strokeStyle = "rgba(218,174,104,.72)";
+  ctx.lineWidth = 2;
+  ctx.lineJoin = "round";
+  for (const [cx, cy] of [[64,64],[192,64],[64,192],[192,192]]) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 17);
+    ctx.lineTo(cx + 5, cy - 5);
+    ctx.lineTo(cx + 17, cy);
+    ctx.lineTo(cx + 5, cy + 5);
+    ctx.lineTo(cx, cy + 17);
+    ctx.lineTo(cx - 5, cy + 5);
+    ctx.lineTo(cx - 17, cy);
+    ctx.lineTo(cx - 5, cy - 5);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 3, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(238,198,133,.85)";
+    ctx.fill();
+  }
+  ctx.strokeStyle = "rgba(218,174,104,.38)";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(8, 8, 240, 240);
+  ctx.strokeRect(13, 13, 230, 230);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(1, 1);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  texture.generateMipmaps = true;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  return texture;
+}
+
+const woodGrainTexture = createWoodGrainTexture();
+const runnerTexture = createBespokeRunnerTexture();
+
 export const DOCK_MATERIALS = Object.freeze({
   structuralWood: new THREE.MeshStandardMaterial({
-    color: 0x8b5e3c,
-    map: woodGrainTexture,
-    bumpMap: woodGrainTexture,
-    bumpScale: 0.035,
-    roughness: 0.82
-  }),
-  plankWood: new THREE.MeshStandardMaterial({
-    color: 0x80502f,
+    color: 0x694027,
     map: woodGrainTexture,
     bumpMap: woodGrainTexture,
     bumpScale: 0.045,
-    roughness: 0.66,
-    metalness: 0.015
+    roughness: 0.72
+  }),
+  plankWood: new THREE.MeshStandardMaterial({
+    color: 0x75452a,
+    map: woodGrainTexture,
+    bumpMap: woodGrainTexture,
+    bumpScale: 0.055,
+    roughness: 0.58,
+    metalness: 0.025
   }),
   supportPostWood: new THREE.MeshStandardMaterial({
-    color: 0x5c3d1e,
+    color: 0x402719,
+    map: woodGrainTexture,
+    bumpMap: woodGrainTexture,
+    bumpScale: 0.04,
+    roughness: 0.82
+  }),
+  railWood: new THREE.MeshStandardMaterial({
+    color: 0x2c1a12,
     map: woodGrainTexture,
     bumpMap: woodGrainTexture,
     bumpScale: 0.035,
-    roughness: 0.88
+    roughness: 0.66
   }),
-  railWood: new THREE.MeshStandardMaterial({
-    color: 0x3a2510,
-    map: woodGrainTexture,
-    bumpMap: woodGrainTexture,
-    bumpScale: 0.025,
-    roughness: 0.76
+  burgundyRunner: new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    map: runnerTexture,
+    bumpMap: runnerTexture,
+    bumpScale: 0.018,
+    roughness: 0.92,
+    metalness: 0
+  }),
+  champagneBrass: new THREE.MeshStandardMaterial({
+    color: 0xc29a5b,
+    roughness: 0.26,
+    metalness: 0.84
   })
 });
