@@ -547,10 +547,11 @@ function buildLanterns(scene, materials, geometries) {
 function buildUnderglow(scene) {
   const material =
     new THREE.MeshStandardMaterial({
-      color: 0x9900ff,
-      emissive: 0x9900ff,
-      emissiveIntensity: 2.6,
+      color: 0x9a713d,
+      emissive: 0x6f431d,
+      emissiveIntensity: 0.65,
       roughness: 0.5,
+      metalness: 0.55,
     });
 
   const stripLength =
@@ -954,12 +955,12 @@ function buildEstate(
   const checkerGeometry = new THREE.BoxGeometry(0.34, 0.018, 0.42);
   const checker = new THREE.InstancedMesh(
     checkerGeometry,
-    new THREE.MeshStandardMaterial({ roughness: 0.68, metalness: 0.035 }),
+    DOCK_MATERIALS.burgundyRunner,
     28
   );
   const checkerDummy = new THREE.Object3D();
-  const checkerViolet = new THREE.Color(0x6f35a5);
-  const checkerIvory = new THREE.Color(0xe9d9b7);
+  const runnerBurgundy = new THREE.Color(0x6b1028);
+  const runnerOxblood = new THREE.Color(0x8a1834);
   let checkerIndex = 0;
   for (let row = 0; row < 14; row++) {
     const localX = 4.0 + (row + 0.5) * 0.5;
@@ -967,7 +968,7 @@ function buildEstate(
       checkerDummy.position.set(localX, 0.184, side);
       checkerDummy.updateMatrix();
       checker.setMatrixAt(checkerIndex, checkerDummy.matrix);
-      checker.setColorAt(checkerIndex, (row + column) % 2 === 0 ? checkerViolet : checkerIvory);
+      checker.setColorAt(checkerIndex, (row + column) % 2 === 0 ? runnerBurgundy : runnerOxblood);
       checkerIndex++;
     });
   }
@@ -981,8 +982,8 @@ function buildEstate(
   // Hairline champagne-brass rails finish both walkway edges, matching
   // the brass detailing on the main dock and Records HQ approach.
   const walkwayBrass = new THREE.MeshStandardMaterial({
-    color: 0xb78a42,
-    roughness: 0.28,
+    color: 0xc29a5b,
+    roughness: 0.26,
     metalness: 0.8
   });
   const walkwayEdgeGeometry = new THREE.BoxGeometry(7.0, 0.025, 0.035);
