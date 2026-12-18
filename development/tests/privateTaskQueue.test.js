@@ -30,6 +30,7 @@ function response(value, ok = true, status = ok ? 200 : 404) {
 
 function createFetch(options = {}) {
   const calls = [];
+  let publishedPointer = null;
   const fetchImpl = async (url, init = {}) => {
     calls.push({ url: String(url), init });
     const method = String(init.method || "GET").toUpperCase();
@@ -55,6 +56,14 @@ function createFetch(options = {}) {
         content: Buffer.from(source, "utf8").toString("base64")
       });
     }
+    if (method === "GET" && value.includes("/lambo-city-records/contents/development/queue/incoming/")) {
+      if (!publishedPointer) return response({ message: "not found" }, false, 404);
+      return response({
+        encoding: "base64",
+        content: Buffer.from(JSON.stringify(publishedPointer), "utf8").toString("base64"),
+        sha: "pointer-file-sha"
+      });
+    }
     if (method === "PUT" && value.includes("/lambo-city-alive-control/contents/")) {
       return response({
         content: { sha: "private-content-sha" },
@@ -63,6 +72,13 @@ function createFetch(options = {}) {
     }
     if (method === "PUT" && value.includes("/lambo-city-records/contents/")) {
       if (options.failPointer) return response({ message: "simulated pointer failure" }, false, 422);
+      publishedPointer = JSON.parse(Buffer.from(JSON.parse(init.body).content, "base64").toString("utf8"));
+      if (options.commitPointerThenMalformedResponse) {
+        return { ok: true, status: 201, json: async () => { throw new Error("malformed response"); } };
+      }
+      if (options.commitPointerThenThrow) {
+        throw new Error("connection lost after GitHub accepted the write");
+      }
       return response({ commit: { sha: "public-pointer-commit-sha" } }, true, 201);
     }
     if (method === "DELETE" && value.includes("/lambo-city-alive-control/contents/")) {
@@ -188,6 +204,45 @@ test("a queued Living Contract task is written privately and only a non-sensitiv
   assert.equal(publicPayload.proposalRevision, 0);
   assert.ok(!JSON.stringify(publicPayload).includes("Convention Center glass realism"));
   assert.equal(JSON.parse(publicWrite.init.body).branch, PRIVATE_TASK_QUEUE_CONFIG.publicBranch);
+});
+
+test("a committed public pointer is recovered when GitHub returns a malformed response", async () => {
+  const { fetchImpl, calls } = createFetch({ commitPointerThenMalformedResponse: true });
+  const queue = createPrivateTaskQueue({
+    env: { ALIVE_PRIVATE_QUEUE_GITHUB_TOKEN: "test-token" },
+    fetchImpl
+  });
+  const result = await queue.queueContractTask({
+    ownerIntent: "Improve Convention Center glass realism.",
+    plannedTask: plannedTask(),
+    submittedTask: submittedTask()
+  });
+
+  assert.equal(result.queued, true);
+  assert.equal(result.pointerVerifiedByReadback, true);
+  assert.equal(result.pointerCommitSha, null);
+  assert.ok(calls.some(call =>
+    call.init.method === "GET" &&
+    call.url.includes("/lambo-city-records/contents/development/queue/incoming/")
+  ));
+  assert.equal(calls.some(call => call.init.method === "DELETE"), false);
+});
+
+test("a committed public pointer is recovered when the connection is lost after the write", async () => {
+  const { fetchImpl, calls } = createFetch({ commitPointerThenThrow: true });
+  const queue = createPrivateTaskQueue({
+    env: { ALIVE_PRIVATE_QUEUE_GITHUB_TOKEN: "test-token" },
+    fetchImpl
+  });
+  const result = await queue.queueContractTask({
+    ownerIntent: "Improve Convention Center glass realism.",
+    plannedTask: plannedTask(),
+    submittedTask: submittedTask()
+  });
+
+  assert.equal(result.queued, true);
+  assert.equal(result.pointerVerifiedByReadback, true);
+  assert.equal(calls.some(call => call.init.method === "DELETE"), false);
 });
 
 test("a failed public pointer write rolls back the private task", async () => {
