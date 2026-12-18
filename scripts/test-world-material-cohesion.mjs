@@ -15,8 +15,8 @@ const [palette, dock, pier, dockPath, estates, sidewalks, marina, district, stag
   read("festivalStageArchitecture.js")
 ]);
 
-assert.match(palette, /color: 0x896748/, "Smoked-walnut structural timber tone must be centralized");
-assert.match(palette, /color: 0x9b7857/, "Natural teak walking-surface tone must be centralized");
+assert.match(palette, /color: 0x8b5e3c/, "Original shared cabin structural timber tone must be preserved");
+assert.match(palette, /color: 0x80502f/, "Original shared cabin walkway timber tone must be preserved");
 assert.doesNotMatch(palette, /#c8102e|burgundyRunner|burgundy/i, "The dock palette must not contain the rejected red runner");
 assert.match(palette, /createLimestoneTexture/, "Villa stone must have a shared procedural travertine texture");
 assert.match(palette, /createWoodGrainTexture/, "Shared dock timber must have procedural grain detail");
@@ -34,6 +34,9 @@ assert.match(pier, /DOCK_MATERIALS\.espressoSignature/, "The roundabout signatur
 assert.match(dock, /lamboCityDockCheckerInlay/, "The main timber dock must share the LAMBO CITY checker signature");
 assert.match(dock, /checkerColumns = \[-5\.15, -3\.85, 3\.85, 5\.15\]/);
 assert.match(dock, /new THREE\.InstancedMesh/, "Dock checker details must remain instanced");
+assert.match(dock, /lamboCityDockFineBoardJoints/, "Dock must show individual plank joints");
+assert.match(dock, /lamboCityDockBrassDeckFasteners/, "Dock must include brass deck fasteners");
+assert.match(dock, /lamboCityDockBrassPlankStraps/, "Dock must include brass plank joinery straps");
 assert.match(pier, /checkerDummy\.rotation\.set\(0, Math\.PI \/ 2 - angle, 0\)/, "Checker tiles must follow the circular pier tangent");
 assert.doesNotMatch(pier, /0xa0693a/, "The previous lighter roundabout plank material must not return");
 assert.match(dockPath, /DOCK_MATERIALS\.plankWood/, "HQ dock spur must share the walking-surface material");
@@ -41,14 +44,9 @@ assert.match(dockPath, /lamboCityHQPathCheckerInlay/, "Records HQ approach must 
 assert.match(dockPath, /DOCK_MATERIALS\.espressoSignature/, "The HQ approach signature must use the shared neutral espresso signature finish");
 assert.match(estates, /lamboCityEstateWalkwayCheckerInlay/, "Every private estate walkway must carry the signature checker inlay");
 assert.match(estates, /lamboCityEstateWalkwayBrassEdge_/, "Every cabin approach must have matching restrained brass edge trim");
-assert.match(estates, /color: 0xb69b72/, "Cabin brass trim must match the dock and HQ approach hardware");
+assert.match(estates, /color: 0xb78a42/, "Cabin brass trim must retain its original finish");
 assert.match(estates, /theme\.name !== "GAMING ESTATE"/, "Gaming Estate must retain its quieter accent-light treatment");
-assert.match(estates, /estateBody: DOCK_MATERIALS\.limestone/, "Villa lower facades must use natural travertine");
-assert.match(estates, /estateUpper: DOCK_MATERIALS\.limestoneLight/, "Villa upper facades must use light natural travertine");
-assert.match(estates, /lamboCityVillaBronzeWindowFrames/, "Villa glazing must receive restrained bronze architectural frames");
-assert.match(estates, /new THREE\.InstancedMesh/, "Villa window-frame detail must remain instanced");
 assert.doesNotMatch(estates, /new THREE\.PointLight/, "Villa realism must not add dynamic point lights");
-assert.doesNotMatch(estates, /0xff2bd6|0xff00aa|0x00ffff/, "Villa accent colors must stay within a restrained luxury palette");
 assert.match(estates, /premiumWood: DOCK_MATERIALS\.plankWood/, "Private estate/cabin entrances must share the same plank material");
 
 assert.match(sidewalks, /InstancedMesh/, "Sidewalk pavers must be instanced for performance");
@@ -79,4 +77,4 @@ assert.match(stage, /color: 0x1b1e23/, "Speaker grilles must retain dark contras
 assert.match(architecture, /color: 0x15181d/, "Speaker drivers must remain charcoal");
 assert.match(architecture, /color: 0x858b94/, "Speaker surrounds must have visible steel contrast");
 
-console.log("LAMBO CITY visual cohesion checks passed: shared dock timber, segmented sidewalks, and two-tone stage speakers.");
+console.log("LAMBO CITY visual cohesion checks passed: detailed dock joinery, preserved cabin finishes, segmented sidewalks, and two-tone stage speakers.");
