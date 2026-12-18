@@ -243,7 +243,6 @@ export default {
     // Keep all existing dock boundaries, support locations and routes.
     // ============================================================
 
-    const brass = DOCK_MATERIALS.champagneBrass;
     const darkFastener = new THREE.MeshStandardMaterial({
       color: 0x30251c,
       roughness: 0.48,
