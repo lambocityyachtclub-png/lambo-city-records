@@ -39,11 +39,11 @@ export default {
       metalness: 0.75
     });
 
-    // Warm champagne-gold LAMBO CITY waterfront accent.
+    // Soft aged-champagne LAMBO CITY waterfront detail.
     const neonMat = new THREE.MeshStandardMaterial({
-      color: 0xffd23f,
-      emissive: 0xff9f00,
-      emissiveIntensity: 1.45
+      color: 0xb69b72,
+      emissive: 0x5b4329,
+      emissiveIntensity: 0.18
     });
 
     // ============================================================
@@ -105,7 +105,7 @@ export default {
     const checkerCount = 192;
     const checkerRows = 4;
     const checkerGeometry = new THREE.BoxGeometry(1.25, 0.05, 0.82);
-    const checkerMaterial = DOCK_MATERIALS.burgundyRunner;
+    const checkerMaterial = DOCK_MATERIALS.espressoSignature;
     const checkerBand = new THREE.InstancedMesh(
       checkerGeometry,
       checkerMaterial,
@@ -233,7 +233,7 @@ export default {
     scene.add(innerTrim);
 
     // ============================================================
-    // CHAMPAGNE-GOLD WATERFRONT ACCENT
+    // AGED-CHAMPAGNE WATERFRONT DETAIL
     // ============================================================
 
     const neon = new THREE.Mesh(
