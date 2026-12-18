@@ -159,9 +159,9 @@ function createMaterials() {
     }),
 
     roof: new THREE.MeshStandardMaterial({
-      color: 0x111111,
-      roughness: 0.38,
-      metalness: 0.25,
+      color: 0x292a29,
+      roughness: 0.62,
+      metalness: 0.12,
     }),
 
     glass: new THREE.MeshPhysicalMaterial({
@@ -547,11 +547,11 @@ function buildLanterns(scene, materials, geometries) {
 function buildUnderglow(scene) {
   const material =
     new THREE.MeshStandardMaterial({
-      color: 0xffc928,
-      emissive: 0xff8a00,
-      emissiveIntensity: 1.15,
-      roughness: 0.5,
-      metalness: 0.55,
+      color: 0xd6b98a,
+      emissive: 0xffd8ae,
+      emissiveIntensity: 0.24,
+      roughness: 0.72,
+      metalness: 0.18,
     });
 
   const stripLength =
