@@ -84,11 +84,11 @@ const DOCK_DECOR_START_Z = -41;
 const DOCK_DECOR_END_Z = 25;
 
 const THEMES = [
-  { name: "MOVIE ESTATE",     color: 0xb69b72 },
-  { name: "GAMING ESTATE",    color: 0x8b9691 },
-  { name: "MUSIC ESTATE",     color: 0x9a8066 },
-  { name: "CREATOR ESTATE",   color: 0xaab2b2 },
-  { name: "EXECUTIVE ESTATE", color: 0xd1c6b2 },
+  { name: "MOVIE ESTATE",     color: 0xffd700 },
+  { name: "GAMING ESTATE",    color: 0x9900ff },
+  { name: "MUSIC ESTATE",     color: 0xff00aa },
+  { name: "CREATOR ESTATE",   color: 0x00ffff },
+  { name: "EXECUTIVE ESTATE", color: 0xffffff },
 ];
 
 let animatedGlows = [];
@@ -146,27 +146,35 @@ function createMaterials() {
       opacity: 0.9,
     }),
 
-    estateBody: DOCK_MATERIALS.limestone,
+    estateBody: new THREE.MeshStandardMaterial({
+      color: 0x332e29,
+      roughness: 0.68,
+      metalness: 0.03,
+    }),
 
-    estateUpper: DOCK_MATERIALS.limestoneLight,
+    estateUpper: new THREE.MeshStandardMaterial({
+      color: 0x4a4038,
+      roughness: 0.58,
+      metalness: 0.03,
+    }),
 
     roof: new THREE.MeshStandardMaterial({
-      color: 0x292a29,
-      roughness: 0.62,
-      metalness: 0.12,
+      color: 0x111111,
+      roughness: 0.38,
+      metalness: 0.25,
     }),
 
     glass: new THREE.MeshPhysicalMaterial({
-      color: 0x81949a,
+      color: 0x91c8e8,
       roughness: 0.12,
       metalness: 0.05,
       transmission: 0.05,
       transparent: true,
-      opacity: 0.34,
+      opacity: 0.48,
     }),
 
     planter: new THREE.MeshStandardMaterial({
-      color: 0x55483a,
+      color: 0x191919,
       roughness: 0.7,
     }),
 
