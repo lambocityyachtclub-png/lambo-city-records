@@ -60,7 +60,7 @@
           <textarea id="intent" rows="4" maxlength="4000" required placeholder="Example: Improve Convention Center glass realism while preserving its approved layout."></textarea>
           <button class="primary" id="submit-intent" type="submit">Send direction to ALIVE</button>
         </form>
-        <p class="muted small" id="intent-feedback">Submitting a direction creates contract-checked tasks. It does not yet generate or deploy code.</p>
+        <p class="muted small" id="intent-feedback">Submitting a direction creates contract-checked tasks and a private proposal request. Proposal testing remains pending until the Preview worker authorization is verified. Nothing merges or deploys automatically.</p>
       </section>
 
       <section class="panel">
@@ -72,17 +72,7 @@
       </section>
 
       <section class="panel">
-        <p class="eyebrow">03 / PERFORMANCE INTELLIGENCE</p>
-        <h2>ALIVE Performance Audit</h2>
-        <p class="muted">Inspect startup staging, deferred runway loading, fallback protection, runtime measurements, and remaining external runtime dependencies. This audit reads project files only; it does not edit code or contact an AI provider.</p>
-        <div class="status-actions">
-          <button class="quiet" id="performance-audit-button" type="button">Run local performance audit</button>
-        </div>
-        <div id="performance-audit-results" class="stack"><p class="muted">Run the audit to see ALIVE's findings.</p></div>
-      </section>
-
-      <section class="panel">
-        <p class="eyebrow">04 / OWNER REVIEW</p>
+        <p class="eyebrow">03 / OWNER REVIEW</p>
         <h2>Changes awaiting your review</h2>
         <p class="muted">Proposed code changes will appear here only after isolated preparation and passing tests. Approving a review records your decision; it does not silently deploy code.</p>
         <div id="reviews-list" class="stack"><p class="muted">No proposals are awaiting review.</p></div>
@@ -91,7 +81,7 @@
       <section class="panel note-panel">
         <p class="eyebrow">AUTONOMY</p>
         <h2>Build trust in stages</h2>
-        <p>ALIVE's contract registry, intent planner, project discovery, and deterministic performance advisor run inside the LAMBO CITY project without requiring a paid AI provider. The performance advisor reads measured loading and rendering evidence and recommends bounded optimizations; it never edits code or deploys on its own. Optional AI generation and isolated execution can be added later without giving them authority over ownership, security, protected world geometry, or production release.</p>
+        <p>ALIVE keeps its Living Contracts and Companion foundation independent from LAMBO CITY. Owner directions enter a private queue; the assistant supplies scoped proposals, and GitHub Actions tests them in isolated runners before creating draft pull requests. No paid AI provider, Vercel Sandbox, automatic merge, or production deployment is required for this path.</p>
       </section>
     </section>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
