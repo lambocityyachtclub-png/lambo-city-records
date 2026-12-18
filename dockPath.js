@@ -133,8 +133,8 @@ export default {
     const premiumWood = DOCK_MATERIALS.plankWood;
 
     const brass = new THREE.MeshStandardMaterial({
-      color: 0xb78a42,
-      metalness: 0.8,
+      color: 0xb69b72,
+      metalness: 0.82,
       roughness: 0.28
     });
 
@@ -145,9 +145,9 @@ export default {
     });
 
     const glow = new THREE.MeshStandardMaterial({
-      color: 0xffd58a,
-      emissive: 0xffad42,
-      emissiveIntensity: 1.35,
+      color: 0xffedb0,
+      emissive: 0x4b3825,
+      emissiveIntensity: 0.18,
       roughness: 0.24
     });
 
@@ -185,12 +185,11 @@ export default {
     const checkerGeometry = new THREE.BoxGeometry(0.46, 0.018, 0.38);
     const checker = new THREE.InstancedMesh(
       checkerGeometry,
-      new THREE.MeshStandardMaterial({ roughness: 0.68, metalness: 0.035 }),
+      DOCK_MATERIALS.espressoSignature,
       boardCount * 2
     );
     const checkerDummy = new THREE.Object3D();
-    const violet = new THREE.Color(0x6f35a5);
-    const ivory = new THREE.Color(0xe9d9b7);
+    const runnerTint = new THREE.Color(0xffffff);
     let checkerIndex = 0;
     for (let i = 0; i < boardCount; i++) {
       const x = PATH.startX + (i + 0.5) * (length / boardCount);
@@ -198,7 +197,7 @@ export default {
         checkerDummy.position.set(x, PATH.surfaceY + 0.006, PATH.centerZ + side);
         checkerDummy.updateMatrix();
         checker.setMatrixAt(checkerIndex, checkerDummy.matrix);
-        checker.setColorAt(checkerIndex, (i + column) % 2 === 0 ? violet : ivory);
+        checker.setColorAt(checkerIndex, runnerTint);
         checkerIndex++;
       });
     }

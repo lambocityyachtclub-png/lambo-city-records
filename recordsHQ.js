@@ -22,6 +22,7 @@
 // yacht.js
 
 import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
+import { DOCK_MATERIALS } from "./dockMaterialPalette.js";
 
 const HQ_POSITION = {
   x: 28,
@@ -62,25 +63,11 @@ function buildWaterfrontPromenade(group) {
   // SHARED MATERIALS
   // ----------------------------------------------------------
 
-  const promenadeStone = new THREE.MeshStandardMaterial({
-    color: 0x202024,
-    roughness: .48,
-    metalness: .18
-  });
+  const promenadeStone = DOCK_MATERIALS.limestone;
 
-  const promenadeEdge = new THREE.MeshStandardMaterial({
-    color: 0x111114,
-    roughness: .38,
-    metalness: .35
-  });
+  const promenadeEdge = DOCK_MATERIALS.railWood;
 
-  const gold = new THREE.MeshStandardMaterial({
-    color: 0xffd700,
-    emissive: 0xffd700,
-    emissiveIntensity: 1.15,
-    roughness: .3,
-    metalness: .7
-  });
+  const gold = DOCK_MATERIALS.champagneBrass;
 
   const glass = new THREE.MeshStandardMaterial({
     color: 0x87dfff,
@@ -731,22 +718,12 @@ export default {
     // portal. It stays outside the building and leaves the dock route clear.
     const patioWalk = new THREE.Mesh(
       new THREE.BoxGeometry(12.8, .12, 3.8),
-      new THREE.MeshStandardMaterial({
-        color: 0x29292e,
-        roughness: .42,
-        metalness: .22
-      })
+      DOCK_MATERIALS.limestone
     );
     patioWalk.position.set(3.75, .12, -7.85);
     group.add(patioWalk);
 
-    const patioWalkGold = new THREE.MeshStandardMaterial({
-      color: 0xffd700,
-      emissive: 0xffb000,
-      emissiveIntensity: .65,
-      metalness: .72,
-      roughness: .3
-    });
+    const patioWalkGold = DOCK_MATERIALS.champagneBrass;
 
     [-1.82, 1.82].forEach(offset => {
       const inlay = new THREE.Mesh(
@@ -830,23 +807,13 @@ export default {
     // This overlaps both surfaces so there is no visible gap.
     const roundaboutApproach = new THREE.Mesh(
       new THREE.BoxGeometry(15.5, 0.12, 3.8),
-      new THREE.MeshStandardMaterial({
-        color: 0x29292e,
-        roughness: 0.42,
-        metalness: 0.22
-      })
+      DOCK_MATERIALS.limestone
     );
     roundaboutApproach.position.set(17.0, 0.12, -6.45);
     roundaboutApproach.rotation.y = -0.20;
     group.add(roundaboutApproach);
 
-    const approachGold = new THREE.MeshStandardMaterial({
-      color: 0xffd700,
-      emissive: 0xffb000,
-      emissiveIntensity: 0.55,
-      metalness: 0.72,
-      roughness: 0.3
-    });
+    const approachGold = DOCK_MATERIALS.champagneBrass;
 
     [-1.78, 1.78].forEach(offset => {
       const edge = new THREE.Mesh(
@@ -875,13 +842,7 @@ export default {
         48
       ),
 
-      new THREE.MeshStandardMaterial({
-
-        color: 0x6d4327,
-        roughness: .72,
-        metalness: .02
-
-      })
+      DOCK_MATERIALS.plankWood
 
     );
 
@@ -900,13 +861,7 @@ export default {
         48
       ),
 
-      new THREE.MeshStandardMaterial({
-
-        color: 0xffd700,
-        emissive: 0xffd700,
-        emissiveIntensity: 1.5
-
-      })
+      DOCK_MATERIALS.champagneBrass
 
     );
 

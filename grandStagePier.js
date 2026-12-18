@@ -39,11 +39,11 @@ export default {
       metalness: 0.75
     });
 
-    // Purple LAMBO CITY stage accent.
+    // Soft aged-champagne LAMBO CITY waterfront detail.
     const neonMat = new THREE.MeshStandardMaterial({
-      color: 0x9900ff,
-      emissive: 0x9900ff,
-      emissiveIntensity: 2.5
+      color: 0xb69b72,
+      emissive: 0x5b4329,
+      emissiveIntensity: 0.18
     });
 
     // ============================================================
@@ -105,19 +105,14 @@ export default {
     const checkerCount = 192;
     const checkerRows = 4;
     const checkerGeometry = new THREE.BoxGeometry(1.25, 0.05, 0.82);
-    const checkerMaterial = new THREE.MeshStandardMaterial({
-      color: 0xffffff,
-      roughness: 0.68,
-      metalness: 0.035
-    });
+    const checkerMaterial = DOCK_MATERIALS.espressoSignature;
     const checkerBand = new THREE.InstancedMesh(
       checkerGeometry,
       checkerMaterial,
       checkerCount * checkerRows
     );
     const checkerDummy = new THREE.Object3D();
-    const violet = new THREE.Color(0x6f35a5);
-    const ivory = new THREE.Color(0xe9d9b7);
+    const runnerTint = new THREE.Color(0xffffff);
     let tileIndex = 0;
 
     for (let row = 0; row < checkerRows; row++) {
@@ -133,7 +128,7 @@ export default {
         checkerDummy.scale.set(1, 1, 1);
         checkerDummy.updateMatrix();
         checkerBand.setMatrixAt(tileIndex, checkerDummy.matrix);
-        checkerBand.setColorAt(tileIndex, (i + row) % 2 === 0 ? violet : ivory);
+        checkerBand.setColorAt(tileIndex, runnerTint);
         tileIndex++;
       }
     }
@@ -238,7 +233,7 @@ export default {
     scene.add(innerTrim);
 
     // ============================================================
-    // PURPLE NEON WATERFRONT ACCENT
+    // AGED-CHAMPAGNE WATERFRONT DETAIL
     // ============================================================
 
     const neon = new THREE.Mesh(
