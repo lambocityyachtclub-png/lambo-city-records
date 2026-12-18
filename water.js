@@ -31,14 +31,14 @@ export default {
     };
 
     const material = new THREE.MeshPhysicalMaterial({
-      color: 0x123b49,
-      roughness: 0.2,
-      metalness: 0.12,
+      color: 0x24758a,
+      roughness: 0.24,
+      metalness: 0.055,
       clearcoat: 0.92,
       clearcoatRoughness: 0.14,
       reflectivity: 0.72,
-      emissive: 0x031016,
-      emissiveIntensity: 0.08
+      emissive: 0x071d28,
+      emissiveIntensity: 0.055
     });
 
     // Add a low-cost view-dependent sheen to the existing lit material.
@@ -74,8 +74,8 @@ export default {
           float lcWaterBandA = sin(vLcWaterWorldPosition.x * 0.021 + vLcWaterWorldPosition.z * 0.009 + lcWaterDrift);
           float lcWaterBandB = cos(vLcWaterWorldPosition.z * 0.028 - vLcWaterWorldPosition.x * 0.006 - lcWaterDrift * 0.72);
           float lcWaterGlint = pow(max(0.0, lcWaterBandA * lcWaterBandB), 9.0);
-          outgoingLight += vec3(0.035, 0.085, 0.105) * lcViewFresnel;
-          outgoingLight += vec3(0.075, 0.067, 0.045) * lcWaterGlint * (0.12 + lcViewFresnel * 0.32);
+          outgoingLight += vec3(0.045, 0.105, 0.135) * lcViewFresnel;
+          outgoingLight += vec3(0.105, 0.095, 0.068) * lcWaterGlint * (0.12 + lcViewFresnel * 0.32);
           #include <opaque_fragment>
           `
         );
