@@ -39,11 +39,12 @@ Inspected the protected production baseline:
 
 1. Keep this branch based on the protected production SHA and record all changed files.
 2. Replace conflicting violet/ivory checker styling with a restrained espresso-and-stone LAMBO CITY signature language, without changing tile geometry or placement.
-3. Refine the shared timber palette to smoked walnut / cognac with richer grain, pores, board seams, and a more hand-finished surface.
-4. Carry the same material system across the main dock, stage-side connection/circular pier, five estate walkways, HQ spur, HQ promenade, and HQ turnaround. Use each existing surface's actual transforms; do not invent new placements.
-5. Retain restrained brass details and warm emissive fixtures. Avoid adding point lights unless an existing lighting budget review explicitly allows them.
-6. Run static checks for imports/syntax, verify geometry constructors and transforms are unchanged, and review the complete world in a branch preview on iPad-sized viewport where possible.
-7. Provide a visual review and change list to the owner. Stop before production merge/deployment.
+3. Add slim, instanced bronze mullions to the existing villa glass panels without changing their size, position, or the villa footprint.
+4. Refine the shared timber palette to smoked walnut / cognac with richer grain, pores, board seams, and a more hand-finished surface.
+5. Carry the same material system across the main dock, stage-side connection/circular pier, five estate walkways, HQ spur, HQ promenade, and HQ turnaround. Use each existing surface's actual transforms; do not invent new placements.
+6. Retain restrained brass details and warm emissive fixtures. Avoid adding point lights unless an existing lighting budget review explicitly allows them.
+7. Run static checks for imports/syntax, verify geometry constructors and transforms are unchanged, and review the complete world in a branch preview on iPad-sized viewport where possible.
+8. Provide a visual review and change list to the owner. Stop before production merge/deployment.
 
 ## Acceptance checks
 
