@@ -125,7 +125,55 @@ function createEspressoSignatureTexture() {
   return texture;
 }
 
+
+function createLimestoneTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 256;
+  const context = canvas.getContext("2d");
+  context.fillStyle = "#d8cbb7";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Fine pores and gentle horizontal sediment lines suggest honed travertine
+  // without creating a high-contrast tiled or painted appearance.
+  for (let i = 0; i < 520; i++) {
+    const x = (i * 73) % 256;
+    const y = (i * 131) % 256;
+    const radius = 0.35 + ((i * 17) % 12) / 10;
+    context.beginPath();
+    context.arc(x, y, radius, 0, Math.PI * 2);
+    context.fillStyle = i % 3 === 0
+      ? "rgba(111, 91, 68, 0.10)"
+      : "rgba(255, 249, 235, 0.18)";
+    context.fill();
+  }
+
+  for (let i = 0; i < 34; i++) {
+    const y = i * 7.5;
+    context.beginPath();
+    context.moveTo(0, y);
+    context.bezierCurveTo(70, y + Math.sin(i) * 2, 180, y + Math.cos(i * 0.7) * 2, 256, y);
+    context.strokeStyle = i % 4 === 0
+      ? "rgba(122, 101, 77, 0.09)"
+      : "rgba(255, 250, 239, 0.12)";
+    context.lineWidth = 1.2;
+    context.stroke();
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(2, 2);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  texture.generateMipmaps = true;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  return texture;
+}
+
 const woodGrainTexture = createWoodGrainTexture();
+const limestoneTexture = createLimestoneTexture();
 const signatureTexture = createEspressoSignatureTexture();
 
 export const DOCK_MATERIALS = Object.freeze({
@@ -157,6 +205,14 @@ export const DOCK_MATERIALS = Object.freeze({
     bumpMap: woodGrainTexture,
     bumpScale: 0.035,
     roughness: 0.66
+  }),
+  limestone: new THREE.MeshStandardMaterial({
+    color: 0xd8cbb7,
+    map: limestoneTexture,
+    bumpMap: limestoneTexture,
+    bumpScale: 0.012,
+    roughness: 0.88,
+    metalness: 0
   }),
   espressoSignature: new THREE.MeshStandardMaterial({
     color: 0xffffff,
