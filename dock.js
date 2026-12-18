@@ -172,6 +172,75 @@ export default {
     });
 
     // ============================================================
+    // COUTURE MARINA HARDWARE — surface detail only
+    // Keep all existing dock boundaries, support locations and routes.
+    // ============================================================
+
+    const brass = DOCK_MATERIALS.champagneBrass;
+    const darkFastener = new THREE.MeshStandardMaterial({
+      color: 0x30251c,
+      roughness: 0.48,
+      metalness: 0.42
+    });
+
+    // Brass collars and caps finish every existing timber support pile.
+    [-6, 6].forEach(x => {
+      for (let z = DOCK_START_Z + 1; z < DOCK_END_Z; z += 8) {
+        const cap = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.245, 0.245, 0.11, 16),
+          brass
+        );
+        cap.position.set(x, Y + 0.52, z);
+        cap.name = "lamboCityDockBronzePileCap";
+        scene.add(cap);
+
+        const collar = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.235, 0.235, 0.055, 16),
+          brass
+        );
+        collar.position.set(x, Y - 0.05, z);
+        collar.name = "lamboCityDockBronzePileCollar";
+        scene.add(collar);
+      }
+    });
+
+    // Low-profile marine cleats are mounted on the existing deck edge.
+    // They are decorative/visual hardware and do not alter collision.
+    const cleatBaseGeometry = new THREE.BoxGeometry(0.42, 0.075, 0.20);
+    const cleatHornGeometry = new THREE.CylinderGeometry(0.055, 0.055, 0.20, 10);
+    [-5.65, 5.65].forEach(x => {
+      for (let z = DOCK_START_Z + 6; z < DOCK_END_Z - 3; z += 14) {
+        const basePlate = new THREE.Mesh(cleatBaseGeometry, brass);
+        basePlate.position.set(x, Y + 0.405, z);
+        scene.add(basePlate);
+        [-0.13, 0.13].forEach(offset => {
+          const horn = new THREE.Mesh(cleatHornGeometry, brass);
+          horn.position.set(x + offset, Y + 0.52, z);
+          scene.add(horn);
+        });
+        const fastener = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.025, 0.025, 0.018, 8),
+          darkFastener
+        );
+        fastener.position.set(x, Y + 0.45, z);
+        scene.add(fastener);
+      }
+    });
+
+    // Hairline champagne-brass borders frame the existing patterned runners.
+    // The center walking lane remains fully clear.
+    const inlayEdgeMaterial = brass;
+    [-5.78, -4.52, 4.52, 5.78].forEach(x => {
+      const edge = new THREE.Mesh(
+        new THREE.BoxGeometry(0.035, 0.025, DOCK_LENGTH - 1.4),
+        inlayEdgeMaterial
+      );
+      edge.position.set(x, Y + 0.375, DOCK_CENTER_Z);
+      edge.name = "lamboCityDockInlayBrassPinstripe";
+      scene.add(edge);
+    });
+
+    // ============================================================
     // DOCK LANTERNS
     //
     // Deliberately stop before the Grand Stage transition.
