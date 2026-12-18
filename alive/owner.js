@@ -122,26 +122,36 @@ async function signInWithPasskey() {
 }
 
 function renderStatus(data) {
+  const handoff = data.proposalHandoff || {};
   $("system-title").textContent = "Owner-controlled ALIVE";
-  $("system-description").textContent = "ALIVE includes a local, deterministic performance advisor. It can analyze measurements without an external AI provider; all code changes and production releases remain behind their existing approval gates.";
+  $("system-description").textContent = handoff.connected
+    ? "Private queue and no-paid worker workflow are connected. GitHub Actions access is not yet verified; Preview Trusted Sources authorization remains a separate gate."
+    : handoff.reason === "worker_workflow_not_no_paid"
+      ? "Private queue storage is connected, but the integration branch still has the legacy worker workflow. ALIVE will not route tasks until the no-paid worker workflow is installed."
+      : "Connected to the private development database. The private assistant proposal queue is not ready yet.";
   const cells = [
-    ["LOCAL PERFORMANCE ENGINE", data.developmentSystem?.performanceAdvisor?.status === "ready" ? "READY · NO AI SERVICE" : "UNAVAILABLE"],
     ["DATABASE", data.databaseConfigured ? "CONNECTED" : "NOT CONFIGURED"],
     ["TASK STORAGE", data.persistentTaskStorage ? "PERSISTENT" : "NOT READY"],
-    ["AI PROVIDER", data.aiProviderConfigured ? "KEY PRESENT" : "NOT CONNECTED"],
-    ["AI EXECUTION", data.aiExecutionEnabled ? "ENABLED" : "NOT ENABLED"],
-    ["SANDBOX", data.isolatedSandboxEnabled ? "ENABLED" : "NOT ENABLED"],
+    ["PRIVATE QUEUE STORAGE", handoff.privateRepositoryConnected ? "CONNECTED" : "NOT CONNECTED"],
+    ["NO-PAID WORKER", handoff.workerWorkflowReady ? "READY" : handoff.reason === "worker_workflow_not_no_paid" ? "LEGACY WORKFLOW BLOCKED" : "NOT READY"],
+    ["GITHUB ACTIONS ACCESS", handoff.workerAccessVerified ? "VERIFIED" : "NOT VERIFIED"],
+    ["PAID AI PROVIDER", data.aiProviderConfigured ? "KEY PRESENT" : "NOT CONNECTED"],
+    ["PAID SANDBOX", data.isolatedSandboxEnabled ? "ENABLED" : "NOT ENABLED"],
     ["AUTO RUN", data.autoRunEnabled ? "ON" : "OFF"],
     ["AUTO DEPLOY", data.autonomousProductionDeployment ? "ENABLED" : "NOT ENABLED"]
   ];
   $("status-grid").innerHTML = cells.map(([label, value]) =>
     '<div class="status-cell"><span>' + escapeHTML(label) + '</span><strong>' + escapeHTML(value) + '</strong></div>'
   ).join("");
-  $("status-pill").textContent = data.persistentTaskStorage ? "CONNECTED" : "CHECK SETUP";
+  $("status-pill").textContent = data.persistentTaskStorage && handoff.connected ? "CONNECTED" : "CHECK SETUP";
   $("run-alive-button").hidden = !data.aiExecutionEnabled || data.autoRunEnabled;
-  $("intent-feedback").textContent = data.aiExecutionEnabled
-    ? "ALIVE can prepare isolated proposals. Every release still follows its Living Contract and evidence gates."
-    : "The local contract and performance engines are available. External AI and sandbox execution are optional future capabilities; no source code or production deployment is changed by this console yet.";
+  $("intent-feedback").textContent = handoff.connected
+    ? (handoff.workerAccessVerified
+      ? "ALIVE saves contract-checked tasks in the private queue. The assistant supplies the code proposal; verified GitHub Actions tests it and opens a draft PR. No paid AI provider or Vercel Sandbox is required, and nothing merges or deploys automatically."
+      : "The private proposal queue is connected, but GitHub Actions access is not verified yet. The assistant can prepare a proposal; isolated testing and draft-PR return remain pending the Preview Trusted Sources check. No paid AI provider or Vercel Sandbox is required.")
+    : handoff.reason === "worker_workflow_not_no_paid"
+      ? "Private queue storage is connected, but the integration branch still has the legacy paid worker workflow. ALIVE will not route tasks there. Review the no-paid worker workflow before enabling task handoff."
+      : "Contract-checked tasks are saved in the private development database. The private proposal queue is not ready, so no assistant proposal or tested draft PR can be produced yet.";
 }
 
 function renderTasks(tasks) {
@@ -163,21 +173,6 @@ function renderTasks(tasks) {
       (deps.length ? '<div class="task-deps">DEPENDENCIES: ' + deps.map(escapeHTML).join(" · ") + '</div>' : "") +
       '</article>';
   }).join("");
-}
-
-function renderPerformanceAudit(audit) {
-  const root = $("performance-audit-results");
-  const checks = Array.isArray(audit?.checks) ? audit.checks : [];
-  const recommendations = Array.isArray(audit?.recommendations) ? audit.recommendations : [];
-  root.innerHTML = '<div class="meta">STATUS: ' + escapeHTML(audit?.status || "unknown") +
-    ' · MODE: LOCAL / READ-ONLY · FILES MODIFIED: NO</div>' +
-    checks.map(check => '<article class="item"><div class="item-head"><strong>' +
-      escapeHTML(check.id) + '</strong><span class="pill">' + (check.passed ? "PASS" : "REVIEW") +
-      '</span></div><p>' + escapeHTML(check.detail) + '</p></article>').join("") +
-    (audit?.remoteOrigins?.length ? '<p class="meta">REMOTE RUNTIME ORIGINS: ' +
-      audit.remoteOrigins.map(escapeHTML).join(" · ") + '</p>' : '<p class="meta">No remote runtime origins found in inspected entry files.</p>') +
-    (recommendations.length ? '<div class="stack">' + recommendations.map(item =>
-      '<p class="muted">' + escapeHTML(item) + '</p>').join("") + '</div>' : "");
 }
 
 function renderReviews(reviews) {
@@ -263,20 +258,6 @@ $("run-alive-button").addEventListener("click", async () => {
   }
 });
 
-$("performance-audit-button").addEventListener("click", async () => {
-  const button = $("performance-audit-button");
-  button.disabled = true;
-  try {
-    const response = await request("performance");
-    renderPerformanceAudit(response.audit);
-    notify("ALIVE completed its local read-only performance audit.");
-  } catch (error) {
-    notify(error.message);
-  } finally {
-    button.disabled = false;
-  }
-});
-
 $("refresh-button").addEventListener("click", async () => {
   const button = $("refresh-button");
   button.disabled = true;
@@ -309,7 +290,12 @@ $("intent-form").addEventListener("submit", async event => {
     const response = await request("tasks", { method: "POST", body: { intent } });
     const result = response.result;
     if (result.status === "submitted") {
-      notify(result.total + " contract-checked task(s) added to ALIVE.");
+      const handoffMessage = response.workerQueue?.queued
+        ? " The first eligible task is in the private assistant proposal queue."
+        : response.workerQueue?.reason === "automatic_worker_selected"
+          ? " The separately approved automatic worker path was selected."
+          : " The private proposal handoff is not ready yet.";
+      notify(result.total + " contract-checked task(s) added to ALIVE." + handoffMessage);
       input.value = "";
     } else {
       notify(result.reason || "ALIVE needs a clearer direction before creating tasks.");
