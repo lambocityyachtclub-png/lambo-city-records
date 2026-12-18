@@ -18,6 +18,7 @@ const [palette, dock, pier, dockPath, estates, sidewalks, marina, district, stag
 assert.match(palette, /color: 0x896748/, "Smoked-walnut structural timber tone must be centralized");
 assert.match(palette, /color: 0x9b7857/, "Natural teak walking-surface tone must be centralized");
 assert.doesNotMatch(palette, /#c8102e|burgundyRunner|burgundy/i, "The dock palette must not contain the rejected red runner");
+assert.match(palette, /createLimestoneTexture/, "Villa stone must have a shared procedural travertine texture");
 assert.match(palette, /createWoodGrainTexture/, "Shared dock timber must have procedural grain detail");
 assert.match(palette, /bumpMap: woodGrainTexture/, "Timber must carry subtle surface relief");
 for (const [name, source] of [["dock", dock], ["roundabout", pier], ["HQ dock path", dockPath], ["private estate entries", estates]]) {
@@ -42,6 +43,9 @@ assert.match(estates, /lamboCityEstateWalkwayCheckerInlay/, "Every private estat
 assert.match(estates, /lamboCityEstateWalkwayBrassEdge_/, "Every cabin approach must have matching restrained brass edge trim");
 assert.match(estates, /color: 0xb69b72/, "Cabin brass trim must match the dock and HQ approach hardware");
 assert.match(estates, /theme\.name !== "GAMING ESTATE"/, "Gaming Estate must retain its quieter accent-light treatment");
+assert.match(estates, /estateBody: DOCK_MATERIALS\.limestone/, "Villa lower facades must use natural travertine");
+assert.match(estates, /estateUpper: DOCK_MATERIALS\.limestoneLight/, "Villa upper facades must use light natural travertine");
+assert.doesNotMatch(estates, /0xff2bd6|0xff00aa|0x00ffff/, "Villa accent colors must stay within a restrained luxury palette");
 assert.match(estates, /premiumWood: DOCK_MATERIALS\.plankWood/, "Private estate/cabin entrances must share the same plank material");
 
 assert.match(sidewalks, /InstancedMesh/, "Sidewalk pavers must be instanced for performance");
