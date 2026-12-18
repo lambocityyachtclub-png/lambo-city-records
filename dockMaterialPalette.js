@@ -178,33 +178,33 @@ const signatureTexture = createEspressoSignatureTexture();
 
 export const DOCK_MATERIALS = Object.freeze({
   structuralWood: new THREE.MeshStandardMaterial({
-    color: 0x896748,
-    map: woodGrainTexture,
-    bumpMap: woodGrainTexture,
-    bumpScale: 0.045,
-    roughness: 0.72
-  }),
-  plankWood: new THREE.MeshStandardMaterial({
-    color: 0x9b7857,
-    map: woodGrainTexture,
-    bumpMap: woodGrainTexture,
-    bumpScale: 0.055,
-    roughness: 0.58,
-    metalness: 0.025
-  }),
-  supportPostWood: new THREE.MeshStandardMaterial({
-    color: 0x694b35,
-    map: woodGrainTexture,
-    bumpMap: woodGrainTexture,
-    bumpScale: 0.04,
-    roughness: 0.82
-  }),
-  railWood: new THREE.MeshStandardMaterial({
-    color: 0x493629,
+    color: 0x8b5e3c,
     map: woodGrainTexture,
     bumpMap: woodGrainTexture,
     bumpScale: 0.035,
-    roughness: 0.66
+    roughness: 0.82
+  }),
+  plankWood: new THREE.MeshStandardMaterial({
+    color: 0x80502f,
+    map: woodGrainTexture,
+    bumpMap: woodGrainTexture,
+    bumpScale: 0.045,
+    roughness: 0.66,
+    metalness: 0.025
+  }),
+  supportPostWood: new THREE.MeshStandardMaterial({
+    color: 0x5c3d1e,
+    map: woodGrainTexture,
+    bumpMap: woodGrainTexture,
+    bumpScale: 0.035,
+    roughness: 0.88
+  }),
+  railWood: new THREE.MeshStandardMaterial({
+    color: 0x3a2510,
+    map: woodGrainTexture,
+    bumpMap: woodGrainTexture,
+    bumpScale: 0.025,
+    roughness: 0.76
   }),
   limestone: new THREE.MeshStandardMaterial({
     color: 0xd8cbb7,
