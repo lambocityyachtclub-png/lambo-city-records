@@ -63,7 +63,7 @@ function buildWaterfrontPromenade(group) {
   // SHARED MATERIALS
   // ----------------------------------------------------------
 
-  const promenadeStone = DOCK_MATERIALS.plankWood;
+  const promenadeStone = DOCK_MATERIALS.limestone;
 
   const promenadeEdge = DOCK_MATERIALS.railWood;
 
@@ -718,7 +718,7 @@ export default {
     // portal. It stays outside the building and leaves the dock route clear.
     const patioWalk = new THREE.Mesh(
       new THREE.BoxGeometry(12.8, .12, 3.8),
-      DOCK_MATERIALS.plankWood
+      DOCK_MATERIALS.limestone
     );
     patioWalk.position.set(3.75, .12, -7.85);
     group.add(patioWalk);
@@ -807,7 +807,7 @@ export default {
     // This overlaps both surfaces so there is no visible gap.
     const roundaboutApproach = new THREE.Mesh(
       new THREE.BoxGeometry(15.5, 0.12, 3.8),
-      DOCK_MATERIALS.plankWood
+      DOCK_MATERIALS.limestone
     );
     roundaboutApproach.position.set(17.0, 0.12, -6.45);
     roundaboutApproach.rotation.y = -0.20;
