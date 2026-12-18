@@ -819,6 +819,48 @@ function buildEstate(
   group.add(glass2);
 
   // ----------------------------------------------------------
+  // BRONZE-FRAMED VILLA GLAZING
+  // ----------------------------------------------------------
+  // Slim shared mullions give the existing glass panels the depth and
+  // proportions of real luxury-villa curtain walls. One instanced draw
+  // call per estate keeps this detail light on iPad/Safari.
+  const windowFrameGeometry = new THREE.BoxGeometry(1, 1, 1);
+  const windowFrames = new THREE.InstancedMesh(
+    windowFrameGeometry,
+    materials.metal,
+    18
+  );
+  const frameDummy = new THREE.Object3D();
+  const frameBars = [
+    // Lower floor: five glazed bays with a restrained transom.
+    ...[-4.25, -2.83, -1.42, 0, 1.42, 2.83, 4.25].map(x => ({
+      x, y: 2.4, z: 3.64, sx: 0.055, sy: 3.5, sz: 0.075
+    })),
+    ...[0.66, 2.4, 4.14].map(y => ({
+      x: 0, y, z: 3.64, sx: 8.5, sy: 0.055, sz: 0.075
+    })),
+    // Upper floor: matching bronze divisions across the smaller window.
+    ...[-2.8, -1.15, 0.5, 2.15, 3.8].map(x => ({
+      x, y: 6.3, z: 2.79, sx: 0.05, sy: 2.7, sz: 0.07
+    })),
+    ...[4.96, 6.3, 7.64].map(y => ({
+      x: 0.5, y, z: 2.79, sx: 6.55, sy: 0.05, sz: 0.07
+    }))
+  ];
+
+  frameBars.forEach((bar, index) => {
+    frameDummy.position.set(bar.x, bar.y, bar.z);
+    frameDummy.scale.set(bar.sx, bar.sy, bar.sz);
+    frameDummy.updateMatrix();
+    windowFrames.setMatrixAt(index, frameDummy.matrix);
+  });
+  windowFrames.instanceMatrix.needsUpdate = true;
+  windowFrames.name = "lamboCityVillaBronzeWindowFrames";
+  windowFrames.castShadow = false;
+  windowFrames.receiveShadow = true;
+  group.add(windowFrames);
+
+  // ----------------------------------------------------------
   // ROOF
   // ----------------------------------------------------------
 
