@@ -65,4 +65,12 @@ This handoff addresses the ALIVE worker gate in milestone issue #43. It does not
 
 ## Owner-authorized implementation scope
 
-The current development slice is limited to the six files listed in draft PR #216. This authorization covers implementation, tests, and documentation only. It does not authorize merging, deployment, production changes, or changes to billing, credentials, secrets, environment settings, or access controls.
+The live-baseline integration in draft PR #271 is limited to these six files:
+- `api/alive/[action].js`
+- `alive/owner.js`
+- `alive/index.html`
+- `alive/server/privateTaskQueue.js`
+- `development/tests/privateTaskQueue.test.js`
+- `docs/ALIVE_NO_PAID_PROPOSAL_HANDOFF.md`
+
+The separate no-paid worker workflow remains in draft PR #215 on its isolated worker integration branch. These code changes do not authorize merging, deployment, production changes, or changes to billing, credentials, secrets, environment settings, or access controls.
