@@ -13,12 +13,12 @@ The owner approved the uploaded waterfront runway reference as the direction for
 - Restrained espresso woven signature inlay with subtle warm-stone detailing; no red runner or loud checker field.
 - Natural smoked walnut / teak timber with visible, varied grain and individually articulated board seams.
 - Aged champagne bronze edging, corner details, fasteners, and restrained hardware; no bright yellow-gold glow.
-- Warm integrated emissive lighting, with existing practical fixtures retained where they fit.
+- Warm, restrained integrated emissive lighting and slim bronze window mullions on the existing villa glazing; no new dynamic lights.
 - Lively waterfront ambience comes from the existing world, water, stage, people, and reflections; do not add expensive real-time lights or unnecessary animated objects.
 
 ## Hard constraints
 
-- Material and surface-detail upgrade only. Do not change any existing geometry dimensions, transforms, coordinates, dock/cabin/HQ layout, bridge connections, collision, camera, controls, player routes, or sightlines.
+- Material, texture, and lightweight non-structural facade-detail upgrade only. The new detail is slim instanced bronze mullions placed on the existing villa glass panels. Do not change any existing geometry dimensions, transforms, coordinates, dock/cabin/HQ layout, bridge connections, collision, camera, controls, player routes, or sightlines.
 - Preserve all existing destinations and existing world content.
 - Keep iPad/Safari compatibility and Three.js 0.160.0 CDN/module conventions.
 - Do not add paid services, external texture requests, React, TypeScript, bundlers, or new runtime dependencies.
@@ -55,4 +55,4 @@ Inspected the protected production baseline:
 - No Floor 2 Studio files or unrelated gameplay systems are modified.
 - No missing/hidden districts or removed world content in the preview.
 - No new runtime startup failures; performance is not materially worse on iPad.
-- Visual treatment reads as crafted luxury marine joinery, limestone villa architecture, and quiet couture-level detailing, not a copied third-party brand.
+- Visual treatment reads as crafted luxury marine joinery, travertine villa architecture, bronze-framed glass, and quiet couture-level detailing, not a copied third-party brand.
