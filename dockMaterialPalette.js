@@ -7,7 +7,7 @@ function createWoodGrainTexture() {
   canvas.width = 768;
   canvas.height = 384;
   const context = canvas.getContext("2d");
-  context.fillStyle = "#a96a38";
+  context.fillStyle = "#76553b";
   context.fillRect(0, 0, canvas.width, canvas.height);
 
   for (let i = 0; i < 148; i++) {
@@ -21,10 +21,10 @@ function createWoodGrainTexture() {
       canvas.width, y + Math.sin(phase * 0.41) * 5
     );
     context.strokeStyle = i % 8 === 0
-      ? "rgba(62, 29, 10, 0.30)"
+      ? "rgba(35, 22, 14, 0.32)"
       : i % 3 === 0
-        ? "rgba(76, 38, 15, 0.18)"
-        : "rgba(255, 218, 158, 0.22)";
+        ? "rgba(52, 34, 22, 0.22)"
+        : "rgba(230, 207, 174, 0.16)";
     context.lineWidth = i % 9 === 0 ? 2.8 : 1.15;
     context.stroke();
   }
@@ -38,7 +38,7 @@ function createWoodGrainTexture() {
       x + Math.cos(i * 0.9) * 32, 270,
       x + Math.sin(i * 0.6) * 18, canvas.height
     );
-    context.strokeStyle = "rgba(72, 37, 15, 0.10)";
+    context.strokeStyle = "rgba(39, 26, 17, 0.12)";
     context.lineWidth = 3.5;
     context.stroke();
   }
@@ -50,7 +50,7 @@ function createWoodGrainTexture() {
     for (let ring = 0; ring < 3; ring++) {
       context.beginPath();
       context.ellipse(0, 0, knot[2] * (1 - ring * 0.24), knot[3] * (1 - ring * 0.2), 0, 0, Math.PI * 2);
-      context.strokeStyle = ring === 0 ? "rgba(72, 37, 15, 0.26)" : "rgba(255, 225, 174, 0.25)";
+      context.strokeStyle = ring === 0 ? "rgba(39, 26, 17, 0.24)" : "rgba(230, 207, 174, 0.18)";
       context.lineWidth = 1.5;
       context.stroke();
     }
@@ -69,23 +69,23 @@ function createWoodGrainTexture() {
   return texture;
 }
 
-function createBespokeRunnerTexture() {
+function createEspressoSignatureTexture() {
   const canvas = document.createElement("canvas");
   canvas.width = 256;
   canvas.height = 256;
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#c8102e";
+  ctx.fillStyle = "#40372f";
   ctx.fillRect(0, 0, 256, 256);
 
-  // Fine woven grain gives the burgundy runner a textile, not painted, finish.
+  // A quiet espresso woven finish keeps the signature inlay subtle and architectural.
   for (let y = 0; y < 256; y += 3) {
-    ctx.fillStyle = y % 6 === 0 ? "rgba(255,245,220,.10)" : "rgba(80,0,8,.055)";
+    ctx.fillStyle = y % 6 === 0 ? "rgba(226,210,184,.055)" : "rgba(18,13,9,.075)";
     ctx.fillRect(0, y, 256, 1);
   }
 
   // Original LAMBO CITY decorative language: four-point compass blooms,
   // orbit rings and diamonds. Deliberately not a copy of any fashion-house mark.
-  ctx.strokeStyle = "rgba(255,218,112,.96)";
+  ctx.strokeStyle = "rgba(194,169,128,.42)";
   ctx.lineWidth = 2;
   ctx.lineJoin = "round";
   for (const [cx, cy] of [[64,64],[192,64],[64,192],[192,192]]) {
@@ -105,10 +105,10 @@ function createBespokeRunnerTexture() {
     ctx.stroke();
     ctx.beginPath();
     ctx.arc(cx, cy, 3, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(255,232,150,1)";
+    ctx.fillStyle = "rgba(194,169,128,.48)";
     ctx.fill();
   }
-  ctx.strokeStyle = "rgba(255,218,112,.62)";
+  ctx.strokeStyle = "rgba(194,169,128,.24)";
   ctx.lineWidth = 1;
   ctx.strokeRect(8, 8, 240, 240);
   ctx.strokeRect(13, 13, 230, 230);
@@ -126,18 +126,18 @@ function createBespokeRunnerTexture() {
 }
 
 const woodGrainTexture = createWoodGrainTexture();
-const runnerTexture = createBespokeRunnerTexture();
+const signatureTexture = createEspressoSignatureTexture();
 
 export const DOCK_MATERIALS = Object.freeze({
   structuralWood: new THREE.MeshStandardMaterial({
-    color: 0xb77a43,
+    color: 0x896748,
     map: woodGrainTexture,
     bumpMap: woodGrainTexture,
     bumpScale: 0.045,
     roughness: 0.72
   }),
   plankWood: new THREE.MeshStandardMaterial({
-    color: 0xc18a50,
+    color: 0x9b7857,
     map: woodGrainTexture,
     bumpMap: woodGrainTexture,
     bumpScale: 0.055,
@@ -145,24 +145,24 @@ export const DOCK_MATERIALS = Object.freeze({
     metalness: 0.025
   }),
   supportPostWood: new THREE.MeshStandardMaterial({
-    color: 0x85502c,
+    color: 0x694b35,
     map: woodGrainTexture,
     bumpMap: woodGrainTexture,
     bumpScale: 0.04,
     roughness: 0.82
   }),
   railWood: new THREE.MeshStandardMaterial({
-    color: 0x654020,
+    color: 0x493629,
     map: woodGrainTexture,
     bumpMap: woodGrainTexture,
     bumpScale: 0.035,
     roughness: 0.66
   }),
-  burgundyRunner: new THREE.MeshStandardMaterial({
+  espressoSignature: new THREE.MeshStandardMaterial({
     color: 0xffffff,
-    map: runnerTexture,
-    bumpMap: runnerTexture,
-    bumpScale: 0.018,
+    map: signatureTexture,
+    bumpMap: signatureTexture,
+    bumpScale: 0.008,
     roughness: 0.92,
     metalness: 0
   }),
