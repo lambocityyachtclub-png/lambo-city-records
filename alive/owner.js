@@ -292,7 +292,9 @@ $("intent-form").addEventListener("submit", async event => {
     if (result.status === "submitted") {
       const handoffMessage = response.workerQueue?.queued
         ? " The first eligible task is in the private assistant proposal queue."
-        : " The private proposal handoff is not ready yet.";
+        : response.workerQueue?.reason === "automatic_worker_selected"
+          ? " The separately approved automatic worker path was selected."
+          : " The private proposal handoff is not ready yet.";
       notify(result.total + " contract-checked task(s) added to ALIVE." + handoffMessage);
       input.value = "";
     } else {
