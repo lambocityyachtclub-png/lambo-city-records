@@ -28,7 +28,7 @@ assert.match(pier, /lamboCitySignatureCheckerInlay/, "The roundabout must carry 
 assert.match(pier, /new THREE\.InstancedMesh/, "Checker inlay tiles must be instanced");
 assert.match(pier, /const checkerCount = 192/, "The roundabout checker should read as a broad signature band");
 assert.match(pier, /const checkerRows = 4/);
-assert.match(pier, /DOCK_MATERIALS\\.burgundyRunner/, "The roundabout signature must use the shared burgundy textile finish");
+assert.match(pier, /DOCK_MATERIALS\.burgundyRunner/, "The roundabout signature must use the shared burgundy textile finish");
 assert.match(dock, /lamboCityDockCheckerInlay/, "The main timber dock must share the LAMBO CITY checker signature");
 assert.match(dock, /checkerColumns = \[-5\.15, -3\.85, 3\.85, 5\.15\]/);
 assert.match(dock, /new THREE\.InstancedMesh/, "Dock checker details must remain instanced");
@@ -36,7 +36,7 @@ assert.match(pier, /checkerDummy\.rotation\.set\(0, Math\.PI \/ 2 - angle, 0\)/,
 assert.doesNotMatch(pier, /0xa0693a/, "The previous lighter roundabout plank material must not return");
 assert.match(dockPath, /DOCK_MATERIALS\.plankWood/, "HQ dock spur must share the walking-surface material");
 assert.match(dockPath, /lamboCityHQPathCheckerInlay/, "Records HQ approach must carry the signature checker inlay");
-assert.match(dockPath, /DOCK_MATERIALS\\.burgundyRunner/, "The HQ approach signature must use the shared burgundy textile finish");
+assert.match(dockPath, /DOCK_MATERIALS\.burgundyRunner/, "The HQ approach signature must use the shared burgundy textile finish");
 assert.match(estates, /lamboCityEstateWalkwayCheckerInlay/, "Every private estate walkway must carry the signature checker inlay");
 assert.match(estates, /lamboCityEstateWalkwayBrassEdge_/, "Every cabin approach must have matching restrained brass edge trim");
 assert.match(estates, /color: 0xb78a42/, "Cabin brass trim must match the dock and HQ approach hardware");
