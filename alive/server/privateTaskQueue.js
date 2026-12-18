@@ -231,10 +231,10 @@ export function createPrivateTaskQueue(options = {}) {
     });
   }
 
-  async function readBackJsonFile(url, branch, matches) {
+  async function readBackJsonFile(url, branch, matches, headers) {
     try {
       const response = await fetchImpl(url + "?ref=" + encodeURIComponent(branch), {
-        headers: apiHeaders(currentToken)
+        headers
       });
       if (response?.status === 404) return { state: "absent" };
       if (!response?.ok) return { state: "unknown" };
@@ -309,7 +309,7 @@ export function createPrivateTaskQueue(options = {}) {
       }
       if (!response?.ok || typeof privateResult?.commit?.sha !== "string" ||
           typeof privateResult?.content?.sha !== "string") {
-        const readBack = await readBackJsonFile(privateUrl, PRIVATE_BRANCH, privateWriteMatches);
+        const readBack = await readBackJsonFile(privateUrl, PRIVATE_BRANCH, privateWriteMatches, headers);
         if (readBack.state !== "present") {
           return Object.freeze({
             queued: false,
@@ -375,7 +375,7 @@ export function createPrivateTaskQueue(options = {}) {
         pointerCommitSha = result.commit.sha;
         pointerConfirmed = true;
       } else {
-        const readBack = await readBackJsonFile(publicUrl, PUBLIC_BRANCH, pointerMatches);
+        const readBack = await readBackJsonFile(publicUrl, PUBLIC_BRANCH, pointerMatches, headers);
         if (readBack.state === "present") {
           pointerConfirmed = true;
         } else if (readBack.state === "unknown") {
