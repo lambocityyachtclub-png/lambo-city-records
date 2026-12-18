@@ -15,8 +15,8 @@ const [palette, dock, pier, dockPath, estates, sidewalks, marina, district, stag
   read("festivalStageArchitecture.js")
 ]);
 
-assert.match(palette, /color: 0x8b5e3c/, "Structural timber tone must be centralized");
-assert.match(palette, /color: 0x80502f/, "Walking-surface plank tone must be centralized");
+assert.match(palette, /color: 0xb77a43/, "Structural timber tone must be centralized");
+assert.match(palette, /color: 0xc18a50/, "Walking-surface plank tone must be centralized");
 assert.match(palette, /createWoodGrainTexture/, "Shared dock timber must have procedural grain detail");
 assert.match(palette, /bumpMap: woodGrainTexture/, "Timber must carry subtle surface relief");
 for (const [name, source] of [["dock", dock], ["roundabout", pier], ["HQ dock path", dockPath], ["private estate entries", estates]]) {
