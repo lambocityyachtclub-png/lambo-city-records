@@ -116,6 +116,73 @@ export default {
     scene.add(dockChecker);
 
     // ============================================================
+    // HAND-FINISHED MARINA DECK — detailed surface joinery
+    // Surface-only additions; existing footprint and routes are unchanged.
+    // ============================================================
+    const brass = DOCK_MATERIALS.champagneBrass;
+    const darkSeam = new THREE.MeshStandardMaterial({ color: 0x332419, roughness: 0.82, metalness: 0.02 });
+
+    [-6.45, 6.45].forEach(x => {
+      const outerBand = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.035, DOCK_LENGTH - 0.8), brass);
+      outerBand.position.set(x, Y + 0.365, DOCK_CENTER_Z);
+      outerBand.name = "lamboCityDockOuterBrassReveal";
+      scene.add(outerBand);
+      const innerBand = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.022, DOCK_LENGTH - 1.2), darkSeam);
+      innerBand.position.set(x + (x < 0 ? 0.12 : -0.12), Y + 0.36, DOCK_CENTER_Z);
+      scene.add(innerBand);
+    });
+
+    const jointGeometry = new THREE.BoxGeometry(13.35, 0.012, 0.022);
+    const jointCount = Math.ceil(DOCK_LENGTH / 2);
+    const joints = new THREE.InstancedMesh(jointGeometry, darkSeam, jointCount);
+    const jointDummy = new THREE.Object3D();
+    let jointIndex = 0;
+    for (let z = DOCK_START_Z + 2; z < DOCK_END_Z; z += 2) {
+      jointDummy.position.set(0, Y + 0.359, z);
+      jointDummy.updateMatrix();
+      joints.setMatrixAt(jointIndex++, jointDummy.matrix);
+    }
+    joints.count = jointIndex;
+    joints.instanceMatrix.needsUpdate = true;
+    joints.name = "lamboCityDockFineBoardJoints";
+    joints.castShadow = false;
+    scene.add(joints);
+
+    const fastenerGeometry = new THREE.CylinderGeometry(0.048, 0.048, 0.018, 12);
+    const fasteners = new THREE.InstancedMesh(fastenerGeometry, brass, jointCount * 4);
+    const fastenerDummy = new THREE.Object3D();
+    let fastenerIndex = 0;
+    for (let z = DOCK_START_Z + 1; z < DOCK_END_Z; z += 2) {
+      [-6.18, -5.78, 5.78, 6.18].forEach(x => {
+        fastenerDummy.position.set(x, Y + 0.365, z);
+        fastenerDummy.updateMatrix();
+        fasteners.setMatrixAt(fastenerIndex++, fastenerDummy.matrix);
+      });
+    }
+    fasteners.count = fastenerIndex;
+    fasteners.instanceMatrix.needsUpdate = true;
+    fasteners.name = "lamboCityDockBrassDeckFasteners";
+    fasteners.castShadow = false;
+    scene.add(fasteners);
+
+    const strapGeometry = new THREE.BoxGeometry(0.34, 0.018, 0.07);
+    const straps = new THREE.InstancedMesh(strapGeometry, brass, jointCount * 4);
+    const strapDummy = new THREE.Object3D();
+    let strapIndex = 0;
+    for (let z = DOCK_START_Z + 2; z < DOCK_END_Z; z += 4) {
+      [-6.0, -5.45, 5.45, 6.0].forEach(x => {
+        strapDummy.position.set(x, Y + 0.37, z);
+        strapDummy.updateMatrix();
+        straps.setMatrixAt(strapIndex++, strapDummy.matrix);
+      });
+    }
+    straps.count = strapIndex;
+    straps.instanceMatrix.needsUpdate = true;
+    straps.name = "lamboCityDockBrassPlankStraps";
+    straps.castShadow = false;
+    scene.add(straps);
+
+    // ============================================================
     // SUPPORT POSTS
     // ============================================================
 
