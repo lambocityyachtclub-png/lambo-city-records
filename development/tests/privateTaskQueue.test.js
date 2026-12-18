@@ -56,7 +56,12 @@ function createFetch(options = {}) {
         content: Buffer.from(source, "utf8").toString("base64")
       });
     }
+    if (method === "GET" && value.includes("/lambo-city-alive-control/contents/")) {
+      if (options.privateWriteUnknown) return response({ message: "read-back unavailable" }, false, 503);
+      return response({ message: "not found" }, false, 404);
+    }
     if (method === "GET" && value.includes("/lambo-city-records/contents/development/queue/incoming/")) {
+      if (options.pointerReadbackUnavailable) return response({ message: "read-back unavailable" }, false, 503);
       if (!publishedPointer) return response({ message: "not found" }, false, 404);
       return response({
         encoding: "base64",
@@ -65,6 +70,7 @@ function createFetch(options = {}) {
       });
     }
     if (method === "PUT" && value.includes("/lambo-city-alive-control/contents/")) {
+      if (options.privateWriteUnknown) throw new Error("connection lost during private write");
       return response({
         content: { sha: "private-content-sha" },
         commit: { sha: "private-commit-sha" }
@@ -72,6 +78,7 @@ function createFetch(options = {}) {
     }
     if (method === "PUT" && value.includes("/lambo-city-records/contents/")) {
       if (options.failPointer) return response({ message: "simulated pointer failure" }, false, 422);
+      if (options.pointerWriteOutcomeUnknown) throw new Error("connection lost during pointer write");
       publishedPointer = JSON.parse(Buffer.from(JSON.parse(init.body).content, "base64").toString("utf8"));
       if (options.commitPointerThenMalformedResponse) {
         return { ok: true, status: 201, json: async () => { throw new Error("malformed response"); } };
@@ -261,6 +268,46 @@ test("a failed public pointer write rolls back the private task", async () => {
   assert.equal(result.reason, "public_pointer_write_failed");
   assert.equal(result.rolledBack, true);
   assert.ok(calls.some(call => call.init.method === "DELETE"));
+});
+
+test("an unavailable private-task read-back keeps the uncertain task unexposed and unmodified", async () => {
+  const { fetchImpl, calls } = createFetch({ privateWriteUnknown: true });
+  const queue = createPrivateTaskQueue({
+    env: { ALIVE_PRIVATE_QUEUE_GITHUB_TOKEN: "test-token" },
+    fetchImpl
+  });
+  const result = await queue.queueContractTask({
+    ownerIntent: "Improve Convention Center glass realism.",
+    plannedTask: plannedTask(),
+    submittedTask: submittedTask()
+  });
+
+  assert.equal(result.queued, false);
+  assert.equal(result.reason, "private_task_write_unconfirmed");
+  assert.equal(calls.some(call => call.init.method === "PUT" &&
+    call.url.includes("/lambo-city-records/contents/")), false);
+  assert.equal(calls.some(call => call.init.method === "DELETE"), false);
+});
+
+test("an unavailable public-pointer read-back never deletes a possibly referenced private task", async () => {
+  const { fetchImpl, calls } = createFetch({
+    pointerWriteOutcomeUnknown: true,
+    pointerReadbackUnavailable: true
+  });
+  const queue = createPrivateTaskQueue({
+    env: { ALIVE_PRIVATE_QUEUE_GITHUB_TOKEN: "test-token" },
+    fetchImpl
+  });
+  const result = await queue.queueContractTask({
+    ownerIntent: "Improve Convention Center glass realism.",
+    plannedTask: plannedTask(),
+    submittedTask: submittedTask()
+  });
+
+  assert.equal(result.queued, false);
+  assert.equal(result.reason, "public_pointer_write_unconfirmed");
+  assert.equal(result.rolledBack, false);
+  assert.equal(calls.some(call => call.init.method === "DELETE"), false);
 });
 
 test("private queue refuses to route tasks to a legacy paid worker workflow", async () => {
