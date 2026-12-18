@@ -222,7 +222,7 @@ test("a committed public pointer is recovered when GitHub returns a malformed re
   assert.equal(result.pointerVerifiedByReadback, true);
   assert.equal(result.pointerCommitSha, null);
   assert.ok(calls.some(call =>
-    call.init.method === "GET" &&
+    String(call.init.method || "GET").toUpperCase() === "GET" &&
     call.url.includes("/lambo-city-records/contents/development/queue/incoming/")
   ));
   assert.equal(calls.some(call => call.init.method === "DELETE"), false);
