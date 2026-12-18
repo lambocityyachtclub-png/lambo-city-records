@@ -321,7 +321,7 @@ export function createPrivateTaskQueue(options = {}) {
         privateResult = { content: { sha: readBack.sha } };
       }
     } catch {
-      const readBack = await readBackJsonFile(privateUrl, PRIVATE_BRANCH, privateWriteMatches);
+      const readBack = await readBackJsonFile(privateUrl, PRIVATE_BRANCH, privateWriteMatches, headers);
       if (readBack.state !== "present") {
         return Object.freeze({
           queued: false,
@@ -387,7 +387,7 @@ export function createPrivateTaskQueue(options = {}) {
         }
       }
     } catch {
-      const readBack = await readBackJsonFile(publicUrl, PUBLIC_BRANCH, pointerMatches);
+      const readBack = await readBackJsonFile(publicUrl, PUBLIC_BRANCH, pointerMatches, headers);
       if (readBack.state === "present") {
         pointerConfirmed = true;
       } else if (readBack.state === "unknown") {
