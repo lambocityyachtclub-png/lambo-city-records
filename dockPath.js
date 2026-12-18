@@ -133,7 +133,7 @@ export default {
     const premiumWood = DOCK_MATERIALS.plankWood;
 
     const brass = new THREE.MeshStandardMaterial({
-      color: 0xffd23f,
+      color: 0xb69b72,
       metalness: 0.82,
       roughness: 0.28
     });
@@ -146,8 +146,8 @@ export default {
 
     const glow = new THREE.MeshStandardMaterial({
       color: 0xffedb0,
-      emissive: 0xffb000,
-      emissiveIntensity: 1.8,
+      emissive: 0x4b3825,
+      emissiveIntensity: 0.18,
       roughness: 0.24
     });
 
@@ -185,7 +185,7 @@ export default {
     const checkerGeometry = new THREE.BoxGeometry(0.46, 0.018, 0.38);
     const checker = new THREE.InstancedMesh(
       checkerGeometry,
-      DOCK_MATERIALS.burgundyRunner,
+      DOCK_MATERIALS.espressoSignature,
       boardCount * 2
     );
     const checkerDummy = new THREE.Object3D();
