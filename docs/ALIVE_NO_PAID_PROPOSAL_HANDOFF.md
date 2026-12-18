@@ -4,7 +4,7 @@
 
 The private ALIVE owner dashboard remains the iPad entry point. It continues to submit owner directions through the current-main Living Contract Engine and persist the resulting development tasks in Neon.
 
-The first eligible contract task is also copied into the separate private ALIVE queue so an assistant-authored proposal can be tested by GitHub Actions. This path does not invoke a paid AI API, GitHub Copilot CLI, Vercel Sandbox, or a local computer on the owner's iPad.
+The first eligible contract task is also copied into the separate private ALIVE queue so an assistant-authored proposal can be tested by GitHub Actions. This path does not invoke a paid AI API, GitHub Copilot CLI, Vercel Sandbox, or a local computer on the owner's iPad. The private assistant handoff and the separately owner-enabled automatic AI worker are mutually exclusive for each submission; the same task is never sent down both execution paths.
 
 ## Data flow
 
