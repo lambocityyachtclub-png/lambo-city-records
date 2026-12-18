@@ -31,6 +31,7 @@ function response(value, ok = true, status = ok ? 200 : 404) {
 function createFetch(options = {}) {
   const calls = [];
   let publishedPointer = null;
+  let privateTaskRecord = null;
   const fetchImpl = async (url, init = {}) => {
     calls.push({ url: String(url), init });
     const method = String(init.method || "GET").toUpperCase();
@@ -58,7 +59,12 @@ function createFetch(options = {}) {
     }
     if (method === "GET" && value.includes("/lambo-city-alive-control/contents/")) {
       if (options.privateWriteUnknown) return response({ message: "read-back unavailable" }, false, 503);
-      return response({ message: "not found" }, false, 404);
+      if (!privateTaskRecord) return response({ message: "not found" }, false, 404);
+      return response({
+        encoding: "base64",
+        content: Buffer.from(JSON.stringify(privateTaskRecord), "utf8").toString("base64"),
+        sha: "private-task-file-sha"
+      });
     }
     if (method === "GET" && value.includes("/lambo-city-records/contents/development/queue/incoming/")) {
       if (options.pointerReadbackUnavailable) return response({ message: "read-back unavailable" }, false, 503);
@@ -71,6 +77,10 @@ function createFetch(options = {}) {
     }
     if (method === "PUT" && value.includes("/lambo-city-alive-control/contents/")) {
       if (options.privateWriteUnknown) throw new Error("connection lost during private write");
+      if (options.privateWriteCommittedThenThrow) {
+        privateTaskRecord = JSON.parse(Buffer.from(JSON.parse(init.body).content, "base64").toString("utf8"));
+        throw new Error("connection lost after private task was committed");
+      }
       return response({
         content: { sha: "private-content-sha" },
         commit: { sha: "private-commit-sha" }
@@ -268,6 +278,28 @@ test("a failed public pointer write rolls back the private task", async () => {
   assert.equal(result.reason, "public_pointer_write_failed");
   assert.equal(result.rolledBack, true);
   assert.ok(calls.some(call => call.init.method === "DELETE"));
+});
+
+test("a private task committed before a lost response is recovered by authenticated read-back", async () => {
+  const { fetchImpl, calls } = createFetch({ privateWriteCommittedThenThrow: true });
+  const queue = createPrivateTaskQueue({
+    env: { ALIVE_PRIVATE_QUEUE_GITHUB_TOKEN: "test-token" },
+    fetchImpl
+  });
+  const result = await queue.queueContractTask({
+    ownerIntent: "Improve Convention Center glass realism.",
+    plannedTask: plannedTask(),
+    submittedTask: submittedTask()
+  });
+
+  assert.equal(result.queued, true);
+  assert.ok(calls.some(call =>
+    String(call.init.method || "GET").toUpperCase() === "GET" &&
+    call.url.includes("/lambo-city-alive-control/contents/") &&
+    call.init.headers?.Authorization === "Bearer test-token"
+  ));
+  assert.ok(calls.some(call => call.init.method === "PUT" &&
+    call.url.includes("/lambo-city-records/contents/")));
 });
 
 test("an unavailable private-task read-back keeps the uncertain task unexposed and unmodified", async () => {
