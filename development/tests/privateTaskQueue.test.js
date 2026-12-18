@@ -284,6 +284,9 @@ test("an unavailable private-task read-back keeps the uncertain task unexposed a
 
   assert.equal(result.queued, false);
   assert.equal(result.reason, "private_task_write_unconfirmed");
+  const privateReadBack = calls.find(call => String(call.init.method || "GET").toUpperCase() === "GET" &&
+    call.url.includes("/lambo-city-alive-control/contents/"));
+  assert.equal(privateReadBack?.init.headers?.Authorization, "Bearer test-token");
   assert.equal(calls.some(call => call.init.method === "PUT" &&
     call.url.includes("/lambo-city-records/contents/")), false);
   assert.equal(calls.some(call => call.init.method === "DELETE"), false);
@@ -307,6 +310,9 @@ test("an unavailable public-pointer read-back never deletes a possibly reference
   assert.equal(result.queued, false);
   assert.equal(result.reason, "public_pointer_write_unconfirmed");
   assert.equal(result.rolledBack, false);
+  const publicReadBack = calls.find(call => String(call.init.method || "GET").toUpperCase() === "GET" &&
+    call.url.includes("/lambo-city-records/contents/development/queue/incoming/"));
+  assert.equal(publicReadBack?.init.headers?.Authorization, "Bearer test-token");
   assert.equal(calls.some(call => call.init.method === "DELETE"), false);
 });
 
