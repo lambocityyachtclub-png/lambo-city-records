@@ -6,10 +6,10 @@ let time = 0;
 
 export default {
   init(scene) {
-    const woodMat = DOCK_MATERIALS.structuralWood;
-    const plankMat = DOCK_MATERIALS.plankWood;
-    const postMat = DOCK_MATERIALS.supportPostWood;
-    const railMat = DOCK_MATERIALS.railWood;
+    const woodMat = DOCK_MATERIALS.marinaStructureWood;
+    const plankMat = DOCK_MATERIALS.marinaDeckWood;
+    const postMat = DOCK_MATERIALS.marinaPileWood;
+    const railMat = DOCK_MATERIALS.marinaRailWood;
 
     const Y = 1.0;
 
