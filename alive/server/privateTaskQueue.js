@@ -231,6 +231,43 @@ export function createPrivateTaskQueue(options = {}) {
     });
   }
 
+  async function readBackJsonFile(url, branch, matches) {
+    try {
+      const response = await fetchImpl(url + "?ref=" + encodeURIComponent(branch), {
+        headers: apiHeaders(currentToken)
+      });
+      if (response?.status === 404) return { state: "absent" };
+      if (!response?.ok) return { state: "unknown" };
+      const file = await response.json();
+      if (file?.encoding !== "base64" || typeof file.content !== "string" ||
+          typeof file.sha !== "string") {
+        return { state: "unknown" };
+      }
+      const value = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
+      return matches(value) ? { state: "present", sha: file.sha } : { state: "absent" };
+    } catch {
+      return { state: "unknown" };
+    }
+  }
+
+  async function rollbackPrivateTask(privateUrl, headers, contentSha) {
+    if (typeof contentSha !== "string" || !contentSha) return false;
+    try {
+      const rollback = await fetchImpl(privateUrl, {
+        method: "DELETE",
+        headers,
+        body: JSON.stringify({
+          message: "Rollback incomplete ALIVE private task submission",
+          sha: contentSha,
+          branch: PRIVATE_BRANCH
+        })
+      });
+      return rollback?.ok === true;
+    } catch {
+      return false;
+    }
+  }
+
   async function queueContractTask(input = {}) {
     const task = createOwnerContractWorkerTask(input);
     if (input.submittedTask?.status !== "queued") {
@@ -258,22 +295,42 @@ export function createPrivateTaskQueue(options = {}) {
     };
 
     let privateResult;
+    const privateWriteMatches = value =>
+      value?.id === task.id && value?.ownerTaskId === task.ownerTaskId &&
+      value?.workerId === task.workerId;
     try {
       const response = await fetchImpl(privateUrl, {
         method: "PUT",
         headers,
         body: JSON.stringify(privateBody)
       });
-      if (!response?.ok) {
-        return Object.freeze({ queued: false, reason: "private_task_write_failed" });
+      if (response?.ok) {
+        privateResult = await response.json();
       }
-      privateResult = await response.json();
-      if (typeof privateResult?.commit?.sha !== "string" ||
+      if (!response?.ok || typeof privateResult?.commit?.sha !== "string" ||
           typeof privateResult?.content?.sha !== "string") {
-        return Object.freeze({ queued: false, reason: "private_task_write_unconfirmed" });
+        const readBack = await readBackJsonFile(privateUrl, PRIVATE_BRANCH, privateWriteMatches);
+        if (readBack.state !== "present") {
+          return Object.freeze({
+            queued: false,
+            reason: readBack.state === "absent"
+              ? "private_task_write_failed"
+              : "private_task_write_unconfirmed"
+          });
+        }
+        privateResult = { content: { sha: readBack.sha } };
       }
     } catch {
-      return Object.freeze({ queued: false, reason: "private_task_write_failed" });
+      const readBack = await readBackJsonFile(privateUrl, PRIVATE_BRANCH, privateWriteMatches);
+      if (readBack.state !== "present") {
+        return Object.freeze({
+          queued: false,
+          reason: readBack.state === "absent"
+            ? "private_task_write_failed"
+            : "private_task_write_unconfirmed"
+        });
+      }
+      privateResult = { content: { sha: readBack.sha } };
     }
 
     const pointer = {
@@ -291,71 +348,81 @@ export function createPrivateTaskQueue(options = {}) {
       content: Buffer.from(JSON.stringify(pointer, null, 2) + "\n", "utf8").toString("base64"),
       branch: PUBLIC_BRANCH
     };
+    const pointerMatches = value =>
+      value?.id === task.id &&
+      value?.privateQueue?.owner === PRIVATE_OWNER &&
+      value?.privateQueue?.repo === PRIVATE_REPOSITORY &&
+      value?.privateQueue?.branch === PRIVATE_BRANCH &&
+      value?.privateQueue?.path === privatePath;
 
+    let pointerCommitSha = null;
+    let pointerConfirmed = false;
     try {
       const response = await fetchImpl(publicUrl, {
         method: "PUT",
         headers,
         body: JSON.stringify(publicBody)
       });
-      if (!response?.ok) {
-        let rolledBack = false;
+      let result = null;
+      if (response?.ok) {
         try {
-          const rollback = await fetchImpl(privateUrl, {
-            method: "DELETE",
-            headers,
-            body: JSON.stringify({
-              message: "Rollback incomplete ALIVE private task submission",
-              sha: privateResult.content.sha,
-              branch: PRIVATE_BRANCH
-            })
-          });
-          rolledBack = rollback?.ok === true;
+          result = await response.json();
         } catch {
-          rolledBack = false;
+          result = null;
         }
+      }
+      if (response?.ok && typeof result?.commit?.sha === "string") {
+        pointerCommitSha = result.commit.sha;
+        pointerConfirmed = true;
+      } else {
+        const readBack = await readBackJsonFile(publicUrl, PUBLIC_BRANCH, pointerMatches);
+        if (readBack.state === "present") {
+          pointerConfirmed = true;
+        } else if (readBack.state === "unknown") {
+          return Object.freeze({
+            queued: false,
+            reason: "public_pointer_write_unconfirmed",
+            rolledBack: false
+          });
+        }
+      }
+    } catch {
+      const readBack = await readBackJsonFile(publicUrl, PUBLIC_BRANCH, pointerMatches);
+      if (readBack.state === "present") {
+        pointerConfirmed = true;
+      } else if (readBack.state === "unknown") {
         return Object.freeze({
           queued: false,
-          reason: "public_pointer_write_failed",
-          rolledBack
+          reason: "public_pointer_write_unconfirmed",
+          rolledBack: false
         });
       }
-      const result = await response.json();
-      if (typeof result?.commit?.sha !== "string") {
-        return Object.freeze({ queued: false, reason: "public_pointer_write_unconfirmed" });
-      }
-      return Object.freeze({
-        queued: true,
-        taskId: task.id,
-        ownerTaskId: task.ownerTaskId,
-        workerId: task.workerId,
-        title: task.title,
-        state: "awaiting_assistant_proposal",
-        branch: PUBLIC_BRANCH,
-        pointerCommitSha: result.commit.sha
-      });
-    } catch {
-      let rolledBack = false;
-      try {
-        const rollback = await fetchImpl(privateUrl, {
-          method: "DELETE",
-          headers,
-          body: JSON.stringify({
-            message: "Rollback incomplete ALIVE private task submission",
-            sha: privateResult.content.sha,
-            branch: PRIVATE_BRANCH
-          })
-        });
-        rolledBack = rollback?.ok === true;
-      } catch {
-        rolledBack = false;
-      }
+    }
+
+    if (!pointerConfirmed) {
+      const rolledBack = await rollbackPrivateTask(
+        privateUrl,
+        headers,
+        privateResult.content.sha
+      );
       return Object.freeze({
         queued: false,
         reason: "public_pointer_write_failed",
         rolledBack
       });
     }
+
+    return Object.freeze({
+      queued: true,
+      taskId: task.id,
+      ownerTaskId: task.ownerTaskId,
+      workerId: task.workerId,
+      title: task.title,
+      state: "awaiting_assistant_proposal",
+      branch: PUBLIC_BRANCH,
+      pointerCommitSha,
+      pointerVerifiedByReadback: pointerCommitSha === null
+    });
   }
 
   return Object.freeze({ getStatus, queueContractTask });
