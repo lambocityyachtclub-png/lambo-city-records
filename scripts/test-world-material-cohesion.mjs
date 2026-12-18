@@ -15,9 +15,9 @@ const [palette, dock, pier, dockPath, estates, sidewalks, marina, district, stag
   read("festivalStageArchitecture.js")
 ]);
 
-assert.match(palette, /color: 0xb77a43/, "Structural timber tone must be centralized");
-assert.match(palette, /color: 0xc18a50/, "Walking-surface plank tone must be centralized");
-assert.match(palette, /createWoodGrainTexture/, "Shared dock timber must have procedural grain detail");
+assert.match(palette, /color: 0x896748/, "Structural timber tone must be centralized");
+assert.match(palette, /color: 0x9b7857/, "Walking-surface plank tone must be centralized");
+assert.doesNotMatch(palette, /#c8102e|burgundyRunner|burgundy/i, "The dock palette must not contain the rejected red runner");\nassert.match(palette, /createWoodGrainTexture/, "Shared dock timber must have procedural grain detail");
 assert.match(palette, /bumpMap: woodGrainTexture/, "Timber must carry subtle surface relief");
 for (const [name, source] of [["dock", dock], ["roundabout", pier], ["HQ dock path", dockPath], ["private estate entries", estates]]) {
   assert.match(source, /dockMaterialPalette\.js/, name + " must use the shared dock material palette");
@@ -28,7 +28,7 @@ assert.match(pier, /lamboCitySignatureCheckerInlay/, "The roundabout must carry 
 assert.match(pier, /new THREE\.InstancedMesh/, "Checker inlay tiles must be instanced");
 assert.match(pier, /const checkerCount = 192/, "The roundabout checker should read as a broad signature band");
 assert.match(pier, /const checkerRows = 4/);
-assert.match(pier, /DOCK_MATERIALS\.burgundyRunner/, "The roundabout signature must use the shared burgundy textile finish");
+assert.match(pier, /DOCK_MATERIALS\.burgundyRunner/, "The roundabout signature must use the shared neutral espresso signature finish");
 assert.match(dock, /lamboCityDockCheckerInlay/, "The main timber dock must share the LAMBO CITY checker signature");
 assert.match(dock, /checkerColumns = \[-5\.15, -3\.85, 3\.85, 5\.15\]/);
 assert.match(dock, /new THREE\.InstancedMesh/, "Dock checker details must remain instanced");
@@ -39,7 +39,7 @@ assert.match(dockPath, /lamboCityHQPathCheckerInlay/, "Records HQ approach must 
 assert.match(dockPath, /DOCK_MATERIALS\.burgundyRunner/, "The HQ approach signature must use the shared burgundy textile finish");
 assert.match(estates, /lamboCityEstateWalkwayCheckerInlay/, "Every private estate walkway must carry the signature checker inlay");
 assert.match(estates, /lamboCityEstateWalkwayBrassEdge_/, "Every cabin approach must have matching restrained brass edge trim");
-assert.match(estates, /color: 0xffc928/, "Cabin brass trim must match the dock and HQ approach hardware");
+assert.match(estates, /color: 0xb69b72/, "Cabin brass trim must match the dock and HQ approach hardware");
 assert.match(estates, /theme\.name !== "GAMING ESTATE"/, "Gaming Estate must retain its quieter accent-light treatment");
 assert.match(estates, /premiumWood: DOCK_MATERIALS\.plankWood/, "Private estate/cabin entrances must share the same plank material");
 
