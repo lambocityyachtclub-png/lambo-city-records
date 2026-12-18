@@ -2,12 +2,12 @@ import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
 
 // Locally generated, shared luxury marine finishes. No remote assets or
 // runtime dependencies: safe for the existing Three.js 0.160 / iPad stack.
-function createWoodGrainTexture() {
+function createWoodGrainTexture(baseColor = "#76553b") {
   const canvas = document.createElement("canvas");
   canvas.width = 768;
   canvas.height = 384;
   const context = canvas.getContext("2d");
-  context.fillStyle = "#76553b";
+  context.fillStyle = baseColor;
   context.fillRect(0, 0, canvas.width, canvas.height);
 
   for (let i = 0; i < 148; i++) {
@@ -173,10 +173,42 @@ function createLimestoneTexture() {
 }
 
 const woodGrainTexture = createWoodGrainTexture();
+const marinaWoodGrainTexture = createWoodGrainTexture("#c69a66");
 const limestoneTexture = createLimestoneTexture();
 const signatureTexture = createEspressoSignatureTexture();
 
 export const DOCK_MATERIALS = Object.freeze({
+  // Dock-only honey teak materials. These are deliberately separate from the
+  // shared cabin timber above so the approved dock brightening cannot recolor villas.
+  marinaStructureWood: new THREE.MeshStandardMaterial({
+    color: 0xffe2b8,
+    map: marinaWoodGrainTexture,
+    bumpMap: marinaWoodGrainTexture,
+    bumpScale: 0.018,
+    roughness: 0.78
+  }),
+  marinaDeckWood: new THREE.MeshStandardMaterial({
+    color: 0xffe8c8,
+    map: marinaWoodGrainTexture,
+    bumpMap: marinaWoodGrainTexture,
+    bumpScale: 0.022,
+    roughness: 0.58,
+    metalness: 0.0
+  }),
+  marinaPileWood: new THREE.MeshStandardMaterial({
+    color: 0xb98b59,
+    map: marinaWoodGrainTexture,
+    bumpMap: marinaWoodGrainTexture,
+    bumpScale: 0.018,
+    roughness: 0.86
+  }),
+  marinaRailWood: new THREE.MeshStandardMaterial({
+    color: 0xd1a775,
+    map: marinaWoodGrainTexture,
+    bumpMap: marinaWoodGrainTexture,
+    bumpScale: 0.014,
+    roughness: 0.68
+  }),
   structuralWood: new THREE.MeshStandardMaterial({
     color: 0x8b5e3c,
     map: woodGrainTexture,
