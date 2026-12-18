@@ -153,8 +153,15 @@ export default async function aliveAction(req, res) {
         if (plan.status !== "planned") return plan;
         return system.submitIntent(body.intent);
       });
-      let workerQueue = { queued: false, reason: "not_submitted" };
-      if (result.status === "submitted" && plan?.tasks?.length && result.submitted?.length) {
+      const autoRunEnabled = control.getSnapshot().autoRunEnabled;
+      let workerQueue = {
+        queued: false,
+        reason: result.status === "submitted" && autoRunEnabled
+          ? "automatic_worker_selected"
+          : "not_submitted"
+      };
+      if (result.status === "submitted" && !autoRunEnabled &&
+          plan?.tasks?.length && result.submitted?.length) {
         try {
           workerQueue = await getPrivateTaskQueue().queueContractTask({
             ownerIntent: body.intent,
@@ -166,7 +173,7 @@ export default async function aliveAction(req, res) {
         }
       }
       let execution = null;
-      if (result.status === "submitted" && control.getSnapshot().autoRunEnabled) {
+      if (result.status === "submitted" && autoRunEnabled) {
         execution = await control.withSystem({ execution: true }, async ({ system }) => system.runWorkerOnce());
       }
       return send(res, result.status === "submitted" ? 201 : 200, { result, execution, workerQueue });
