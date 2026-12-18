@@ -39,7 +39,7 @@ assert.match(dockPath, /lamboCityHQPathCheckerInlay/, "Records HQ approach must 
 assert.match(dockPath, /DOCK_MATERIALS\.burgundyRunner/, "The HQ approach signature must use the shared burgundy textile finish");
 assert.match(estates, /lamboCityEstateWalkwayCheckerInlay/, "Every private estate walkway must carry the signature checker inlay");
 assert.match(estates, /lamboCityEstateWalkwayBrassEdge_/, "Every cabin approach must have matching restrained brass edge trim");
-assert.match(estates, /color: 0xb78a42/, "Cabin brass trim must match the dock and HQ approach hardware");
+assert.match(estates, /color: 0xffc928/, "Cabin brass trim must match the dock and HQ approach hardware");
 assert.match(estates, /theme\.name !== "GAMING ESTATE"/, "Gaming Estate must retain its quieter accent-light treatment");
 assert.match(estates, /premiumWood: DOCK_MATERIALS\.plankWood/, "Private estate/cabin entrances must share the same plank material");
 
