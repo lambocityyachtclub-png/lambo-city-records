@@ -101,13 +101,13 @@ let time = 0;
 function createMaterials() {
   return {
     dockTrim: new THREE.MeshStandardMaterial({
-      color: 0x493629,
+      color: 0x24150d,
       roughness: 0.72,
       metalness: 0.05,
     }),
 
     darkWood: new THREE.MeshStandardMaterial({
-      color: 0x76553b,
+      color: 0x3a2415,
       roughness: 0.82,
       metalness: 0.02,
     }),
@@ -115,33 +115,33 @@ function createMaterials() {
     premiumWood: DOCK_MATERIALS.plankWood,
 
     metal: new THREE.MeshStandardMaterial({
-      color: 0x8c704d,
-      roughness: 0.28,
-      metalness: 0.78,
+      color: 0x191919,
+      roughness: 0.35,
+      metalness: 0.75,
     }),
 
     brass: new THREE.MeshStandardMaterial({
-      color: 0xb69b72,
-      roughness: 0.24,
-      metalness: 0.78,
+      color: 0xb78a42,
+      roughness: 0.28,
+      metalness: 0.8,
     }),
 
     lanternBody: new THREE.MeshStandardMaterial({
-      color: 0x71583c,
-      roughness: 0.32,
-      metalness: 0.72,
+      color: 0x17130f,
+      roughness: 0.42,
+      metalness: 0.7,
     }),
 
     lanternGlow: new THREE.MeshStandardMaterial({
-      color: 0xffe5bd,
-      emissive: 0xffc98a,
-      emissiveIntensity: 0.95,
+      color: 0xffb84a,
+      emissive: 0xff9d24,
+      emissiveIntensity: 3.0,
     }),
 
     warmLight: new THREE.MeshStandardMaterial({
-      color: 0xffe6c6,
-      emissive: 0xffc98a,
-      emissiveIntensity: 0.65,
+      color: 0xffd18a,
+      emissive: 0xffaa44,
+      emissiveIntensity: 2.0,
       transparent: true,
       opacity: 0.9,
     }),
@@ -178,7 +178,10 @@ function createMaterials() {
       roughness: 0.7,
     }),
 
-    stone: DOCK_MATERIALS.limestone,
+    stone: new THREE.MeshStandardMaterial({
+      color: 0x77716a,
+      roughness: 0.88,
+    }),
   };
 }
 
@@ -544,11 +547,10 @@ function buildLanterns(scene, materials, geometries) {
 function buildUnderglow(scene) {
   const material =
     new THREE.MeshStandardMaterial({
-      color: 0xd6b98a,
-      emissive: 0xffd8ae,
-      emissiveIntensity: 0.24,
-      roughness: 0.72,
-      metalness: 0.18,
+      color: 0x9900ff,
+      emissive: 0x9900ff,
+      emissiveIntensity: 2.6,
+      roughness: 0.5,
     });
 
   const stripLength =
@@ -729,7 +731,7 @@ function buildEstateLandscaping(
       new THREE.MeshStandardMaterial({
         color: theme.color,
         emissive: theme.color,
-        emissiveIntensity: 0.06,
+        emissiveIntensity: 0.35,
         roughness: 0.9,
       });
 
@@ -827,48 +829,6 @@ function buildEstate(
   group.add(glass2);
 
   // ----------------------------------------------------------
-  // BRONZE-FRAMED VILLA GLAZING
-  // ----------------------------------------------------------
-  // Slim shared mullions give the existing glass panels the depth and
-  // proportions of real luxury-villa curtain walls. One instanced draw
-  // call per estate keeps this detail light on iPad/Safari.
-  const windowFrameGeometry = new THREE.BoxGeometry(1, 1, 1);
-  const windowFrames = new THREE.InstancedMesh(
-    windowFrameGeometry,
-    materials.metal,
-    18
-  );
-  const frameDummy = new THREE.Object3D();
-  const frameBars = [
-    // Lower floor: five glazed bays with a restrained transom.
-    ...[-4.25, -2.83, -1.42, 0, 1.42, 2.83, 4.25].map(x => ({
-      x, y: 2.4, z: 3.64, sx: 0.055, sy: 3.5, sz: 0.075
-    })),
-    ...[0.66, 2.4, 4.14].map(y => ({
-      x: 0, y, z: 3.64, sx: 8.5, sy: 0.055, sz: 0.075
-    })),
-    // Upper floor: matching bronze divisions across the smaller window.
-    ...[-2.8, -1.15, 0.5, 2.15, 3.8].map(x => ({
-      x, y: 6.3, z: 2.79, sx: 0.05, sy: 2.7, sz: 0.07
-    })),
-    ...[4.96, 6.3, 7.64].map(y => ({
-      x: 0.5, y, z: 2.79, sx: 6.55, sy: 0.05, sz: 0.07
-    }))
-  ];
-
-  frameBars.forEach((bar, index) => {
-    frameDummy.position.set(bar.x, bar.y, bar.z);
-    frameDummy.scale.set(bar.sx, bar.sy, bar.sz);
-    frameDummy.updateMatrix();
-    windowFrames.setMatrixAt(index, frameDummy.matrix);
-  });
-  windowFrames.instanceMatrix.needsUpdate = true;
-  windowFrames.name = "lamboCityVillaBronzeWindowFrames";
-  windowFrames.castShadow = false;
-  windowFrames.receiveShadow = true;
-  group.add(windowFrames);
-
-  // ----------------------------------------------------------
   // ROOF
   // ----------------------------------------------------------
 
@@ -893,7 +853,7 @@ function buildEstate(
     new THREE.MeshStandardMaterial({
       color: theme.color,
       emissive: theme.color,
-      emissiveIntensity: 0.12,
+      emissiveIntensity: 2.2,
       roughness: 0.35,
     });
 
@@ -951,7 +911,7 @@ function buildEstate(
       map: plaqueTex,
       emissive: 0xffffff,
       emissiveMap: plaqueTex,
-      emissiveIntensity: 0.42,
+      emissiveIntensity: 1.1,
       roughness: 0.4,
       metalness: 0.5,
     });
@@ -989,16 +949,17 @@ function buildEstate(
   walkway.position.set(7.5, 0.1, 0);
   group.add(walkway);
 
-  // Small neutral woven signature inlays sit at the walkway edges;
+  // Small violet-and-ivory checker bands sit at the walkway edges;
   // the center remains clear for comfortable pedestrian movement.
   const checkerGeometry = new THREE.BoxGeometry(0.34, 0.018, 0.42);
   const checker = new THREE.InstancedMesh(
     checkerGeometry,
-    DOCK_MATERIALS.espressoSignature,
+    new THREE.MeshStandardMaterial({ roughness: 0.68, metalness: 0.035 }),
     28
   );
   const checkerDummy = new THREE.Object3D();
-  const runnerTint = new THREE.Color(0xffffff);
+  const checkerViolet = new THREE.Color(0x6f35a5);
+  const checkerIvory = new THREE.Color(0xe9d9b7);
   let checkerIndex = 0;
   for (let row = 0; row < 14; row++) {
     const localX = 4.0 + (row + 0.5) * 0.5;
@@ -1006,7 +967,7 @@ function buildEstate(
       checkerDummy.position.set(localX, 0.184, side);
       checkerDummy.updateMatrix();
       checker.setMatrixAt(checkerIndex, checkerDummy.matrix);
-      checker.setColorAt(checkerIndex, runnerTint);
+      checker.setColorAt(checkerIndex, (row + column) % 2 === 0 ? checkerViolet : checkerIvory);
       checkerIndex++;
     });
   }
@@ -1017,11 +978,11 @@ function buildEstate(
   checker.receiveShadow = false;
   group.add(checker);
 
-  // Hairline aged-champagne metal rails finish both walkway edges, matching
+  // Hairline champagne-brass rails finish both walkway edges, matching
   // the brass detailing on the main dock and Records HQ approach.
   const walkwayBrass = new THREE.MeshStandardMaterial({
-    color: 0xb69b72,
-    roughness: 0.22,
+    color: 0xb78a42,
+    roughness: 0.28,
     metalness: 0.8
   });
   const walkwayEdgeGeometry = new THREE.BoxGeometry(7.0, 0.025, 0.035);
