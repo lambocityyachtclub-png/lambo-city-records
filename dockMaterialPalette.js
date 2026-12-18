@@ -214,6 +214,14 @@ export const DOCK_MATERIALS = Object.freeze({
     roughness: 0.88,
     metalness: 0
   }),
+  limestoneLight: new THREE.MeshStandardMaterial({
+    color: 0xe5dac8,
+    map: limestoneTexture,
+    bumpMap: limestoneTexture,
+    bumpScale: 0.009,
+    roughness: 0.9,
+    metalness: 0
+  }),
   espressoSignature: new THREE.MeshStandardMaterial({
     color: 0xffffff,
     map: signatureTexture,
