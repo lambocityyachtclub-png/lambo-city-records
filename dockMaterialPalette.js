@@ -167,10 +167,8 @@ export const DOCK_MATERIALS = Object.freeze({
     metalness: 0
   }),
   champagneBrass: new THREE.MeshStandardMaterial({
-    color: 0xffc928,
-    emissive: 0x7a3d00,
-    emissiveIntensity: 0.22,
-    roughness: 0.24,
-    metalness: 0.76
+    color: 0xb69b72,
+    roughness: 0.38,
+    metalness: 0.62
   })
 });
