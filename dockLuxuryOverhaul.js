@@ -146,17 +146,9 @@ function createMaterials() {
       opacity: 0.9,
     }),
 
-    estateBody: new THREE.MeshStandardMaterial({
-      color: 0xb8aa95,
-      roughness: 0.68,
-      metalness: 0.03,
-    }),
+    estateBody: DOCK_MATERIALS.limestone,
 
-    estateUpper: new THREE.MeshStandardMaterial({
-      color: 0xd0c2ad,
-      roughness: 0.58,
-      metalness: 0.03,
-    }),
+    estateUpper: DOCK_MATERIALS.limestoneLight,
 
     roof: new THREE.MeshStandardMaterial({
       color: 0x292a29,
@@ -178,10 +170,7 @@ function createMaterials() {
       roughness: 0.7,
     }),
 
-    stone: new THREE.MeshStandardMaterial({
-      color: 0xb8ad9d,
-      roughness: 0.88,
-    }),
+    stone: DOCK_MATERIALS.limestone,
   };
 }
 
