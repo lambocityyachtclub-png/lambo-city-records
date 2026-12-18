@@ -45,6 +45,9 @@ assert.match(estates, /color: 0xb69b72/, "Cabin brass trim must match the dock a
 assert.match(estates, /theme\.name !== "GAMING ESTATE"/, "Gaming Estate must retain its quieter accent-light treatment");
 assert.match(estates, /estateBody: DOCK_MATERIALS\.limestone/, "Villa lower facades must use natural travertine");
 assert.match(estates, /estateUpper: DOCK_MATERIALS\.limestoneLight/, "Villa upper facades must use light natural travertine");
+assert.match(estates, /lamboCityVillaBronzeWindowFrames/, "Villa glazing must receive restrained bronze architectural frames");
+assert.match(estates, /new THREE\.InstancedMesh/, "Villa window-frame detail must remain instanced");
+assert.doesNotMatch(estates, /new THREE\.PointLight/, "Villa realism must not add dynamic point lights");
 assert.doesNotMatch(estates, /0xff2bd6|0xff00aa|0x00ffff/, "Villa accent colors must stay within a restrained luxury palette");
 assert.match(estates, /premiumWood: DOCK_MATERIALS\.plankWood/, "Private estate/cabin entrances must share the same plank material");
 
