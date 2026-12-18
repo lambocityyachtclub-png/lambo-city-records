@@ -77,13 +77,13 @@ export default {
       scene.add(p);
     }
 
-    // A tailored checker runner is inlaid into the outer timber planks.
+    // A restrained espresso signature inlay sits within the outer timber planks.
     // Four columns form paired two-column borders while keeping the central
     // walking lane clear. The whole pattern is one lightweight draw call.
     const checkerColumns = [-5.15, -3.85, 3.85, 5.15];
     const checkerRows = Math.ceil((DOCK_END_Z - DOCK_START_Z) / 2);
     const dockCheckerGeometry = new THREE.BoxGeometry(1.12, 0.04, 0.9);
-    const dockCheckerMaterial = DOCK_MATERIALS.burgundyRunner;
+    const dockCheckerMaterial = DOCK_MATERIALS.espressoSignature;
     const dockChecker = new THREE.InstancedMesh(
       dockCheckerGeometry,
       dockCheckerMaterial,
