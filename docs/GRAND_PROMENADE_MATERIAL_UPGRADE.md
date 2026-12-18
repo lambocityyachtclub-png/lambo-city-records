@@ -1,6 +1,6 @@
 # LAMBO CITY Grand Promenade — Material Upgrade
 
-Status: implementation branch / not deployed
+Status: revised visual review branch / not deployed
 Branch: feature/grand-promenade-luxury-materials-2026-12-16
 Protected source baseline: 6ff83d52a3881f83f2c40a4837ce4569eb3f9608
 
@@ -10,9 +10,9 @@ The owner approved the uploaded waterfront runway reference as the direction for
 
 ## Visual language
 
-- Deep burgundy / oxblood woven promenade runner, with a bespoke LAMBO CITY repeating pattern and a restrained central crest.
-- Smoked walnut / dark cognac timber with visible, varied grain and individually articulated board seams.
-- Champagne-gold / brushed brass edging, corner details, fasteners, and restrained hardware.
+- Restrained espresso woven signature inlay with subtle warm-stone detailing; no red runner or loud checker field.
+- Natural smoked walnut / teak timber with visible, varied grain and individually articulated board seams.
+- Aged champagne bronze edging, corner details, fasteners, and restrained hardware; no bright yellow-gold glow.
 - Warm integrated emissive lighting, with existing practical fixtures retained where they fit.
 - Lively waterfront ambience comes from the existing world, water, stage, people, and reflections; do not add expensive real-time lights or unnecessary animated objects.
 
@@ -38,7 +38,7 @@ Inspected the protected production baseline:
 ## Implementation sequence
 
 1. Keep this branch based on the protected production SHA and record all changed files.
-2. Replace conflicting violet/ivory checker styling with the original burgundy-and-gold LAMBO CITY textile language, without changing tile geometry or placement.
+2. Replace conflicting violet/ivory checker styling with a restrained espresso-and-stone LAMBO CITY signature language, without changing tile geometry or placement.
 3. Refine the shared timber palette to smoked walnut / cognac with richer grain, pores, board seams, and a more hand-finished surface.
 4. Carry the same material system across the main dock, stage-side connection/circular pier, five estate walkways, HQ spur, HQ promenade, and HQ turnaround. Use each existing surface's actual transforms; do not invent new placements.
 5. Retain restrained brass details and warm emissive fixtures. Avoid adding point lights unless an existing lighting budget review explicitly allows them.
@@ -54,4 +54,4 @@ Inspected the protected production baseline:
 - No Floor 2 Studio files or unrelated gameplay systems are modified.
 - No missing/hidden districts or removed world content in the preview.
 - No new runtime startup failures; performance is not materially worse on iPad.
-- Visual treatment reads as crafted luxury marine joinery plus a bespoke red-carpet fashion promenade, not a copied third-party brand.
+- Visual treatment reads as crafted luxury marine joinery, limestone villa architecture, and quiet couture-level detailing, not a copied third-party brand.
