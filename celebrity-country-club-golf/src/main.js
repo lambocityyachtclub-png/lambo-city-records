@@ -11,7 +11,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(inner
 scene.add(new THREE.HemisphereLight(0xeaf4ed,0x526247,1.7));
 const sun=new THREE.DirectionalLight(0xffedc6,1.8);sun.position.set(-35,65,35);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 const aimGeometry=new THREE.BufferGeometry();aimGeometry.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(25*3),3));const aimGuide=new THREE.Line(aimGeometry,new THREE.LineBasicMaterial({color:0xd7b66b,transparent:true,opacity:.48,depthWrite:false}));aimGuide.renderOrder=3;scene.add(aimGuide);
-let courseGroup=null,ball=createBall(scene),holeIndex=0,strokes=0,total=0,wind=3,holeFinished=false,roundFinished=false,shotPending=false;
+let courseGroup=null,ball=createBall(scene),holeIndex=0,strokes=0,total=0,holeFinished=false,roundFinished=false,shotPending=false;
 let last=performance.now(),lastSafe={x:0,z:0,surface:'fairway'},hazardResolved=false,holeScores=Array(9).fill(null),wind={x:0,z:-1,speed:3,heading:'N',angle:0};
 let audioContext=null;
 function playSound(kind){
