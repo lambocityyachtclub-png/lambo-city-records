@@ -14,8 +14,8 @@ The real-world golf companion is a separate product. Do not make this game depen
 - Optional drag-to-orbit camera, with a clear reset-to-target action.
 - Show hole overview before tee shot; show pin position, front/center/back green distances, lie, wind, elevation, and carry/roll estimate without forcing a slow pre-shot ritual.\n- Live optional caddie card: transparent suggested club and power from yardage, lie, and wind; player always has final control. (First version implemented.)
 - Personal carry profile for key clubs, editable and stored locally, used by the caddie and shot carry solver. (First version implemented.)
-- Shot types: full, partial, punch, chip, pitch, flop, bunker/splash, and putt, introduced with understandable controls.
-- Shot shaping: draw/fade, high/low trajectory, controlled power, and lie-aware club recommendations.
+- Shot types: full, partial, punch, chip, pitch, flop, bunker/splash, and putt, introduced with understandable controls. (Full, punch, pitch, and chip profiles are now implemented; flop and specialized bunker/splash remain planned.)
+- Shot shaping: draw/fade, high/low trajectory, controlled power, and lie-aware club recommendations. (Wind/lie/distance caddie advice and personal carry yardages are implemented; deliberate draw/fade controls remain planned.)
 - Ball behavior: realistic landing, bounce, roll, slopes, green contours, lip-outs, rough depth, bunker lies, water/out-of-bounds drops, and penalty rules.
 - Putting: readable break/contour cues, distance control, optional beginner assist, and a no-assist skill mode.
 - Scorekeeping: stroke play, match play, skins, stableford, mulligans only in casual modes, penalties, concessions, and full scorecard.
