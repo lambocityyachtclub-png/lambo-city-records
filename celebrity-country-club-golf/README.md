@@ -66,3 +66,7 @@ The equipment system now includes a standard 14-club setup: driver, 3 wood, 5 wo
 
 ## Short-Game Academy milestone (2026-12-19)
 The practice facility now offers four stations: driving range, putting green, chipping green, and bunker practice. Each station has relevant target-distance presets and a default club/shot profile. Practice strokes do not affect the active round score, and entering/exiting preserves the golfer's course position and scorecard. A first bunker shot profile supports the practice station; advanced bunker physics, putting-break drills, scored challenges, and device play-testing remain future validation/work.
+
+
+## Golfer improvement history milestone (2026-12-19)
+The game now records shot outcomes locally on the current device: club, shot profile, starting lie, carry, roll, total distance, distance remaining to the active target, whether the ball was holed, and whether the shot was practice or course play. A collapsible progress panel summarizes recorded shots, practice shots, completed nine-hole rounds, average non-putter carry, average leave distance, putts recorded, proximity within 10 yards, and average completed-round score. The latest six shots are shown with their context. Data is stored in a separate versioned localStorage key, capped at 300 shots and 50 rounds; it is not account-backed, synced, or a certified handicap/statistics service.
