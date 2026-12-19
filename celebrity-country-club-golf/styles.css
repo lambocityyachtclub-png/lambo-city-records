@@ -27,3 +27,6 @@
 
 .bag-intro{font-size:8px;line-height:1.45;color:#b8c3b5;margin:9px 0 6px}.bag-panel[open]{max-height:min(62vh,520px);overflow-y:auto;overscroll-behavior:contain}.bag-panel[open] .bag-grid{max-height:none;overflow:visible}.bag-grid label{min-width:0;justify-content:space-between}.bag-grid input{width:58px;flex:0 0 58px}
 @media(max-width:650px){.bag-panel[open]{max-height:38vh}.bag-grid input{width:48px;flex-basis:48px}.bag-grid label{font-size:8px}}
+
+.practice-panel select{margin-bottom:6px}.practice-panel label:not(:first-of-type){margin-top:3px}.practice-panel{max-height:52vh;overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:650px){.practice-panel{max-height:34vh;bottom:calc(255px + env(safe-area-inset-bottom));width:210px}.practice-panel select{padding:6px;font-size:9px}.practice-panel label{font-size:7px}}
