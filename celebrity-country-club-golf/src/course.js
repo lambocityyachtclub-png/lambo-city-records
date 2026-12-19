@@ -61,7 +61,7 @@ export function buildCourse(scene,index){
  // Flagstick is 7 feet high; all dimensions are in yards.
  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.018,.022,7/3,8),material(0xf1eee4));pole.position.set(h.green[0],7/6,h.green[1]);pole.castShadow=true;g.add(pole);
  const flagGeo=new THREE.BufferGeometry();flagGeo.setAttribute("position",new THREE.Float32BufferAttribute([0,2.2,0,1.25,1.85,0,0,1.5,0],3));flagGeo.computeVertexNormals();
- const flag=new THREE.Mesh(flagGeo,new THREE.MeshStandardMaterial({color:0xc7a24f,side:THREE.DoubleSide}));flag.position.set(h.green[0]+.025,1.9,h.green[1]);g.add(flag);
+ const flag=new THREE.Mesh(flagGeo,new THREE.MeshStandardMaterial({color:0xc7a24f,side:THREE.DoubleSide}));flag.name="course-flag";flag.position.set(h.green[0]+.025,1.9,h.green[1]);g.add(flag);g.userData.flag=flag;
  for(const hz of h.hazards||[]){
   if(hz.type==="bunker")bunker(g,hz.x,hz.z,hz.r);
   else{
