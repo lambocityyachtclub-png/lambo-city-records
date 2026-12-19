@@ -8,7 +8,7 @@ import {CLUBS,createBall,launchBall,updateBall} from "../src/physics.js";
 const out=document.querySelector("#results"),lines=[];
 const report=(name,ok,detail)=>lines.push((ok?"PASS":"FAIL")+"  "+name+" — "+detail);
 const scene=new THREE.Scene();
-for(const key of ["driver","wood","iron7","wedge"]){
+for(const key of ["driver","wood","wood5","iron4","iron5","iron6","iron7","iron8","iron9","wedge","gapWedge","sandWedge","lobWedge"]){
  const b=createBall(scene);b.mesh.position.set(0,.0353,0);b.cup={x:1000,z:1000};b.surface="fairway";
  launchBall(b,key,100,0,0);
  for(let i=0;i<1800&&b.firstLandingZ===null;i++)updateBall(b,1/120);
