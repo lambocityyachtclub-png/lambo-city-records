@@ -24,8 +24,8 @@ The real-world golf companion is a separate product. Do not make this game depen
 ## Priority 1 — Complete private-club day
 
 - A premium golf cart with driver/passenger seating, steering, acceleration/braking, camera views, course paths, cart staging, and sensible cart restrictions. Walking remains available.
-- Player avatar customization: face/body options, hair, hats, visors, sunglasses, gloves, shoes, shirts, polos, pants, shorts, belts, outerwear, and color/material choices.
-- Golf bag, club presentation, headcovers, ball appearance, tees, towels, gloves, and equipment identity.
+- Player avatar customization: face/body options, hair, hats, visors, sunglasses, gloves, shoes, shirts, polos, pants, shorts, belts, outerwear, and color/material choices. (A first local golfer profile foundation—display name, optional self-reported handicap, and handedness preference—is implemented; rendered avatar customization remains planned.)
+- Golf bag, club presentation, headcovers, ball appearance, tees, towels, gloves, and equipment identity. (Personal carry distances for four clubs remain implemented and locally saved; full bag composition is the next equipment expansion.)
 - Clubhouse arrival, bag drop, pro shop, locker-room / changing area, practice putting green, driving range, short-game area, starter and first-tee flow.
 - Course marshal / caddie options, concise yardage and club advice, optional quiet mode, and pace-of-play settings.
 - Ambient course life: believable golfer/NPC routines, cart movement, staff, maintenance, wildlife, clubhouse activity, weather shifts, and natural sound.
