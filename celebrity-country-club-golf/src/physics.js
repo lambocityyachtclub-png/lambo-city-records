@@ -14,7 +14,7 @@ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 export function createBall(scene){
  const mesh=new THREE.Mesh(new THREE.SphereGeometry(BALL_R,18,14),new THREE.MeshStandardMaterial({color:0xf7f5ed,roughness:.28}));
  mesh.castShadow=true;mesh.position.set(0,SURFACE_Y+BALL_R,0);scene.add(mesh);
- return {mesh,velocity:new THREE.Vector3(),active:false,airborne:false,stopped:true,inCup:false,cup:{x:0,z:0},surface:"fairway",windX:0,bounces:0};
+ return {mesh,velocity:new THREE.Vector3(),active:false,airborne:false,stopped:true,inCup:false,cup:{x:0,z:0},surface:"fairway",windX:0,bounces:0,firstLandingZ:null};
 }
 function capture(ball,fromX,fromZ){
  const p=ball.mesh.position,v=ball.velocity,speed=Math.hypot(v.x,v.z);
@@ -46,7 +46,7 @@ export function launchBall(ball,key,power,aimDegrees,windMph=0){
   ball.airborne=true;
   ball.windX=windMph*.4889*.10;
  }
- ball.active=true;ball.stopped=false;ball.inCup=false;ball.bounces=0;
+ ball.active=true;ball.stopped=false;ball.inCup=false;ball.bounces=0;ball.firstLandingZ=null;
  return ball;
 }
 export function updateBall(ball,dt){
@@ -59,7 +59,8 @@ export function updateBall(ball,dt){
    v.x+=(ball.windX-v.x)*.018*step;v.multiplyScalar(Math.exp(-.0015*step));
    v.y-=G*step;p.addScaledVector(v,step);
    if(p.y<=SURFACE_Y+BALL_R){
-    p.y=SURFACE_Y+BALL_R;ball.bounces++;
+    p.y=SURFACE_Y+BALL_R;
+    if(ball.firstLandingZ===null)ball.firstLandingZ=p.z;ball.bounces++;
     if(ball.bounces===1&&Math.abs(v.y)>2.0){v.y=Math.abs(v.y)*.24;v.x*=.78;v.z*=.78;}
     else{ball.airborne=false;v.y=0;v.x*=.76;v.z*=.76;}
    }
