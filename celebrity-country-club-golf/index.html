@@ -22,6 +22,7 @@
     </section>
     <section id="scorecard" class="round-card" aria-label="Nine hole scorecard"></section>
     <div class="round-total">ROUND <strong id="round-total">0 strokes</strong></div>
+    <section class="green-target-panel" aria-label="Green distances and shot feedback"><div class="target-title">GREEN TARGET · FRONT / CENTER / BACK</div><div class="target-distances"><span><b id="green-front">—</b><small>FRONT</small></span><span><b id="green-center">—</b><small>CENTER</small></span><span><b id="green-back">—</b><small>BACK</small></span></div><div class="target-lie" id="target-lie">LIE · FAIRWAY</div><div class="last-shot" id="last-shot">LAST SHOT · Your shot feedback will appear here.</div></section>
     <section class="caddie-panel" aria-live="polite">
       <div class="caddie-kicker">YOUR CADDIE</div>
       <strong id="caddie-club">7 IRON · 72%</strong>
@@ -42,7 +43,8 @@
     </details>
     <section class="shot-panel">
       <div class="control-row"><label for="club">CLUB</label><select id="club"><option value="driver">Driver</option><option value="wood">3 Wood</option><option value="iron7" selected>7 Iron</option><option value="wedge">Pitching Wedge</option><option value="putter">Putter</option></select></div>
-      <div class="control-row"><label for="shot-mode">SHOT</label><select id="shot-mode"><option value="full">Full</option><option value="punch">Punch</option><option value="pitch">Pitch</option><option value="chip">Chip</option></select></div>\n      <div class="control-row"><label for="aim">TURN / AIM</label><input id="aim" type="range" min="-180" max="180" step="1" value="0"><output id="aim-value">0°</output></div>
+      <div class="control-row"><label for="shot-mode">SHOT</label><select id="shot-mode"><option value="full">Full</option><option value="punch">Punch</option><option value="pitch">Pitch</option><option value="chip">Chip</option></select></div>
+      <div class="control-row"><label for="aim">TURN / AIM</label><input id="aim" type="range" min="-180" max="180" step="1" value="0"><output id="aim-value">0°</output></div>
       <div class="control-row"><label for="power">POWER</label><input id="power" type="range" min="10" max="100" value="72"><output id="power-value">72%</output></div>
       <button id="hit" type="button">TAKE YOUR SHOT</button>
       <div class="secondary-actions"><button id="reset" type="button">RESET BALL</button><button id="next-hole" type="button">NEXT HOLE</button><button id="restart-round" type="button" disabled>RESTART ROUND</button></div>
