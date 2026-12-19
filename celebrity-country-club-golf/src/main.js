@@ -84,7 +84,7 @@ ui.next.addEventListener("click",()=>{if(!holeFinished)return;if(holeIndex<8)loa
 ui.restart.addEventListener("click",()=>{if(!roundFinished)return;total=0;holeScores.fill(null);loadHole(0);setMessage("New round started. Welcome back to Celebrity Country Club.");});
 function finishHole(){playSound("cup");holeFinished=true;shotPending=false;ui.hit.disabled=true;ui.next.disabled=false;holeScores[holeIndex]=strokes;updateScore();const h=HOLES[holeIndex],delta=strokes-h.par;const label=delta===-2?"Eagle":delta===-1?"Birdie":delta===0?"Par":delta===1?"Bogey":delta===2?"Double bogey":delta<0?"Under par":"Over par";setMessage("Holed! "+label+" — "+strokes+" strokes. Select Next Hole when ready.");}
 function updateCamera(dt){
- const p=ball.mesh.position,aim=shotHeading();
+ const p=ball.mesh.position,aim=ball.active?currentShotHeading:shotHeading();
  let target,look;
  if(ball.active){
   // Tight, over-the-shoulder chase framing keeps the ball readable on tablets.
