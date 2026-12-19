@@ -77,7 +77,6 @@ export function buildCourse(scene,index){
  const cartPts=pts.map((p,i)=>{const prev=pts[Math.max(0,i-1)],next=pts[Math.min(pts.length-1,i+1)];const dx=next.x-prev.x,dz=next.z-prev.z,len=Math.hypot(dx,dz)||1;return new THREE.Vector3(p.x+(dz/len)*(h.width*1.3+10),0,p.z-(dx/len)*(h.width*.92+5));});
  const cartPath=new THREE.Mesh(ribbon(cartPts,3.2),material(0xa6a18f,.96));cartPath.receiveShadow=true;g.add(cartPath);
  patch(g,h.tee[0],h.tee[1],25,19,.012,material(0x83a96b));
- circle(g,h.green[0],h.green[1],15,.008,material(0x547a4d));
  contouredGreen(g,h);
  circle(g,h.green[0],h.green[1],.059,.016,material(0x111713),24);
  // Flagstick is 7 feet high; all dimensions are in yards.
