@@ -68,9 +68,9 @@ function bunker(parent,x,z,r){
  }
 }
 
-function buildCoastalEdge(parent,h){
+function buildCoastalEdge(parent,h,index){
  // Original coastal scenery inspired by Southern California bluffs; it is not a copy of a real hole layout.
- const zStart=-170,zEnd=h.length+170,edgeX=128,steps=56,vertices=[],indices=[];
+ const zStart=-170,zEnd=h.length+170,edgeOffsets=[0,12,-8,18,-14,8,24,-4,10],edgeX=128+edgeOffsets[index],steps=56,vertices=[],indices=[];
  for(let i=0;i<=steps;i++){
   const t=i/steps,z=zStart+(zEnd-zStart)*t;
   const x=edgeX+Math.sin(t*13.2)*2.1+Math.sin(t*31.7)*.9;
@@ -89,14 +89,15 @@ function buildCoastalEdge(parent,h){
  const ocean=new THREE.Mesh(new THREE.PlaneGeometry(1250,zEnd-zStart+420),new THREE.MeshStandardMaterial({color:0x286f83,roughness:.24,metalness:.16}));
  ocean.rotation.x=-Math.PI/2;ocean.position.set(760,-16.82,(zStart+zEnd)/2);ocean.receiveShadow=true;parent.add(ocean);
  // Pale surf and subtle water glints add scale without creating distracting geometry.
- const foamMat=new THREE.LineBasicMaterial({color:0xc4d9d4,transparent:true,opacity:.24});
+ const foamMat=new THREE.LineBasicMaterial({color:0xc4d9d4,transparent:true,opacity:.22});
+ parent.userData.surfLines=[];
  for(let i=0;i<15;i++){
   const z=zStart+24+i*(zEnd-zStart-48)/14,points=[];
   for(let j=0;j<=24;j++){
    const t=j/24,x=edgeX+18+t*175;
    points.push(new THREE.Vector3(x,-16.72,z+Math.sin(t*8+i*.7)*1.25));
   }
-  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),foamMat);parent.add(line);
+  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),foamMat.clone());line.userData.phase=i*.71;parent.userData.surfLines.push(line);parent.add(line);
  }
  // Wind-shaped coastal pines and low scrub frame the vista without blocking play.
  for(let i=0;i<7;i++){
@@ -166,6 +167,6 @@ export function buildCourse(scene,index){
  // Paved cart path and low ornamental planting create a deliberate arrival edge.
  const path=patch(g,hx+21,hz+5,18,5,.018,material(0x9d9a87,.95));path.rotation.z=0;
  for(const dx of [-9,9]){const planter=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.8,.65,12),material(0x6c7055));planter.position.set(hx+dx,.34,hz+12);g.add(planter);const shrub=new THREE.Mesh(new THREE.SphereGeometry(1.15,10,8),material(0x426a43));shrub.position.set(hx+dx,1.2,hz+12);g.add(shrub);}
- buildCoastalEdge(g,h);
+ buildCoastalEdge(g,h,index);
  scene.add(g);return g;
 }
