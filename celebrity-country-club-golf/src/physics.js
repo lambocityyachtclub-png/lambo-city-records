@@ -10,6 +10,13 @@ export const CLUBS={
  putter:{loft:2,carry:0,roll:0}
 };
 const G=32.174/3, BALL_R=.0233, CUP_R=.059, SURFACE_Y=.012;
+export function shotProfile(key,mode="full"){
+ const club=CLUBS[key];if(!club)throw new Error("Unknown club: "+key);
+ if(key==="putter"||mode==="full")return {loft:club.loft,carryMultiplier:1};
+ const profiles={punch:{loft:.62,carry:.9},pitch:{loft:1.28,carry:.68},chip:{loft:1.55,carry:.35}};
+ const profile=profiles[mode]||profiles.full||{loft:1,carry:1};
+ return {loft:club.loft*profile.loft,carryMultiplier:profile.carry};
+}
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 
 function makeDimpleTexture(){
@@ -60,16 +67,16 @@ function capture(ball,fromX,fromZ){
  }
  return false;
 }
-export function launchBall(ball,key,power,aimDegrees,windMph=0,carryOverride=null){
+export function launchBall(ball,key,power,aimDegrees,windMph=0,carryOverride=null,shotMode="full"){
  const club=CLUBS[key];if(!club)throw new Error("Unknown club: "+key);
- const angle=THREE.MathUtils.degToRad(club.loft),aim=THREE.MathUtils.degToRad(aimDegrees);
+ const profile=shotProfile(key,shotMode),angle=THREE.MathUtils.degToRad(profile.loft),aim=THREE.MathUtils.degToRad(aimDegrees);
  if(key==="putter"){
   const rollDistance=22*clamp(power/100,0,1);
   const friction=ball.surface==="green"?1.15:1.65;
   const speed=Math.sqrt(2*friction*rollDistance);
   ball.velocity.set(Math.sin(aim)*speed,0,-Math.cos(aim)*speed);ball.airborne=false;
  }else{
-  const targetCarry=(Number.isFinite(carryOverride)&&carryOverride>0?carryOverride:club.carry)*clamp(power/100,0,1);
+  const targetCarry=(Number.isFinite(carryOverride)&&carryOverride>0?carryOverride:club.carry)*profile.carryMultiplier*clamp(power/100,0,1);
   const speed=Math.sqrt(Math.max(.01,targetCarry*G/Math.sin(2*angle)));
   ball.velocity.set(Math.sin(aim)*Math.cos(angle)*speed,Math.sin(angle)*speed,-Math.cos(aim)*Math.cos(angle)*speed);
   ball.airborne=true;
