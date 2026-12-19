@@ -1,81 +1,72 @@
 import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
 
+// Course geometry and gameplay share one unit: one world unit equals one yard.
 export const HOLES = [
-  { par:4, length:382, tee:[0,72], green:[0,-8], bend:0, water:false, bunker:true },
-  { par:3, length:164, tee:[-8,68], green:[30,8], bend:18, water:true, bunker:true },
-  { par:5, length:518, tee:[0,74], green:[-34,-22], bend:-22, water:true, bunker:true },
-  { par:4, length:405, tee:[0,72], green:[-25,-5], bend:-12, water:false, bunker:true },
-  { par:4, length:344, tee:[0,72], green:[26,-4], bend:15, water:false, bunker:true },
-  { par:3, length:181, tee:[-18,64], green:[20,-10], bend:12, water:true, bunker:false },
-  { par:5, length:535, tee:[0,74], green:[-20,-30], bend:-15, water:false, bunker:true },
-  { par:4, length:397, tee:[0,72], green:[-30,-6], bend:-18, water:true, bunker:true },
-  { par:4, length:366, tee:[0,72], green:[18,-8], bend:10, water:false, bunker:true }
+ {name:"The Welcome",par:4,length:382,tee:[0,382],green:[0,0],width:34,bend:0,hazards:[{type:"bunker",x:-19,z:65,r:9},{type:"bunker",x:17,z:28,r:8}]},
+ {name:"Palm Reach",par:3,length:164,tee:[-8,164],green:[8,0],width:30,bend:8,hazards:[{type:"water",x:-18,z:34,w:28,d:36}]},
+ {name:"Golden Bend",par:5,length:518,tee:[0,518],green:[35,0],width:39,bend:28,hazards:[{type:"bunker",x:18,z:285,r:11},{type:"water",x:53,z:120,w:34,d:48}]},
+ {name:"The Orchard",par:4,length:405,tee:[0,405],green:[-25,0],width:34,bend:-20,hazards:[{type:"bunker",x:-42,z:80,r:9}]},
+ {name:"Island Crown",par:4,length:344,tee:[0,344],green:[26,0],width:34,bend:17,hazards:[{type:"water",x:4,z:38,w:68,d:54}]},
+ {name:"Windward",par:3,length:181,tee:[-18,181],green:[20,0],width:32,bend:12,hazards:[{type:"water",x:0,z:48,w:30,d:35}]},
+ {name:"Clubhouse Run",par:5,length:535,tee:[0,535],green:[-20,0],width:40,bend:-18,hazards:[{type:"bunker",x:-39,z:115,r:10}]},
+ {name:"The Long Table",par:4,length:397,tee:[0,397],green:[-30,0],width:36,bend:-20,hazards:[{type:"water",x:-4,z:70,w:30,d:42},{type:"bunker",x:-48,z:35,r:8}]},
+ {name:"Celebrity Finish",par:4,length:366,tee:[0,366],green:[18,0],width:36,bend:12,hazards:[{type:"water",x:0,z:38,w:58,d:38},{type:"bunker",x:-25,z:16,r:8}]}
 ];
-
-const mat=(color,roughness=1)=>new THREE.MeshStandardMaterial({color,roughness});
-function ellipse(parent,x,z,rx,rz,y,material,segments=48){
-  const mesh=new THREE.Mesh(new THREE.CircleGeometry(1,segments),material);
-  mesh.rotation.x=-Math.PI/2;mesh.position.set(x,y,z);mesh.scale.set(rx,rz,1);parent.add(mesh);return mesh;
+const material=(color,roughness=1,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+function patch(parent,x,z,w,d,y,mat){
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),mat);m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.receiveShadow=true;parent.add(m);return m;
+}
+function circle(parent,x,z,r,y,mat,segments=40){
+ const m=new THREE.Mesh(new THREE.CircleGeometry(r,segments),mat);m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.receiveShadow=true;parent.add(m);return m;
+}
+function ribbon(points,width){
+ const verts=[],indices=[];
+ for(let i=0;i<points.length;i++){
+  const prev=points[Math.max(0,i-1)],next=points[Math.min(points.length-1,i+1)];
+  const dx=next.x-prev.x,dz=next.z-prev.z,len=Math.hypot(dx,dz)||1;
+  const nx=-dz/len*width/2,nz=dx/len*width/2;
+  verts.push(points[i].x+nx,.012,points[i].z+nz,points[i].x-nx,.012,points[i].z-nz);
+  if(i<points.length-1){const a=i*2;indices.push(a,a+1,a+2,a+1,a+3,a+2);}
+ }
+ const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(verts,3));g.setIndex(indices);g.computeVertexNormals();return g;
 }
 function tree(parent,x,z,s=1){
-  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13*s,.2*s,1.8*s,7),mat(0x705035));
-  trunk.position.set(x,.9*s,z);parent.add(trunk);
-  const crown=new THREE.Mesh(new THREE.ConeGeometry(1.05*s,2.8*s,8),mat(0x244b32));
-  crown.position.set(x,2.8*s,z);parent.add(crown);
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22*s,.3*s,2.4*s,7),material(0x705035));trunk.position.set(x,1.2*s,z);trunk.castShadow=true;parent.add(trunk);
+ const crown=new THREE.Mesh(new THREE.SphereGeometry(2.1*s,9,7),material(0x31583b));crown.position.set(x,3.1*s,z);crown.castShadow=true;parent.add(crown);
 }
-function bunker(parent,x,z,rx,rz){
-  ellipse(parent,x,z,rx,rz,.685,mat(0xd9c69b));
-  ellipse(parent,x,z,rx*.83,rz*.78,.692,mat(0xe6d5ad));
+function bunker(parent,x,z,r){
+ circle(parent,x,z,r*1.12,.018,material(0x66794f));
+ circle(parent,x,z,r,.026,material(0xdcc99d));
 }
-export function buildCourse(scene,holeIndex){
-  const group=new THREE.Group();group.name="CCC_GOLF_COURSE";
-  const hole=HOLES[holeIndex];
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(250,220),mat(0x31563b));
-  ground.rotation.x=-Math.PI/2;ground.position.y=.55;group.add(ground);
-  // Layered rough and fairway corridor. The fairway bends subtly toward the green.
-  ellipse(group,0,28,42,83,.58,mat(0x3b6945),64);
-  const midX=hole.bend;
-  const fairway=new THREE.Mesh(new THREE.CatmullRomCurve3([
-    new THREE.Vector3(hole.tee[0],.63,hole.tee[1]),
-    new THREE.Vector3(midX*.45,.63,42),
-    new THREE.Vector3(midX,.63,18),
-    new THREE.Vector3(hole.green[0],.63,hole.green[1])
-  ]).getPoints(60).length>1?new THREE.ShapeGeometry((()=>{const s=new THREE.Shape();s.moveTo(hole.tee[0]-13,hole.tee[1]);s.quadraticCurveTo(midX-19,25,hole.green[0]-15,hole.green[1]);s.lineTo(hole.green[0]+15,hole.green[1]);s.quadraticCurveTo(midX+19,25,hole.tee[0]+13,hole.tee[1]);s.closePath();return s;})()):new THREE.PlaneGeometry(1,1),mat(0x548451));
-  fairway.rotation.x=-Math.PI/2;fairway.position.y=.64;group.add(fairway);
-  ellipse(group,hole.green[0],hole.green[1],12,10,.67,mat(0x78a96a),56);
-  ellipse(group,hole.green[0],hole.green[1],4.2,3.5,.685,mat(0x91bd79),48);
-  // Tee box and tee marker pair.
-  ellipse(group,hole.tee[0],hole.tee[1],9,6,.66,mat(0x6d9a59));
-  for(const x of [-3,3]){
-    const marker=new THREE.Mesh(new THREE.ConeGeometry(.35,.65,5),mat(0xd6b66c));
-    marker.position.set(hole.tee[0]+x,.95,hole.tee[1]);group.add(marker);
-  }
-  // Cup, flag stick, and flag.
-  const cup=ellipse(group,hole.green[0],hole.green[1],.38,.38,.70,mat(0x172016),24);
-  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,5.4,8),mat(0xf1eee4));
-  pole.position.set(hole.green[0],3.35,hole.green[1]);group.add(pole);
-  const flag=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({color:0xc7a24f,side:THREE.DoubleSide}));
-  const verts=new Float32Array([0,0,0,2.2,-.25,0,0,-1.1,.08]);flag.geometry.setAttribute("position",new THREE.BufferAttribute(verts,3));flag.geometry.computeVertexNormals();flag.position.set(hole.green[0]+.04,5.8,hole.green[1]);group.add(flag);
-  if(hole.bunker){bunker(group,hole.green[0]-15,hole.green[1]+7,5.8,3.4);bunker(group,hole.green[0]+15,hole.green[1]-3,5.2,3);}
-  if(hole.water){
-    const pond=ellipse(group,hole.green[0]+(hole.bend>0?-22:22),hole.green[1]+18,17,12,.62,new THREE.MeshStandardMaterial({color:0x315f65,metalness:.15,roughness:.18}));
-    pond.userData.hazard="water";
-  }
-  // Framing trees around play corridors, leaving the landing and sight lines open.
-  for(let i=0;i<26;i++){
-    const side=i%2?1:-1;const z=-5+(i*9)%88;const x=side*(35+(i%3)*5);
-    tree(group,x,z,.8+(i%4)*.12);
-  }
-  // Clubhouse sits behind the tee, outside the shot corridor.
-  const house=new THREE.Mesh(new THREE.BoxGeometry(30,7,12),mat(0xddd4bf,.75));
-  house.position.set(-48,4.05,76);group.add(house);
-  const roof=new THREE.Mesh(new THREE.BoxGeometry(32,1,14),mat(0x253a2d));
-  roof.position.set(-48,8,76);group.add(roof);
-  const terrace=new THREE.Mesh(new THREE.BoxGeometry(22,.35,8),mat(0xc3ad83));
-  terrace.position.set(-48,.85,65);group.add(terrace);
-  // Water boundary and distant landscape.
-  const horizon=new THREE.Mesh(new THREE.PlaneGeometry(250,70),mat(0x274b3d));
-  horizon.rotation.x=-Math.PI/2;horizon.position.set(0,.54,-105);group.add(horizon);
-  scene.add(group);
-  return group;
+export function buildCourse(scene,index){
+ const h=HOLES[index],g=new THREE.Group();g.name="CCC_GOLF_HOLE_"+(index+1);
+ patch(g,0,h.length/2,Math.max(220,h.width*5),h.length+150,-.08,material(0x34553a));
+ // Landing corridor bends gently while keeping the tee-to-green distance true to the scorecard.
+ const pts=[];
+ for(let i=0;i<=32;i++){const t=i/32;const bend=h.bend*Math.sin(Math.PI*t*.78);pts.push(new THREE.Vector3(h.tee[0]+(h.green[0]-h.tee[0])*t+bend,0,h.tee[1]+(h.green[1]-h.tee[1])*t));}
+ const fairway=new THREE.Mesh(ribbon(pts,h.width),material(0x67945b));fairway.receiveShadow=true;g.add(fairway);
+ patch(g,h.tee[0],h.tee[1],25,19,.025,material(0x83a96b));
+ patch(g,h.green[0],h.green[1],36,30,.035,material(0x6c9659));
+ circle(g,h.green[0],h.green[1],13,.045,material(0x91b979));
+ circle(g,h.green[0],h.green[1],.059,.052,material(0x111713),24);
+ // Flagstick is 7 feet high; all dimensions are in yards.
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.018,.022,7/3,8),material(0xf1eee4));pole.position.set(h.green[0],7/6,h.green[1]);pole.castShadow=true;g.add(pole);
+ const flagGeo=new THREE.BufferGeometry();flagGeo.setAttribute("position",new THREE.Float32BufferAttribute([0,2.2,0,1.25,1.85,0,0,1.5,0],3));flagGeo.computeVertexNormals();
+ const flag=new THREE.Mesh(flagGeo,new THREE.MeshStandardMaterial({color:0xc7a24f,side:THREE.DoubleSide}));flag.position.set(h.green[0]+.025,1.9,h.green[1]);g.add(flag);
+ for(const hz of h.hazards||[]){
+  if(hz.type==="bunker")bunker(g,hz.x,hz.z,hz.r);
+  else{const pond=patch(g,hz.x,hz.z,hz.w,hz.d,.012,material(0x326b78,.2,.12));pond.userData.hazard="water";}
+ }
+ // Trees frame the hole outside the playable corridor and avoid the green/landing zones.
+ for(const side of [-1,1])for(let i=0;i<9;i++){
+  const t=.12+i*.095,z=h.tee[1]+(h.green[1]-h.tee[1])*t;
+  const x=h.tee[0]+(h.green[0]-h.tee[0])*t+h.bend*Math.sin(Math.PI*t*.78)+side*(h.width*.85+8+(i%3)*3);
+  tree(g,x,z,.85+(i%3)*.12);
+ }
+ // Tee markers.
+ for(const dx of [-3,3]){const m=new THREE.Mesh(new THREE.SphereGeometry(.42,10,8),material(0xd3b16b,.35,.3));m.position.set(h.tee[0]+dx,.35,h.tee[1]);g.add(m);}
+ // Clubhouse behind the tee; visible but outside the playing corridor.
+ const house=new THREE.Mesh(new THREE.BoxGeometry(34,7,14),material(0xd8cfbb,.8));house.position.set(-h.width-35,3.5,h.tee[1]+22);g.add(house);
+ const roof=new THREE.Mesh(new THREE.BoxGeometry(37,1.1,16),material(0x263b2e));roof.position.set(-h.width-35,7.55,h.tee[1]+22);g.add(roof);
+ scene.add(g);return g;
 }
