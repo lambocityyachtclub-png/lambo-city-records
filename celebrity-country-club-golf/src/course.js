@@ -66,7 +66,22 @@ export function buildCourse(scene,index){
  // Tee markers.
  for(const dx of [-3,3]){const m=new THREE.Mesh(new THREE.SphereGeometry(.42,10,8),material(0xd3b16b,.35,.3));m.position.set(h.tee[0]+dx,.35,h.tee[1]);g.add(m);}
  // Clubhouse behind the tee; visible but outside the playing corridor.
- const house=new THREE.Mesh(new THREE.BoxGeometry(34,7,14),material(0xd8cfbb,.8));house.position.set(-h.width-35,3.5,h.tee[1]+22);g.add(house);
- const roof=new THREE.Mesh(new THREE.BoxGeometry(37,1.1,16),material(0x263b2e));roof.position.set(-h.width-35,7.55,h.tee[1]+22);g.add(roof);
+ const hx=-h.width-35,hz=h.tee[1]+22;
+ const house=new THREE.Mesh(new THREE.BoxGeometry(34,7,14),material(0xd8cfbb,.8));house.position.set(hx,3.5,hz);house.castShadow=true;house.receiveShadow=true;g.add(house);
+ const plinth=new THREE.Mesh(new THREE.BoxGeometry(35,.65,15),material(0x9c927e));plinth.position.set(hx,.33,hz);g.add(plinth);
+ const roof=new THREE.Mesh(new THREE.BoxGeometry(37,1.1,16),material(0x263b2e));roof.position.set(hx,7.55,hz);roof.castShadow=true;g.add(roof);
+ const canopy=new THREE.Mesh(new THREE.BoxGeometry(15,.45,4.2),material(0x263b2e));canopy.position.set(hx,5.4,hz+9);g.add(canopy);
+ const glass= new THREE.MeshStandardMaterial({color:0x35565a,roughness:.18,metalness:.12});
+ for(const side of [-1,1])for(let i=0;i<3;i++){
+  const win=new THREE.Mesh(new THREE.BoxGeometry(4.1,3.2,.16),glass);win.position.set(hx+side*(6+i*5),3.9,hz+7.08);g.add(win);
+  const mullion=new THREE.Mesh(new THREE.BoxGeometry(.12,3.25,.2),material(0xb9a77c,.45,.25));mullion.position.set(hx+side*(6+i*5),3.9,hz+7.2);g.add(mullion);
+ }
+ const door=new THREE.Mesh(new THREE.BoxGeometry(2.2,4.3,.2),glass);door.position.set(hx,2.5,hz+7.1);g.add(door);
+ for(const dx of [-6,6]){const column=new THREE.Mesh(new THREE.CylinderGeometry(.22,.28,5.3,10),material(0xe6ddca));column.position.set(hx+dx,2.7,hz+9.1);g.add(column);}
+ const sign=new THREE.Mesh(new THREE.BoxGeometry(12,1.25,.35),material(0x17271d,.55,.25));sign.position.set(hx,6.15,hz+7.2);g.add(sign);
+ const goldLetters=new THREE.Mesh(new THREE.BoxGeometry(8,.18,.12),material(0xd7b66b,.3,.55));goldLetters.position.set(hx,6.18,hz+7.42);g.add(goldLetters);
+ // Paved cart path and low ornamental planting create a deliberate arrival edge.
+ const path=patch(g,hx+21,hz+5,18,5,.018,material(0x9d9a87,.95));path.rotation.z=0;
+ for(const dx of [-9,9]){const planter=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.8,.65,12),material(0x6c7055));planter.position.set(hx+dx,.34,hz+12);g.add(planter);const shrub=new THREE.Mesh(new THREE.SphereGeometry(1.15,10,8),material(0x426a43));shrub.position.set(hx+dx,1.2,hz+12);g.add(shrub);}
  scene.add(g);return g;
 }
