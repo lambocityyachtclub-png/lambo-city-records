@@ -10,17 +10,17 @@ Standalone browser-based golf game candidate developed alongside LAMBO CITY.
 - No production deployment or live-world integration is authorized by this branch.
 
 ## Current engineering status
-The current branch has a nine-hole course, standalone Three.js rendering, club selection, aim/power controls, a live nine-hole scorecard with par for each hole, round totals and restart, a subtle aim guide and live distance-to-pin display, calibrated yard-based course coordinates, first-pass ball-flight and roll physics, cup-capture logic, lie classification for fairway/green/rough/bunker, landing-surface friction, and water-hazard/out-of-bounds penalties with a drop at the previous safe lie. The flag responds visually to the wind indicator. The clubhouse arrival building now has a detailed façade, glazing, canopy, columns, sign and planting.
+The current branch has a nine-hole course, standalone Three.js rendering, club selection, aim/power controls, a live nine-hole scorecard with par for each hole, round totals and restart, a subtle aim guide and live distance-to-pin display, calibrated yard-based course coordinates, first-pass ball-flight and roll physics, contoured putting greens with gravity-driven break, cup-capture logic, lie classification for fairway/green/rough/bunker, landing-surface friction, and water-hazard/out-of-bounds penalties with a drop at the previous safe lie. The flag responds visually to the wind indicator. The clubhouse arrival building now has a detailed façade, glazing, canopy, columns, sign and planting.
 
 The course and physics are still a prototype. The full-power carry targets are 245 yd (driver), 215 yd (3 wood), 150 yd (7 iron), and 90 yd (wedge) under calm, level conditions. These targets are now expressed in the same world unit as course geometry: one world unit equals one yard.
 
-A browser-run calibration page is available at `tests/calibration.html`. It checks full-power carry against the target values, a controlled 10-yard putt, and a fast putt that should not be captured. Serve this directory over HTTP and open the page in a modern browser. Passing this harness is not a substitute for visual gameplay testing or iPad Safari testing.
+A browser-run calibration page is available at `tests/calibration.html`. It checks full-power carry against the target values, a controlled 10-yard putt, a fast putt that should not be captured, landing-surface response, water-stop behavior, and downhill putting break. Serve this directory over HTTP and open the page in a modern browser. Passing this harness is not a substitute for visual gameplay testing or iPad Safari testing.
 
 ## Remaining work
 - Run the calibration harness in a real browser and correct any failures.
 - Play-test all nine holes in desktop and iPad Safari.
 - Run the browser calibration harness for carry, putting, landing-surface and hazard-stop checks; then test hazard edge cases, out-of-bounds, slopes, and the complete scorecard/round flow on desktop and iPad Safari.
-- Improve green contours, putting break, wind model, ball-camera behavior, and sound.
+- Improve the wind model, ball-camera behavior, and sound; validate putting break and green contours in live play.
 - Complete scorecard, round restart, accessibility, and performance profiling.
 - Add clubhouse, practice facilities, golf carts, tournaments, and ALIVE integration only after core play is reliable.
 
