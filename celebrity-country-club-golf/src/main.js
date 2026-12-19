@@ -9,7 +9,7 @@ const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,1400);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;mount.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xeaf4ed,0x526247,1.7));
-const sun=new THREE.DirectionalLight(0xffedc6,1.8);sun.position.set(-35,65,35);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const sun=new THREE.DirectionalLight(0xffedc6,1.8);sun.position.set(-35,65,35);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);\nconst aimGeometry=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);const aimGuide=new THREE.Line(aimGeometry,new THREE.LineBasicMaterial({color:0xd7b66b,transparent:true,opacity:.48,depthWrite:false}));aimGuide.renderOrder=3;scene.add(aimGuide);
 let courseGroup=null,ball=createBall(scene),holeIndex=0,strokes=0,total=0,wind=3,holeFinished=false,roundFinished=false,shotPending=false;
 let last=performance.now(),lastSafe={x:0,z:0,surface:'fairway'},hazardResolved=false,holeScores=Array(9).fill(null);
 const setMessage=t=>ui.message.textContent=t;
@@ -84,7 +84,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/10
    setMessage('Ball at rest on '+lie+' — '+d.toFixed(1)+' yards from the cup. Choose your next club.');
   }
  }
- updateCamera(dt);renderer.render(scene,camera);
+ const h=HOLES[holeIndex],p=ball.mesh.position,remaining=Math.hypot(p.x-h.green[0],p.z-h.green[1]);ui.distance.textContent=Math.round(remaining)+" yd";\n aimGuide.visible=ball.stopped&&!shotPending&&!holeFinished&&!roundFinished;\n if(aimGuide.visible){const a=THREE.MathUtils.degToRad(Number(ui.aim.value)),length=ui.club.value==="putter"?9:30;const pos=aimGuide.geometry.attributes.position;pos.setXYZ(0,p.x,.055,p.z);pos.setXYZ(1,p.x+Math.sin(a)*length,.055,p.z-Math.cos(a)*length);pos.needsUpdate=true;aimGuide.geometry.computeBoundingSphere();}\n updateCamera(dt);renderer.render(scene,camera);
 }
 window.addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 loadHole(0);refreshControls();loading.classList.add("hidden");requestAnimationFrame(frame);
