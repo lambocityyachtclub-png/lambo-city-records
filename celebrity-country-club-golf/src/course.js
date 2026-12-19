@@ -67,6 +67,55 @@ function bunker(parent,x,z,r){
   parent.add(line);
  }
 }
+
+function buildCoastalEdge(parent,h){
+ // Original coastal scenery inspired by Southern California bluffs; it is not a copy of a real hole layout.
+ const zStart=-170,zEnd=h.length+170,edgeX=128,steps=56,vertices=[],indices=[];
+ for(let i=0;i<=steps;i++){
+  const t=i/steps,z=zStart+(zEnd-zStart)*t;
+  const x=edgeX+Math.sin(t*13.2)*2.1+Math.sin(t*31.7)*.9;
+  const top=.15+Math.sin(t*17.4)*.35;
+  vertices.push(x,top,z,x+2,-16.8,z);
+  if(i<steps){const a=i*2;indices.push(a,a+1,a+2,a+1,a+3,a+2);}
+ }
+ const cliffGeo=new THREE.BufferGeometry();
+ cliffGeo.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));
+ cliffGeo.setIndex(indices);cliffGeo.computeVertexNormals();
+ const cliff=new THREE.Mesh(cliffGeo,new THREE.MeshStandardMaterial({color:0x766b59,roughness:1,side:THREE.DoubleSide}));
+ cliff.receiveShadow=true;parent.add(cliff);
+ // A narrow native-grass bluff cap softens the transition from the course to the cliff edge.
+ patch(parent,edgeX+5,(zStart+zEnd)/2,10,zEnd-zStart,.025,material(0x667b55,.98));
+ // Pacific water sits below the bluff, with a distant uninterrupted horizon.
+ const ocean=new THREE.Mesh(new THREE.PlaneGeometry(1250,zEnd-zStart+420),new THREE.MeshStandardMaterial({color:0x286f83,roughness:.24,metalness:.16}));
+ ocean.rotation.x=-Math.PI/2;ocean.position.set(760,-16.82,(zStart+zEnd)/2);ocean.receiveShadow=true;parent.add(ocean);
+ // Pale surf and subtle water glints add scale without creating distracting geometry.
+ const foamMat=new THREE.LineBasicMaterial({color:0xc4d9d4,transparent:true,opacity:.24});
+ for(let i=0;i<15;i++){
+  const z=zStart+24+i*(zEnd-zStart-48)/14,points=[];
+  for(let j=0;j<=24;j++){
+   const t=j/24,x=edgeX+18+t*175;
+   points.push(new THREE.Vector3(x,-16.72,z+Math.sin(t*8+i*.7)*1.25));
+  }
+  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),foamMat);parent.add(line);
+ }
+ // Wind-shaped coastal pines and low scrub frame the vista without blocking play.
+ for(let i=0;i<7;i++){
+  const z=zStart+38+i*(zEnd-zStart-76)/6,x=edgeX-4+(i%2)*5;
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16,.25,5.2,7),material(0x70563c));
+  trunk.position.set(x,2.55,z);trunk.rotation.z=.09;trunk.castShadow=true;parent.add(trunk);
+  for(let layer=0;layer<3;layer++){
+   const crown=new THREE.Mesh(new THREE.SphereGeometry(1,9,7),material(0x45664b));
+   crown.scale.set(2.9-layer*.35,.48,1.05-layer*.12);
+   crown.position.set(x+1.1+layer*.25,4.45-layer*.65,z);crown.castShadow=true;parent.add(crown);
+  }
+ }
+ for(let i=0;i<24;i++){
+  const t=i/23,z=zStart+18+t*(zEnd-zStart-36),x=edgeX-2+Math.sin(i*4.1)*3;
+  const shrub=new THREE.Mesh(new THREE.SphereGeometry(.8+(i%3)*.25,7,6),material(i%2?0x667b52:0x7a8056));
+  shrub.scale.set(1.5,.55,1.05);shrub.position.set(x,.48,z);parent.add(shrub);
+ }
+}
+
 export function buildCourse(scene,index){
  const h=HOLES[index],g=new THREE.Group();g.name="CCC_GOLF_HOLE_"+(index+1);
  patch(g,0,h.length/2,Math.max(220,h.width*5),h.length+150,-.08,material(0x34553a));
@@ -117,5 +166,6 @@ export function buildCourse(scene,index){
  // Paved cart path and low ornamental planting create a deliberate arrival edge.
  const path=patch(g,hx+21,hz+5,18,5,.018,material(0x9d9a87,.95));path.rotation.z=0;
  for(const dx of [-9,9]){const planter=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.8,.65,12),material(0x6c7055));planter.position.set(hx+dx,.34,hz+12);g.add(planter);const shrub=new THREE.Mesh(new THREE.SphereGeometry(1.15,10,8),material(0x426a43));shrub.position.set(hx+dx,1.2,hz+12);g.add(shrub);}
+ buildCoastalEdge(g,h);
  scene.add(g);return g;
 }
