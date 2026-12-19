@@ -1,6 +1,6 @@
 # Celebrity Country Club Golf
 
-Standalone browser-based golf game candidate for development alongside LAMBO CITY.
+Standalone browser-based golf game candidate developed alongside LAMBO CITY.
 
 ## Guardrails
 - This package is isolated from the LAMBO CITY runtime.
@@ -9,18 +9,28 @@ Standalone browser-based golf game candidate for development alongside LAMBO CIT
 - Player identity, outfits, skins, memberships, and marketplace integration are deliberately deferred to ALIVE adapters.
 - No production deployment or live-world integration is authorized by this branch.
 
-## Current build
-The initial standalone vertical slice establishes a playable 9-hole round shell, procedural course generation, local ball-flight simulation, club selection, shot power/aim controls, score tracking, and touch-friendly controls.
+## Current engineering status
+The current branch has a nine-hole course shell, standalone Three.js rendering, club selection, aim/power controls, score tracking, calibrated yard-based course coordinates, first-pass ball-flight and roll physics, and cup-capture logic.
 
-## Development status
-This is an early playable foundation, not a completed production golf simulator. Remaining work includes richer hole-by-hole course design, validated golf physics, putting-specific mechanics, hazards/rules, audio, accessibility, multiplayer, performance profiling, and iPad Safari testing.
+The course and physics are still a prototype. The full-power carry targets are 245 yd (driver), 215 yd (3 wood), 150 yd (7 iron), and 90 yd (wedge) under calm, level conditions. These targets are now expressed in the same world unit as course geometry: one world unit equals one yard.
+
+A browser-run calibration page is available at `tests/calibration.html`. It checks full-power carry against the target values, a controlled 10-yard putt, and a fast putt that should not be captured. Serve this directory over HTTP and open the page in a modern browser. Passing this harness is not a substitute for visual gameplay testing or iPad Safari testing.
+
+## Remaining work
+- Run the calibration harness in a real browser and correct any failures.
+- Play-test all nine holes in desktop and iPad Safari.
+- Validate slope, lie, rough, bunker, water penalty/drop, out-of-bounds, and stroke rules.
+- Improve green contours, putting break, wind model, ball-camera behavior, and sound.
+- Complete scorecard, round restart, accessibility, and performance profiling.
+- Add clubhouse, practice facilities, golf carts, tournaments, and ALIVE integration only after core play is reliable.
 
 ## Run locally
-Serve this directory over HTTP (ES modules require a local web server) and open `index.html`.
+Serve this directory over HTTP (ES modules require a local web server) and open `index.html`. Open `tests/calibration.html` to run the browser physics checks.
 
 ## Architecture
 - `index.html`: standalone shell and HUD.
 - `styles.css`: responsive club UI.
-- `src/course.js`: procedural course geometry and hole definitions.
-- `src/physics.js`: ball flight and ground response.
+- `src/course.js`: hole definitions and procedural course geometry.
+- `src/physics.js`: ball flight, bounce, roll, and cup capture.
 - `src/main.js`: scene, camera, game loop, gameplay, and scorecard.
+- `tests/calibration.html`: browser-run shot-distance and putting checks.
