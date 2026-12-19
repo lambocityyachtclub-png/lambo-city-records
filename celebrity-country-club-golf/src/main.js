@@ -3,7 +3,7 @@ import {HOLES,buildCourse,greenTerrainAt} from "./course.js";
 import {CLUBS,createBall,launchBall,updateBall} from "./physics.js";
 
 const mount=document.querySelector("#game-canvas"),loading=document.querySelector("#loading");
-const ui={hole:document.querySelector("#hole-label"),par:document.querySelector("#par-label"),strokes:document.querySelector("#strokes"),toPar:document.querySelector("#to-par"),distance:document.querySelector("#distance"),wind:document.querySelector("#wind"),club:document.querySelector("#club"),aim:document.querySelector("#aim"),aimValue:document.querySelector("#aim-value"),power:document.querySelector("#power"),powerValue:document.querySelector("#power-value"),hit:document.querySelector("#hit"),reset:document.querySelector("#reset"),next:document.querySelector("#next-hole"),restart:document.querySelector("#restart-round"),message:document.querySelector("#message"),scorecard:document.querySelector("#scorecard"),roundTotal:document.querySelector("#round-total"),caddieClub:document.querySelector("#caddie-club"),caddieAdvice:document.querySelector("#caddie-advice"),caddieUse:document.querySelector("#caddie-use"),caddieContext:document.querySelector("#caddie-context")};
+const ui={hole:document.querySelector("#hole-label"),par:document.querySelector("#par-label"),strokes:document.querySelector("#strokes"),toPar:document.querySelector("#to-par"),distance:document.querySelector("#distance"),wind:document.querySelector("#wind"),club:document.querySelector("#club"),aim:document.querySelector("#aim"),aimValue:document.querySelector("#aim-value"),power:document.querySelector("#power"),powerValue:document.querySelector("#power-value"),hit:document.querySelector("#hit"),reset:document.querySelector("#reset"),next:document.querySelector("#next-hole"),restart:document.querySelector("#restart-round"),message:document.querySelector("#message"),scorecard:document.querySelector("#scorecard"),roundTotal:document.querySelector("#round-total"),caddieClub:document.querySelector("#caddie-club"),caddieAdvice:document.querySelector("#caddie-advice"),caddieUse:document.querySelector("#caddie-use"),caddieContext:document.querySelector("#caddie-context"),bagSave:document.querySelector("#bag-save"),bagInputs:{driver:document.querySelector("#bag-driver"),wood:document.querySelector("#bag-wood"),iron7:document.querySelector("#bag-iron7"),wedge:document.querySelector("#bag-wedge")}};
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9dbdca);scene.fog=new THREE.Fog(0xa9c4cc,260,1080);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,1400);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
@@ -14,6 +14,11 @@ const aimGeometry=new THREE.BufferGeometry();aimGeometry.setAttribute("position"
 let courseGroup=null,ball=createBall(scene),holeIndex=0,strokes=0,total=0,holeFinished=false,roundFinished=false,shotPending=false;
 let last=performance.now(),lastSafe={x:0,z:0,surface:'fairway'},hazardResolved=false,holeScores=Array(9).fill(null),wind={x:0,z:-1,speed:3,heading:'N',angle:0},currentShotHeading=0;
 let audioContext=null,caddieSignature="";
+const BAG_DEFAULTS={driver:245,wood:215,iron7:150,wedge:90};
+let playerBag={...BAG_DEFAULTS};
+try{const saved=JSON.parse(localStorage.getItem("ccc-golf-bag-v1")||"null");if(saved)for(const key of Object.keys(BAG_DEFAULTS)){const value=Number(saved[key]);if(Number.isFinite(value)&&value>=10&&value<=350)playerBag[key]=value;}}catch{}
+for(const key of Object.keys(playerBag))ui.bagInputs[key].value=playerBag[key];
+ui.bagSave.addEventListener("click",()=>{for(const key of Object.keys(playerBag)){const value=Number(ui.bagInputs[key].value);if(!Number.isFinite(value)||value<10||value>350){setMessage("Enter a valid carry distance between 10 and 350 yards for each club.");return;}playerBag[key]=value;}try{localStorage.setItem("ccc-golf-bag-v1",JSON.stringify(playerBag));}catch{}caddieSignature="";refreshCaddie();setMessage("Your personal carry distances are saved on this device. Caddie recommendations will now use your bag.");});
 function playSound(kind){
  try{
   const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
@@ -72,8 +77,8 @@ function caddieRecommendation(){
  const heading=Math.atan2(dx,-dz),tailwind=(wind.x*Math.sin(heading)+wind.z*(-Math.cos(heading)))*wind.speed;
  const adjusted=THREE.MathUtils.clamp(distance-tailwind*.55,1,600);
  const choices=["wedge","iron7","wood","driver"];
- let key=choices.find(k=>adjusted/CLUBS[k].carry*100<=100&&adjusted/CLUBS[k].carry*100>=58)|| (adjusted<90?"wedge":"driver");
- let power=THREE.MathUtils.clamp(adjusted/CLUBS[key].carry*100,58,100);
+ let key=choices.find(k=>adjusted/playerBag[k]*100<=100&&adjusted/CLUBS[k].carry*100>=58)|| (adjusted<90?"wedge":"driver");
+ let power=THREE.MathUtils.clamp(adjusted/playerBag[key]*100,58,100);
  let reason=lie==="sand"?"Bunker lie: favor a controlled wedge and prioritize getting safely out.":lie==="rough"?"Rough lie: expect less predictable contact; consider one extra club.":tailwind>2?"Helping wind: the caddie has reduced the effective yardage.":tailwind< -2?"Into the wind: the caddie has added effective yardage.":"Based on your current yardage and the wind, this is the closest carry match.";
  if(lie==="rough"&&key!=="driver"){const idx=choices.indexOf(key);key=choices[Math.min(3,idx+1)];power=THREE.MathUtils.clamp(adjusted/CLUBS[key].carry*100,58,100);}
  return {key,power,reason,distance,lie,tailwind};
@@ -108,7 +113,7 @@ ui.hit.addEventListener("click",()=>{
  if(key==="putter"&&lie!=="green"){setMessage("Move onto the putting green before using the putter.");return;}
  if(key!=="putter"&&lie==="green"){setMessage("On the green, select the putter for this stroke.");return;}
  ball.surface=lie;hazardResolved=false;
- currentShotHeading=shotHeading();launchBall(ball,key,power,THREE.MathUtils.radToDeg(currentShotHeading),wind);playSound("shot");strokes++;total++;shotPending=true;ui.hit.disabled=true;updateScore();setMessage("Stroke "+strokes+" in progress. Watch the flight and roll.");
+ currentShotHeading=shotHeading();launchBall(ball,key,power,THREE.MathUtils.radToDeg(currentShotHeading),wind,playerBag[key]||CLUBS[key].carry);playSound("shot");strokes++;total++;shotPending=true;ui.hit.disabled=true;updateScore();setMessage("Stroke "+strokes+" in progress. Watch the flight and roll.");
 });
 ui.reset.addEventListener("click",()=>{if(strokes>0){setMessage("A played ball cannot be reset without a penalty. Continue the hole.");return;}positionBall();ui.hit.disabled=false;setMessage("Ball reset to the tee.");});
 ui.next.addEventListener("click",()=>{if(!holeFinished)return;if(holeIndex<8)loadHole(holeIndex+1);else{roundFinished=true;ui.next.disabled=true;ui.next.textContent="ROUND COMPLETE";ui.hit.disabled=true;ui.restart.disabled=false;const parTotal=HOLES.reduce((sum,h)=>sum+h.par,0),diff=total-parTotal;setMessage("Nine-hole round complete: "+total+" strokes — "+(diff===0?"even par":diff>0?diff+" over par":Math.abs(diff)+" under par")+".");}});
