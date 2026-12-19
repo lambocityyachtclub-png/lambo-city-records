@@ -35,8 +35,15 @@ function tree(parent,x,z,s=1){
  const crown=new THREE.Mesh(new THREE.SphereGeometry(2.1*s,9,7),material(0x31583b));crown.position.set(x,3.1*s,z);crown.castShadow=true;parent.add(crown);
 }
 function bunker(parent,x,z,r){
- circle(parent,x,z,r*1.12,.012,material(0x66794f));
- circle(parent,x,z,r,.012,material(0xdcc99d));
+ circle(parent,x,z,r*1.18,.012,material(0x526d45));
+ circle(parent,x,z,r,.018,material(0xd9c79e));
+ const rakeMat=material(0xc4b184,.95);
+ for(let i=-2;i<=2;i++){
+  const line=new THREE.Mesh(new THREE.BoxGeometry(r*1.35,.012,.045),rakeMat);
+  line.position.set(x,z+i*r*.27,.034);
+  line.rotation.x=-Math.PI/2;
+  parent.add(line);
+ }
 }
 export function buildCourse(scene,index){
  const h=HOLES[index],g=new THREE.Group();g.name="CCC_GOLF_HOLE_"+(index+1);
@@ -45,17 +52,24 @@ export function buildCourse(scene,index){
  const pts=[];
  for(let i=0;i<=32;i++){const t=i/32;const bend=h.bend*Math.sin(Math.PI*t*.78);pts.push(new THREE.Vector3(h.tee[0]+(h.green[0]-h.tee[0])*t+bend,0,h.tee[1]+(h.green[1]-h.tee[1])*t));}
  const fairway=new THREE.Mesh(ribbon(pts,h.width),material(0x67945b));fairway.receiveShadow=true;g.add(fairway);
+ const cartPts=pts.map((p,i)=>{const prev=pts[Math.max(0,i-1)],next=pts[Math.min(pts.length-1,i+1)];const dx=next.x-prev.x,dz=next.z-prev.z,len=Math.hypot(dx,dz)||1;return new THREE.Vector3(p.x+(dz/len)*(h.width*.92+5),0,p.z-(dx/len)*(h.width*.92+5));});
+ const cartPath=new THREE.Mesh(ribbon(cartPts,3.2),material(0xa6a18f,.96));cartPath.receiveShadow=true;g.add(cartPath);
  patch(g,h.tee[0],h.tee[1],25,19,.012,material(0x83a96b));
  patch(g,h.green[0],h.green[1],36,30,.012,material(0x6c9659));
- circle(g,h.green[0],h.green[1],13,.012,material(0x91b979));
- circle(g,h.green[0],h.green[1],.059,.013,material(0x111713),24);
+ circle(g,h.green[0],h.green[1],15,.011,material(0x547a4d));
+ circle(g,h.green[0],h.green[1],13,.014,material(0x91b979));
+ circle(g,h.green[0],h.green[1],.059,.016,material(0x111713),24);
  // Flagstick is 7 feet high; all dimensions are in yards.
  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.018,.022,7/3,8),material(0xf1eee4));pole.position.set(h.green[0],7/6,h.green[1]);pole.castShadow=true;g.add(pole);
  const flagGeo=new THREE.BufferGeometry();flagGeo.setAttribute("position",new THREE.Float32BufferAttribute([0,2.2,0,1.25,1.85,0,0,1.5,0],3));flagGeo.computeVertexNormals();
  const flag=new THREE.Mesh(flagGeo,new THREE.MeshStandardMaterial({color:0xc7a24f,side:THREE.DoubleSide}));flag.position.set(h.green[0]+.025,1.9,h.green[1]);g.add(flag);
  for(const hz of h.hazards||[]){
   if(hz.type==="bunker")bunker(g,hz.x,hz.z,hz.r);
-  else{const pond=patch(g,hz.x,hz.z,hz.w,hz.d,.012,material(0x326b78,.2,.12));pond.userData.hazard="water";}
+  else{
+   patch(g,hz.x,hz.z,hz.w+4,hz.d+4,.008,material(0x8b9970,.95));
+   const pond=patch(g,hz.x,hz.z,hz.w,hz.d,.014,new THREE.MeshStandardMaterial({color:0x326b78,roughness:.16,metalness:.18}));pond.userData.hazard='water';
+   const glint=new THREE.Mesh(new THREE.PlaneGeometry(hz.w*.34,.12),new THREE.MeshBasicMaterial({color:0x9bc5c0,transparent:true,opacity:.35}));glint.rotation.x=-Math.PI/2;glint.position.set(hz.x-hz.w*.12,.02,hz.z);g.add(glint);
+  }
  }
  // Trees frame the hole outside the playable corridor and avoid the green/landing zones.
  for(const side of [-1,1])for(let i=0;i<9;i++){
