@@ -28,7 +28,11 @@ export function createBall(scene){
  // enlarged for legibility on phones/tablets, without changing shot calculations.
  const geometry=new THREE.SphereGeometry(BALL_R,32,24);
  const material=new THREE.MeshStandardMaterial({color:0xffffff,map:makeDimpleTexture(),roughness:.38,metalness:0});
- const mesh=new THREE.Mesh(geometry,material);mesh.scale.setScalar(2.35);mesh.castShadow=true;
+ const sphere=new THREE.Mesh(geometry,material);sphere.scale.setScalar(2.35);
+ // Keep the enlarged visual sphere resting on the turf while the parent group's
+ // position remains the true regulation-ball center used by the physics solver.
+ sphere.position.y=BALL_R*(2.35-1);sphere.castShadow=true;
+ const mesh=new THREE.Group();mesh.add(sphere);
  mesh.position.set(0,SURFACE_Y+BALL_R,0);mesh.renderOrder=2;scene.add(mesh);
  const shadow=new THREE.Mesh(new THREE.CircleGeometry(.13,24),new THREE.MeshBasicMaterial({color:0x101810,transparent:true,opacity:.24,depthWrite:false}));
  shadow.rotation.x=-Math.PI/2;shadow.position.set(0,SURFACE_Y+.003,0);shadow.renderOrder=1;scene.add(shadow);
