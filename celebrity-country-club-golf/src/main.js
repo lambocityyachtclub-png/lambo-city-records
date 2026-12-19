@@ -3,9 +3,10 @@ import {HOLES,buildCourse,greenTerrainAt} from "./course.js";
 import {buildPracticeFacility} from "./practice.js";
 import {CLUBS,createBall,launchBall,updateBall,shotProfile} from "./physics.js";
 import {loadGolferProfile,saveGolferProfile} from "./player-profile.js";
+import {loadGolfProgress,saveGolfShot,saveCompletedRound,summarizeGolfProgress} from "./progress.js";
 
 const mount=document.querySelector("#game-canvas"),loading=document.querySelector("#loading");
-const ui={hole:document.querySelector("#hole-label"),par:document.querySelector("#par-label"),strokes:document.querySelector("#strokes"),toPar:document.querySelector("#to-par"),distance:document.querySelector("#distance"),wind:document.querySelector("#wind"),club:document.querySelector("#club"),shotMode:document.querySelector("#shot-mode"),aim:document.querySelector("#aim"),aimValue:document.querySelector("#aim-value"),power:document.querySelector("#power"),powerValue:document.querySelector("#power-value"),hit:document.querySelector("#hit"),reset:document.querySelector("#reset"),next:document.querySelector("#next-hole"),restart:document.querySelector("#restart-round"),message:document.querySelector("#message"),scorecard:document.querySelector("#scorecard"),roundTotal:document.querySelector("#round-total"),caddieClub:document.querySelector("#caddie-club"),caddieAdvice:document.querySelector("#caddie-advice"),caddieUse:document.querySelector("#caddie-use"),caddieContext:document.querySelector("#caddie-context"),bagSave:document.querySelector("#bag-save"),bagInputs:Object.fromEntries(["driver","wood","wood5","iron4","iron5","iron6","iron7","iron8","iron9","wedge","gapWedge","sandWedge","lobWedge"].map(key=>[key,document.querySelector("#bag-"+key)])),greenFront:document.querySelector("#green-front"),greenCenter:document.querySelector("#green-center"),greenBack:document.querySelector("#green-back"),targetLie:document.querySelector("#target-lie"),lastShot:document.querySelector("#last-shot"),playerName:document.querySelector("#player-name"),playerHandicap:document.querySelector("#player-handicap"),playerHandedness:document.querySelector("#player-handedness"),playerProfileSave:document.querySelector("#player-profile-save"),playerProfileStatus:document.querySelector("#player-profile-status")};
+const ui={hole:document.querySelector("#hole-label"),par:document.querySelector("#par-label"),strokes:document.querySelector("#strokes"),toPar:document.querySelector("#to-par"),distance:document.querySelector("#distance"),wind:document.querySelector("#wind"),club:document.querySelector("#club"),shotMode:document.querySelector("#shot-mode"),aim:document.querySelector("#aim"),aimValue:document.querySelector("#aim-value"),power:document.querySelector("#power"),powerValue:document.querySelector("#power-value"),hit:document.querySelector("#hit"),reset:document.querySelector("#reset"),next:document.querySelector("#next-hole"),restart:document.querySelector("#restart-round"),message:document.querySelector("#message"),scorecard:document.querySelector("#scorecard"),roundTotal:document.querySelector("#round-total"),caddieClub:document.querySelector("#caddie-club"),caddieAdvice:document.querySelector("#caddie-advice"),caddieUse:document.querySelector("#caddie-use"),caddieContext:document.querySelector("#caddie-context"),bagSave:document.querySelector("#bag-save"),bagInputs:Object.fromEntries(["driver","wood","wood5","iron4","iron5","iron6","iron7","iron8","iron9","wedge","gapWedge","sandWedge","lobWedge"].map(key=>[key,document.querySelector("#bag-"+key)])),greenFront:document.querySelector("#green-front"),greenCenter:document.querySelector("#green-center"),greenBack:document.querySelector("#green-back"),targetLie:document.querySelector("#target-lie"),lastShot:document.querySelector("#last-shot"),playerName:document.querySelector("#player-name"),playerHandicap:document.querySelector("#player-handicap"),playerHandedness:document.querySelector("#player-handedness"),playerProfileSave:document.querySelector("#player-profile-save"),playerProfileStatus:document.querySelector("#player-profile-status"),progressStats:document.querySelector("#progress-stats"),progressRecent:document.querySelector("#progress-recent")};
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9dbdca);scene.fog=new THREE.Fog(0xa9c4cc,260,1080);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,1400);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
@@ -15,6 +16,7 @@ const sun=new THREE.DirectionalLight(0xffe6c5,1.65);sun.position.set(-35,65,35);
 const aimGeometry=new THREE.BufferGeometry();aimGeometry.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(25*3),3));const aimGuide=new THREE.Line(aimGeometry,new THREE.LineBasicMaterial({color:0xd7b66b,transparent:true,opacity:.48,depthWrite:false}));aimGuide.renderOrder=3;scene.add(aimGuide);
 let courseGroup=null,practiceGroup=buildPracticeFacility(scene),practiceMode=false,practiceStation="range",practiceTarget={x:-190,z:232},practiceTee={x:-190,z:382},practiceAttempts=0,practiceReturn=null,ball=createBall(scene),holeIndex=0,strokes=0,total=0,holeFinished=false,roundFinished=false,shotPending=false;
 let shotStart=null,last=performance.now(),lastSafe={x:0,z:0,surface:'fairway'},hazardResolved=false,holeScores=Array(9).fill(null),wind={x:0,z:-1,speed:3,heading:'N',angle:0},currentShotHeading=0;
+let golfProgress=loadGolfProgress();
 let audioContext=null,caddieSignature="";
 const BAG_DEFAULTS={driver:245,wood:215,wood5:195,iron4:180,iron5:170,iron6:160,iron7:150,iron8:138,iron9:125,wedge:90,gapWedge:80,sandWedge:70,lobWedge:60};
 let playerBag={...BAG_DEFAULTS};
@@ -58,6 +60,30 @@ ui.playerProfileSave.addEventListener("click",()=>{
 function removeCourse(){if(!courseGroup)return;scene.remove(courseGroup);courseGroup.traverse(o=>{o.geometry?.dispose?.();if(o.material){for(const m of(Array.isArray(o.material)?o.material:[o.material]))m.dispose?.();}});courseGroup=null;}
 function updateScore(){const par=HOLES[holeIndex].par,diff=strokes-par;ui.strokes.textContent=strokes;ui.toPar.textContent=diff===0?"E":diff>0?"+"+diff:String(diff);ui.roundTotal.textContent=total+" strokes";renderScorecard();}
 function renderScorecard(){ui.scorecard.innerHTML=holeScores.map((score,i)=>`<div class="score-hole ${i===holeIndex?"current":""}"><small>H${i+1} · P${HOLES[i].par}</small><strong>${score===null?"—":score}</strong></div>`).join("");}
+function renderProgress(){
+ const stats=summarizeGolfProgress(golfProgress);
+ const value=n=>n===null?"—":n.toFixed(1);
+ ui.progressStats.innerHTML=[
+  ["SHOTS LOGGED",stats.totalShots],
+  ["PRACTICE SHOTS",stats.practiceShots],
+  ["ROUNDS COMPLETED",stats.rounds],
+  ["AVG CARRY",stats.averageCarry===null?"—":value(stats.averageCarry)+" yd"],
+  ["AVG LEAVE",stats.averageLeave===null?"—":value(stats.averageLeave)+" yd"],
+  ["PUTTS RECORDED",stats.putts],
+  ["WITHIN 10 YD",stats.withinTen===null?"—":stats.withinTen+"%"],
+  ["AVG ROUND",stats.averageRound===null?"—":value(stats.averageRound)+" strokes"]
+ ].map(([label,v])=>'<div class="progress-stat"><small>'+label+'</small><strong>'+v+'</strong></div>').join("");
+ ui.progressRecent.innerHTML=stats.recent.length?stats.recent.map(s=>{
+  const label=CLUBS[s.club]?.label||s.club;
+  const context=s.practice?(s.station||"practice").toUpperCase():"HOLE "+(s.hole||"—");
+  return '<div class="progress-shot"><span>'+context+' · '+label+'</span><b>'+(s.club==="putter"?Math.round(s.total)+" yd roll":Math.round(s.carry)+" yd carry")+'</b><small>'+Math.round(s.remaining)+' yd remaining'+(s.holed?" · HOLED":"")+'</small></div>';
+ }).join(""):'<small class="progress-empty">Your shots will appear here as you play.</small>';
+}
+function persistShotRecord(record){
+ const result=saveGolfShot(record);golfProgress=result.progress;renderProgress();
+ if(!result.ok)ui.progressRecent.insertAdjacentHTML("afterbegin",'<small class="progress-empty">Storage is full or unavailable; this shot was not saved.</small>');
+}
+renderProgress();
 function practiceLayout(station,distance){
  const layouts={
   range:{tee:{x:-190,z:382},target:{x:-190,z:382-distance}},
@@ -124,7 +150,7 @@ function refreshGreenTarget(){
  ui.greenBack.textContent=Math.round(d+15)+" yd";
  ui.targetLie.textContent="CURRENT LIE · "+lie.toUpperCase();
 }
-function recordShot(){
+function recordShot(holed=false){
  if(!shotStart)return;
  const p=ball.mesh.position,target=activeTarget(),landingX=ball.firstLandingX,landingZ=ball.firstLandingZ;
  const totalDistance=Math.hypot(p.x-shotStart.x,p.z-shotStart.z);
@@ -132,6 +158,7 @@ function recordShot(){
  const roll=Math.max(0,totalDistance-carry),pinDistance=Math.hypot(target.x-p.x,target.z-p.z);
  const clubName=CLUBS[shotStart.club]?.label||shotStart.club;
  ui.lastShot.textContent=shotStart.club==="putter"?`LAST SHOT · ${clubName} rolled ${Math.round(totalDistance)} yd · ${Math.round(pinDistance)} yd remaining.`:`LAST SHOT · ${clubName} / ${shotStart.mode} · carry ${Math.round(carry)} yd + roll ${Math.round(roll)} yd · ${Math.round(pinDistance)} yd remaining.`;
+ persistShotRecord({date:new Date().toISOString(),club:shotStart.club,mode:shotStart.mode,lie:shotStart.lie,carry,roll,total:totalDistance,remaining:pinDistance,holed,practice:practiceMode,station:practiceMode?practiceStation:null,hole:practiceMode?null:holeIndex+1});
  shotStart=null;
 }
 function caddieRecommendation(){
@@ -187,7 +214,7 @@ ui.hit.addEventListener("click",()=>{
  currentShotHeading=shotHeading();launchBall(ball,key,power,THREE.MathUtils.radToDeg(currentShotHeading),wind,playerBag[key]||CLUBS[key].carry,ui.shotMode.value);playSound("shot");if(!practiceMode){strokes++;total++;updateScore();}shotPending=true;document.querySelector("#practice-distance").disabled=practiceMode;document.querySelector("#practice-station").disabled=practiceMode;ui.hit.disabled=true;setMessage(practiceMode?"Practice shot in progress. Watch the flight and roll.":"Stroke "+strokes+" in progress. Watch the flight and roll.");
 });
 ui.reset.addEventListener("click",()=>{if(strokes>0&&!practiceMode){setMessage("A played ball cannot be reset without a penalty. Continue the hole.");return;}positionBall();ui.hit.disabled=false;setMessage(practiceMode?"Practice ball reset to the range tee.":"Ball reset to the tee.");});
-ui.next.addEventListener("click",()=>{if(!holeFinished)return;if(holeIndex<8)loadHole(holeIndex+1);else{roundFinished=true;ui.next.disabled=true;ui.next.textContent="ROUND COMPLETE";ui.hit.disabled=true;ui.restart.disabled=false;const parTotal=HOLES.reduce((sum,h)=>sum+h.par,0),diff=total-parTotal;setMessage("Nine-hole round complete: "+total+" strokes — "+(diff===0?"even par":diff>0?diff+" over par":Math.abs(diff)+" under par")+".");}});
+ui.next.addEventListener("click",()=>{if(!holeFinished)return;if(holeIndex<8)loadHole(holeIndex+1);else{roundFinished=true;ui.next.disabled=true;ui.next.textContent="ROUND COMPLETE";ui.hit.disabled=true;ui.restart.disabled=false;const parTotal=HOLES.reduce((sum,h)=>sum+h.par,0),diff=total-parTotal;golfProgress=saveCompletedRound(total,parTotal).progress;renderProgress();setMessage("Nine-hole round complete: "+total+" strokes — "+(diff===0?"even par":diff>0?diff+" over par":Math.abs(diff)+" under par")+". Your round has been added to local improvement history.");}});
 ui.restart.addEventListener("click",()=>{if(!roundFinished)return;total=0;holeScores.fill(null);loadHole(0);setMessage("New round started. Welcome back to Celebrity Country Club.");});
 function finishHole(){playSound("cup");holeFinished=true;shotPending=false;ui.hit.disabled=true;ui.next.disabled=false;holeScores[holeIndex]=strokes;updateScore();const h=HOLES[holeIndex],delta=strokes-h.par;const label=delta===-2?"Eagle":delta===-1?"Birdie":delta===0?"Par":delta===1?"Bogey":delta===2?"Double bogey":delta<0?"Under par":"Over par";setMessage("Holed! "+label+" — "+strokes+" strokes. Select Next Hole when ready.");}
 function updateCamera(dt){
@@ -213,10 +240,10 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/10
  }
  return greenTerrainAt(hNow,x,z);
 });
- if(shotPending&&state.inCup){recordShot();if(practiceMode){shotPending=false;practiceAttempts++;document.querySelector("#practice-distance").disabled=false;document.querySelector("#practice-station").disabled=false;ui.hit.disabled=false;document.querySelector("#practice-status").textContent="HOLED · "+practiceAttempts+" practice shot"+(practiceAttempts===1?"":"s");setMessage("Practice target holed. You completed it in "+practiceAttempts+" practice shot"+(practiceAttempts===1?"":"s")+". Choose another station or reset to try again.");}else finishHole();}
+ if(shotPending&&state.inCup){recordShot(true);if(practiceMode){shotPending=false;practiceAttempts++;document.querySelector("#practice-distance").disabled=false;document.querySelector("#practice-station").disabled=false;ui.hit.disabled=false;document.querySelector("#practice-status").textContent="HOLED · "+practiceAttempts+" practice shot"+(practiceAttempts===1?"":"s");setMessage("Practice target holed. You completed it in "+practiceAttempts+" practice shot"+(practiceAttempts===1?"":"s")+". Choose another station or reset to try again.");}else finishHole();}
  else if(shotPending&&state.stopped){
   shotPending=false;
-  recordShot();
+  recordShot(false);
   if(practiceMode){practiceAttempts++;document.querySelector("#practice-distance").disabled=false;document.querySelector("#practice-station").disabled=false;ui.hit.disabled=false;const d=Math.hypot(ball.mesh.position.x-practiceTarget.x,ball.mesh.position.z-practiceTarget.z);document.querySelector("#practice-status").textContent=practiceStation.toUpperCase()+" · "+practiceAttempts+" shot"+(practiceAttempts===1?"":"s")+" · "+d.toFixed(1)+" yd remaining";setMessage("Practice result · "+d.toFixed(1)+" yd from the target after "+practiceAttempts+" practice shot"+(practiceAttempts===1?"":"s")+". Reset the ball to try again.");}
   else if(!resolveLanding()){
    ui.hit.disabled=false;
