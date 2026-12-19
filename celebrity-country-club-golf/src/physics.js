@@ -73,7 +73,9 @@ export function launchBall(ball,key,power,aimDegrees,windMph=0){
   const speed=Math.sqrt(Math.max(.01,targetCarry*G/Math.sin(2*angle)));
   ball.velocity.set(Math.sin(aim)*Math.cos(angle)*speed,Math.sin(angle)*speed,-Math.cos(aim)*Math.cos(angle)*speed);
   ball.airborne=true;
-  const wx=typeof windMph==='number'?windMph:(windMph?.x||0)*(windMph?.speed||0);\n  const wz=typeof windMph==='number'?0:(windMph?.z||0)*(windMph?.speed||0);\n  ball.windX=wx*.4889*.10;ball.windZ=wz*.4889*.10;
+  const wx=typeof windMph==='number'?windMph:(windMph?.x||0)*(windMph?.speed||0);
+  const wz=typeof windMph==='number'?0:(windMph?.z||0)*(windMph?.speed||0);
+  ball.windX=wx*.4889*.10;ball.windZ=wz*.4889*.10;
  }
  ball.active=true;ball.stopped=false;ball.inCup=false;ball.bounces=0;ball.firstLandingZ=null;
  return ball;
