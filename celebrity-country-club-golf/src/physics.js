@@ -1,47 +1,76 @@
 import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
 
+// Units: yards, seconds, yards/second. Club carry values are calibrated targets
+// for a full-power, calm-air shot on level ground; actual results vary with conditions.
 export const CLUBS={
-  driver:{loft:11,maxCarry:245,roll:22,spin:.12},
-  wood:{loft:15,maxCarry:215,roll:18,spin:.18},
-  iron7:{loft:30,maxCarry:145,roll:8,spin:.42},
-  wedge:{loft:48,maxCarry:92,roll:3,spin:.68},
-  putter:{loft:2,maxCarry:28,roll:0,spin:.08}
+ driver:{loft:11,carry:245,roll:18},
+ wood:{loft:15,carry:215,roll:14},
+ iron7:{loft:30,carry:150,roll:7},
+ wedge:{loft:48,carry:90,roll:3},
+ putter:{loft:2,carry:0,roll:0}
 };
+const G=32.174/3, BALL_R=.0233, CUP_R=.059;
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 export function createBall(scene){
-  const mesh=new THREE.Mesh(new THREE.SphereGeometry(.22,20,16),new THREE.MeshStandardMaterial({color:0xf6f4e9,roughness:.3}));
-  mesh.castShadow=true;mesh.position.set(0,.95,72);scene.add(mesh);
-  return {mesh,velocity:new THREE.Vector3(),active:false,airborne:false,stopped:true,bounces:0,spin:0};
+ const mesh=new THREE.Mesh(new THREE.SphereGeometry(BALL_R,18,14),new THREE.MeshStandardMaterial({color:0xf7f5ed,roughness:.28}));
+ mesh.castShadow=true;mesh.position.set(0,BALL_R,0);scene.add(mesh);
+ return {mesh,velocity:new THREE.Vector3(),active:false,airborne:false,stopped:true,inCup:false,cup:{x:0,z:0},surface:"fairway",windX:0,bounces:0};
 }
-export function launchBall(ball,clubKey,power,aimDegrees,wind=0){
-  const club=CLUBS[clubKey]||CLUBS.iron7;
-  const radians=THREE.MathUtils.degToRad(aimDegrees);
-  const speed=(club.maxCarry/9.8)*(power/100)*.78;
-  const loft=THREE.MathUtils.degToRad(club.loft);
-  ball.velocity.set(Math.sin(radians)*speed,Math.sin(loft)*speed, -Math.cos(radians)*speed);
-  ball.velocity.x+=wind*.015;
-  ball.active=true;ball.airborne=true;ball.stopped=false;ball.bounces=0;ball.spin=club.spin;
-  return club;
+function capture(ball,fromX,fromZ){
+ const p=ball.mesh.position,v=ball.velocity,speed=Math.hypot(v.x,v.z);
+ if(ball.airborne||speed>2.8)return false;
+ const dx=p.x-ball.cup.x,dz=p.z-ball.cup.z;
+ const now=Math.hypot(dx,dz);
+ const ax=fromX-ball.cup.x,az=fromZ-ball.cup.z,bx=p.x-ball.cup.x,bz=p.z-ball.cup.z;
+ const vx=bx-ax,vz=bz-az,den=vx*vx+vz*vz;
+ const t=den?clamp(-(ax*vx+az*vz)/den,0,1):0;
+ const closest=Math.hypot(ax+t*vx,az+t*vz);
+ if(now<=CUP_R-BALL_R*.45||closest<=CUP_R-BALL_R*.45){
+  ball.inCup=true;ball.active=false;ball.stopped=true;v.set(0,0,0);
+  p.set(ball.cup.x,BALL_R*.2,ball.cup.z);return true;
+ }
+ return false;
+}
+export function launchBall(ball,key,power,aimDegrees,windMph=0){
+ const club=CLUBS[key];if(!club)throw new Error("Unknown club: "+key);
+ const angle=THREE.MathUtils.degToRad(club.loft),aim=THREE.MathUtils.degToRad(aimDegrees);
+ if(key==="putter"){
+  const rollDistance=22*clamp(power/100,0,1);
+  const friction=ball.surface==="green"?1.15:1.65;
+  const speed=Math.sqrt(2*friction*rollDistance);
+  ball.velocity.set(Math.sin(aim)*speed,0,-Math.cos(aim)*speed);ball.airborne=false;
+ }else{
+  const targetCarry=club.carry*clamp(power/100,0,1);
+  const speed=Math.sqrt(Math.max(.01,targetCarry*G/Math.sin(2*angle)));
+  ball.velocity.set(Math.sin(aim)*Math.cos(angle)*speed,Math.sin(angle)*speed,-Math.cos(aim)*Math.cos(angle)*speed);
+  ball.airborne=true;
+  ball.windX=windMph*.4889*.10;
+ }
+ ball.active=true;ball.stopped=false;ball.inCup=false;ball.bounces=0;
+ return ball;
 }
 export function updateBall(ball,dt){
-  if(!ball.active)return {stopped:true};
-  const steps=Math.max(1,Math.ceil(dt/.016));const step=dt/steps;
-  for(let i=0;i<steps;i++){
-    const p=ball.mesh.position,v=ball.velocity;
-    if(ball.airborne){
-      v.y-=9.81*step;
-      v.x*=1-.025*step;v.z*=1-.025*step;
-      p.addScaledVector(v,step);
-      if(p.y<=.88){
-        p.y=.88;ball.bounces++;
-        if(Math.abs(v.y)>1.4&&ball.bounces<3){v.y=-v.y*.32;v.x*=.78;v.z*=.78;}
-        else{ball.airborne=false;v.y=0;v.x*=.72;v.z*=.72;}
-      }
-    }else{
-      const friction=ball.spin>.5?.89:.965;
-      v.x*=Math.pow(friction,step*60);v.z*=Math.pow(friction,step*60);
-      p.x+=v.x*step;p.z+=v.z*step;
-      if(Math.hypot(v.x,v.z)<.12){v.set(0,0,0);ball.active=false;ball.stopped=true;return {stopped:true};}
-    }
+ if(!ball.active)return {stopped:true,inCup:ball.inCup};
+ const steps=Math.max(1,Math.ceil(dt/.008)),step=dt/steps;
+ for(let i=0;i<steps;i++){
+  const p=ball.mesh.position,v=ball.velocity,oldX=p.x,oldZ=p.z;
+  if(ball.airborne){
+   // Small aerodynamic damping plus a steady crosswind contribution.
+   v.x+=(ball.windX-v.x)*.018*step;v.multiplyScalar(Math.exp(-.0015*step));
+   v.y-=G*step;p.addScaledVector(v,step);
+   if(p.y<=BALL_R){
+    p.y=BALL_R;ball.bounces++;
+    if(ball.bounces===1&&Math.abs(v.y)>2.0){v.y=Math.abs(v.y)*.24;v.x*=.78;v.z*=.78;}
+    else{ball.airborne=false;v.y=0;v.x*=.76;v.z*=.76;}
+   }
+  }else{
+   const friction=ball.surface==="green"?1.15:ball.surface==="sand"?6.5:ball.surface==="rough"?3.8:2.2;
+   const speed=Math.hypot(v.x,v.z),next=Math.max(0,speed-friction*step),scale=speed>0?next/speed:0;
+   v.x*=scale;v.z*=scale;p.addScaledVector(v,step);p.y=BALL_R;
+   if(capture(ball,oldX,oldZ))return {stopped:true,inCup:true};
+   if(next<.035){v.set(0,0,0);ball.active=false;ball.stopped=true;return {stopped:true,inCup:false};}
   }
-  return {stopped:false};
+  if(!ball.airborne&&capture(ball,oldX,oldZ))return {stopped:true,inCup:true};
+ }
+ return {stopped:false,inCup:false};
 }
