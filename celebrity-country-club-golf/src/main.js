@@ -10,7 +10,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-per
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;mount.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xeaf4ed,0x526247,1.7));
 const sun=new THREE.DirectionalLight(0xffedc6,1.8);sun.position.set(-35,65,35);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
-const aimGeometry=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);const aimGuide=new THREE.Line(aimGeometry,new THREE.LineBasicMaterial({color:0xd7b66b,transparent:true,opacity:.48,depthWrite:false}));aimGuide.renderOrder=3;scene.add(aimGuide);
+const aimGeometry=new THREE.BufferGeometry();aimGeometry.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(25*3),3));const aimGuide=new THREE.Line(aimGeometry,new THREE.LineBasicMaterial({color:0xd7b66b,transparent:true,opacity:.48,depthWrite:false}));aimGuide.renderOrder=3;scene.add(aimGuide);
 let courseGroup=null,ball=createBall(scene),holeIndex=0,strokes=0,total=0,wind=3,holeFinished=false,roundFinished=false,shotPending=false;
 let last=performance.now(),lastSafe={x:0,z:0,surface:'fairway'},hazardResolved=false,holeScores=Array(9).fill(null),wind={x:0,z:-1,speed:3,heading:'N',angle:0};
 let audioContext=null;
@@ -107,7 +107,17 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/10
  const flag=courseGroup?.userData.flag;if(flag){const gust=1+Math.sin(now*.0011+holeIndex*1.7)*.22;flag.rotation.z=Math.sin(now*.0014+holeIndex)*.025+wind.x*.045*gust;flag.rotation.x=wind.z*.035*gust;}
  const h=HOLES[holeIndex],p=ball.mesh.position,remaining=Math.hypot(p.x-h.green[0],p.z-h.green[1]);ui.distance.textContent=Math.round(remaining)+" yd";
  aimGuide.visible=ball.stopped&&!shotPending&&!holeFinished&&!roundFinished;
- if(aimGuide.visible){const a=THREE.MathUtils.degToRad(Number(ui.aim.value)),length=ui.club.value==="putter"?9:30;const pos=aimGuide.geometry.attributes.position;pos.setXYZ(0,p.x,.055,p.z);pos.setXYZ(1,p.x+Math.sin(a)*length,.055,p.z-Math.cos(a)*length);pos.needsUpdate=true;aimGuide.geometry.computeBoundingSphere();}
+ if(aimGuide.visible){
+  const a=THREE.MathUtils.degToRad(Number(ui.aim.value)),key=ui.club.value,pos=aimGuide.geometry.attributes.position;
+  if(key==="putter"){
+   for(let i=0;i<25;i++){const t=i/24*9;pos.setXYZ(i,p.x+Math.sin(a)*t,.055,p.z-Math.cos(a)*t);}
+  }else{
+   const loft=THREE.MathUtils.degToRad(({driver:11,wood:15,iron7:30,wedge:48})[key]||30),carry=({driver:245,wood:215,iron7:150,wedge:90})[key]||150,power=Number(ui.power.value)/100,G=32.174/3;
+   const targetCarry=carry*power,speed=Math.sqrt(Math.max(.01,targetCarry*G/Math.sin(2*loft))),vx=Math.sin(a)*Math.cos(loft)*speed,vy=Math.sin(loft)*speed,vz=-Math.cos(a)*Math.cos(loft)*speed,flight=2*vy/G;
+   for(let i=0;i<25;i++){const t=flight*i/24,windDrift=.5*t*t*.018;pos.setXYZ(i,p.x+vx*t+wind.x*wind.speed*.4889*.1*windDrift,.055+vy*t-.5*G*t*t,p.z+vz*t+wind.z*wind.speed*.4889*.1*windDrift);}
+  }
+  pos.needsUpdate=true;aimGuide.geometry.computeBoundingSphere();
+ }
  updateCamera(dt);renderer.render(scene,camera);
 }
 window.addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
