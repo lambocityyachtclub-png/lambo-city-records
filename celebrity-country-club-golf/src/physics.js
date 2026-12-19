@@ -9,11 +9,11 @@ export const CLUBS={
  wedge:{loft:48,carry:90,roll:3},
  putter:{loft:2,carry:0,roll:0}
 };
-const G=32.174/3, BALL_R=.0233, CUP_R=.059;
+const G=32.174/3, BALL_R=.0233, CUP_R=.059, SURFACE_Y=.012;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 export function createBall(scene){
  const mesh=new THREE.Mesh(new THREE.SphereGeometry(BALL_R,18,14),new THREE.MeshStandardMaterial({color:0xf7f5ed,roughness:.28}));
- mesh.castShadow=true;mesh.position.set(0,BALL_R,0);scene.add(mesh);
+ mesh.castShadow=true;mesh.position.set(0,SURFACE_Y+BALL_R,0);scene.add(mesh);
  return {mesh,velocity:new THREE.Vector3(),active:false,airborne:false,stopped:true,inCup:false,cup:{x:0,z:0},surface:"fairway",windX:0,bounces:0};
 }
 function capture(ball,fromX,fromZ){
@@ -58,15 +58,15 @@ export function updateBall(ball,dt){
    // Small aerodynamic damping plus a steady crosswind contribution.
    v.x+=(ball.windX-v.x)*.018*step;v.multiplyScalar(Math.exp(-.0015*step));
    v.y-=G*step;p.addScaledVector(v,step);
-   if(p.y<=BALL_R){
-    p.y=BALL_R;ball.bounces++;
+   if(p.y<=SURFACE_Y+BALL_R){
+    p.y=SURFACE_Y+BALL_R;ball.bounces++;
     if(ball.bounces===1&&Math.abs(v.y)>2.0){v.y=Math.abs(v.y)*.24;v.x*=.78;v.z*=.78;}
     else{ball.airborne=false;v.y=0;v.x*=.76;v.z*=.76;}
    }
   }else{
    const friction=ball.surface==="green"?1.15:ball.surface==="sand"?6.5:ball.surface==="rough"?3.8:2.2;
    const speed=Math.hypot(v.x,v.z),next=Math.max(0,speed-friction*step),scale=speed>0?next/speed:0;
-   v.x*=scale;v.z*=scale;p.addScaledVector(v,step);p.y=BALL_R;
+   v.x*=scale;v.z*=scale;p.addScaledVector(v,step);p.y=SURFACE_Y+BALL_R;
    if(capture(ball,oldX,oldZ))return {stopped:true,inCup:true};
    if(next<.035){v.set(0,0,0);ball.active=false;ball.stopped=true;return {stopped:true,inCup:false};}
   }
