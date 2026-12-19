@@ -12,7 +12,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(inner
 scene.add(new THREE.HemisphereLight(0xeaf5f8,0x59634e,1.55));
 const sun=new THREE.DirectionalLight(0xffe6c5,1.65);sun.position.set(-35,65,35);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 const aimGeometry=new THREE.BufferGeometry();aimGeometry.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(25*3),3));const aimGuide=new THREE.Line(aimGeometry,new THREE.LineBasicMaterial({color:0xd7b66b,transparent:true,opacity:.48,depthWrite:false}));aimGuide.renderOrder=3;scene.add(aimGuide);
-let courseGroup=null,practiceGroup=buildPracticeFacility(scene),practiceMode=false,practiceTarget={x:-190,z:232},ball=createBall(scene),holeIndex=0,strokes=0,total=0,holeFinished=false,roundFinished=false,shotPending=false;
+let courseGroup=null,practiceGroup=buildPracticeFacility(scene),practiceMode=false,practiceTarget={x:-190,z:232},practiceReturn=null,ball=createBall(scene),holeIndex=0,strokes=0,total=0,holeFinished=false,roundFinished=false,shotPending=false;
 let shotStart=null,last=performance.now(),lastSafe={x:0,z:0,surface:'fairway'},hazardResolved=false,holeScores=Array(9).fill(null),wind={x:0,z:-1,speed:3,heading:'N',angle:0},currentShotHeading=0;
 let audioContext=null,caddieSignature="";
 const BAG_DEFAULTS={driver:245,wood:215,iron7:150,wedge:90};
@@ -80,10 +80,10 @@ function refreshGreenTarget(){
 }
 function recordShot(){
  if(!shotStart)return;
- const p=ball.mesh.position,landingX=ball.firstLandingX,landingZ=ball.firstLandingZ;
+ const p=ball.mesh.position,target=activeTarget(),landingX=ball.firstLandingX,landingZ=ball.firstLandingZ;
  const totalDistance=Math.hypot(p.x-shotStart.x,p.z-shotStart.z);
  const carry=landingX===null||landingZ===null?0:Math.hypot(landingX-shotStart.x,landingZ-shotStart.z);
- const roll=Math.max(0,totalDistance-carry),pinDistance=Math.hypot(HOLES[holeIndex].green[0]-p.x,HOLES[holeIndex].green[1]-p.z);
+ const roll=Math.max(0,totalDistance-carry),pinDistance=Math.hypot(target.x-p.x,target.z-p.z);
  const clubName={driver:"Driver",wood:"3 Wood",iron7:"7 Iron",wedge:"Pitching Wedge",putter:"Putter"}[shotStart.club];
  ui.lastShot.textContent=shotStart.club==="putter"?`LAST SHOT · ${clubName} rolled ${Math.round(totalDistance)} yd · ${Math.round(pinDistance)} yd remaining.`:`LAST SHOT · ${clubName} / ${shotStart.mode} · carry ${Math.round(carry)} yd + roll ${Math.round(roll)} yd · ${Math.round(pinDistance)} yd remaining.`;
  shotStart=null;
@@ -158,7 +158,7 @@ function updateCamera(dt){
  camera.lookAt(look);
 }
 function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;const hNow=HOLES[holeIndex];const state=updateBall(ball,dt,(x,z)=>lieAt(x,z),(x,z)=>lieAt(x,z)==='green'?greenTerrainAt(hNow,x,z):null);
- if(shotPending&&state.inCup){recordShot();finishHole();}
+ if(shotPending&&state.inCup){recordShot();if(practiceMode){shotPending=false;ui.hit.disabled=false;setMessage("Practice target reached. Reset the ball or select another target distance.");}else finishHole();}
  else if(shotPending&&state.stopped){
   shotPending=false;
   recordShot();
@@ -187,8 +187,8 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/10
  }
  updateCamera(dt);renderer.render(scene,camera);
 }
-document.querySelector("#practice-enter").addEventListener("click",()=>{if(ball.active||shotPending)return;practiceMode=true;practiceTarget={x:-190,z:382-Number(document.querySelector("#practice-distance").value)};document.querySelector("#practice-enter").disabled=true;document.querySelector("#practice-exit").disabled=false;document.querySelector("#practice-status").textContent="PRACTICE MODE · scorecard paused";positionBall();ui.hit.disabled=false;setMessage("Practice range entered. Your round score is protected.");});
+document.querySelector("#practice-enter").addEventListener("click",()=>{if(ball.active||shotPending)return;practiceReturn={x:ball.mesh.position.x,y:ball.mesh.position.y,z:ball.mesh.position.z,surface:ball.surface,strokes,total,holeFinished,roundFinished,holeScores:holeScores.slice(),cup:{...ball.cup}};practiceMode=true;practiceTarget={x:-190,z:382-Number(document.querySelector("#practice-distance").value)};document.querySelector("#practice-enter").disabled=true;document.querySelector("#practice-exit").disabled=false;document.querySelector("#practice-status").textContent="PRACTICE MODE · scorecard paused";positionBall();ui.hit.disabled=false;setMessage("Practice range entered. Your round score is protected.");});
 document.querySelector("#practice-distance").addEventListener("change",e=>{if(practiceMode){practiceTarget={x:-190,z:382-Number(e.target.value)};ball.cup={...practiceTarget};refreshGreenTarget();}});
-document.querySelector("#practice-exit").addEventListener("click",()=>{if(ball.active||shotPending)return;practiceMode=false;document.querySelector("#practice-enter").disabled=false;document.querySelector("#practice-exit").disabled=true;document.querySelector("#practice-status").textContent="Dedicated practice bay · no score penalties";loadHole(holeIndex);setMessage("Returned to the course. Practice swings did not change your score.");});
+document.querySelector("#practice-exit").addEventListener("click",()=>{if(ball.active||shotPending)return;practiceMode=false;document.querySelector("#practice-enter").disabled=false;document.querySelector("#practice-exit").disabled=true;document.querySelector("#practice-status").textContent="Three covered bays · target greens · score-neutral";if(practiceReturn){ball.mesh.position.set(practiceReturn.x,practiceReturn.y,practiceReturn.z);ball.shadow.position.set(practiceReturn.x,.015,practiceReturn.z);ball.surface=practiceReturn.surface;ball.cup={...practiceReturn.cup};strokes=practiceReturn.strokes;total=practiceReturn.total;holeFinished=practiceReturn.holeFinished;roundFinished=practiceReturn.roundFinished;holeScores=practiceReturn.holeScores;ball.velocity.set(0,0,0);ball.active=false;ball.airborne=false;ball.stopped=true;ball.inCup=false;shotPending=false;lastSafe={x:practiceReturn.x,z:practiceReturn.z,surface:practiceReturn.surface};updateScore();ui.hit.disabled=holeFinished||roundFinished;practiceReturn=null;}setMessage("Returned to the course. Your ball, hole, and scorecard are preserved.");});
 window.addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 loadHole(0);refreshControls();loading.classList.add("hidden");requestAnimationFrame(frame);
