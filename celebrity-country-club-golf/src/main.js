@@ -2,9 +2,10 @@ import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
 import {HOLES,buildCourse,greenTerrainAt} from "./course.js";
 import {buildPracticeFacility} from "./practice.js";
 import {CLUBS,createBall,launchBall,updateBall,shotProfile} from "./physics.js";
+import {loadGolferProfile,saveGolferProfile} from "./player-profile.js";
 
 const mount=document.querySelector("#game-canvas"),loading=document.querySelector("#loading");
-const ui={hole:document.querySelector("#hole-label"),par:document.querySelector("#par-label"),strokes:document.querySelector("#strokes"),toPar:document.querySelector("#to-par"),distance:document.querySelector("#distance"),wind:document.querySelector("#wind"),club:document.querySelector("#club"),shotMode:document.querySelector("#shot-mode"),aim:document.querySelector("#aim"),aimValue:document.querySelector("#aim-value"),power:document.querySelector("#power"),powerValue:document.querySelector("#power-value"),hit:document.querySelector("#hit"),reset:document.querySelector("#reset"),next:document.querySelector("#next-hole"),restart:document.querySelector("#restart-round"),message:document.querySelector("#message"),scorecard:document.querySelector("#scorecard"),roundTotal:document.querySelector("#round-total"),caddieClub:document.querySelector("#caddie-club"),caddieAdvice:document.querySelector("#caddie-advice"),caddieUse:document.querySelector("#caddie-use"),caddieContext:document.querySelector("#caddie-context"),bagSave:document.querySelector("#bag-save"),bagInputs:{driver:document.querySelector("#bag-driver"),wood:document.querySelector("#bag-wood"),iron7:document.querySelector("#bag-iron7"),wedge:document.querySelector("#bag-wedge")},greenFront:document.querySelector("#green-front"),greenCenter:document.querySelector("#green-center"),greenBack:document.querySelector("#green-back"),targetLie:document.querySelector("#target-lie"),lastShot:document.querySelector("#last-shot")};
+const ui={hole:document.querySelector("#hole-label"),par:document.querySelector("#par-label"),strokes:document.querySelector("#strokes"),toPar:document.querySelector("#to-par"),distance:document.querySelector("#distance"),wind:document.querySelector("#wind"),club:document.querySelector("#club"),shotMode:document.querySelector("#shot-mode"),aim:document.querySelector("#aim"),aimValue:document.querySelector("#aim-value"),power:document.querySelector("#power"),powerValue:document.querySelector("#power-value"),hit:document.querySelector("#hit"),reset:document.querySelector("#reset"),next:document.querySelector("#next-hole"),restart:document.querySelector("#restart-round"),message:document.querySelector("#message"),scorecard:document.querySelector("#scorecard"),roundTotal:document.querySelector("#round-total"),caddieClub:document.querySelector("#caddie-club"),caddieAdvice:document.querySelector("#caddie-advice"),caddieUse:document.querySelector("#caddie-use"),caddieContext:document.querySelector("#caddie-context"),bagSave:document.querySelector("#bag-save"),bagInputs:{driver:document.querySelector("#bag-driver"),wood:document.querySelector("#bag-wood"),iron7:document.querySelector("#bag-iron7"),wedge:document.querySelector("#bag-wedge")},greenFront:document.querySelector("#green-front"),greenCenter:document.querySelector("#green-center"),greenBack:document.querySelector("#green-back"),targetLie:document.querySelector("#target-lie"),lastShot:document.querySelector("#last-shot"),playerName:document.querySelector("#player-name"),playerHandicap:document.querySelector("#player-handicap"),playerHandedness:document.querySelector("#player-handedness"),playerProfileSave:document.querySelector("#player-profile-save"),playerProfileStatus:document.querySelector("#player-profile-status")};
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9dbdca);scene.fog=new THREE.Fog(0xa9c4cc,260,1080);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,1400);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
@@ -36,6 +37,24 @@ function playSound(kind){
  }catch{}
 }
 const setMessage=t=>ui.message.textContent=t;
+let golferProfile=loadGolferProfile();
+ui.playerName.value=golferProfile.displayName;
+ui.playerHandicap.value=golferProfile.handicapIndex??"";
+ui.playerHandedness.value=golferProfile.handedness;
+ui.playerProfileSave.addEventListener("click",()=>{
+ const rawHandicap=ui.playerHandicap.value;
+ if(rawHandicap!==""&&(!Number.isFinite(Number(rawHandicap))||Number(rawHandicap)<0||Number(rawHandicap)>54)){
+  setMessage("Handicap index must be between 0 and 54, or left blank.");
+  return;
+ }
+ const result=saveGolferProfile({displayName:ui.playerName.value,handicapIndex:rawHandicap===""?null:Number(rawHandicap),handedness:ui.playerHandedness.value});
+ if(!result.ok){ui.playerProfileStatus.textContent="Browser storage unavailable · profile not saved";setMessage("Your browser could not save this profile on this device.");return;}
+ golferProfile=result.profile;
+ ui.playerName.value=golferProfile.displayName;
+ ui.playerHandicap.value=golferProfile.handicapIndex??"";
+ ui.playerProfileStatus.textContent="Saved on this device · "+golferProfile.displayName;
+ setMessage("Player profile saved. Your handicap is a self-reported display detail; it does not change shot physics.");
+});
 function removeCourse(){if(!courseGroup)return;scene.remove(courseGroup);courseGroup.traverse(o=>{o.geometry?.dispose?.();if(o.material){for(const m of(Array.isArray(o.material)?o.material:[o.material]))m.dispose?.();}});courseGroup=null;}
 function updateScore(){const par=HOLES[holeIndex].par,diff=strokes-par;ui.strokes.textContent=strokes;ui.toPar.textContent=diff===0?"E":diff>0?"+"+diff:String(diff);ui.roundTotal.textContent=total+" strokes";renderScorecard();}
 function renderScorecard(){ui.scorecard.innerHTML=holeScores.map((score,i)=>`<div class="score-hole ${i===holeIndex?"current":""}"><small>H${i+1} · P${HOLES[i].par}</small><strong>${score===null?"—":score}</strong></div>`).join("");}
