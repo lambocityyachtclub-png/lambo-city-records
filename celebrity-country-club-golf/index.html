@@ -24,7 +24,7 @@
     <div class="round-total">ROUND <strong id="round-total">0 strokes</strong></div>
     <section class="shot-panel">
       <div class="control-row"><label for="club">CLUB</label><select id="club"><option value="driver">Driver</option><option value="wood">3 Wood</option><option value="iron7" selected>7 Iron</option><option value="wedge">Pitching Wedge</option><option value="putter">Putter</option></select></div>
-      <div class="control-row"><label for="aim">AIM</label><input id="aim" type="range" min="-35" max="35" value="0"><output id="aim-value">0°</output></div>
+      <div class="control-row"><label for="aim">TURN / AIM</label><input id="aim" type="range" min="-180" max="180" step="1" value="0"><output id="aim-value">0°</output></div>
       <div class="control-row"><label for="power">POWER</label><input id="power" type="range" min="10" max="100" value="72"><output id="power-value">72%</output></div>
       <button id="hit" type="button">TAKE YOUR SHOT</button>
       <div class="secondary-actions"><button id="reset" type="button">RESET BALL</button><button id="next-hole" type="button">NEXT HOLE</button><button id="restart-round" type="button" disabled>RESTART ROUND</button></div>
