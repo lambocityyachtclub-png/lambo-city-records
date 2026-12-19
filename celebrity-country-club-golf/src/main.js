@@ -89,11 +89,11 @@ function updateCamera(dt){
  if(ball.active){
   // Tight, over-the-shoulder chase framing keeps the ball readable on tablets.
   target=new THREE.Vector3(p.x-Math.sin(aim)*7.2,p.y+4.1,p.z+Math.cos(aim)*7.2);
-  look=new THREE.Vector3(p.x,p.y,p.z);
+  look=new THREE.Vector3(p.x+Math.sin(aim)*8,p.y,p.z-Math.cos(aim)*8);
  }else{
   // Wider playable lie view after the ball settles.
   target=new THREE.Vector3(p.x-Math.sin(aim)*13,p.y+10,p.z+Math.cos(aim)*17);
-  look=new THREE.Vector3(p.x,.2,p.z-5);
+  look=new THREE.Vector3(p.x+Math.sin(aim)*8,.2,p.z-Math.cos(aim)*8);
  }
  camera.position.lerp(target,Math.min(1,dt*(ball.active?3.8:1.8)));
  camera.lookAt(look);
