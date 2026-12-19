@@ -101,11 +101,11 @@ export function updateBall(ball,dt,surfaceAt,terrainAt){
    }
   }else{
    const terrain=terrainAt?terrainAt(p.x,p.z):null;
-   if(terrain){v.x-=terrain.slopeX*G*step;v.z-=terrain.slopeZ*G*step;p.y=terrain.height+BALL_R;}else{p.y=SURFACE_Y+BALL_R;}
+   if(terrain){v.x-=terrain.slopeX*G*step;v.z-=terrain.slopeZ*G*step;p.y=SURFACE_Y+terrain.height+BALL_R;}else{p.y=SURFACE_Y+BALL_R;}
    const friction=ball.surface==="green"?1.15:ball.surface==="sand"?6.5:ball.surface==="rough"?3.8:2.2;
    const speed=Math.hypot(v.x,v.z),next=Math.max(0,speed-friction*step),scale=speed>0?next/speed:0;
    v.x*=scale;v.z*=scale;p.addScaledVector(v,step);
-   const nextTerrain=terrainAt?terrainAt(p.x,p.z):null;p.y=nextTerrain?nextTerrain.height+BALL_R:SURFACE_Y+BALL_R;
+   const nextTerrain=terrainAt?terrainAt(p.x,p.z):null;p.y=nextTerrain?SURFACE_Y+nextTerrain.height+BALL_R:SURFACE_Y+BALL_R;
    if(capture(ball,oldX,oldZ))return {stopped:true,inCup:true};
    if(next<.035){v.set(0,0,0);ball.active=false;ball.stopped=true;updateBallVisual(ball);return {stopped:true,inCup:false};}
   }
