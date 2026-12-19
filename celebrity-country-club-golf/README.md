@@ -26,6 +26,9 @@ The deployed source modules pass JavaScript ES-module syntax checks under Node.j
 
 Engine checks now also confirm that full/punch/pitch/chip wedge shots produce distinct launch profiles and that personal carry overrides of 245, 180, and 120 yd produce approximately those carry distances. These are source/runtime-engine checks, not a full browser play-test. They do not establish that the rendered scene, controls, audio, or performance have been verified in desktop browsers or iPad Safari.
 
+## Practice range addition (2026-12-19)
+The three-bay practice range is integrated into the round HUD. Players can choose 100, 150, 200, or 250 yards, enter score-neutral practice mode, hit and reset practice shots, then return to the exact hole state with the scorecard and ball position preserved. The scene includes covered bays, mats, target greens, and distance rings. Source syntax checks passed; browser and iPad interaction testing remains pending.
+
 ## Latest player-help addition (2026-12-19)
 The target panel displays approximate front, center, and back yardages using the modeled 15-yard green radius, plus current lie. After each completed shot, feedback reports estimated carry, roll, and remaining distance to the cup. These figures are in-game estimates based on the current simplified ball model.
 Players can set their own average carry yardages for four clubs. The shot selector also now offers distinct full, punch, pitch, and chip profiles, and the trajectory preview uses the selected profile. These values are saved locally on the device, drive caddie suggestions, and are passed into the shot physics so ball flight reflects the entered bag distances. Default values remain the calibrated starting profile.
