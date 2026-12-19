@@ -91,3 +91,10 @@ The design response is not to copy one game's control scheme. Offer both a satis
 - Practice attempts remain score-neutral. The player's current hole, ball position, lie, and scorecard are preserved on exit.
 - The physics shot-profile set now includes a bunker practice shot profile. This is a first playable practice representation, not a complete sand-explosion simulation or measured real-world bunker model.
 - Browser runtime validation and iPad Safari play-testing are still required before calling the facility fully tested.
+
+
+## Golfer Improvement History milestone (source implemented; device play-test pending)
+- Local shot history records club, shot profile, lie, carry, roll, total distance, remaining distance, hole/practice context, and holed result.
+- A collapsible dashboard summarizes shot volume, practice use, completed rounds, average carry, average leave, putts, 10-yard proximity, and average round score.
+- The most recent six shots are displayed. Storage is isolated from golfer identity and bag settings, bounded to 300 shots and 50 rounds, and remains device-local.
+- This is a first personal feedback log, not a verified handicap index, strokes-gained engine, GPS measurement, or cloud account service. Browser/iPad QA and statistical calibration remain required.
