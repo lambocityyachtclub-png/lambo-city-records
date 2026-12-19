@@ -34,6 +34,26 @@ function tree(parent,x,z,s=1){
  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22*s,.3*s,2.4*s,7),material(0x705035));trunk.position.set(x,1.2*s,z);trunk.castShadow=true;parent.add(trunk);
  const crown=new THREE.Mesh(new THREE.SphereGeometry(2.1*s,9,7),material(0x31583b));crown.position.set(x,3.1*s,z);crown.castShadow=true;parent.add(crown);
 }
+export function greenTerrainAt(h,x,z){
+ const dx=x-h.green[0],dz=z-h.green[1],r=Math.hypot(dx,dz);
+ if(r>15)return null;
+ const sx=Math.sin(dx*.17),cx=Math.cos(dx*.17),sz=Math.sin(dz*.14),cz=Math.cos(dz*.14);
+ return {height:.11*sx*cz+.0008*dx-.0004*dz,slopeX:.0187*cx*cz+.0008,slopeZ:-.0154*sx*sz-.0004};
+}
+function contouredGreen(parent,h){
+ const positions=[[h.green[0],.012,h.green[1]]],indices=[],rings=12,segments=64;
+ for(let ring=1;ring<=rings;ring++)for(let i=0;i<segments;i++){
+  const a=i/segments*Math.PI*2,r=15*ring/rings,x=h.green[0]+Math.cos(a)*r,z=h.green[1]+Math.sin(a)*r,t=greenTerrainAt(h,x,z);
+  positions.push([x,.012+(t?.height||0),z]);
+ }
+ for(let i=0;i<segments;i++)indices.push(0,1+i,1+(i+1)%segments);
+ for(let ring=1;ring<rings;ring++)for(let i=0;i<segments;i++){
+  const a=1+(ring-1)*segments+i,b=1+(ring-1)*segments+(i+1)%segments,cx=1+ring*segments+i,d=1+ring*segments+(i+1)%segments;
+  indices.push(a,cx,b,b,cx,d);
+ }
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions.flat(),3));geo.setIndex(indices);geo.computeVertexNormals();
+ const mesh=new THREE.Mesh(geo,material(0x91b979));mesh.receiveShadow=true;parent.add(mesh);
+}
 function bunker(parent,x,z,r){
  circle(parent,x,z,r*1.18,.012,material(0x526d45));
  circle(parent,x,z,r,.018,material(0xd9c79e));
@@ -54,9 +74,8 @@ export function buildCourse(scene,index){
  const cartPts=pts.map((p,i)=>{const prev=pts[Math.max(0,i-1)],next=pts[Math.min(pts.length-1,i+1)];const dx=next.x-prev.x,dz=next.z-prev.z,len=Math.hypot(dx,dz)||1;return new THREE.Vector3(p.x+(dz/len)*(h.width*1.3+10),0,p.z-(dx/len)*(h.width*.92+5));});
  const cartPath=new THREE.Mesh(ribbon(cartPts,3.2),material(0xa6a18f,.96));cartPath.receiveShadow=true;g.add(cartPath);
  patch(g,h.tee[0],h.tee[1],25,19,.012,material(0x83a96b));
- patch(g,h.green[0],h.green[1],36,30,.012,material(0x6c9659));
- circle(g,h.green[0],h.green[1],15,.011,material(0x547a4d));
- circle(g,h.green[0],h.green[1],13,.014,material(0x91b979));
+ circle(g,h.green[0],h.green[1],15,.008,material(0x547a4d));
+ contouredGreen(g,h);
  circle(g,h.green[0],h.green[1],.059,.016,material(0x111713),24);
  // Flagstick is 7 feet high; all dimensions are in yards.
  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.018,.022,7/3,8),material(0xf1eee4));pole.position.set(h.green[0],7/6,h.green[1]);pole.castShadow=true;g.add(pole);
