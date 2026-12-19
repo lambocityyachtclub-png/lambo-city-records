@@ -13,7 +13,7 @@ The real-world golf companion is a separate product. Do not make this game depen
 - Fine aim controls, clear shot guide, stable camera, and touch-friendly iPad controls.
 - Optional drag-to-orbit camera, with a clear reset-to-target action.
 - Show hole overview before tee shot; show pin position, front/center/back green distances, lie, wind, elevation, and carry/roll estimate without forcing a slow pre-shot ritual.\n- Live optional caddie card: transparent suggested club and power from yardage, lie, and wind; player always has final control. (First version implemented.)
-- Personal carry profile for key clubs, editable and stored locally, used by the caddie and shot carry solver. (First version implemented.)
+- Personal carry profile for key clubs, editable and stored locally, used by the caddie and shot carry solver. (Expanded to a standard 14-club setup: 13 carry distances plus putter.)
 - Shot types: full, partial, punch, chip, pitch, flop, bunker/splash, and putt, introduced with understandable controls. (Full, punch, pitch, and chip profiles are now implemented; flop and specialized bunker/splash remain planned.)
 - Shot shaping: draw/fade, high/low trajectory, controlled power, and lie-aware club recommendations. (Wind/lie/distance caddie advice and personal carry yardages are implemented; deliberate draw/fade controls remain planned.)
 - Ball behavior: realistic landing, bounce, roll, slopes, green contours, lip-outs, rough depth, bunker lies, water/out-of-bounds drops, and penalty rules.
@@ -25,7 +25,7 @@ The real-world golf companion is a separate product. Do not make this game depen
 
 - A premium golf cart with driver/passenger seating, steering, acceleration/braking, camera views, course paths, cart staging, and sensible cart restrictions. Walking remains available.
 - Player avatar customization: face/body options, hair, hats, visors, sunglasses, gloves, shoes, shirts, polos, pants, shorts, belts, outerwear, and color/material choices. (A first local golfer profile foundation—display name, optional self-reported handicap, and handedness preference—is implemented; rendered avatar customization remains planned.)
-- Golf bag, club presentation, headcovers, ball appearance, tees, towels, gloves, and equipment identity. (Personal carry distances for four clubs remain implemented and locally saved; full bag composition is the next equipment expansion.)
+- Golf bag, club presentation, headcovers, ball appearance, tees, towels, gloves, and equipment identity. (A standard 14-club selector and editable local carry profile are implemented; visual equipment customization and alternate bag composition remain planned.)
 - Clubhouse arrival, bag drop, pro shop, locker-room / changing area, practice putting green, driving range, short-game area, starter and first-tee flow.
 - Course marshal / caddie options, concise yardage and club advice, optional quiet mode, and pace-of-play settings.
 - Ambient course life: believable golfer/NPC routines, cart movement, staff, maintenance, wildlife, clubhouse activity, weather shifts, and natural sound.
@@ -59,7 +59,7 @@ The real-world golf companion is a separate product. Do not make this game depen
 
 ## Current implementation status
 
-Implemented in the current prototype: nine-hole coastal course, basic full-swing flight/roll/putting, hazards and penalties, scorecard/round completion, 360-degree aim and drag-to-turn controls, optional wind/lie/distance caddie advice, editable personal carry distances for four clubs, distinct full/punch/pitch/chip shot profiles with trajectory preview, front/center/back green yardages, current lie display, and last-shot carry/roll feedback. The remaining roadmap items below are not yet implemented just because they are listed here.
+Implemented in the current prototype: nine-hole coastal course, basic full-swing flight/roll/putting, hazards and penalties, scorecard/round completion, 360-degree aim and drag-to-turn controls, optional wind/lie/distance caddie advice, editable personal carry distances for 13 clubs plus putter, distinct full/punch/pitch/chip shot profiles with trajectory preview, front/center/back green yardages, current lie display, and last-shot carry/roll feedback. The remaining roadmap items below are not yet implemented just because they are listed here.
 
 ## Player feedback themes to design against
 
@@ -75,3 +75,10 @@ The design response is not to copy one game's control scheme. Offer both a satis
 4. Use original/fictitious sponsor identities until rights are secured. Never imply a real company sponsors the game without permission.
 5. Keep production LAMBO CITY untouched. Golf work remains on its dedicated feature branch and preview deployments until separately reviewed.
 6. Do not describe a feature as complete until it exists, works, and has been tested on the target devices.
+
+
+## Full club bag milestone (source implemented; device play-test pending)
+- The club selector and shot physics now cover a standard 14-club setup: driver, 3 wood, 5 wood, 4–9 irons, pitching wedge, gap wedge, sand wedge, lob wedge, and putter.
+- Thirteen clubs accept personal carry yardages. The putter is green-only and remains a rolling shot with no carry input.
+- The existing four saved carry values migrate forward automatically; new clubs use editable starting estimates. The caddie compares the full personal bag and uses those yardages for recommendations; shot launch uses the same personal carry values.
+- This milestone does not yet support removing clubs, changing the club count, shafts/grips, or rendered bag/club models. Browser and iPad Safari play-testing remains required.
