@@ -6,7 +6,7 @@ Standalone browser-based golf game candidate developed alongside LAMBO CITY.
 - This package is isolated from the LAMBO CITY runtime.
 - It does not edit or import LAMBO CITY world, camera, player, input, collision, ALIVE, or marketplace systems.
 - Uses Three.js 0.160.0 from the existing project CDN convention.
-- Player identity, outfits, skins, memberships, and marketplace integration are deliberately deferred to ALIVE adapters.
+- The shared identity/avatar/permissions contract is documented in `IDENTITY_AVATAR_PERMISSIONS.md`. The golf game remains standalone and playable without ALIVE or cross-world login; future identity and appearance adapters must be optional. Privileged permissions must be enforced by a trusted server, never by client-side flags.
 - No production deployment or live-world integration is authorized by this branch.
 
 ## Current engineering status
