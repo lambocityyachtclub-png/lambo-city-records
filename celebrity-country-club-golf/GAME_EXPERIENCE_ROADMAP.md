@@ -51,7 +51,7 @@ The real-world golf companion is a separate product. Do not make this game depen
 
 ## Current implementation status
 
-Implemented in the current prototype: nine-hole coastal course, basic full-swing flight/roll/putting, hazards and penalties, scorecard/round completion, 360-degree aim and drag-to-turn controls, optional wind/lie/distance caddie advice, editable personal carry distances for four clubs, and distinct full/punch/pitch/chip shot profiles with trajectory preview. The remaining roadmap items below are not yet implemented just because they are listed here.
+Implemented in the current prototype: nine-hole coastal course, basic full-swing flight/roll/putting, hazards and penalties, scorecard/round completion, 360-degree aim and drag-to-turn controls, optional wind/lie/distance caddie advice, editable personal carry distances for four clubs, distinct full/punch/pitch/chip shot profiles with trajectory preview, front/center/back green yardages, current lie display, and last-shot carry/roll feedback. The remaining roadmap items below are not yet implemented just because they are listed here.
 
 ## Player feedback themes to design against
 
