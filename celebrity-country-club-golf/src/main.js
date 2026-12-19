@@ -181,6 +181,7 @@ ui.hit.addEventListener("click",()=>{
  const key=ui.club.value,power=Number(ui.power.value),aim=THREE.MathUtils.radToDeg(shotHeading()),h=HOLES[holeIndex];
  const lie=lieAt(ball.mesh.position.x,ball.mesh.position.z);
  if(key==="putter"&&lie!=="green"){setMessage("Move onto the putting green before using the putter.");return;}
+ if(ui.shotMode.value==="bunker"&&lie!=="sand"){setMessage("The bunker shot profile is available only when your ball is in a sand lie.");return;}
  if(key!=="putter"&&lie==="green"){setMessage("On the green, select the putter for this stroke.");return;}
  ball.surface=lie;hazardResolved=false;shotStart={x:ball.mesh.position.x,z:ball.mesh.position.z,club:key,mode:ui.shotMode.value,power,lie};
  currentShotHeading=shotHeading();launchBall(ball,key,power,THREE.MathUtils.radToDeg(currentShotHeading),wind,playerBag[key]||CLUBS[key].carry,ui.shotMode.value);playSound("shot");if(!practiceMode){strokes++;total++;updateScore();}shotPending=true;document.querySelector("#practice-distance").disabled=practiceMode;document.querySelector("#practice-station").disabled=practiceMode;ui.hit.disabled=true;setMessage(practiceMode?"Practice shot in progress. Watch the flight and roll.":"Stroke "+strokes+" in progress. Watch the flight and roll.");
