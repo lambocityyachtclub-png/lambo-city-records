@@ -98,7 +98,8 @@ export function updateBall(ball,dt,surfaceAt,terrainAt){
    v.y-=G*step;p.addScaledVector(v,step);
    if(p.y<=SURFACE_Y+BALL_R){
     p.y=SURFACE_Y+BALL_R;
-    if(ball.firstLandingZ===null){ball.firstLandingZ=p.z;ball.firstLandingX=p.x;}\n    const landingSurface=surfaceAt?surfaceAt(p.x,p.z):null;
+    if(ball.firstLandingZ===null){ball.firstLandingZ=p.z;ball.firstLandingX=p.x;}
+    const landingSurface=surfaceAt?surfaceAt(p.x,p.z):null;
     if(landingSurface==='water'||landingSurface==='out'){
      ball.surface=landingSurface;ball.airborne=false;ball.active=false;ball.stopped=true;v.set(0,0,0);
      updateBallVisual(ball);return {stopped:true,inCup:false};
