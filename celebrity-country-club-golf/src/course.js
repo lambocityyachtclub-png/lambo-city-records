@@ -46,10 +46,10 @@ function contouredGreen(parent,h){
   const a=i/segments*Math.PI*2,r=15*ring/rings,x=h.green[0]+Math.cos(a)*r,z=h.green[1]+Math.sin(a)*r,t=greenTerrainAt(h,x,z);
   positions.push([x,.012+(t?.height||0),z]);
  }
- for(let i=0;i<segments;i++)indices.push(0,1+i,1+(i+1)%segments);
+ for(let i=0;i<segments;i++)indices.push(0,1+(i+1)%segments,1+i);
  for(let ring=1;ring<rings;ring++)for(let i=0;i<segments;i++){
   const a=1+(ring-1)*segments+i,b=1+(ring-1)*segments+(i+1)%segments,cx=1+ring*segments+i,d=1+ring*segments+(i+1)%segments;
-  indices.push(a,cx,b,b,cx,d);
+  indices.push(a,b,cx,b,d,cx);
  }
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions.flat(),3));geo.setIndex(indices);geo.computeVertexNormals();
  const mesh=new THREE.Mesh(geo,material(0x91b979));mesh.receiveShadow=true;parent.add(mesh);
