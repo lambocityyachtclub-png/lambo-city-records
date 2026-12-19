@@ -70,6 +70,13 @@ function shotHeading(){
 }
 function refreshControls(){const a=Number(ui.aim.value);ui.aimValue.textContent=(a>0?"+":"")+a+"°";ui.powerValue.textContent=ui.power.value+"%";}
 ui.aim.addEventListener("input",refreshControls);ui.power.addEventListener("input",refreshControls);
+// Drag horizontally across the course to orbit the view and fine-tune shot direction.
+// This complements the full-range slider and works with mouse, trackpad, or touch.
+let dragPointer=null,lastDragX=0;
+renderer.domElement.addEventListener("pointerdown",event=>{dragPointer=event.pointerId;lastDragX=event.clientX;renderer.domElement.setPointerCapture?.(event.pointerId);});
+renderer.domElement.addEventListener("pointermove",event=>{if(dragPointer!==event.pointerId)return;const dx=event.clientX-lastDragX;lastDragX=event.clientX;ui.aim.value=String(Math.max(-180,Math.min(180,Number(ui.aim.value)-dx*.35)));refreshControls();});
+const endOrbit=event=>{if(dragPointer===event.pointerId)dragPointer=null;};
+renderer.domElement.addEventListener("pointerup",endOrbit);renderer.domElement.addEventListener("pointercancel",endOrbit);
 ui.hit.addEventListener("click",()=>{
  if(!ball.stopped||holeFinished||roundFinished)return;
  const key=ui.club.value,power=Number(ui.power.value),aim=THREE.MathUtils.radToDeg(shotHeading()),h=HOLES[holeIndex];
