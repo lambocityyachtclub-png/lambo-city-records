@@ -53,7 +53,7 @@ ui.hit.addEventListener("click",()=>{
  const fromCup=Math.hypot(ball.mesh.position.x-h.green[0],ball.mesh.position.z-h.green[1]);
  if(key==="putter"&&fromCup>18){setMessage("Move onto the putting area before using the putter.");return;}
  if(key!=="putter"&&fromCup<13){setMessage("You're on the green. Select the putter for this stroke.");return;}
- ball.surface=lieAt(ball.mesh.position.x,ball.mesh.position.z);
+ ball.surface=lieAt(ball.mesh.position.x,ball.mesh.position.z);hazardResolved=false;
  launchBall(ball,key,power,aim,wind);strokes++;total++;shotPending=true;ui.hit.disabled=true;updateScore();setMessage("Stroke "+strokes+" in progress. Watch the flight and roll.");
 });
 ui.reset.addEventListener("click",()=>{if(strokes>0){setMessage("A played ball cannot be reset without a penalty. Continue the hole.");return;}positionBall();ui.hit.disabled=false;setMessage("Ball reset to the tee.");});
