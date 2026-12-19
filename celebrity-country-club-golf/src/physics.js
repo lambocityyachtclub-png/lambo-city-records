@@ -60,7 +60,7 @@ function capture(ball,fromX,fromZ){
  }
  return false;
 }
-export function launchBall(ball,key,power,aimDegrees,windMph=0){
+export function launchBall(ball,key,power,aimDegrees,windMph=0,carryOverride=null){
  const club=CLUBS[key];if(!club)throw new Error("Unknown club: "+key);
  const angle=THREE.MathUtils.degToRad(club.loft),aim=THREE.MathUtils.degToRad(aimDegrees);
  if(key==="putter"){
@@ -69,7 +69,7 @@ export function launchBall(ball,key,power,aimDegrees,windMph=0){
   const speed=Math.sqrt(2*friction*rollDistance);
   ball.velocity.set(Math.sin(aim)*speed,0,-Math.cos(aim)*speed);ball.airborne=false;
  }else{
-  const targetCarry=club.carry*clamp(power/100,0,1);
+  const targetCarry=(Number.isFinite(carryOverride)&&carryOverride>0?carryOverride:club.carry)*clamp(power/100,0,1);
   const speed=Math.sqrt(Math.max(.01,targetCarry*G/Math.sin(2*angle)));
   ball.velocity.set(Math.sin(aim)*Math.cos(angle)*speed,Math.sin(angle)*speed,-Math.cos(aim)*Math.cos(angle)*speed);
   ball.airborne=true;
