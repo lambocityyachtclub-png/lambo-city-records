@@ -52,7 +52,7 @@ function resolveLanding(){
  if(!ball.stopped||hazardResolved)return false;
  const p=ball.mesh.position,lie=lieAt(p.x,p.z);
  if(lie==='water'||lie==='out'){
-  hazardResolved=true;strokes++;total++;const safeTerrain=greenTerrainAt(HOLES[holeIndex],lastSafe.x,lastSafe.z);p.set(lastSafe.x,(safeTerrain?.height||.012)+.0233,lastSafe.z);
+  hazardResolved=true;strokes++;total++;const safeTerrain=greenTerrainAt(HOLES[holeIndex],lastSafe.x,lastSafe.z);p.set(lastSafe.x,.012+(safeTerrain?.height||0)+.0233,lastSafe.z);
   ball.shadow.position.set(lastSafe.x,.015,lastSafe.z);ball.velocity.set(0,0,0);
   ball.active=false;ball.airborne=false;ball.stopped=true;ball.inCup=false;ball.surface=lastSafe.surface;
   updateScore();ui.hit.disabled=false;
