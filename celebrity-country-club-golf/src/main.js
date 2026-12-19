@@ -15,7 +15,7 @@ let last=performance.now();
 const setMessage=t=>ui.message.textContent=t;
 function removeCourse(){if(!courseGroup)return;scene.remove(courseGroup);courseGroup.traverse(o=>{o.geometry?.dispose?.();if(o.material){for(const m of(Array.isArray(o.material)?o.material:[o.material]))m.dispose?.();}});courseGroup=null;}
 function updateScore(){const par=HOLES[holeIndex].par,diff=strokes-par;ui.strokes.textContent=strokes;ui.toPar.textContent=diff===0?"E":diff>0?"+"+diff:String(diff);}
-function positionBall(){const h=HOLES[holeIndex];ball.mesh.position.set(h.tee[0],.0353,h.tee[1]);ball.velocity.set(0,0,0);ball.active=false;ball.airborne=false;ball.stopped=true;ball.inCup=false;ball.cup={x:h.green[0],z:h.green[1]};ball.surface="fairway";}
+function positionBall(){const h=HOLES[holeIndex];ball.mesh.position.set(h.tee[0],.0353,h.tee[1]);ball.shadow.position.set(h.tee[0],.015,h.tee[1]);ball.velocity.set(0,0,0);ball.active=false;ball.airborne=false;ball.stopped=true;ball.inCup=false;ball.cup={x:h.green[0],z:h.green[1]};ball.surface="fairway";}
 function loadHole(index){holeIndex=index;removeCourse();courseGroup=buildCourse(scene,holeIndex);const h=HOLES[holeIndex];strokes=0;holeFinished=false;roundFinished=false;shotPending=false;wind=2+(holeIndex*3)%9;positionBall();ui.hole.textContent="HOLE "+(holeIndex+1)+" / 9";ui.par.textContent="PAR "+h.par;ui.wind.textContent=wind+" mph";ui.distance.textContent=h.length+" yd";ui.hit.disabled=false;ui.next.disabled=true;ui.next.textContent=holeIndex===8?"FINISH ROUND":"NEXT HOLE";updateScore();camera.position.set(h.tee[0],Math.max(28,h.length*.09),h.tee[1]+Math.max(36,h.length*.09));camera.lookAt(h.green[0],0,h.green[1]+Math.min(35,h.length*.08));setMessage("Hole "+(holeIndex+1)+". Par "+h.par+". Select a club, set aim and power, then take your shot.");}
 function refreshControls(){ui.aimValue.textContent=(Number(ui.aim.value)>0?"+":"")+ui.aim.value+"°";ui.powerValue.textContent=ui.power.value+"%";}
 ui.aim.addEventListener("input",refreshControls);ui.power.addEventListener("input",refreshControls);
@@ -31,7 +31,21 @@ ui.hit.addEventListener("click",()=>{
 ui.reset.addEventListener("click",()=>{if(strokes>0){setMessage("A played ball cannot be reset without a penalty. Continue the hole.");return;}positionBall();ui.hit.disabled=false;setMessage("Ball reset to the tee.");});
 ui.next.addEventListener("click",()=>{if(!holeFinished)return;if(holeIndex<8)loadHole(holeIndex+1);else{roundFinished=true;ui.next.disabled=true;ui.next.textContent="ROUND COMPLETE";ui.hit.disabled=true;setMessage("Nine-hole round complete: "+total+" strokes.");}});
 function finishHole(){holeFinished=true;shotPending=false;ui.hit.disabled=true;ui.next.disabled=false;const h=HOLES[holeIndex],delta=strokes-h.par;const label=delta===-2?"Eagle":delta===-1?"Birdie":delta===0?"Par":delta===1?"Bogey":delta===2?"Double bogey":delta<0?"Under par":"Over par";setMessage("Holed! "+label+" — "+strokes+" strokes. Select Next Hole when ready.");}
-function updateCamera(dt){const h=HOLES[holeIndex],target=new THREE.Vector3(ball.mesh.position.x+Number(ui.aim.value)*.08,ball.mesh.position.y+Math.max(13,h.length*.025),ball.mesh.position.z+Math.max(24,h.length*.045));camera.position.lerp(target,Math.min(1,dt*1.25));camera.lookAt(ball.mesh.position.x,1,ball.mesh.position.z-Math.min(25,h.length*.035));}
+function updateCamera(dt){
+ const p=ball.mesh.position,aim=THREE.MathUtils.degToRad(Number(ui.aim.value));
+ let target,look;
+ if(ball.active){
+  // Tight, over-the-shoulder chase framing keeps the ball readable on tablets.
+  target=new THREE.Vector3(p.x-Math.sin(aim)*7.2,p.y+4.1,p.z+Math.cos(aim)*7.2);
+  look=new THREE.Vector3(p.x,p.y,p.z);
+ }else{
+  // Wider playable lie view after the ball settles.
+  target=new THREE.Vector3(p.x-Math.sin(aim)*13,p.y+10,p.z+Math.cos(aim)*17);
+  look=new THREE.Vector3(p.x,.2,p.z-5);
+ }
+ camera.position.lerp(target,Math.min(1,dt*(ball.active?3.8:1.8)));
+ camera.lookAt(look);
+}
 function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;const state=updateBall(ball,dt);
  if(shotPending&&state.inCup){finishHole();}
  else if(shotPending&&state.stopped){shotPending=false;ui.hit.disabled=false;const h=HOLES[holeIndex],d=Math.hypot(ball.mesh.position.x-h.green[0],ball.mesh.position.z-h.green[1]);setMessage("Ball at rest — "+d.toFixed(1)+" yards from the cup. Choose your next club.");}
