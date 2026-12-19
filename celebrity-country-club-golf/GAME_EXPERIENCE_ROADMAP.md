@@ -49,6 +49,12 @@ The real-world golf companion is a separate product. Do not make this game depen
 - Optional accessibility presets: simplified controls, larger UI, color-safe indicators, camera comfort settings, subtitles, and adjustable motion.
 - Performance profiles for iPad Safari and desktop browsers; quality scaling must preserve the premium art direction.
 
+## Practice facility milestone (in development)
+
+- A dedicated three-bay driving range is being added beside the clubhouse, with marked 100/150/200/250-yard targets.
+- The facility is designed as a connected practice area rather than a separate demo scene. The next integration step is score-neutral range entry/exit, target selection, and practice-shot reset.
+- Short-game/putting practice stations, player avatar rendering, apparel/equipment visual customization, carts, and clubhouse interaction remain follow-on work.
+
 ## Current implementation status
 
 Implemented in the current prototype: nine-hole coastal course, basic full-swing flight/roll/putting, hazards and penalties, scorecard/round completion, 360-degree aim and drag-to-turn controls, optional wind/lie/distance caddie advice, editable personal carry distances for four clubs, distinct full/punch/pitch/chip shot profiles with trajectory preview, front/center/back green yardages, current lie display, and last-shot carry/roll feedback. The remaining roadmap items below are not yet implemented just because they are listed here.
