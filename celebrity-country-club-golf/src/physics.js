@@ -43,7 +43,7 @@ export function createBall(scene){
  mesh.position.set(0,SURFACE_Y+BALL_R,0);mesh.renderOrder=2;scene.add(mesh);
  const shadow=new THREE.Mesh(new THREE.CircleGeometry(.13,24),new THREE.MeshBasicMaterial({color:0x101810,transparent:true,opacity:.24,depthWrite:false}));
  shadow.rotation.x=-Math.PI/2;shadow.position.set(0,SURFACE_Y+.003,0);shadow.renderOrder=1;scene.add(shadow);
- return {mesh,shadow,velocity:new THREE.Vector3(),active:false,airborne:false,stopped:true,inCup:false,cup:{x:0,z:0},surface:"fairway",windX:0,bounces:0,firstLandingZ:null};
+ return {mesh,shadow,velocity:new THREE.Vector3(),active:false,airborne:false,stopped:true,inCup:false,cup:{x:0,z:0},surface:"fairway",windX:0,bounces:0,firstLandingZ:null,firstLandingX:null};
 }
 function updateBallVisual(ball){
  const p=ball.mesh.position;
@@ -84,7 +84,7 @@ export function launchBall(ball,key,power,aimDegrees,windMph=0,carryOverride=nul
   const wz=typeof windMph==='number'?0:(windMph?.z||0)*(windMph?.speed||0);
   ball.windX=wx*.4889*.10;ball.windZ=wz*.4889*.10;
  }
- ball.active=true;ball.stopped=false;ball.inCup=false;ball.bounces=0;ball.firstLandingZ=null;
+ ball.active=true;ball.stopped=false;ball.inCup=false;ball.bounces=0;ball.firstLandingZ=null;ball.firstLandingX=null;
  return ball;
 }
 export function updateBall(ball,dt,surfaceAt,terrainAt){
@@ -98,13 +98,13 @@ export function updateBall(ball,dt,surfaceAt,terrainAt){
    v.y-=G*step;p.addScaledVector(v,step);
    if(p.y<=SURFACE_Y+BALL_R){
     p.y=SURFACE_Y+BALL_R;
-    const landingSurface=surfaceAt?surfaceAt(p.x,p.z):null;
+    if(ball.firstLandingZ===null){ball.firstLandingZ=p.z;ball.firstLandingX=p.x;}\n    const landingSurface=surfaceAt?surfaceAt(p.x,p.z):null;
     if(landingSurface==='water'||landingSurface==='out'){
      ball.surface=landingSurface;ball.airborne=false;ball.active=false;ball.stopped=true;v.set(0,0,0);
      updateBallVisual(ball);return {stopped:true,inCup:false};
     }
     if(landingSurface)ball.surface=landingSurface;
-    if(ball.firstLandingZ===null)ball.firstLandingZ=p.z;ball.bounces++;
+    ball.bounces++;
     if(ball.bounces===1&&Math.abs(v.y)>2.0){v.y=Math.abs(v.y)*.24;v.x*=.78;v.z*=.78;}
     else{ball.airborne=false;v.y=0;v.x*=.76;v.z*=.76;}
    }
