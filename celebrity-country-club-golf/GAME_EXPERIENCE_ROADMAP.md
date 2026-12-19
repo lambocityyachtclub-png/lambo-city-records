@@ -49,10 +49,10 @@ The real-world golf companion is a separate product. Do not make this game depen
 - Optional accessibility presets: simplified controls, larger UI, color-safe indicators, camera comfort settings, subtitles, and adjustable motion.
 - Performance profiles for iPad Safari and desktop browsers; quality scaling must preserve the premium art direction.
 
-## Practice facility milestone (in development)
+## Practice facility milestone (implemented in source; preview validation pending)
 
-- A dedicated three-bay driving range is being added beside the clubhouse, with marked 100/150/200/250-yard targets.
-- The facility is designed as a connected practice area rather than a separate demo scene. The next integration step is score-neutral range entry/exit, target selection, and practice-shot reset.
+- A dedicated three-bay driving range is integrated beside the clubhouse, with covered hitting bays, hitting mats, and marked 100/150/200/250-yard targets.
+- Players can enter from the round HUD, choose a target distance, hit score-neutral practice shots, reset the ball, and return to the same hole with their ball position and scorecard preserved.
 - Short-game/putting practice stations, player avatar rendering, apparel/equipment visual customization, carts, and clubhouse interaction remain follow-on work.
 
 ## Current implementation status
