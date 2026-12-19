@@ -51,7 +51,7 @@ for(const key of ["driver","wood","iron7","wedge"]){
  const b=createBall(scene);b.mesh.position.set(0,.0353,0);b.cup={x:1000,z:1000};b.surface='fairway';
  launchBall(b,'iron7',100,0,{x:1,z:0,speed:8});let state={stopped:false,inCup:false};
  for(let i=0;i<1800&&b.firstLandingZ===null;i++)state=updateBall(b,1/120);
- report('directional wind affects flight',b.mesh.position.x>0,'downwind x displacement: '+b.mesh.position.x.toFixed(2)+' yd');
+ report('directional wind affects flight',b.mesh.position.x>.1,'downwind x displacement: '+b.mesh.position.x.toFixed(2)+' yd');
 }
 out.textContent=lines.join("\n");
 </script></body></html>
