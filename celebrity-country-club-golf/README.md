@@ -10,7 +10,7 @@ Standalone browser-based golf game candidate developed alongside LAMBO CITY.
 - No production deployment or live-world integration is authorized by this branch.
 
 ## Current engineering status
-The current branch has a nine-hole course, standalone Three.js rendering, club selection, aim/power controls, a live nine-hole scorecard, calibrated yard-based course coordinates, first-pass ball-flight and roll physics, cup-capture logic, lie classification for fairway/green/rough/bunker, and a water-hazard penalty with a drop at the previous safe lie. The clubhouse arrival building now has a detailed façade, glazing, canopy, columns, sign and planting.
+The current branch has a nine-hole course, standalone Three.js rendering, club selection, aim/power controls, a live nine-hole scorecard, calibrated yard-based course coordinates, first-pass ball-flight and roll physics, cup-capture logic, lie classification for fairway/green/rough/bunker, and a water-hazard and out-of-bounds penalties with a drop at the previous safe lie, plus hole-by-hole score recording and nine-hole round totals. The clubhouse arrival building now has a detailed façade, glazing, canopy, columns, sign and planting.
 
 The course and physics are still a prototype. The full-power carry targets are 245 yd (driver), 215 yd (3 wood), 150 yd (7 iron), and 90 yd (wedge) under calm, level conditions. These targets are now expressed in the same world unit as course geometry: one world unit equals one yard.
 
@@ -19,7 +19,7 @@ A browser-run calibration page is available at `tests/calibration.html`. It chec
 ## Remaining work
 - Run the calibration harness in a real browser and correct any failures.
 - Play-test all nine holes in desktop and iPad Safari.
-- Browser-test hazard edge cases, bunker/rough friction, out-of-bounds, slopes, and the complete scorecard/round flow.
+- Browser-test hazard edge cases, bunker/rough friction, out-of-bounds, slopes, and the complete scorecard/round flow on desktop and iPad Safari.
 - Improve green contours, putting break, wind model, ball-camera behavior, and sound.
 - Complete scorecard, round restart, accessibility, and performance profiling.
 - Add clubhouse, practice facilities, golf carts, tournaments, and ALIVE integration only after core play is reliable.
