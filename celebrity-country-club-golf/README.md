@@ -16,6 +16,16 @@ The course and physics are still a prototype. The full-power carry targets are 2
 
 A browser-run calibration page is available at `tests/calibration.html`. It checks full-power carry against the target values, a controlled 10-yard putt, a fast putt that should not be captured, landing-surface response, water-stop behavior, and downhill putting break. Serve this directory over HTTP and open the page in a modern browser. Passing this harness is not a substitute for visual gameplay testing or iPad Safari testing.
 
+## Latest validation (2026-12-19)
+The deployed source modules pass JavaScript ES-module syntax checks under Node.js 24. A separate engine-level verification run using Three.js 0.160.0 passed the following checks:
+- Full-power carry: driver 244.0/245 yd, 3 wood 214.3/215 yd, 7 iron 149.3/150 yd, pitching wedge 89.6/90 yd.
+- Controlled 10-yard putt capture and high-speed putt miss behavior.
+- Rough landing-surface assignment and water-landing stop behavior.
+- Directional wind influence on ball flight.
+- All nine course builds produced finite geometry attributes (1,210 meshes generated across the nine individual course builds).
+
+These are source/runtime-engine checks, not a full browser play-test. They do not establish that the rendered scene, controls, audio, or performance have been verified in desktop browsers or iPad Safari.
+
 ## Remaining work
 - Run the calibration harness in a real browser and correct any failures.
 - Play-test all nine holes in desktop and iPad Safari.
