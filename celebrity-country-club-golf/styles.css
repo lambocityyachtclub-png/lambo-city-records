@@ -24,3 +24,6 @@
 .player-panel button{padding:8px;background:#26372b;color:var(--cream);border:1px solid rgba(215,182,107,.4);font-size:8px}
 .player-panel>small{display:block;margin-top:7px;color:#b8c3b5;font-size:7px}
 @media(max-width:650px){.player-panel{left:12px;top:455px;width:min(220px,calc(100vw - 24px));padding:8px 10px}.player-fields{gap:5px;margin:7px 0}.player-fields input,.player-fields select{padding:5px;font-size:10px}.player-panel button{padding:6px;font-size:7px}}
+
+.bag-intro{font-size:8px;line-height:1.45;color:#b8c3b5;margin:9px 0 6px}.bag-panel[open]{max-height:min(62vh,520px);overflow-y:auto;overscroll-behavior:contain}.bag-panel[open] .bag-grid{max-height:none;overflow:visible}.bag-grid label{min-width:0;justify-content:space-between}.bag-grid input{width:58px;flex:0 0 58px}
+@media(max-width:650px){.bag-panel[open]{max-height:38vh}.bag-grid input{width:48px;flex-basis:48px}.bag-grid label{font-size:8px}}
