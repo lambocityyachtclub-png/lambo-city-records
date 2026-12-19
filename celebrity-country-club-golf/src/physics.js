@@ -78,7 +78,7 @@ export function launchBall(ball,key,power,aimDegrees,windMph=0){
  ball.active=true;ball.stopped=false;ball.inCup=false;ball.bounces=0;ball.firstLandingZ=null;
  return ball;
 }
-export function updateBall(ball,dt){
+export function updateBall(ball,dt,surfaceAt){
  if(!ball.active){updateBallVisual(ball);return {stopped:true,inCup:ball.inCup};}
  const steps=Math.max(1,Math.ceil(dt/.008)),step=dt/steps;
  for(let i=0;i<steps;i++){
@@ -89,6 +89,12 @@ export function updateBall(ball,dt){
    v.y-=G*step;p.addScaledVector(v,step);
    if(p.y<=SURFACE_Y+BALL_R){
     p.y=SURFACE_Y+BALL_R;
+    const landingSurface=surfaceAt?surfaceAt(p.x,p.z):null;
+    if(landingSurface==='water'||landingSurface==='out'){
+     ball.surface=landingSurface;ball.airborne=false;ball.active=false;ball.stopped=true;v.set(0,0,0);
+     updateBallVisual(ball);return {stopped:true,inCup:false};
+    }
+    if(landingSurface)ball.surface=landingSurface;
     if(ball.firstLandingZ===null)ball.firstLandingZ=p.z;ball.bounces++;
     if(ball.bounces===1&&Math.abs(v.y)>2.0){v.y=Math.abs(v.y)*.24;v.x*=.78;v.z*=.78;}
     else{ball.airborne=false;v.y=0;v.x*=.76;v.z*=.76;}
