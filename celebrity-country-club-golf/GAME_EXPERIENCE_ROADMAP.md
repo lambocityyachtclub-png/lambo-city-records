@@ -49,6 +49,10 @@ The real-world golf companion is a separate product. Do not make this game depen
 - Optional accessibility presets: simplified controls, larger UI, color-safe indicators, camera comfort settings, subtitles, and adjustable motion.
 - Performance profiles for iPad Safari and desktop browsers; quality scaling must preserve the premium art direction.
 
+## Current implementation status
+
+Implemented in the current prototype: nine-hole coastal course, basic full-swing flight/roll/putting, hazards and penalties, scorecard/round completion, 360-degree aim and drag-to-turn controls, optional wind/lie/distance caddie advice, editable personal carry distances for four clubs, and distinct full/punch/pitch/chip shot profiles with trajectory preview. The remaining roadmap items below are not yet implemented just because they are listed here.
+
 ## Player feedback themes to design against
 
 Community discussions about golf games repeatedly surface the same avoidable frustrations: limited camera control and aiming precision; unclear or inconsistent swing feel; missing practice facilities and replays; thin character customization; weak caddie/NPC presence; poor sound and lifeless course atmosphere; clumsy menus; online connection/format limitations; missing shot types; unrealistic rough and putting behavior; and overcomplicated or intrusive pre-shot interfaces.
