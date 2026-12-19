@@ -13,7 +13,7 @@ const sun=new THREE.DirectionalLight(0xffe6c5,1.65);sun.position.set(-35,65,35);
 const aimGeometry=new THREE.BufferGeometry();aimGeometry.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(25*3),3));const aimGuide=new THREE.Line(aimGeometry,new THREE.LineBasicMaterial({color:0xd7b66b,transparent:true,opacity:.48,depthWrite:false}));aimGuide.renderOrder=3;scene.add(aimGuide);
 let courseGroup=null,ball=createBall(scene),holeIndex=0,strokes=0,total=0,holeFinished=false,roundFinished=false,shotPending=false;
 let last=performance.now(),lastSafe={x:0,z:0,surface:'fairway'},hazardResolved=false,holeScores=Array(9).fill(null),wind={x:0,z:-1,speed:3,heading:'N',angle:0},currentShotHeading=0;
-let audioContext=null;
+let audioContext=null,caddieSignature="";
 function playSound(kind){
  try{
   const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
