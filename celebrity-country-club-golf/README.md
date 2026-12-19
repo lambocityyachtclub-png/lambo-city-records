@@ -10,7 +10,7 @@ Standalone browser-based golf game candidate developed alongside LAMBO CITY.
 - No production deployment or live-world integration is authorized by this branch.
 
 ## Current engineering status
-The current branch has a nine-hole course, standalone Three.js rendering, club selection, aim/power controls, a live nine-hole scorecard with par for each hole, round totals and restart, a club- and power-aware trajectory preview, directional wind indicator, and live distance-to-pin display, calibrated yard-based course coordinates, first-pass ball-flight and roll physics, contoured putting greens with gravity-driven break, synthesized shot and cup audio feedback, cup-capture logic, lie classification for fairway/green/rough/bunker, landing-surface friction, and water-hazard/out-of-bounds penalties with a drop at the previous safe lie. The flag responds visually to the wind indicator. The clubhouse arrival building now has a detailed façade, glazing, canopy, columns, sign and planting.
+The current branch has a nine-hole course, standalone Three.js rendering, club selection, aim/power controls, a live nine-hole scorecard with par for each hole, round totals and restart, a club- and power-aware trajectory preview, directional wind indicator, and live distance-to-pin display, calibrated yard-based course coordinates, first-pass ball-flight and roll physics, contoured putting greens with gravity-driven break, synthesized shot and cup audio feedback, cup-capture logic, lie classification for fairway/green/rough/bunker, landing-surface friction, and water-hazard/out-of-bounds penalties with a drop at the previous safe lie. The flag responds visually to the wind indicator. The clubhouse arrival building now has a detailed façade, glazing, canopy, columns, sign and planting. The active hole also receives a Southern California coastal bluff environment with a Pacific Ocean horizon, cliff face, surf glints, wind-shaped coastal pines and native scrub; sky, haze and sunlight are tuned for a coastal atmosphere.
 
 The course and physics are still a prototype. The full-power carry targets are 245 yd (driver), 215 yd (3 wood), 150 yd (7 iron), and 90 yd (wedge) under calm, level conditions. These targets are now expressed in the same world unit as course geometry: one world unit equals one yard.
 
@@ -22,7 +22,8 @@ A browser-run calibration page is available at `tests/calibration.html`. It chec
 - Run the browser calibration harness for carry, putting, landing-surface, hazard-stop, slope and directional-wind checks; then test hazard edge cases, out-of-bounds, and the complete scorecard/round flow on desktop and iPad Safari.
 - Validate trajectory previews, directional wind, putting break, green contours, and audio in live play; improve camera behavior after testing.
 - Complete scorecard, round restart, accessibility, and performance profiling.
-- Add clubhouse, practice facilities, golf carts, tournaments, and ALIVE integration only after core play is reliable.
+- Validate the new coastal bluff, ocean horizon, and vegetation composition on desktop and iPad Safari; tune coastline placement and performance if needed.
+- Add practice facilities, golf carts, tournaments, and ALIVE integration only after core play is reliable.
 
 ## Run locally
 Serve this directory over HTTP (ES modules require a local web server) and open `index.html`. Open `tests/calibration.html` to run the browser physics checks.
