@@ -33,6 +33,8 @@ The real-world golf companion is a separate product. Do not make this game depen
 
 ## Priority 2 — Competition, identity, and club culture
 
+- Shared identity/avatar/permissions baseline is defined in [IDENTITY_AVATAR_PERMISSIONS.md](./IDENTITY_AVATAR_PERMISSIONS.md). Use one character foundation across golf, social spaces, and future LAMBO CITY integration; keep identity, appearance, membership, and authority separate. Human performers use player accounts with scoped role grants; NPCs are system-managed entities that may reuse compatible visual assets. The golf game remains playable without a cross-world login.
+
 - Solo practice, quick round, full round, challenge modes, daily/weekly events, club championships, invitational events, and seasonal leaderboards.
 - Multiplayer with turn-based play as a first-class option, plus simultaneous play where appropriate; private friend groups and spectator/replay tools.
 - Golfer profiles, handicaps, skill progression, personal records, shot dispersion, fairways hit, greens in regulation, putts, scrambling, and scoring trends.
