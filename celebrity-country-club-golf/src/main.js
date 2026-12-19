@@ -155,7 +155,7 @@ function updateCamera(dt){
  camera.lookAt(look);
 }
 function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;const hNow=HOLES[holeIndex];const state=updateBall(ball,dt,(x,z)=>lieAt(x,z),(x,z)=>lieAt(x,z)==='green'?greenTerrainAt(hNow,x,z):null);
- if(shotPending&&state.inCup){finishHole();}
+ if(shotPending&&state.inCup){recordShot();finishHole();}
  else if(shotPending&&state.stopped){
   shotPending=false;
   recordShot();
