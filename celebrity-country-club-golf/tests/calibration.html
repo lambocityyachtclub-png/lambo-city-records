@@ -4,7 +4,7 @@
 <body><h1>Celebrity Country Club Golf — Calibration</h1><p class="muted">Browser-run physics checks. This page does not render the 3D course or replace iPad playtesting.</p><pre id="results">Running tests…</pre>
 <script type="module">
 import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
-import {CLUBS,createBall,launchBall,updateBall} from "../src/physics.js";
+import {CLUBS,createBall,launchBall,updateBall,shotProfile} from "../src/physics.js";
 const out=document.querySelector("#results"),lines=[];
 const report=(name,ok,detail)=>lines.push((ok?"PASS":"FAIL")+"  "+name+" — "+detail);
 const scene=new THREE.Scene();
@@ -52,6 +52,10 @@ for(const key of ["driver","wood","wood5","iron4","iron5","iron6","iron7","iron8
  launchBall(b,'iron7',100,0,{x:1,z:0,speed:8});let state={stopped:false,inCup:false};
  for(let i=0;i<1800&&b.firstLandingZ===null;i++)state=updateBall(b,1/120);
  report('directional wind affects flight',b.mesh.position.x>.1,'downwind x displacement: '+b.mesh.position.x.toFixed(2)+' yd');
+}
+{
+ const profile=shotProfile("sandWedge","bunker");
+ report("bunker practice shot profile",profile.loft>60&&profile.carryMultiplier<.7,"loft "+profile.loft.toFixed(1)+"° · carry multiplier "+profile.carryMultiplier);
 }
 out.textContent=lines.join("\n");
 </script></body></html>
