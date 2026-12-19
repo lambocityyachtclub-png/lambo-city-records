@@ -28,17 +28,17 @@ function lieAt(x,z){
  const t=den?Math.max(0,Math.min(1,((x-h.tee[0])*dx+(z-h.tee[1])*dz)/den)):0;
  const centerX=h.tee[0]+dx*t+h.bend*Math.sin(Math.PI*t*.78);
  const corridor=Math.abs(x-centerX);
- return corridor>h.width*.72?'rough':(Math.hypot(x-h.green[0],z-h.green[1])<18?'green':'fairway');
+ if(corridor>h.width*2.5)return 'out';\n return corridor>h.width*.72?'rough':(Math.hypot(x-h.green[0],z-h.green[1])<18?'green':'fairway');
 }
 function resolveLanding(){
  if(!ball.stopped||hazardResolved)return false;
  const p=ball.mesh.position,lie=lieAt(p.x,p.z);
- if(lie==='water'){
+ if(lie==='water'||lie==='out'){
   hazardResolved=true;strokes++;total++;p.set(lastSafe.x,.0353,lastSafe.z);
   ball.shadow.position.set(lastSafe.x,.015,lastSafe.z);ball.velocity.set(0,0,0);
   ball.active=false;ball.airborne=false;ball.stopped=true;ball.inCup=false;ball.surface='fairway';
   updateScore();ui.hit.disabled=false;
-  setMessage('Water hazard — one penalty stroke added. Ball dropped at the previous safe lie. Play your next shot.');
+  setMessage((lie==='water'?'Water hazard':'Out of bounds')+' — one penalty stroke added. Ball dropped at the previous safe lie. Play your next shot.');
   return true;
  }
  ball.surface=lie;lastSafe={x:p.x,z:p.z};hazardResolved=false;return false;
@@ -51,12 +51,12 @@ ui.hit.addEventListener("click",()=>{
  const fromCup=Math.hypot(ball.mesh.position.x-h.green[0],ball.mesh.position.z-h.green[1]);
  if(key==="putter"&&fromCup>24){setMessage("Move onto the putting area before using the putter.");return;}
  if(key!=="putter"&&fromCup<13){setMessage("You're on the green. Select the putter for this stroke.");return;}
- ball.surface=fromCup<18?"green":"fairway";
+ ball.surface=lieAt(ball.mesh.position.x,ball.mesh.position.z);
  launchBall(ball,key,power,aim,wind);strokes++;total++;shotPending=true;ui.hit.disabled=true;updateScore();setMessage("Stroke "+strokes+" in progress. Watch the flight and roll.");
 });
 ui.reset.addEventListener("click",()=>{if(strokes>0){setMessage("A played ball cannot be reset without a penalty. Continue the hole.");return;}positionBall();ui.hit.disabled=false;setMessage("Ball reset to the tee.");});
-ui.next.addEventListener("click",()=>{if(!holeFinished)return;if(holeIndex<8)loadHole(holeIndex+1);else{roundFinished=true;ui.next.disabled=true;ui.next.textContent="ROUND COMPLETE";ui.hit.disabled=true;setMessage("Nine-hole round complete: "+total+" strokes.");}});
-function finishHole(){holeFinished=true;shotPending=false;ui.hit.disabled=true;ui.next.disabled=false;const h=HOLES[holeIndex],delta=strokes-h.par;const label=delta===-2?"Eagle":delta===-1?"Birdie":delta===0?"Par":delta===1?"Bogey":delta===2?"Double bogey":delta<0?"Under par":"Over par";setMessage("Holed! "+label+" — "+strokes+" strokes. Select Next Hole when ready.");}
+ui.next.addEventListener("click",()=>{if(!holeFinished)return;if(holeIndex<8)loadHole(holeIndex+1);else{roundFinished=true;ui.next.disabled=true;ui.next.textContent="ROUND COMPLETE";ui.hit.disabled=true;const parTotal=HOLES.reduce((sum,h)=>sum+h.par,0),diff=total-parTotal;setMessage("Nine-hole round complete: "+total+" strokes — "+(diff===0?"even par":diff>0?diff+" over par":Math.abs(diff)+" under par")+".");}});
+function finishHole(){holeFinished=true;shotPending=false;ui.hit.disabled=true;ui.next.disabled=false;holeScores[holeIndex]=strokes;updateScore();const h=HOLES[holeIndex],delta=strokes-h.par;const label=delta===-2?"Eagle":delta===-1?"Birdie":delta===0?"Par":delta===1?"Bogey":delta===2?"Double bogey":delta<0?"Under par":"Over par";setMessage("Holed! "+label+" — "+strokes+" strokes. Select Next Hole when ready.");}
 function updateCamera(dt){
  const p=ball.mesh.position,aim=THREE.MathUtils.degToRad(Number(ui.aim.value));
  let target,look;
