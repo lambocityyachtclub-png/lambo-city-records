@@ -5,7 +5,7 @@ import {CLUBS,createBall,launchBall,updateBall,shotProfile} from "./physics.js";
 import {loadGolferProfile,saveGolferProfile} from "./player-profile.js";
 
 const mount=document.querySelector("#game-canvas"),loading=document.querySelector("#loading");
-const ui={hole:document.querySelector("#hole-label"),par:document.querySelector("#par-label"),strokes:document.querySelector("#strokes"),toPar:document.querySelector("#to-par"),distance:document.querySelector("#distance"),wind:document.querySelector("#wind"),club:document.querySelector("#club"),shotMode:document.querySelector("#shot-mode"),aim:document.querySelector("#aim"),aimValue:document.querySelector("#aim-value"),power:document.querySelector("#power"),powerValue:document.querySelector("#power-value"),hit:document.querySelector("#hit"),reset:document.querySelector("#reset"),next:document.querySelector("#next-hole"),restart:document.querySelector("#restart-round"),message:document.querySelector("#message"),scorecard:document.querySelector("#scorecard"),roundTotal:document.querySelector("#round-total"),caddieClub:document.querySelector("#caddie-club"),caddieAdvice:document.querySelector("#caddie-advice"),caddieUse:document.querySelector("#caddie-use"),caddieContext:document.querySelector("#caddie-context"),bagSave:document.querySelector("#bag-save"),bagInputs:{driver:document.querySelector("#bag-driver"),wood:document.querySelector("#bag-wood"),iron7:document.querySelector("#bag-iron7"),wedge:document.querySelector("#bag-wedge")},greenFront:document.querySelector("#green-front"),greenCenter:document.querySelector("#green-center"),greenBack:document.querySelector("#green-back"),targetLie:document.querySelector("#target-lie"),lastShot:document.querySelector("#last-shot"),playerName:document.querySelector("#player-name"),playerHandicap:document.querySelector("#player-handicap"),playerHandedness:document.querySelector("#player-handedness"),playerProfileSave:document.querySelector("#player-profile-save"),playerProfileStatus:document.querySelector("#player-profile-status")};
+const ui={hole:document.querySelector("#hole-label"),par:document.querySelector("#par-label"),strokes:document.querySelector("#strokes"),toPar:document.querySelector("#to-par"),distance:document.querySelector("#distance"),wind:document.querySelector("#wind"),club:document.querySelector("#club"),shotMode:document.querySelector("#shot-mode"),aim:document.querySelector("#aim"),aimValue:document.querySelector("#aim-value"),power:document.querySelector("#power"),powerValue:document.querySelector("#power-value"),hit:document.querySelector("#hit"),reset:document.querySelector("#reset"),next:document.querySelector("#next-hole"),restart:document.querySelector("#restart-round"),message:document.querySelector("#message"),scorecard:document.querySelector("#scorecard"),roundTotal:document.querySelector("#round-total"),caddieClub:document.querySelector("#caddie-club"),caddieAdvice:document.querySelector("#caddie-advice"),caddieUse:document.querySelector("#caddie-use"),caddieContext:document.querySelector("#caddie-context"),bagSave:document.querySelector("#bag-save"),bagInputs:Object.fromEntries(["driver","wood","wood5","iron4","iron5","iron6","iron7","iron8","iron9","wedge","gapWedge","sandWedge","lobWedge"].map(key=>[key,document.querySelector("#bag-"+key)])),greenFront:document.querySelector("#green-front"),greenCenter:document.querySelector("#green-center"),greenBack:document.querySelector("#green-back"),targetLie:document.querySelector("#target-lie"),lastShot:document.querySelector("#last-shot"),playerName:document.querySelector("#player-name"),playerHandicap:document.querySelector("#player-handicap"),playerHandedness:document.querySelector("#player-handedness"),playerProfileSave:document.querySelector("#player-profile-save"),playerProfileStatus:document.querySelector("#player-profile-status")};
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9dbdca);scene.fog=new THREE.Fog(0xa9c4cc,260,1080);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,1400);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
@@ -16,11 +16,11 @@ const aimGeometry=new THREE.BufferGeometry();aimGeometry.setAttribute("position"
 let courseGroup=null,practiceGroup=buildPracticeFacility(scene),practiceMode=false,practiceTarget={x:-190,z:232},practiceReturn=null,ball=createBall(scene),holeIndex=0,strokes=0,total=0,holeFinished=false,roundFinished=false,shotPending=false;
 let shotStart=null,last=performance.now(),lastSafe={x:0,z:0,surface:'fairway'},hazardResolved=false,holeScores=Array(9).fill(null),wind={x:0,z:-1,speed:3,heading:'N',angle:0},currentShotHeading=0;
 let audioContext=null,caddieSignature="";
-const BAG_DEFAULTS={driver:245,wood:215,iron7:150,wedge:90};
+const BAG_DEFAULTS={driver:245,wood:215,wood5:195,iron4:180,iron5:170,iron6:160,iron7:150,iron8:138,iron9:125,wedge:90,gapWedge:80,sandWedge:70,lobWedge:60};
 let playerBag={...BAG_DEFAULTS};
 try{const saved=JSON.parse(localStorage.getItem("ccc-golf-bag-v1")||"null");if(saved)for(const key of Object.keys(BAG_DEFAULTS)){const value=Number(saved[key]);if(Number.isFinite(value)&&value>=10&&value<=350)playerBag[key]=value;}}catch{}
 for(const key of Object.keys(playerBag))ui.bagInputs[key].value=playerBag[key];
-ui.bagSave.addEventListener("click",()=>{for(const key of Object.keys(playerBag)){const value=Number(ui.bagInputs[key].value);if(!Number.isFinite(value)||value<10||value>350){setMessage("Enter a valid carry distance between 10 and 350 yards for each club.");return;}playerBag[key]=value;}try{localStorage.setItem("ccc-golf-bag-v1",JSON.stringify(playerBag));}catch{}caddieSignature="";refreshCaddie();setMessage("Your personal carry distances are saved on this device. Caddie recommendations will now use your bag.");});
+ui.bagSave.addEventListener("click",()=>{for(const key of Object.keys(playerBag)){const value=Number(ui.bagInputs[key].value);if(!Number.isFinite(value)||value<10||value>350){setMessage("Enter a valid carry distance between 10 and 350 yards for every club in your bag.");return;}playerBag[key]=value;}try{localStorage.setItem("ccc-golf-bag-v1",JSON.stringify(playerBag));}catch{}caddieSignature="";refreshCaddie();setMessage("Your 13 club carry distances are saved on this device. The caddie and shot physics now use your personal yardages.");});
 function playSound(kind){
  try{
   const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
@@ -103,7 +103,7 @@ function recordShot(){
  const totalDistance=Math.hypot(p.x-shotStart.x,p.z-shotStart.z);
  const carry=landingX===null||landingZ===null?0:Math.hypot(landingX-shotStart.x,landingZ-shotStart.z);
  const roll=Math.max(0,totalDistance-carry),pinDistance=Math.hypot(target.x-p.x,target.z-p.z);
- const clubName={driver:"Driver",wood:"3 Wood",iron7:"7 Iron",wedge:"Pitching Wedge",putter:"Putter"}[shotStart.club];
+ const clubName=CLUBS[shotStart.club]?.label||shotStart.club;
  ui.lastShot.textContent=shotStart.club==="putter"?`LAST SHOT · ${clubName} rolled ${Math.round(totalDistance)} yd · ${Math.round(pinDistance)} yd remaining.`:`LAST SHOT · ${clubName} / ${shotStart.mode} · carry ${Math.round(carry)} yd + roll ${Math.round(roll)} yd · ${Math.round(pinDistance)} yd remaining.`;
  shotStart=null;
 }
@@ -115,15 +115,16 @@ function caddieRecommendation(){
  }
  const heading=Math.atan2(dx,-dz),tailwind=(wind.x*Math.sin(heading)+wind.z*(-Math.cos(heading)))*wind.speed;
  const adjusted=THREE.MathUtils.clamp(distance-tailwind*.55,1,600);
- const choices=["wedge","iron7","wood","driver"];
- let key=choices.find(k=>adjusted/playerBag[k]*100<=100&&adjusted/playerBag[k]*100>=58)|| (adjusted<90?"wedge":"driver");
+ const choices=Object.keys(playerBag).sort((a,b)=>playerBag[a]-playerBag[b]);
+ let key=choices.find(k=>adjusted/playerBag[k]*100<=100&&adjusted/playerBag[k]*100>=58);
+ if(!key)key=adjusted<playerBag[choices[0]]*.58?choices[0]:choices[choices.length-1];
  let power=THREE.MathUtils.clamp(adjusted/playerBag[key]*100,58,100);
- let reason=lie==="sand"?"Bunker lie: favor a controlled wedge and prioritize getting safely out.":lie==="rough"?"Rough lie: expect less predictable contact; consider one extra club.":tailwind>2?"Helping wind: the caddie has reduced the effective yardage.":tailwind< -2?"Into the wind: the caddie has added effective yardage.":"Based on your current yardage and the wind, this is the closest carry match.";
- if(lie==="rough"&&key!=="driver"){const idx=choices.indexOf(key);key=choices[Math.min(3,idx+1)];power=THREE.MathUtils.clamp(adjusted/playerBag[key]*100,58,100);}
+ let reason=lie==="sand"?"Bunker lie: favor a controlled wedge and prioritize getting safely out.":lie==="rough"?"Rough lie: expect less predictable contact; consider one extra club.":tailwind>2?"Helping wind: the caddie has reduced the effective yardage.":tailwind< -2?"Into the wind: the caddie has added effective yardage.":"Based on your current yardage, wind, and saved carry distances, this is the closest club match.";
+ if(lie==="rough"&&key!=="driver"){const idx=choices.indexOf(key);key=choices[Math.min(choices.length-1,idx+1)];power=THREE.MathUtils.clamp(adjusted/playerBag[key]*100,58,100);}
  return {key,power,reason,distance,lie,tailwind};
 }
 function refreshCaddie(){
- const r=caddieRecommendation(),label={driver:"DRIVER",wood:"3 WOOD",iron7:"7 IRON",wedge:"PITCHING WEDGE",putter:"PUTTER"}[r.key];
+ const r=caddieRecommendation(),label=CLUBS[r.key]?.label||r.key.toUpperCase();
  const context=(r.lie==="green"?"GREEN":r.lie.toUpperCase())+" · "+Math.round(r.distance)+" YD TO PIN",disabled=!ball.stopped||holeFinished||roundFinished;
  const signature=[label,Math.round(r.power),r.reason,context,disabled].join("|");
  if(signature===caddieSignature)return;caddieSignature=signature;
