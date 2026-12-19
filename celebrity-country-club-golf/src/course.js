@@ -40,8 +40,7 @@ function bunker(parent,x,z,r){
  const rakeMat=material(0xc4b184,.95);
  for(let i=-2;i<=2;i++){
   const line=new THREE.Mesh(new THREE.BoxGeometry(r*1.35,.012,.045),rakeMat);
-  line.position.set(x,z+i*r*.27,.034);
-  line.rotation.x=-Math.PI/2;
+  line.position.set(x,.034,z+i*r*.27);
   parent.add(line);
  }
 }
