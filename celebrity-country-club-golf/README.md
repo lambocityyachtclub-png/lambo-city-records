@@ -19,7 +19,7 @@ A browser-run calibration page is available at `tests/calibration.html`. It chec
 ## Remaining work
 - Run the calibration harness in a real browser and correct any failures.
 - Play-test all nine holes in desktop and iPad Safari.
-- Run the browser calibration harness for carry, putting, landing-surface and hazard-stop checks; then test hazard edge cases, out-of-bounds, slopes, and the complete scorecard/round flow on desktop and iPad Safari.
+- Run the browser calibration harness for carry, putting, landing-surface, hazard-stop, slope and directional-wind checks; then test hazard edge cases, out-of-bounds, and the complete scorecard/round flow on desktop and iPad Safari.
 - Validate trajectory previews, directional wind, putting break, green contours, and audio in live play; improve camera behavior after testing.
 - Complete scorecard, round restart, accessibility, and performance profiling.
 - Add clubhouse, practice facilities, golf carts, tournaments, and ALIVE integration only after core play is reliable.
