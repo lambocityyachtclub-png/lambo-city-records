@@ -105,6 +105,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/10
   }
  }
  const flag=courseGroup?.userData.flag;if(flag){const gust=1+Math.sin(now*.0011+holeIndex*1.7)*.22;flag.rotation.z=Math.sin(now*.0014+holeIndex)*.025+wind.x*.045*gust;flag.rotation.x=wind.z*.035*gust;}
+ for(const surf of courseGroup?.userData.surfLines||[]){const pulse=.5+.5*Math.sin(now*.0012+surf.userData.phase);surf.position.x=Math.sin(now*.00035+surf.userData.phase)*.32;surf.material.opacity=.12+pulse*.15;}
  const h=HOLES[holeIndex],p=ball.mesh.position,remaining=Math.hypot(p.x-h.green[0],p.z-h.green[1]);ui.distance.textContent=Math.round(remaining)+" yd";
  aimGuide.visible=ball.stopped&&!shotPending&&!holeFinished&&!roundFinished;
  if(aimGuide.visible){
