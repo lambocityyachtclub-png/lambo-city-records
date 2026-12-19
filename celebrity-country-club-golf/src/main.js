@@ -73,7 +73,7 @@ function updateCamera(dt){
  camera.position.lerp(target,Math.min(1,dt*(ball.active?3.8:1.8)));
  camera.lookAt(look);
 }
-function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;const state=updateBall(ball,dt);
+function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;const state=updateBall(ball,dt,(x,z)=>lieAt(x,z));
  if(shotPending&&state.inCup){finishHole();}
  else if(shotPending&&state.stopped){
   shotPending=false;
