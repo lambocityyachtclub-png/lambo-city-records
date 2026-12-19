@@ -3,11 +3,20 @@ import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
 // Units: yards, seconds, yards/second. Club carry values are calibrated targets
 // for a full-power, calm-air shot on level ground; actual results vary with conditions.
 export const CLUBS={
- driver:{loft:11,carry:245,roll:18},
- wood:{loft:15,carry:215,roll:14},
- iron7:{loft:30,carry:150,roll:7},
- wedge:{loft:48,carry:90,roll:3},
- putter:{loft:2,carry:0,roll:0}
+ driver:{label:"DRIVER",loft:11,carry:245,roll:18},
+ wood:{label:"3 WOOD",loft:15,carry:215,roll:14},
+ wood5:{label:"5 WOOD",loft:18,carry:195,roll:12},
+ iron4:{label:"4 IRON",loft:22,carry:180,roll:10},
+ iron5:{label:"5 IRON",loft:25,carry:170,roll:9},
+ iron6:{label:"6 IRON",loft:28,carry:160,roll:8},
+ iron7:{label:"7 IRON",loft:30,carry:150,roll:7},
+ iron8:{label:"8 IRON",loft:34,carry:138,roll:6},
+ iron9:{label:"9 IRON",loft:39,carry:125,roll:5},
+ wedge:{label:"PITCHING WEDGE",loft:48,carry:90,roll:3},
+ gapWedge:{label:"GAP WEDGE",loft:52,carry:80,roll:2},
+ sandWedge:{label:"SAND WEDGE",loft:56,carry:70,roll:2},
+ lobWedge:{label:"LOB WEDGE",loft:60,carry:60,roll:1},
+ putter:{label:"PUTTER",loft:2,carry:0,roll:0}
 };
 const G=32.174/3, BALL_R=.0233, CUP_R=.059, SURFACE_Y=.012;
 export function shotProfile(key,mode="full"){
