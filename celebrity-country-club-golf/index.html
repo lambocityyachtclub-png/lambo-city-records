@@ -32,14 +32,24 @@
     </section>
     <details class="bag-panel">
       <summary>MY BAG · PERSONAL CARRY</summary>
+      <p class="bag-intro">A complete 14-club setup with editable starting estimates. Enter your own average carry yardages; these are not measured distances.</p>
       <div class="bag-grid">
-        <label>Driver <input id="bag-driver" type="number" min="80" max="350" step="1" value="245"> yd</label>
-        <label>3 Wood <input id="bag-wood" type="number" min="60" max="300" step="1" value="215"> yd</label>
-        <label>7 Iron <input id="bag-iron7" type="number" min="30" max="220" step="1" value="150"> yd</label>
-        <label>Wedge <input id="bag-wedge" type="number" min="10" max="160" step="1" value="90"> yd</label>
+        <label>Driver <input id="bag-driver" type="number" min="10" max="350" step="1" value="245"> yd</label>
+        <label>3 Wood <input id="bag-wood" type="number" min="10" max="350" step="1" value="215"> yd</label>
+        <label>5 Wood <input id="bag-wood5" type="number" min="10" max="350" step="1" value="195"> yd</label>
+        <label>4 Iron <input id="bag-iron4" type="number" min="10" max="350" step="1" value="180"> yd</label>
+        <label>5 Iron <input id="bag-iron5" type="number" min="10" max="350" step="1" value="170"> yd</label>
+        <label>6 Iron <input id="bag-iron6" type="number" min="10" max="350" step="1" value="160"> yd</label>
+        <label>7 Iron <input id="bag-iron7" type="number" min="10" max="350" step="1" value="150"> yd</label>
+        <label>8 Iron <input id="bag-iron8" type="number" min="10" max="350" step="1" value="138"> yd</label>
+        <label>9 Iron <input id="bag-iron9" type="number" min="10" max="350" step="1" value="125"> yd</label>
+        <label>Pitching Wedge <input id="bag-wedge" type="number" min="10" max="350" step="1" value="90"> yd</label>
+        <label>Gap Wedge <input id="bag-gapWedge" type="number" min="10" max="350" step="1" value="80"> yd</label>
+        <label>Sand Wedge <input id="bag-sandWedge" type="number" min="10" max="350" step="1" value="70"> yd</label>
+        <label>Lob Wedge <input id="bag-lobWedge" type="number" min="10" max="350" step="1" value="60"> yd</label>
       </div>
       <button id="bag-save" type="button">SAVE MY CARRY DISTANCES</button>
-      <small>Use your own on-course carry averages. Stored on this device only.</small>
+      <small>13 clubs with carry distances plus your putter. Putter is selected on the green and does not use a carry-yardage field. Stored on this device only.</small>
     </details>
     <details class="player-panel">
       <summary>MY CLUB PROFILE · LOCAL PLAYER</summary>
@@ -53,7 +63,7 @@
     </details>
     <section class="practice-panel"><div class="practice-heading">PRACTICE RANGE</div><label for="practice-distance">TARGET DISTANCE</label><select id="practice-distance"><option value="100">100 yards</option><option value="150" selected>150 yards</option><option value="200">200 yards</option><option value="250">250 yards</option></select><div class="practice-actions"><button id="practice-enter" type="button">ENTER RANGE</button><button id="practice-exit" type="button" disabled>RETURN TO COURSE</button></div><small id="practice-status">Three covered bays · target greens · score-neutral</small></section>
     <section class="shot-panel">
-      <div class="control-row"><label for="club">CLUB</label><select id="club"><option value="driver">Driver</option><option value="wood">3 Wood</option><option value="iron7" selected>7 Iron</option><option value="wedge">Pitching Wedge</option><option value="putter">Putter</option></select></div>
+      <div class="control-row"><label for="club">CLUB</label><select id="club"><option value="driver">Driver</option><option value="wood">3 Wood</option><option value="wood5">5 Wood</option><option value="iron4">4 Iron</option><option value="iron5">5 Iron</option><option value="iron6">6 Iron</option><option value="iron7" selected>7 Iron</option><option value="iron8">8 Iron</option><option value="iron9">9 Iron</option><option value="wedge">Pitching Wedge</option><option value="gapWedge">Gap Wedge</option><option value="sandWedge">Sand Wedge</option><option value="lobWedge">Lob Wedge</option><option value="putter">Putter</option></select></div>
       <div class="control-row"><label for="shot-mode">SHOT</label><select id="shot-mode"><option value="full">Full</option><option value="punch">Punch</option><option value="pitch">Pitch</option><option value="chip">Chip</option></select></div>
       <div class="control-row"><label for="aim">TURN / AIM</label><input id="aim" type="range" min="-180" max="180" step="1" value="0"><output id="aim-value">0°</output></div>
       <div class="control-row"><label for="power">POWER</label><input id="power" type="range" min="10" max="100" value="72"><output id="power-value">72%</output></div>
