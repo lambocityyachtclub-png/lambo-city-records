@@ -86,7 +86,8 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/10
    setMessage('Ball at rest on '+lie+' — '+d.toFixed(1)+' yards from the cup. Choose your next club.');
   }
  }
- const flag=courseGroup?.userData.flag;if(flag)flag.rotation.z=Math.sin(now*.0014+holeIndex)*.055;\n const h=HOLES[holeIndex],p=ball.mesh.position,remaining=Math.hypot(p.x-h.green[0],p.z-h.green[1]);ui.distance.textContent=Math.round(remaining)+" yd";
+ const flag=courseGroup?.userData.flag;if(flag)flag.rotation.z=Math.sin(now*.0014+holeIndex)*.055;
+ const h=HOLES[holeIndex],p=ball.mesh.position,remaining=Math.hypot(p.x-h.green[0],p.z-h.green[1]);ui.distance.textContent=Math.round(remaining)+" yd";
  aimGuide.visible=ball.stopped&&!shotPending&&!holeFinished&&!roundFinished;
  if(aimGuide.visible){const a=THREE.MathUtils.degToRad(Number(ui.aim.value)),length=ui.club.value==="putter"?9:30;const pos=aimGuide.geometry.attributes.position;pos.setXYZ(0,p.x,.055,p.z);pos.setXYZ(1,p.x+Math.sin(a)*length,.055,p.z-Math.cos(a)*length);pos.needsUpdate=true;aimGuide.geometry.computeBoundingSphere();}
  updateCamera(dt);renderer.render(scene,camera);
