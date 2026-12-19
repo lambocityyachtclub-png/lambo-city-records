@@ -85,7 +85,7 @@ export function updateBall(ball,dt,surfaceAt,terrainAt){
   const p=ball.mesh.position,v=ball.velocity,oldX=p.x,oldZ=p.z;
   if(ball.airborne){
    // Small aerodynamic damping plus a steady crosswind contribution.
-   v.x+=(ball.windX-v.x)*.018*step;v.z+=(ball.windZ-v.z)*.018*step;v.multiplyScalar(Math.exp(-.0015*step));
+   v.x+=ball.windX*.18*step;v.z+=ball.windZ*.18*step;v.multiplyScalar(Math.exp(-.0015*step));
    v.y-=G*step;p.addScaledVector(v,step);
    if(p.y<=SURFACE_Y+BALL_R){
     p.y=SURFACE_Y+BALL_R;
