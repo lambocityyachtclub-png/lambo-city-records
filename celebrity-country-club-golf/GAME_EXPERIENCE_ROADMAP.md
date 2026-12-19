@@ -55,7 +55,8 @@ The real-world golf companion is a separate product. Do not make this game depen
 
 - A dedicated three-bay driving range is integrated beside the clubhouse, with covered hitting bays, hitting mats, and marked 100/150/200/250-yard targets.
 - Players can enter from the round HUD, choose a target distance, hit score-neutral practice shots, reset the ball, and return to the same hole with their ball position and scorecard preserved.
-- Short-game/putting practice stations, player avatar rendering, apparel/equipment visual customization, carts, and clubhouse interaction remain follow-on work.
+- A four-station Short-Game Academy is now integrated in source: driving range, putting green, chipping green, and bunker practice. Stations use score-neutral shots, distance presets, suitable default clubs/shot modes, and preserve the active round when entering/exiting. Full browser/iPad play-testing remains pending.
+- More advanced putting-break challenges, bunker lie variation, shot dispersion statistics, and scored academy competitions remain follow-on work.
 
 ## Current implementation status
 
@@ -82,3 +83,11 @@ The design response is not to copy one game's control scheme. Offer both a satis
 - Thirteen clubs accept personal carry yardages. The putter is green-only and remains a rolling shot with no carry input.
 - The existing four saved carry values migrate forward automatically; new clubs use editable starting estimates. The caddie compares the full personal bag and uses those yardages for recommendations; shot launch uses the same personal carry values.
 - This milestone does not yet support removing clubs, changing the club count, shafts/grips, or rendered bag/club models. Browser and iPad Safari play-testing remains required.
+
+
+## Short-Game Academy milestone (source implemented; device play-test pending)
+- Expanded the practice facility with four selectable stations: the existing three-bay driving range, dedicated putting green, chipping green, and practice bunker.
+- Station-specific target distances and automatic starting club/shot profile help players enter the right kind of practice quickly.
+- Practice attempts remain score-neutral. The player's current hole, ball position, lie, and scorecard are preserved on exit.
+- The physics shot-profile set now includes a bunker practice shot profile. This is a first playable practice representation, not a complete sand-explosion simulation or measured real-world bunker model.
+- Browser runtime validation and iPad Safari play-testing are still required before calling the facility fully tested.
