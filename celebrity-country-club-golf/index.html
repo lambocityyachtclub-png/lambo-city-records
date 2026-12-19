@@ -29,6 +29,17 @@
       <button id="caddie-use" type="button">USE CADDIE PICK</button>
       <small id="caddie-context">TO PIN · — yd</small>
     </section>
+    <details class="bag-panel">
+      <summary>MY BAG · PERSONAL CARRY</summary>
+      <div class="bag-grid">
+        <label>Driver <input id="bag-driver" type="number" min="80" max="350" step="1" value="245"> yd</label>
+        <label>3 Wood <input id="bag-wood" type="number" min="60" max="300" step="1" value="215"> yd</label>
+        <label>7 Iron <input id="bag-iron7" type="number" min="30" max="220" step="1" value="150"> yd</label>
+        <label>Wedge <input id="bag-wedge" type="number" min="10" max="160" step="1" value="90"> yd</label>
+      </div>
+      <button id="bag-save" type="button">SAVE MY CARRY DISTANCES</button>
+      <small>Use your own on-course carry averages. Stored on this device only.</small>
+    </details>
     <section class="shot-panel">
       <div class="control-row"><label for="club">CLUB</label><select id="club"><option value="driver">Driver</option><option value="wood">3 Wood</option><option value="iron7" selected>7 Iron</option><option value="wedge">Pitching Wedge</option><option value="putter">Putter</option></select></div>
       <div class="control-row"><label for="aim">TURN / AIM</label><input id="aim" type="range" min="-180" max="180" step="1" value="0"><output id="aim-value">0°</output></div>
