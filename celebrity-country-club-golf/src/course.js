@@ -36,9 +36,12 @@ function tree(parent,x,z,s=1){
 }
 export function greenTerrainAt(h,x,z){
  const dx=x-h.green[0],dz=z-h.green[1],r=Math.hypot(dx,dz);
- if(r>15)return null;
+ if(r>=15)return null;
  const sx=Math.sin(dx*.17),cx=Math.cos(dx*.17),sz=Math.sin(dz*.14),cz=Math.cos(dz*.14);
- return {height:.11*sx*cz+.0008*dx-.0004*dz,slopeX:.0187*cx*cz+.0008,slopeZ:-.0154*sx*sz-.0004};
+ const base=.11*sx*cz+.0008*dx-.0004*dz;
+ const bx=.0187*cx*cz+.0008,bz=-.0154*sx*sz-.0004;
+ const t=r/15,fade=1-t*t*(3-2*t),fadeSlope=r>0?-6*t*(1-t)/15:0;
+ return {height:base*fade,slopeX:bx*fade+base*fadeSlope*(r?dx/r:0),slopeZ:bz*fade+base*fadeSlope*(r?dz/r:0)};
 }
 function contouredGreen(parent,h){
  const positions=[[h.green[0],.012,h.green[1]]],indices=[],rings=12,segments=64;
