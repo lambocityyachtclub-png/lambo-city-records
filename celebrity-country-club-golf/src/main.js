@@ -50,10 +50,10 @@ ui.aim.addEventListener("input",refreshControls);ui.power.addEventListener("inpu
 ui.hit.addEventListener("click",()=>{
  if(!ball.stopped||holeFinished||roundFinished)return;
  const key=ui.club.value,power=Number(ui.power.value),aim=Number(ui.aim.value),h=HOLES[holeIndex];
- const fromCup=Math.hypot(ball.mesh.position.x-h.green[0],ball.mesh.position.z-h.green[1]);
- if(key==="putter"&&fromCup>18){setMessage("Move onto the putting area before using the putter.");return;}
- if(key!=="putter"&&fromCup<13){setMessage("You're on the green. Select the putter for this stroke.");return;}
- ball.surface=lieAt(ball.mesh.position.x,ball.mesh.position.z);hazardResolved=false;
+ const lie=lieAt(ball.mesh.position.x,ball.mesh.position.z);
+ if(key==="putter"&&lie!=="green"){setMessage("Move onto the putting green before using the putter.");return;}
+ if(key!=="putter"&&lie==="green"){setMessage("On the green, select the putter for this stroke.");return;}
+ ball.surface=lie;hazardResolved=false;
  launchBall(ball,key,power,aim,wind);strokes++;total++;shotPending=true;ui.hit.disabled=true;updateScore();setMessage("Stroke "+strokes+" in progress. Watch the flight and roll.");
 });
 ui.reset.addEventListener("click",()=>{if(strokes>0){setMessage("A played ball cannot be reset without a penalty. Continue the hole.");return;}positionBall();ui.hit.disabled=false;setMessage("Ball reset to the tee.");});
