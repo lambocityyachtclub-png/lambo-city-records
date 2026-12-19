@@ -204,7 +204,14 @@ function updateCamera(dt){
  camera.position.lerp(target,Math.min(1,dt*(ball.active?3.8:1.8)));
  camera.lookAt(look);
 }
-function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;const hNow=HOLES[holeIndex];const state=updateBall(ball,dt,(x,z)=>lieAt(x,z),(x,z)=>lieAt(x,z)==='green'?greenTerrainAt(hNow,x,z):null);
+function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;const hNow=HOLES[holeIndex];const state=updateBall(ball,dt,(x,z)=>lieAt(x,z),(x,z)=>{
+ if(lieAt(x,z)!=="green")return null;
+ if(practiceMode&&practiceStation==="putting"){
+  const dx=x-practiceTarget.x,dz=z-practiceTarget.z;
+  return {height:.09*Math.sin(dx*.13)+.06*Math.sin(dz*.12),slopeX:.0117*Math.cos(dx*.13),slopeZ:.0072*Math.cos(dz*.12)};
+ }
+ return greenTerrainAt(hNow,x,z);
+});
  if(shotPending&&state.inCup){recordShot();if(practiceMode){shotPending=false;practiceAttempts++;document.querySelector("#practice-distance").disabled=false;document.querySelector("#practice-station").disabled=false;ui.hit.disabled=false;document.querySelector("#practice-status").textContent="HOLED · "+practiceAttempts+" practice shot"+(practiceAttempts===1?"":"s");setMessage("Practice target holed. You completed it in "+practiceAttempts+" practice shot"+(practiceAttempts===1?"":"s")+". Choose another station or reset to try again.");}else finishHole();}
  else if(shotPending&&state.stopped){
   shotPending=false;
