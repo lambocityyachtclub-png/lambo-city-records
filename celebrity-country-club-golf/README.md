@@ -62,3 +62,7 @@ A local player profile now supports a display name, optional self-reported handi
 
 ## Full club bag milestone (2026-12-19)
 The equipment system now includes a standard 14-club setup: driver, 3 wood, 5 wood, 4–9 irons, pitching wedge, gap wedge, sand wedge, lob wedge, and putter. Thirteen clubs have editable carry estimates; the putter remains a green-only rolling club. Existing saved values for driver, 3 wood, 7 iron, and pitching wedge are preserved when the expanded bag loads, while new clubs receive clearly labeled starting estimates. Personal yardages feed the ball-flight carry override and caddie club selection. These values are local to the current device and are not a professional fitting or measured performance record. The standard setup is currently fixed; player-specific club removal and alternate bag composition are future work.
+
+
+## Short-Game Academy milestone (2026-12-19)
+The practice facility now offers four stations: driving range, putting green, chipping green, and bunker practice. Each station has relevant target-distance presets and a default club/shot profile. Practice strokes do not affect the active round score, and entering/exiting preserves the golfer's course position and scorecard. A first bunker shot profile supports the practice station; advanced bunker physics, putting-break drills, scored challenges, and device play-testing remain future validation/work.
