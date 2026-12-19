@@ -54,3 +54,7 @@ Serve this directory over HTTP (ES modules require a local web server) and open 
 - `src/physics.js`: ball flight, bounce, roll, and cup capture.
 - `src/main.js`: scene, camera, game loop, gameplay, and scorecard.
 - `tests/calibration.html`: browser-run shot-distance and putting checks.
+
+
+## Golfer profile foundation (2026-12-19)
+A local player profile now supports a display name, optional self-reported handicap index, and preferred handedness. It is versioned and stored on the current device only; it does not create an account, sync across devices, grant permissions, or change shot physics. Existing personal carry distances remain a separate local equipment profile. A shared avatar renderer, handed swing presentation, and account-backed sync remain future work.
