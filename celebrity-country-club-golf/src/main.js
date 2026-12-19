@@ -63,11 +63,16 @@ function resolveLanding(){
  }
  ball.surface=lie;lastSafe={x:p.x,z:p.z,surface:lie};hazardResolved=false;return false;
 }
-function refreshControls(){ui.aimValue.textContent=(Number(ui.aim.value)>0?"+":"")+ui.aim.value+"°";ui.powerValue.textContent=ui.power.value+"%";}
+function shotHeading(){
+ const p=ball.mesh.position,h=HOLES[holeIndex];
+ const bearing=Math.atan2(h.green[0]-p.x,-(h.green[1]-p.z));
+ return bearing+THREE.MathUtils.degToRad(Number(ui.aim.value));
+}
+function refreshControls(){const a=Number(ui.aim.value);ui.aimValue.textContent=(a>0?"+":"")+a+"°";ui.powerValue.textContent=ui.power.value+"%";}
 ui.aim.addEventListener("input",refreshControls);ui.power.addEventListener("input",refreshControls);
 ui.hit.addEventListener("click",()=>{
  if(!ball.stopped||holeFinished||roundFinished)return;
- const key=ui.club.value,power=Number(ui.power.value),aim=Number(ui.aim.value),h=HOLES[holeIndex];
+ const key=ui.club.value,power=Number(ui.power.value),aim=THREE.MathUtils.radToDeg(shotHeading()),h=HOLES[holeIndex];
  const lie=lieAt(ball.mesh.position.x,ball.mesh.position.z);
  if(key==="putter"&&lie!=="green"){setMessage("Move onto the putting green before using the putter.");return;}
  if(key!=="putter"&&lie==="green"){setMessage("On the green, select the putter for this stroke.");return;}
@@ -79,7 +84,7 @@ ui.next.addEventListener("click",()=>{if(!holeFinished)return;if(holeIndex<8)loa
 ui.restart.addEventListener("click",()=>{if(!roundFinished)return;total=0;holeScores.fill(null);loadHole(0);setMessage("New round started. Welcome back to Celebrity Country Club.");});
 function finishHole(){playSound("cup");holeFinished=true;shotPending=false;ui.hit.disabled=true;ui.next.disabled=false;holeScores[holeIndex]=strokes;updateScore();const h=HOLES[holeIndex],delta=strokes-h.par;const label=delta===-2?"Eagle":delta===-1?"Birdie":delta===0?"Par":delta===1?"Bogey":delta===2?"Double bogey":delta<0?"Under par":"Over par";setMessage("Holed! "+label+" — "+strokes+" strokes. Select Next Hole when ready.");}
 function updateCamera(dt){
- const p=ball.mesh.position,aim=THREE.MathUtils.degToRad(Number(ui.aim.value));
+ const p=ball.mesh.position,aim=shotHeading();
  let target,look;
  if(ball.active){
   // Tight, over-the-shoulder chase framing keeps the ball readable on tablets.
@@ -109,7 +114,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/10
  const h=HOLES[holeIndex],p=ball.mesh.position,remaining=Math.hypot(p.x-h.green[0],p.z-h.green[1]);ui.distance.textContent=Math.round(remaining)+" yd";
  aimGuide.visible=ball.stopped&&!shotPending&&!holeFinished&&!roundFinished;
  if(aimGuide.visible){
-  const a=THREE.MathUtils.degToRad(Number(ui.aim.value)),key=ui.club.value,pos=aimGuide.geometry.attributes.position;
+  const a=shotHeading(),key=ui.club.value,pos=aimGuide.geometry.attributes.position;
   if(key==="putter"){
    for(let i=0;i<25;i++){const t=i/24*9;pos.setXYZ(i,p.x+Math.sin(a)*t,.055,p.z-Math.cos(a)*t);}
   }else{
