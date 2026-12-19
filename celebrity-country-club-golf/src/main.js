@@ -1,5 +1,5 @@
 import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
-import {HOLES,buildCourse} from "./course.js";
+import {HOLES,buildCourse,greenTerrainAt} from "./course.js";
 import {CLUBS,createBall,launchBall,updateBall} from "./physics.js";
 
 const mount=document.querySelector("#game-canvas"),loading=document.querySelector("#loading");
@@ -36,7 +36,7 @@ function resolveLanding(){
  if(!ball.stopped||hazardResolved)return false;
  const p=ball.mesh.position,lie=lieAt(p.x,p.z);
  if(lie==='water'||lie==='out'){
-  hazardResolved=true;strokes++;total++;p.set(lastSafe.x,.0353,lastSafe.z);
+  hazardResolved=true;strokes++;total++;const safeTerrain=greenTerrainAt(HOLES[holeIndex],lastSafe.x,lastSafe.z);p.set(lastSafe.x,(safeTerrain?.height||.012)+.0233,lastSafe.z);
   ball.shadow.position.set(lastSafe.x,.015,lastSafe.z);ball.velocity.set(0,0,0);
   ball.active=false;ball.airborne=false;ball.stopped=true;ball.inCup=false;ball.surface=lastSafe.surface;
   updateScore();ui.hit.disabled=false;
@@ -75,7 +75,7 @@ function updateCamera(dt){
  camera.position.lerp(target,Math.min(1,dt*(ball.active?3.8:1.8)));
  camera.lookAt(look);
 }
-function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;const state=updateBall(ball,dt,(x,z)=>lieAt(x,z));
+function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;const hNow=HOLES[holeIndex];const state=updateBall(ball,dt,(x,z)=>lieAt(x,z),(x,z)=>greenTerrainAt(hNow,x,z));
  if(shotPending&&state.inCup){finishHole();}
  else if(shotPending&&state.stopped){
   shotPending=false;
