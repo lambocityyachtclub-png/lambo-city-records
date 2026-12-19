@@ -40,5 +40,12 @@ for(const key of ["driver","wood","iron7","wedge"]){
  for(let i=0;i<1800&&!state.stopped;i++)state=updateBall(b,1/120,()=> 'water');
  report('water landing stops flight',state.stopped&&!b.active,'flight stopped at hazard landing: '+(state.stopped&&!b.active));
 }
+{
+ const b=createBall(scene);b.mesh.position.set(0,.0353,0);b.cup={x:1000,z:1000};b.surface='green';
+ launchBall(b,'putter',50,0,0);let state={stopped:false,inCup:false};
+ const sloped=(x,z)=>({height:0,slopeX:.025,slopeZ:0});
+ for(let i=0;i<1200&&!state.stopped;i++)state=updateBall(b,1/120,()=> 'green',sloped);
+ report('putting break responds to green slope',b.mesh.position.x<-.1,'ball moved downhill across a 2.5% cross-slope: '+b.mesh.position.x.toFixed(2)+' yd');
+}
 out.textContent=lines.join("\n");
 </script></body></html>
