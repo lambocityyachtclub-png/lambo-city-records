@@ -132,7 +132,7 @@ ui.hit.addEventListener("click",()=>{
  const lie=lieAt(ball.mesh.position.x,ball.mesh.position.z);
  if(key==="putter"&&lie!=="green"){setMessage("Move onto the putting green before using the putter.");return;}
  if(key!=="putter"&&lie==="green"){setMessage("On the green, select the putter for this stroke.");return;}
- ball.surface=lie;hazardResolved=false;
+ ball.surface=lie;hazardResolved=false;shotStart={x:ball.mesh.position.x,z:ball.mesh.position.z,club:key,mode:ui.shotMode.value,power,lie};
  currentShotHeading=shotHeading();launchBall(ball,key,power,THREE.MathUtils.radToDeg(currentShotHeading),wind,playerBag[key]||CLUBS[key].carry,ui.shotMode.value);playSound("shot");strokes++;total++;shotPending=true;ui.hit.disabled=true;updateScore();setMessage("Stroke "+strokes+" in progress. Watch the flight and roll.");
 });
 ui.reset.addEventListener("click",()=>{if(strokes>0){setMessage("A played ball cannot be reset without a penalty. Continue the hole.");return;}positionBall();ui.hit.disabled=false;setMessage("Ball reset to the tee.");});
@@ -158,6 +158,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/10
  if(shotPending&&state.inCup){finishHole();}
  else if(shotPending&&state.stopped){
   shotPending=false;
+  recordShot();
   if(!resolveLanding()){
    ui.hit.disabled=false;
    const h=HOLES[holeIndex],d=Math.hypot(ball.mesh.position.x-h.green[0],ball.mesh.position.z-h.green[1]);
