@@ -53,7 +53,7 @@ function lieAt(x,z){
  const centerX=h.tee[0]+dx*t+h.bend*Math.sin(Math.PI*t*.78);
  const corridor=Math.abs(x-centerX);
  if(corridor>h.width*2.5||z<-40||z>h.length+35)return 'out';
- return corridor>h.width*.72?'rough':(Math.hypot(x-h.green[0],z-h.green[1])<18?'green':'fairway');
+ return corridor>h.width*.72?'rough':(Math.hypot(x-h.green[0],z-h.green[1])<15?'green':'fairway');
 }
 function resolveLanding(){
  if(!ball.stopped||hazardResolved)return false;
