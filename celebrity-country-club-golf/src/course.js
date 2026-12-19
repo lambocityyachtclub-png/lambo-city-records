@@ -35,8 +35,8 @@ function tree(parent,x,z,s=1){
  const crown=new THREE.Mesh(new THREE.SphereGeometry(2.1*s,9,7),material(0x31583b));crown.position.set(x,3.1*s,z);crown.castShadow=true;parent.add(crown);
 }
 function bunker(parent,x,z,r){
- circle(parent,x,z,r*1.12,.018,material(0x66794f));
- circle(parent,x,z,r,.026,material(0xdcc99d));
+ circle(parent,x,z,r*1.12,.012,material(0x66794f));
+ circle(parent,x,z,r,.012,material(0xdcc99d));
 }
 export function buildCourse(scene,index){
  const h=HOLES[index],g=new THREE.Group();g.name="CCC_GOLF_HOLE_"+(index+1);
@@ -45,10 +45,10 @@ export function buildCourse(scene,index){
  const pts=[];
  for(let i=0;i<=32;i++){const t=i/32;const bend=h.bend*Math.sin(Math.PI*t*.78);pts.push(new THREE.Vector3(h.tee[0]+(h.green[0]-h.tee[0])*t+bend,0,h.tee[1]+(h.green[1]-h.tee[1])*t));}
  const fairway=new THREE.Mesh(ribbon(pts,h.width),material(0x67945b));fairway.receiveShadow=true;g.add(fairway);
- patch(g,h.tee[0],h.tee[1],25,19,.025,material(0x83a96b));
- patch(g,h.green[0],h.green[1],36,30,.035,material(0x6c9659));
- circle(g,h.green[0],h.green[1],13,.045,material(0x91b979));
- circle(g,h.green[0],h.green[1],.059,.052,material(0x111713),24);
+ patch(g,h.tee[0],h.tee[1],25,19,.012,material(0x83a96b));
+ patch(g,h.green[0],h.green[1],36,30,.012,material(0x6c9659));
+ circle(g,h.green[0],h.green[1],13,.012,material(0x91b979));
+ circle(g,h.green[0],h.green[1],.059,.013,material(0x111713),24);
  // Flagstick is 7 feet high; all dimensions are in yards.
  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.018,.022,7/3,8),material(0xf1eee4));pole.position.set(h.green[0],7/6,h.green[1]);pole.castShadow=true;g.add(pole);
  const flagGeo=new THREE.BufferGeometry();flagGeo.setAttribute("position",new THREE.Float32BufferAttribute([0,2.2,0,1.25,1.85,0,0,1.5,0],3));flagGeo.computeVertexNormals();
