@@ -22,7 +22,7 @@ const G=32.174/3, BALL_R=.0233, CUP_R=.059, SURFACE_Y=.012;
 export function shotProfile(key,mode="full"){
  const club=CLUBS[key];if(!club)throw new Error("Unknown club: "+key);
  if(key==="putter"||mode==="full")return {loft:club.loft,carryMultiplier:1};
- const profiles={punch:{loft:.62,carry:.9},pitch:{loft:1.28,carry:.68},chip:{loft:1.55,carry:.35}};
+ const profiles={punch:{loft:.62,carry:.9},pitch:{loft:1.28,carry:.68},chip:{loft:1.55,carry:.35},bunker:{loft:1.2,carry:.52}};
  const profile=profiles[mode]||profiles.full||{loft:1,carry:1};
  return {loft:club.loft*profile.loft,carryMultiplier:profile.carry};
 }
