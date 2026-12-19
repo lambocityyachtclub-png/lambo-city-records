@@ -41,6 +41,16 @@
       <button id="bag-save" type="button">SAVE MY CARRY DISTANCES</button>
       <small>Use your own on-course carry averages. Stored on this device only.</small>
     </details>
+    <details class="player-panel">
+      <summary>MY CLUB PROFILE · LOCAL PLAYER</summary>
+      <div class="player-fields">
+        <label>DISPLAY NAME<input id="player-name" type="text" maxlength="24" value="Club Guest" autocomplete="nickname"></label>
+        <label>HANDICAP INDEX <small>OPTIONAL · SELF-REPORTED</small><input id="player-handicap" type="number" min="0" max="54" step="0.1" placeholder="Not set"></label>
+        <label>PLAYING HAND<select id="player-handedness"><option value="right">Right-handed</option><option value="left">Left-handed</option></select></label>
+      </div>
+      <button id="player-profile-save" type="button">SAVE PLAYER PROFILE</button>
+      <small id="player-profile-status">Saved on this device only · no account required</small>
+    </details>
     <section class="practice-panel"><div class="practice-heading">PRACTICE RANGE</div><label for="practice-distance">TARGET DISTANCE</label><select id="practice-distance"><option value="100">100 yards</option><option value="150" selected>150 yards</option><option value="200">200 yards</option><option value="250">250 yards</option></select><div class="practice-actions"><button id="practice-enter" type="button">ENTER RANGE</button><button id="practice-exit" type="button" disabled>RETURN TO COURSE</button></div><small id="practice-status">Three covered bays · target greens · score-neutral</small></section>
     <section class="shot-panel">
       <div class="control-row"><label for="club">CLUB</label><select id="club"><option value="driver">Driver</option><option value="wood">3 Wood</option><option value="iron7" selected>7 Iron</option><option value="wedge">Pitching Wedge</option><option value="putter">Putter</option></select></div>
