@@ -11,10 +11,35 @@ export const CLUBS={
 };
 const G=32.174/3, BALL_R=.0233, CUP_R=.059, SURFACE_Y=.012;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+
+function makeDimpleTexture(){
+ const canvas=document.createElement("canvas");canvas.width=512;canvas.height=256;
+ const ctx=canvas.getContext("2d");ctx.fillStyle="#f7f6f0";ctx.fillRect(0,0,512,256);
+ for(let y=7;y<256;y+=16)for(let x=8+(Math.floor(y/16)%2)*8;x<512;x+=16){
+  ctx.beginPath();ctx.arc(x,y,3.1,0,Math.PI*2);ctx.fillStyle="rgba(105,111,105,.20)";ctx.fill();
+  ctx.beginPath();ctx.arc(x-.8,y-.9,1.25,0,Math.PI*2);ctx.fillStyle="rgba(255,255,255,.8)";ctx.fill();
+ }
+ const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
+ texture.wrapS=THREE.RepeatWrapping;texture.wrapT=THREE.ClampToEdgeWrapping;
+ return texture;
+}
 export function createBall(scene){
- const mesh=new THREE.Mesh(new THREE.SphereGeometry(BALL_R,18,14),new THREE.MeshStandardMaterial({color:0xf7f5ed,roughness:.28}));
- mesh.castShadow=true;mesh.position.set(0,SURFACE_Y+BALL_R,0);scene.add(mesh);
- return {mesh,velocity:new THREE.Vector3(),active:false,airborne:false,stopped:true,inCup:false,cup:{x:0,z:0},surface:"fairway",windX:0,bounces:0,firstLandingZ:null};
+ // The physics radius remains regulation size. The rendered mesh is modestly
+ // enlarged for legibility on phones/tablets, without changing shot calculations.
+ const geometry=new THREE.SphereGeometry(BALL_R,32,24);
+ const material=new THREE.MeshStandardMaterial({color:0xffffff,map:makeDimpleTexture(),roughness:.38,metalness:0});
+ const mesh=new THREE.Mesh(geometry,material);mesh.scale.setScalar(2.35);mesh.castShadow=true;
+ mesh.position.set(0,SURFACE_Y+BALL_R,0);mesh.renderOrder=2;scene.add(mesh);
+ const shadow=new THREE.Mesh(new THREE.CircleGeometry(.13,24),new THREE.MeshBasicMaterial({color:0x101810,transparent:true,opacity:.24,depthWrite:false}));
+ shadow.rotation.x=-Math.PI/2;shadow.position.set(0,SURFACE_Y+.003,0);shadow.renderOrder=1;scene.add(shadow);
+ return {mesh,shadow,velocity:new THREE.Vector3(),active:false,airborne:false,stopped:true,inCup:false,cup:{x:0,z:0},surface:"fairway",windX:0,bounces:0,firstLandingZ:null};
+}
+function updateBallVisual(ball){
+ const p=ball.mesh.position;
+ ball.shadow.position.x=p.x;ball.shadow.position.z=p.z;
+ const height=Math.max(0,p.y-(SURFACE_Y+BALL_R));
+ ball.shadow.material.opacity=clamp(.25-height*.018,.035,.25);
+ const spread=1+Math.min(height*.035,.85);ball.shadow.scale.set(spread,spread,1);
 }
 function capture(ball,fromX,fromZ){
  const p=ball.mesh.position,v=ball.velocity,speed=Math.hypot(v.x,v.z);
@@ -27,7 +52,7 @@ function capture(ball,fromX,fromZ){
  const closest=Math.hypot(ax+t*vx,az+t*vz);
  if(now<=CUP_R-BALL_R*.45||closest<=CUP_R-BALL_R*.45){
   ball.inCup=true;ball.active=false;ball.stopped=true;v.set(0,0,0);
-  p.set(ball.cup.x,BALL_R*.2,ball.cup.z);return true;
+  p.set(ball.cup.x,BALL_R*.2,ball.cup.z);updateBallVisual(ball);return true;
  }
  return false;
 }
@@ -50,7 +75,7 @@ export function launchBall(ball,key,power,aimDegrees,windMph=0){
  return ball;
 }
 export function updateBall(ball,dt){
- if(!ball.active)return {stopped:true,inCup:ball.inCup};
+ if(!ball.active){updateBallVisual(ball);return {stopped:true,inCup:ball.inCup};}
  const steps=Math.max(1,Math.ceil(dt/.008)),step=dt/steps;
  for(let i=0;i<steps;i++){
   const p=ball.mesh.position,v=ball.velocity,oldX=p.x,oldZ=p.z;
@@ -69,9 +94,10 @@ export function updateBall(ball,dt){
    const speed=Math.hypot(v.x,v.z),next=Math.max(0,speed-friction*step),scale=speed>0?next/speed:0;
    v.x*=scale;v.z*=scale;p.addScaledVector(v,step);p.y=SURFACE_Y+BALL_R;
    if(capture(ball,oldX,oldZ))return {stopped:true,inCup:true};
-   if(next<.035){v.set(0,0,0);ball.active=false;ball.stopped=true;return {stopped:true,inCup:false};}
+   if(next<.035){v.set(0,0,0);ball.active=false;ball.stopped=true;updateBallVisual(ball);return {stopped:true,inCup:false};}
   }
   if(!ball.airborne&&capture(ball,oldX,oldZ))return {stopped:true,inCup:true};
  }
+ updateBallVisual(ball);
  return {stopped:false,inCup:false};
 }
