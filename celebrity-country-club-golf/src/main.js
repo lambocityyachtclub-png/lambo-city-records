@@ -11,12 +11,12 @@ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(inner
 scene.add(new THREE.HemisphereLight(0xeaf4ed,0x526247,1.7));
 const sun=new THREE.DirectionalLight(0xffedc6,1.8);sun.position.set(-35,65,35);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 let courseGroup=null,ball=createBall(scene),holeIndex=0,strokes=0,total=0,wind=3,holeFinished=false,roundFinished=false,shotPending=false;
-let last=performance.now(),lastSafe={x:0,z:0},hazardResolved=false,holeScores=Array(9).fill(null);
+let last=performance.now(),lastSafe={x:0,z:0,surface:'fairway'},hazardResolved=false,holeScores=Array(9).fill(null);
 const setMessage=t=>ui.message.textContent=t;
 function removeCourse(){if(!courseGroup)return;scene.remove(courseGroup);courseGroup.traverse(o=>{o.geometry?.dispose?.();if(o.material){for(const m of(Array.isArray(o.material)?o.material:[o.material]))m.dispose?.();}});courseGroup=null;}
 function updateScore(){const par=HOLES[holeIndex].par,diff=strokes-par;ui.strokes.textContent=strokes;ui.toPar.textContent=diff===0?"E":diff>0?"+"+diff:String(diff);ui.roundTotal.textContent=total+" strokes";renderScorecard();}
 function renderScorecard(){ui.scorecard.innerHTML=holeScores.map((score,i)=>`<div class="score-hole ${i===holeIndex?"current":""}"><small>H${i+1}</small><strong>${score===null?"—":score}</strong></div>`).join("");}
-function positionBall(){const h=HOLES[holeIndex];ball.mesh.position.set(h.tee[0],.0353,h.tee[1]);lastSafe={x:h.tee[0],z:h.tee[1]};hazardResolved=false;ball.shadow.position.set(h.tee[0],.015,h.tee[1]);ball.velocity.set(0,0,0);ball.active=false;ball.airborne=false;ball.stopped=true;ball.inCup=false;ball.cup={x:h.green[0],z:h.green[1]};ball.surface="fairway";}
+function positionBall(){const h=HOLES[holeIndex];ball.mesh.position.set(h.tee[0],.0353,h.tee[1]);lastSafe={x:h.tee[0],z:h.tee[1],surface:'fairway'};hazardResolved=false;ball.shadow.position.set(h.tee[0],.015,h.tee[1]);ball.velocity.set(0,0,0);ball.active=false;ball.airborne=false;ball.stopped=true;ball.inCup=false;ball.cup={x:h.green[0],z:h.green[1]};ball.surface="fairway";}
 function loadHole(index){holeIndex=index;removeCourse();courseGroup=buildCourse(scene,holeIndex);const h=HOLES[holeIndex];strokes=0;holeFinished=false;roundFinished=false;shotPending=false;wind=2+(holeIndex*3)%9;positionBall();ui.hole.textContent="HOLE "+(holeIndex+1)+" / 9";ui.par.textContent="PAR "+h.par;ui.wind.textContent=wind+" mph";ui.distance.textContent=h.length+" yd";ui.hit.disabled=false;ui.next.disabled=true;ui.next.textContent=holeIndex===8?"FINISH ROUND":"NEXT HOLE";updateScore();camera.position.set(h.tee[0],Math.max(28,h.length*.09),h.tee[1]+Math.max(36,h.length*.09));camera.lookAt(h.green[0],0,h.green[1]+Math.min(35,h.length*.08));setMessage("Hole "+(holeIndex+1)+". Par "+h.par+". Select a club, set aim and power, then take your shot.");}
 function lieAt(x,z){
  const h=HOLES[holeIndex];
@@ -36,12 +36,12 @@ function resolveLanding(){
  if(lie==='water'||lie==='out'){
   hazardResolved=true;strokes++;total++;p.set(lastSafe.x,.0353,lastSafe.z);
   ball.shadow.position.set(lastSafe.x,.015,lastSafe.z);ball.velocity.set(0,0,0);
-  ball.active=false;ball.airborne=false;ball.stopped=true;ball.inCup=false;ball.surface='fairway';
+  ball.active=false;ball.airborne=false;ball.stopped=true;ball.inCup=false;ball.surface=lastSafe.surface;
   updateScore();ui.hit.disabled=false;
   setMessage((lie==='water'?'Water hazard':'Out of bounds')+' — one penalty stroke added. Ball dropped at the previous safe lie. Play your next shot.');
   return true;
  }
- ball.surface=lie;lastSafe={x:p.x,z:p.z};hazardResolved=false;return false;
+ ball.surface=lie;lastSafe={x:p.x,z:p.z,surface:lie};hazardResolved=false;return false;
 }
 function refreshControls(){ui.aimValue.textContent=(Number(ui.aim.value)>0?"+":"")+ui.aim.value+"°";ui.powerValue.textContent=ui.power.value+"%";}
 ui.aim.addEventListener("input",refreshControls);ui.power.addEventListener("input",refreshControls);
