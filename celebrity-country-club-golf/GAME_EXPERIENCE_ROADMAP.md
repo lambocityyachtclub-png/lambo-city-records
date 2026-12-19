@@ -12,7 +12,7 @@ The real-world golf companion is a separate product. Do not make this game depen
 - Camera follows the selected direction, so a player can turn around and deliberately aim away from the pin.
 - Fine aim controls, clear shot guide, stable camera, and touch-friendly iPad controls.
 - Optional drag-to-orbit camera, with a clear reset-to-target action.
-- Show hole overview before tee shot; show pin position, front/center/back green distances, lie, wind, elevation, and carry/roll estimate without forcing a slow pre-shot ritual.
+- Show hole overview before tee shot; show pin position, front/center/back green distances, lie, wind, elevation, and carry/roll estimate without forcing a slow pre-shot ritual.\n- Live optional caddie card: transparent suggested club and power from yardage, lie, and wind; player always has final control. (First version implemented.)
 - Shot types: full, partial, punch, chip, pitch, flop, bunker/splash, and putt, introduced with understandable controls.
 - Shot shaping: draw/fade, high/low trajectory, controlled power, and lie-aware club recommendations.
 - Ball behavior: realistic landing, bounce, roll, slopes, green contours, lip-outs, rough depth, bunker lies, water/out-of-bounds drops, and penalty rules.
