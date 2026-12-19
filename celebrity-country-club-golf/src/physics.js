@@ -73,7 +73,7 @@ export function launchBall(ball,key,power,aimDegrees,windMph=0){
   const speed=Math.sqrt(Math.max(.01,targetCarry*G/Math.sin(2*angle)));
   ball.velocity.set(Math.sin(aim)*Math.cos(angle)*speed,Math.sin(angle)*speed,-Math.cos(aim)*Math.cos(angle)*speed);
   ball.airborne=true;
-  ball.windX=windMph*.4889*.10;
+  const wx=typeof windMph==='number'?windMph:(windMph?.x||0)*(windMph?.speed||0);\n  const wz=typeof windMph==='number'?0:(windMph?.z||0)*(windMph?.speed||0);\n  ball.windX=wx*.4889*.10;ball.windZ=wz*.4889*.10;
  }
  ball.active=true;ball.stopped=false;ball.inCup=false;ball.bounces=0;ball.firstLandingZ=null;
  return ball;
@@ -85,7 +85,7 @@ export function updateBall(ball,dt,surfaceAt,terrainAt){
   const p=ball.mesh.position,v=ball.velocity,oldX=p.x,oldZ=p.z;
   if(ball.airborne){
    // Small aerodynamic damping plus a steady crosswind contribution.
-   v.x+=(ball.windX-v.x)*.018*step;v.multiplyScalar(Math.exp(-.0015*step));
+   v.x+=(ball.windX-v.x)*.018*step;v.z+=(ball.windZ-v.z)*.018*step;v.multiplyScalar(Math.exp(-.0015*step));
    v.y-=G*step;p.addScaledVector(v,step);
    if(p.y<=SURFACE_Y+BALL_R){
     p.y=SURFACE_Y+BALL_R;
