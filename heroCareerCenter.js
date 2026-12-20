@@ -1,3 +1,5 @@
+import InteractionManager from "./interactionManager.js";
+
 // heroCareerCenter.js
 // LAMBO CITY RECORDS — FLOOR 1 CAREER CENTER
 // Uses the existing left-wall artwork/media installation as its
@@ -11,7 +13,6 @@ let prompt = null;
 let overlay = null;
 let active = false;
 let open = false;
-let lastE = false;
 
 const css = (node, rules) => Object.assign(node.style, rules);
 const make = (tag, text, parent) => {
@@ -33,7 +34,7 @@ function build() {
     boxShadow:"0 8px 30px rgba(0,0,0,.45)", cursor:"pointer",
     touchAction:"manipulation"
   });
-  prompt.addEventListener("click", openPanel);
+  prompt.addEventListener("click", () => InteractionManager.activate("career-center"));
 
   overlay = make("div", "", document.body);
   overlay.id = "lcr-hero-career-center";
@@ -112,7 +113,16 @@ function closePanel() {
 }
 
 export default {
-  init() { if(!prompt) build(); return null; },
+  init() {
+    if(!prompt) build();
+    InteractionManager.register("career-center", {
+      priority: 200,
+      canActivate: () => active && !open,
+      activate: () => { openPanel(); return open; },
+      isOpen: () => open
+    });
+    return null;
+  },
   update(delta, context) {
     const player=context && context.player;
     if(!player || !player.position || !prompt) return;
@@ -120,10 +130,6 @@ export default {
     const dz=player.position.z-INTERACTION_POINT.z;
     active=Math.hypot(dx,dz)<=ACTIVATION_DISTANCE;
     if(!open) prompt.style.display=active?"block":"none";
-    const input=context && context.systems && context.systems.input;
-    const pressed=!!(input && input.keys && input.keys.e);
-    if(pressed && !lastE && active && !open) openPanel();
-    lastE=pressed;
     window.__lamboCityHeroCareerInRange=active;
   }
 };
