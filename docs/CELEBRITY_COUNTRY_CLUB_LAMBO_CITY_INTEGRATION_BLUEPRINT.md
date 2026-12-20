@@ -136,3 +136,19 @@ This blueprint does not implement or authorize:
 - A new account provider, ALIVE backend, payments, membership enforcement or crypto.
 - A replacement of the standalone game or its existing nine-hole gameplay.
 - An invented golf-course location or unverified claim that nine holes fit within current available land.
+
+
+## 11. Additional branch and property-inventory findings
+
+A related preserved branch, `feature/lambo-city-creative-district-blueprint-2026-12-06`, contains a founder-approved creative-district blueprint and a source-based property inventory. Those documents were reviewed as planning evidence.
+
+They record that:
+- Current-main source instantiates eight low-rise villa buildings on the Arena District outer parcels. These are occupied runtime assets, not verified empty golf land.
+- The three confirmed boardwalk storefronts have distinct identities, and Club Vista is private. They should not be assumed available for golf facilities.
+- The Convention Center, Records HQ, stage, boardwalk and waterfront are all active/protected destinations.
+- Separate public cabins, arcade, cinema and film/fashion studios are not verified as current-main runtime assets.
+- The arena district coordinates and villa parcels are provisional and must not be reused as an approved golf site.
+
+A comparison of `feature/arena-district-full-upgrade` against current `main` showed it is 7 commits ahead and 98 behind, with changes concentrated in `conferenceCenterDistrict.js` and `characterSystem.js`. It is not a clean golf-site source and must not be merged wholesale or used to replace current-main geometry.
+
+**Result:** no suitable, owner-approved golf footprint has yet been established. The current evidence argues against assuming the arena's villa parcels, waterfront properties, or protected central districts are available. The next spatial survey must inspect the broader world source and preserved planning branches before any location recommendation is made.
