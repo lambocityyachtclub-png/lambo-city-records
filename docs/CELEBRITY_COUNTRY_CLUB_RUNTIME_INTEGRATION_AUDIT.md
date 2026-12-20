@@ -76,6 +76,14 @@ The LAMBO CITY coordinate map is compact: major city landmarks and the waterfron
 
 Do not place the island or generate a nine-hole route until the team chooses and tests a consistent scale strategy. Scaling only the visible terrain while leaving ball physics, cart speed, shot distances, player height and collision in unrelated units would make the golf experience incorrect.
 
+### Measured city-avatar comparison
+
+The production city player is not authored at real-world human scale. Its visible character meshes extend approximately 4.1 city units from shoe bottom to cap top, and its movement speed is 28 city units per second. The standalone golf code, by contrast, treats a 150-yard shot as approximately 150 golf units and a typical fairway as roughly 30–40 units wide.
+
+This means there is no safe assumption that one golf unit can simply equal one city unit. A direct 1:1 import would make a golf hole hundreds of city units long. A simple small multiplier would also make the fairway, ball, avatar and cart inconsistent unless all gameplay and camera systems use that same conversion.
+
+**Scale decision still open:** evaluate a consistent destination-local scale, including the golfer/avatar, cart, collision, camera follow, movement, ball trajectory, terrain and displayed yardage. Do not change the production city avatar or its global movement settings to make the golf code fit.
+
 ## 4. Recommended integration approach
 
 Build a dedicated LAMBO CITY golf adapter with a clearly defined conversion boundary between:
@@ -121,7 +129,7 @@ The nearshore placement comparison must be redone using the selected golf scale 
 
 ## 7. Next engineering gates
 
-1. Build and test the golf-to-city scale adapter with one hole and the existing city avatar/cart reference.
+1. Build and test a destination-local golf scale adapter with one hole, an island-local golfer/avatar representation, cart, camera and collision. Preserve the production city avatar and movement settings.
 2. Create a genuine nine-hole master routing with nine unique tee/green pairs, playable yardages, safety separation, practice facilities, clubhouse, cliff setbacks and separate cart/pedestrian routes.
 3. Fit that measured course envelope to at least two nearshore island candidates.
 4. Compare crossing distance, yacht clearance, camera reveal, dock approach and protected geometry.
