@@ -256,3 +256,8 @@ The owner has emphasized that the LAMBO CITY Yacht Club Tower must have a clear,
 The read-only spatial survey must trace the actual path from the proposed Yacht Club Tower entrance to the current Lamborghini yacht and dock. Verify tower identity and orientation, marina/dock coordinates, intervening buildings and props, water boundaries, pedestrian widths, existing dock approaches, collision and access behavior. Preserve the existing dock and yacht positions unless a later, explicitly approved change is supported by the survey.
 
 **Design requirement:** no Yacht Club Tower concept is complete until a continuous, understandable and safe path to the Lamborghini yacht boarding point has been mapped and tested. This connection is a required part of the overall private-district master plan.
+
+
+## 15. Coordinate-backed private coastal district survey
+
+A separate read-only spatial survey document has been created: [`docs/LAMBO_CITY_PRIVATE_COASTAL_DISTRICT_SPATIAL_MAP.md`](./LAMBO_CITY_PRIVATE_COASTAL_DISTRICT_SPATIAL_MAP.md). It records source-verified coordinates for Grand Stage, the circular pier, main dock, yacht, existing Records HQ dock spur and stage support trusses; distinguishes verified structures from the still-unidentified club towers; and defines the required route and preservation checks. It is a planning map only. No city geometry or production runtime was changed.
