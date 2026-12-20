@@ -198,3 +198,62 @@ Before any runtime geometry is written, the next site plan must include:
 7. A camera/sightline and iPad performance check.
 
 **Do not fabricate a nine-hole coordinate layout yet.** The current source does not contain a pre-existing nine-hole land footprint. The new peninsula is a design proposal requiring a separate, explicit spatial approval before implementation.
+
+
+## 9. Wider-world site selection audit — 2026-12-19
+
+### A. Existing outer-world land survey
+
+The current production branch does not expose a second, already-built coastal estate or an unassigned outer-world land parcel suitable for the golf resort.
+
+The current-main source survey confirms:
+- `world.js` creates the two existing marina shore plates and the finite stage support slab. It does not create a larger natural coastal terrain system beyond them.
+- `cityMap.js` reserves the arena district and villa parcels; these are not available golf land.
+- `water.js` creates an 800 × 800 water surface centered on the world origin. This is a water rendering surface, not evidence of available buildable land.
+- `collision.js` only grants waterfront movement on its explicitly connected existing surfaces. A new landform would need its own verified walkable and collision support.
+- The current production `main.js` does not register a golf estate or an outer coastal district.
+
+The available alternatives in current production are therefore not three existing empty parcels. They are:
+1. **Stage-rear peninsula concept:** a new, purpose-designed coastal landform connected to the rear edge of the Grand Stage circular pier. This best preserves the camera reveal and the private-district story, but requires new terrain and a measured tie-in.
+2. **Separate outer-world expansion:** a new land parcel elsewhere beyond the current city footprint. This could give the resort more separation, but the current production map does not yet identify a verified land connector or terrain envelope there.
+3. **Repurpose existing city land:** rejected. It would consume protected marina, boardwalk, arena, Convention Center or villa space and would compromise the established city plan.
+
+### B. Golf scale and gameplay fit
+
+The standalone golf course currently authors each hole in yards, with individual hole lengths from 164 to 535 yards. Its course builder places one hole around a local origin; it does not yet define a complete nine-hole resort routing in one shared geographic footprint.
+
+That distinction matters: nine playable holes cannot be placed by simply repeating the current hole builder, because the holes would overlap at the same origin. A true LAMBO CITY resort needs a new nine-hole master routing with:
+- Nine distinct tee and green locations.
+- A continuous, believable course sequence with correct par and yardage.
+- Safe separation between adjacent fairways, greens, clubhouse, roads and guest areas.
+- Coastal bluff setbacks and out-of-bounds boundaries.
+- Separate pedestrian and golf-cart circulation.
+- A clubhouse, practice facilities and arrival court placed outside active play.
+
+The current 800 × 800 water rendering footprint is not a golf-site measurement and must not be used as a substitute for a land survey. Before fixing coordinates, the course routing must be laid out at the golf gameplay scale and reconciled with the intended landform size and the existing LAMBO CITY player scale.
+
+### C. Current recommendation
+
+**Preferred design direction: a dedicated coastal estate expansion, with the Grand Stage retained as the cinematic city-side gateway.**
+
+Do not yet lock the estate to the stage-rear peninsula or to a different outer-world location. The source audit has not established a verified alternative land parcel, and the stage-rear option still needs a terrain, route and course-scale study.
+
+The next design deliverable should compare two honest proposals:
+- **Option A — Stage-rear coastal estate:** a peninsula/landform beyond the existing circular pier, connected by a controlled private arrival route.
+- **Option B — Detached coastal estate:** a separately placed outer-world landform, with a dedicated private road or pedestrian connection from the club arrival district.
+
+Score both against the same criteria: cinematic reveal, ocean/cliff scenery, full nine-hole routing, usable land area, clubhouse/tower placement, private road and cart access, safe yacht access, continuity of movement, and iPad performance.
+
+The private arrival district must keep the brands explicit and separate:
+- **LAMBO CITY Yacht Club Tower** — marina-facing, with its own promenade and a verified boarding connection to the Lamborghini yacht.
+- **Celebrity Country Club Tower** — the golf-club arrival/check-in gateway, with direct land access to the golf estate.
+
+A yacht ride may be offered as an optional luxury arrival experience; it is not a required route to play golf.
+
+### D. Implementation boundary
+
+This remains a read-only planning phase. No production runtime files, terrain, coordinates, player controls, camera, collision, stage, marina, yacht or protected district geometry have been changed.
+
+The World System documentation in the current repository describes capabilities that are not all present in the current production runtime tree. Do not treat that documentation as proof that an outer district or terrain builder is already active in production. Any future integration must first verify the exact runtime modules and initialization path on the target branch.
+
+**Decision gate:** present the two coordinate-backed estate concepts and recommend one before creating runtime geometry. Do not deploy or modify the live LAMBO CITY world as part of this survey.
