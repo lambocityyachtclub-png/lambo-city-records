@@ -13,6 +13,7 @@
 // the elevator owns the E interaction.
 // The Music + Video station does NOT respond to E there.
 
+import InteractionManager from "./interactionManager.js";
 import AmbientMusic from "./ambientMusic.js";
 import StageAudioZone from "./stageAudioZone.js";
 
@@ -139,7 +140,7 @@ function buildDOM() {
 
   promptEl.addEventListener(
     "click",
-    openModal
+    () => InteractionManager.activate("hq-video")
   );
 
   document.body.appendChild(
@@ -376,22 +377,6 @@ function buildDOM() {
       // If the player is standing at the elevator, this system
       // completely ignores E.
 
-      if (
-        key === "e" &&
-        inRange &&
-        window.__lamboCityMerchInRange !== true &&
-        !modalOpen
-      ) {
-
-        if (
-          elevatorOwnsInteraction()
-        ) {
-          return;
-        }
-
-        openModal();
-      }
-
       // --------------------------------------------------------
       // ESCAPE
       // --------------------------------------------------------
@@ -415,7 +400,7 @@ function buildDOM() {
 function openModal() {
 
   // Never open the video from the elevator interaction zone.
-  if (!inRange || elevatorOwnsInteraction() || window.__lamboCityMerchInRange === true) {
+  if (!inRange || elevatorOwnsInteraction() || window.__lamboCityMerchInRange === true || window.__lamboCityHeroCareerInRange === true) {
     return;
   }
 
@@ -473,6 +458,15 @@ export default {
 
   init(scene_) {
     scene = scene_;
+    InteractionManager.register("hq-video", {
+      priority: 100,
+      canActivate: () => inRange && !modalOpen &&
+        !elevatorOwnsInteraction() &&
+        window.__lamboCityMerchInRange !== true &&
+        window.__lamboCityHeroCareerInRange !== true,
+      activate: () => { openModal(); return modalOpen; },
+      isOpen: () => modalOpen
+    });
   },
 
   update(delta, context) {
@@ -541,7 +535,7 @@ export default {
 
     if (promptEl) {
       promptEl.style.display =
-        inRange && !elevatorActive && window.__lamboCityMerchInRange !== true
+        inRange && !elevatorActive && window.__lamboCityMerchInRange !== true && window.__lamboCityHeroCareerInRange !== true
           ? "block"
           : "none";
     }
