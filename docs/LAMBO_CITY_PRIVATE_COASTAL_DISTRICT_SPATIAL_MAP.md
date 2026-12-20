@@ -139,3 +139,62 @@ Important: the exact route topology and whether the promenade branches from the 
 - Do not route players through water or use invisible barriers as a substitute for a mapped path.
 - Keep the standalone golf game intact.
 - Keep all work on the isolated integration branch until a specific preview and release are reviewed.
+
+
+## 8. Full stage-rear and waterfront audit — verified 2026-12-19
+
+This section records the additional read-only source audit. It supersedes any assumption that the area behind the stage is already a golf-ready land parcel.
+
+### A. What physically exists behind the stage
+
+| Asset | Verified source geometry | Spatial meaning |
+|---|---|---|
+| Stage ground slab | `world.js`: 130 x 55, centered at (0, 0.4, -72); horizontal bounds X=-65..65, Z=-99.5..-44.5; top Y≈0.65 | A finite stage support slab, not a broad coastal estate |
+| Circular stage pier | `grandStagePier.js`: center (0,-74), radius 44; deck/promenade at approximately Y=1.08 | Walkable circular pier extends to Z=-118 at its rear edge |
+| Stage platform | `world.js`: 44 x 18, center (0,-74) | Protected event structure |
+| Stage back wall | `world.js`: center Z=-83.5, 44 wide | Physical rear wall; do not cut through |
+| Backstage collision | `collision.js`: center (0,-88), width 50, depth 10; bounds X=-25..25, Z=-93..-83 | Blocks the central rear backstage zone |
+| Water | `water.js`: 800 x 800 plane, centered at world origin after rotation, surface Y=0.3 | Water extends well beyond the finite stage/pier structures; it is not buildable land |
+
+**Finding:** the existing rear-side walking surface is the back arc of the circular stage pier, not a nine-hole coastal parcel. At its far rear edge (Z≈-118), the pier ends and the existing water plane continues. A full golf estate behind the stage therefore requires a separately designed landform/peninsula extension or another owner-approved parcel. Do not place holes on the pier, stage slab, marina, or protected arena/villa district.
+
+### B. The two visible stage-side tower structures
+
+The source contains two different structural layers that can look like towers:
+
+- `world.js` creates two vertical stage-side columns at X=-17 and X=+17, centered around Z=-83, each 2.5 x 26 x 2.5.
+- `festivalStageArchitecture.js` creates the main overhead truss and tower cross-bracing at X=-22.8 and X=+22.8, with the tower bracing extending vertically from Y≈1.6 to Y≈26.72 near the stage rear.
+
+These are parts of the Grand Stage rigging/architecture. They are not habitable buildings, do not have floors or access, and must not be relabeled or converted into occupied club towers. The background skyline blocks in `world.js` are visual scenery, not verified walkable tower buildings.
+
+**Consequence:** unless the owner is referring to different structures visible in a particular live preview, the Yacht Club Tower and Celebrity Country Club Tower need to be designed as new, separate destinations. Their final footprints cannot be placed until the new landform/site envelope is approved and measured.
+
+### C. Rear access and player movement
+
+- The circular pier gives a real pedestrian route around the back arc of the stage, but the central backstage collision zone and rear wall remain blocked.
+- `collision.js` restricts movement in the waterfront zone to declared connected surfaces: the circular pier, main dock, HQ spur, boardwalk and the two shore plates. It does not automatically make newly added ground walkable.
+- A new landform, entrance promenade, gangway or club route must have matching movement-surface and obstacle/collision definitions. Visual geometry alone is not sufficient.
+- The stage approach, event circulation, camera framing and the existing circular-pier walking surface must remain unchanged.
+
+### D. Existing marina and yacht access
+
+- The two existing shore plates are separate: left X=-65..-21 and right X=21..65, both Z=10..45. They are not a continuous rear-stage golf parcel.
+- The main dock is centered on X=0 and occupies X=-7..+7, Z=-41..35.
+- The yacht group is at (38,-2,-28), rotated 30 degrees. Its 22 x 9 hull is east of the main dock.
+- `dockPath.js` is the narrow spur to the Records HQ elevator at Z=13.75. It is not a yacht access route.
+- A dedicated east-side yacht boarding spur remains a viable design direction, but its final landing point must be calculated against the rotated yacht model and existing dock rails, not guessed from the hull's approximate bounding rectangle.
+
+### E. Site decision and next design gate
+
+The most faithful way to realize the owner's Torrey Pines-inspired idea is to treat the rear of Grand Stage as the **arrival gateway** and design a new coastal landform beyond the existing circular pier as a distinct private estate. The new landform can carry the cliffside course, clubhouse and two separate club towers while the existing stage/pier remains the dramatic city-side threshold.
+
+Before any runtime geometry is written, the next site plan must include:
+1. A measured tie-in at the rear edge of the existing circular pier (without changing the pier).
+2. A proposed peninsula/landform boundary, elevations, cliff edge and water setbacks.
+3. Exact, non-overlapping tower and clubhouse footprints.
+4. Nine distinct hole centerlines/tee-green coordinates, playable yardages, safety buffers, cart routes and walking routes.
+5. A continuous yacht-tower-to-marina-to-yacht route with a verified gangway landing.
+6. A collision and walkable-surface plan matching every new path and land parcel.
+7. A camera/sightline and iPad performance check.
+
+**Do not fabricate a nine-hole coordinate layout yet.** The current source does not contain a pre-existing nine-hole land footprint. The new peninsula is a design proposal requiring a separate, explicit spatial approval before implementation.
