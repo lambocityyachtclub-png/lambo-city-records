@@ -98,3 +98,70 @@ Produce a coordinate-backed comparison of at least two nearshore placements:
 For each placement, provide a top-down plan and at least three camera/view studies (waterfront, stage/pier, and approach). Include measured crossing distance, island footprint, course envelope, dock and channel clearance, elevation profile, access gate, and a clear preservation overlay.
 
 **Recommendation criterion:** choose the placement that gives the strongest recognizable island silhouette while still fitting a credible nine-hole resort and the shortest safe water crossing. Do not lock the coordinates until all of those conditions are demonstrated.
+
+
+## 10. Two-tier loading and distant silhouette
+
+The island should use a deliberate **visual proxy + on-demand full destination** architecture.
+
+### Tier A — always-visible silhouette proxy
+
+Keep a very lightweight representation available as part of the city view. It should contain only the visual elements needed to read the island at a distance:
+- A simplified, low-detail coastal landform and bluff profile.
+- A simplified clubhouse mass and roofline.
+- A small number of silhouette trees / vegetation masses.
+- Optional restrained distant lighting at night.
+
+This proxy is not the playable island. It must not include detailed hole meshes, individual grass, bunkers, trees, props, clubhouse interiors, NPCs, carts, collision, physics, course logic or gameplay UI.
+
+Use simple geometry and low material count. Keep draw calls, material changes, geometry and texture memory low. The silhouette should remain attractive at its intended distance and should not need high-frequency detail.
+
+### Tier B — full island, loaded on demand
+
+The full resort is a separate module / scene layer. Load it only when a user deliberately activates the destination or starts an authorized journey, subject to the world architecture.
+
+The full tier may include:
+- Detailed terrain, cliffs, shoreline and course surfaces.
+- Nine-hole course routing and gameplay.
+- Clubhouse, practice facilities and social spaces.
+- Golf carts, local paths, props, characters and interactions.
+- Collision, access checks, course state and golf UI.
+
+The full tier must not be instantiated merely because the player can see the silhouette. Arrival should trigger a controlled loading sequence early enough to avoid a visible pop-in or hitch. The system should show an appropriate transition/loading state if the detailed resort is not ready when the player reaches the landing.
+
+### Activation and access
+
+Visual visibility is public; physical entry is credential-controlled. A guest may see the silhouette without membership. A user reaching the departure point or landing dock does not automatically gain access to the private island. The authorization check must be enforced by the access system, not just by hiding a gate or UI.
+
+The activation action should:
+1. Confirm the destination is available and the user is allowed to initiate the journey.
+2. Begin loading the full resort assets and gameplay systems.
+3. Prepare the destination and verify it is ready.
+4. Start the boat / jet-ski journey or arrival transition.
+5. Enforce the island entry permission at the controlled threshold.
+6. Release detailed resort resources when the user leaves, subject to safe cleanup and any shared-session requirements.
+
+If authorization fails, keep the user in the city-side experience and do not load the private playable destination unnecessarily.
+
+### Streaming, memory and performance requirements
+
+- Keep the silhouette proxy independent of the full island module so it can remain visible while the resort is unloaded.
+- Avoid loading the full course and resort textures, geometry, collision or gameplay code into the initial city session.
+- Use the project's existing module registration / lifecycle conventions; inspect the current engine before choosing the exact loader API.
+- Ensure repeated activate/deactivate cycles do not duplicate scene objects, event listeners, animation loops or GPU resources.
+- Dispose of geometries, materials, textures and render resources on unload when they are not shared.
+- Do not add expensive real-time reflection passes or additional global lights for the proxy.
+- Test memory and frame time on the target iPad Safari environment, including first activation, return to city, and a second activation.
+- Preserve the existing city camera, controls, spawn, collision and protected world geometry.
+
+### Acceptance tests
+
+1. The distant silhouette is visible from the intended city viewpoints while the full resort is not loaded.
+2. Initial city load does not fetch or instantiate the detailed nine-hole course or resort interiors.
+3. Activating the destination loads the full resort without blocking the main city or causing duplicate objects.
+4. Unauthorized users cannot enter even if they can see the island or reach its dock.
+5. Leaving the resort returns the user to the city and releases non-shared resort resources safely.
+6. Re-entering works correctly without duplicated objects or steadily increasing memory.
+7. iPad Safari maintains acceptable frame pacing both with the silhouette alone and during the full resort session.
+
+**Implementation status:** This section defines the intended architecture only. It does not claim that lazy loading, authorization, or island streaming has been implemented in the runtime.
