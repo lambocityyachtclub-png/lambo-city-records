@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { register, activate, resetForTests } from "../interactionManager.js";
 
 resetForTests();
@@ -57,4 +58,14 @@ unregister();
 allowed = true;
 assert.equal(activate(), false, "unregistered interactions cannot fire");
 
-console.log("PASS: priority, one-owner locking, overlap, elevator priority, merch priority, stale-range rejection, and unregister.");
+const sourceFiles = ["input.js","recordsHQElevator.js","recordsHQMerchDetails.js","heroCareerCenter.js","stageVideo.js"];
+const source = Object.fromEntries(await Promise.all(sourceFiles.map(async path => [path, await readFile(new URL("../" + path, import.meta.url), "utf8")])));
+for (const path of sourceFiles.slice(1)) {
+  assert.match(source[path], /InteractionManager\\.register/, path + " must register with the manager");
+  assert.doesNotMatch(source[path], /keys\\.e|key\\s*===?\\s*["']e["']|lastEState|lastE\\b/, path + " must not independently consume E");
+}
+assert.match(source["input.js"], /InteractionManager\\.activate\\(\\)/, "keyboard E must use the manager");
+assert.match(source["input.js"], /pointerup/, "iPad E must activate on completed pointerup");
+assert.match(source["input.js"], /pointercancel/, "iPad E must cancel interrupted taps");
+assert.doesNotMatch(source["input.js"], /_eTimer/, "the old timer-based E press must be removed");
+console.log("PASS: priority, one-owner locking, overlap, elevator priority, merch priority, stale-range rejection, unregister, and source wiring.");
