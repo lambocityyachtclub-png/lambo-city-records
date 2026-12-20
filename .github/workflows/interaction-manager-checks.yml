@@ -1,6 +1,9 @@
 name: LAMBO CITY single-owner interaction checks
 
 on:
+  push:
+    branches:
+      - fix/single-owner-interaction-manager-live-baseline-2026-12-20
   pull_request:
     branches:
       - recovery/owner-approved-production-baseline-2026-12-20
