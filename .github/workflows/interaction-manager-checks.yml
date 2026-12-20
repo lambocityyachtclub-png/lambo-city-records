@@ -39,4 +39,5 @@ jobs:
         run: node scripts/test-interaction-manager.mjs
       - name: Confirm Floor 2 Studio source is outside this repair
         run: |
-          git diff --exit-code origin/recovery/owner-approved-production-baseline-2026-12-20...HEAD -- floor2StudioApp.js recordsHQFloor2Studio.js floor2StudioNavigation.js
+          git fetch --no-tags --depth=1 origin recovery/owner-approved-production-baseline-2026-12-20
+          git diff --exit-code FETCH_HEAD...HEAD -- floor2StudioApp.js recordsHQFloor2Studio.js floor2StudioNavigation.js
