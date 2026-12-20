@@ -128,3 +128,19 @@ Then implement only this task, run checks, inspect the complete diff, produce a 
 ## Current disposition
 
 This file captures the agreed implementation design and test contract. No application runtime source, interaction behavior, geometry, deployment, or production alias was changed.
+
+## 2026-12-20 baseline verification addendum
+
+A fresh read-only GitHub/Vercel check was performed before any runtime implementation:
+
+- All branch pages were enumerated: **311 branch refs** (100 + 100 + 100 + 11). This supersedes the older 274-branch count in the existing reconciliation-status document.
+- The repository's Git tag refs query returned **no tags**.
+- Open pull requests currently total **110** (100 on page 1 and 10 on page 2). The older 94-PR figure is stale.
+- The current GitHub `main` head observed during this check is `0cc25588ead123aa4e6a9f818ed91a5bed1ae006`.
+- Both public domains, `lambocityrecords.com` and `www.lambocityrecords.com`, currently resolve to Vercel deployment `dpl_4PSFdLjrhaRpx4zPfCydHjALAXYS`, READY / production, from `integration/runtime-repair-candidate-2026-12-05` at `6ff83d52a3881f83f2c40a4837ce4569eb3f9608`.
+- That exact source is PR #255, still open and draft. Its body records founder authorization for the scoped candidate and says final release approval and complete gameplay/iPad verification remain outstanding. Treat the commit as the protected live-site baseline, **not** as an owner-approved rollback point.
+- Comparing the live commit with current `main` shows they are diverged: live candidate is 19 commits ahead and 1 behind main. Its eight-file diff includes startup-failure isolation in `main.js`/`engine.js`, camera disposal, explicit Three.js injection in `characterWardrobeSystem.js`, CI coverage, and supporting documentation/tests. Do not start the eventual runtime interaction implementation from `main` alone or overwrite these live runtime repairs.
+- The interaction-specific modules reviewed so far are not among those eight changed files. The next implementation audit must still verify their exact source at the protected live commit and inspect every caller/registration before editing.
+- PR #273 remains a draft documentation-only plan; it is not a runtime fix. The preview deployments generated from documentation branches are not the public production domains.
+
+**Decision:** No production alias, deployment, source file, or existing branch was changed during this check. The interaction implementation remains blocked until the project owner explicitly identifies an approved recovery point and the required capability/branch reconciliation is complete. When that gate is satisfied, build the task branch from a verified integration baseline that preserves the current live startup repairs and any newer approved mainline work; do not blindly branch from either side of the divergence.
