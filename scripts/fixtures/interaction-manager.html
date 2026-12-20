@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LAMBO CITY interaction acceptance harness</title></head>
+<body>
+<script type="module">
+  import Input from "../../input.js";
+  import Video from "../../stageVideo.js";
+  import Career from "../../heroCareerCenter.js";
+  import Merch from "../../recordsHQMerchDetails.js";
+
+  Input.init();
+  Video.init({});
+  Career.init();
+  Merch.init();
+
+  const player = { position: { x: 22.3, y: 1.3, z: 21 } };
+  const context = { player, systems: { input: Input } };
+  window.__testUpdate = (x, z) => {
+    player.position.x = x;
+    player.position.z = z;
+    Video.update(0, context);
+    Career.update(0, context);
+    Merch.update(0, context);
+  };
+  window.__testUpdate(22.3, 21);
+  window.__interactionHarnessReady = true;
+</script>
+</body>
+</html>

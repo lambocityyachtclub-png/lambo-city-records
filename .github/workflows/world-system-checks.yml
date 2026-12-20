@@ -37,6 +37,15 @@ on:
       - "scripts/test-startup-isolation.mjs"
       - "scripts/test-crowd-song-synchronization.mjs"
       - "input.js"
+      - "interactionManager.js"
+      - "recordsHQElevator.js"
+      - "recordsHQMerchDetails.js"
+      - "heroCareerCenter.js"
+      - "stageVideo.js"
+      - "scripts/test-interaction-manager.mjs"
+      - "scripts/test-interaction-manager.browser.mjs"
+      - "scripts/fixtures/interaction-manager.html"
+      - ".github/workflows/interaction-manager-checks.yml"
       - "player.js"
       - "marina.js"
       - "waterfrontStorefrontDetails.js"
@@ -94,6 +103,15 @@ on:
       - "scripts/test-character-system.mjs"
       - "scripts/test-startup-isolation.mjs"
       - "input.js"
+      - "interactionManager.js"
+      - "recordsHQElevator.js"
+      - "recordsHQMerchDetails.js"
+      - "heroCareerCenter.js"
+      - "stageVideo.js"
+      - "scripts/test-interaction-manager.mjs"
+      - "scripts/test-interaction-manager.browser.mjs"
+      - "scripts/fixtures/interaction-manager.html"
+      - ".github/workflows/interaction-manager-checks.yml"
       - "player.js"
       - "marina.js"
       - "waterfrontStorefrontDetails.js"
@@ -130,6 +148,36 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate single-owner interaction manager
+        if: github.event_name == 'pull_request' && contains(github.event.pull_request.head.ref, 'single-owner-interaction-manager')
+        run: |
+          node --check interactionManager.js
+          node --check input.js
+          node --check recordsHQElevator.js
+          node --check recordsHQMerchDetails.js
+          node --check heroCareerCenter.js
+          node --check stageVideo.js
+          node --check scripts/test-interaction-manager.mjs
+          node --check scripts/test-interaction-manager.browser.mjs
+          node scripts/test-interaction-manager.mjs
+      - name: Install Chromium for interaction acceptance test
+        if: github.event_name == 'pull_request' && contains(github.event.pull_request.head.ref, 'single-owner-interaction-manager')
+        run: |
+          npm install --prefix /tmp/lc-browser playwright
+          /tmp/lc-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Serve isolated interaction acceptance fixture
+        if: github.event_name == 'pull_request' && contains(github.event.pull_request.head.ref, 'single-owner-interaction-manager')
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/lambo-interaction-http.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/scripts/fixtures/interaction-manager.html > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/lambo-interaction-http.log
+          exit 1
+      - name: Test real Career, Video, Merch, keyboard, and touch wiring
+        if: github.event_name == 'pull_request' && contains(github.event.pull_request.head.ref, 'single-owner-interaction-manager')
+        run: node scripts/test-interaction-manager.browser.mjs
       - name: Check world module syntax
         run: |
           for file in main.js palms.js engine.js camera.js npc.js characterSystem.js characterWardrobeSystem.js dockLife.js stageMusic.js ambientMusic.js stageCrowdPulse.js stageSpotlights.js stageLasers.js stageLiveDrummer.js stageFireworks.js heroPerformance.js heroSecurityExperience.js input.js player.js marina.js waterfrontStorefrontDetails.js world.js cityMap.js conferenceCenterDistrict.js conventionCenterMonumentalLuxury.js heroFashionExperience.js heroFashionRunwayShow.js premiumFashionCharacters.js dock.js dockPath.js dockLuxuryOverhaul.js grandStagePier.js dockMaterialPalette.js sidewalkSurface.js water.js

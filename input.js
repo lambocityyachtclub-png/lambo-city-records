@@ -1,3 +1,5 @@
+import InteractionManager from "./interactionManager.js";
+
 export default {
 
   keys: {},
@@ -54,6 +56,15 @@ export default {
           codeKeys[e.code] || (e.key || "").toLowerCase();
 
         if (!key) return;
+        if (key === "e") {
+          if (!e.repeat) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            InteractionManager.activate();
+          }
+          return;
+        }
         if (key === "w" || key === "a" || key === "s" || key === "d") {
           e.preventDefault();
         }
@@ -110,6 +121,7 @@ export default {
       this.keys.s = false;
       this.keys.d = false;
       this.keys.shift = false;
+      this.keys.e = false;
     };
 
     window.addEventListener(
@@ -121,6 +133,7 @@ export default {
         this.keys.s = false;
         this.keys.d = false;
         this.keys.shift = false;
+        this.keys.e = false;
 
       }
     );
@@ -503,31 +516,30 @@ export default {
       );
 
 
-    eButton.addEventListener(
-      "pointerdown",
-      e => {
-
-        e.preventDefault();
-
-        self.keys.e = true;
-
-        clearTimeout(
-          self._eTimer
-        );
-
-
-        self._eTimer =
-          setTimeout(
-            () => {
-
-              self.keys.e = false;
-
-            },
-            200
-          );
-
-      }
-    );
+    let ePointerId = null;
+    const releaseEButton = () => {
+      ePointerId = null;
+      eButton.style.transform = "scale(1)";
+    };
+    eButton.addEventListener("pointerdown", event => {
+      event.preventDefault();
+      if (ePointerId !== null) return;
+      ePointerId = event.pointerId;
+      eButton.style.transform = "scale(0.92)";
+      try { eButton.setPointerCapture(event.pointerId); } catch {}
+    });
+    eButton.addEventListener("pointerup", event => {
+      if (event.pointerId !== ePointerId) return;
+      releaseEButton();
+      InteractionManager.activate();
+    });
+    eButton.addEventListener("pointercancel", event => {
+      if (event.pointerId === ePointerId) releaseEButton();
+    });
+    eButton.addEventListener("lostpointercapture", event => {
+      if (event.pointerId === ePointerId) releaseEButton();
+    });
+    window.addEventListener("blur", releaseEButton);
 
 
     const fButton =
