@@ -42,3 +42,17 @@
 .progress-shot span{color:#eee5d4}.progress-shot b{color:var(--gold)}.progress-shot small{grid-column:1/-1;color:#aeb9aa;font-size:7px}
 .progress-empty,.progress-note{display:block;margin-top:7px;color:#aeb9aa;font-size:7px;line-height:1.4}
 @media(max-width:650px){.progress-panel{right:12px;top:76px;width:142px;max-height:36vh;padding:8px}.progress-panel summary{font-size:7px;line-height:1.4}.progress-stats{gap:4px;margin-top:7px}.progress-stat{padding:4px}.progress-stat small{font-size:5px}.progress-stat strong{font-size:10px}.progress-history-title{font-size:6px}.progress-shot{font-size:6px}.progress-shot small{font-size:6px}}
+
+.cart-panel{position:absolute;right:345px;top:350px;width:220px;padding:11px 12px;background:rgba(12,20,16,.9);border:1px solid rgba(215,182,107,.38);border-radius:11px;color:var(--cream);backdrop-filter:blur(12px)}
+.cart-panel-heading{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:8px;letter-spacing:.15em;font-weight:800}
+.cart-panel-heading strong{font:600 14px Georgia,serif}
+.cart-panel button{background:#26372b;color:var(--cream);border:1px solid rgba(215,182,107,.4);padding:8px;font-size:8px}
+.cart-panel button:disabled{opacity:.4}
+#cart-enter,#cart-exit{width:100%;margin-top:8px}
+.cart-drive-controls{display:none;margin-top:8px;text-align:center}
+.cart-panel.driving .cart-drive-controls{display:block}
+.cart-drive-controls>button{width:42px;height:36px}
+.cart-drive-controls>div{display:flex;justify-content:center;gap:6px;margin-top:5px}
+.cart-drive-controls>div button{width:42px;height:36px;touch-action:none;user-select:none}
+.cart-panel small{display:block;margin-top:7px;color:#b8c3b5;font-size:7px;line-height:1.4}
+@media(max-width:650px){.cart-panel{right:12px;top:355px;width:142px;padding:8px}.cart-panel-heading{font-size:7px}.cart-panel-heading strong{font-size:12px}.cart-panel button{font-size:7px;padding:7px}.cart-drive-controls>button,.cart-drive-controls>div button{width:34px;height:32px}.cart-panel small{font-size:6px}}
