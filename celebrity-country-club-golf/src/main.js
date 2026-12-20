@@ -241,7 +241,7 @@ function updateCamera(dt){
  camera.lookAt(look);
 }
 function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;
- if(cartDriving){const speed=updateGolfCart(golfCart,dt,cartInput,(x,z)=>lieAt(x,z));document.querySelector("#cart-speed").textContent=Math.round(Math.abs(speed)*2.23694)+" MPH";}
+ if(cartDriving){const speed=updateGolfCart(golfCart,dt,cartInput,(x,z)=>lieAt(x,z));document.querySelector("#cart-speed").textContent=Math.round(Math.abs(speed)*2.04545)+" MPH";}
  const hNow=HOLES[holeIndex];const state=updateBall(ball,dt,(x,z)=>lieAt(x,z),(x,z)=>{
  if(lieAt(x,z)!=="green")return null;
  if(practiceMode&&practiceStation==="putting"){
