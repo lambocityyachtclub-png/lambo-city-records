@@ -6,6 +6,7 @@
 import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
 import {CLUBS,createBall,launchBall,updateBall,shotProfile} from "../src/physics.js";
 import {summarizeGolfProgress} from "../src/progress.js";
+import {createGolfCart,updateGolfCart} from "../src/cart.js";
 const out=document.querySelector("#results"),lines=[];
 const report=(name,ok,detail)=>lines.push((ok?"PASS":"FAIL")+"  "+name+" — "+detail);
 const scene=new THREE.Scene();
@@ -66,6 +67,26 @@ for(const key of ["driver","wood","wood5","iron4","iron5","iron6","iron7","iron8
  ],rounds:[{strokes:42,par:36},{strokes:39,par:36}]});
  const ok=summary.totalShots===3&&summary.practiceShots===1&&summary.putts===1&&summary.rounds===2&&summary.withinTen===100&&summary.averageRound===40.5;
  report("golfer progress summary",ok,"3 shots · 1 practice · 1 putt · average 40.5 strokes");
+}
+{
+ const cart=createGolfCart(scene),input={forward:true,reverse:false,left:false,right:false};
+ const startZ=cart.root.position.z;
+ const speed=updateGolfCart(cart,.5,input,()=>"fairway");
+ const moved=cart.speed>0&&cart.root.position.z<startZ;
+ updateGolfCart(cart,.5,{forward:false,reverse:false,left:false,right:false},()=>"fairway");
+ const coast=cart.speed<speed;
+ report("cart acceleration and coasting",moved&&coast,"accelerates forward and slows when throttle is released");
+}
+{
+ const cart=createGolfCart(scene),input={forward:true,reverse:false,left:false,right:false};
+ const startZ=cart.root.position.z;
+ updateGolfCart(cart,.5,input,()=>"water");
+ report("cart stops at water boundary",cart.speed===0&&cart.root.position.z===startZ,"blocked movement does not cross water");
+}
+{
+ const cart=createGolfCart(scene);
+ const speed=updateGolfCart(cart,.5,{forward:false,reverse:true,left:false,right:false},()=>"fairway");
+ report("cart reverse control",speed<0,"reverse gear produces negative travel speed");
 }
 out.textContent=lines.join("\n");
 </script></body></html>
