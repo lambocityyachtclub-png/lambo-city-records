@@ -39,6 +39,22 @@ jobs:
           node --check scripts/test-interaction-manager.mjs
       - name: Test single-owner arbitration
         run: node scripts/test-interaction-manager.mjs
+      - name: Install Chromium browser test dependency
+        run: |
+          npm install --prefix /tmp/lc-browser playwright
+          /tmp/lc-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Serve isolated interaction harness
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/lambo-interaction-http.log 2>&1 &
+          echo $! > /tmp/lambo-interaction-http.pid
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/scripts/fixtures/interaction-manager.html > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/lambo-interaction-http.log
+          exit 1
+      - name: Test actual Career, Video, Merch, keyboard, and touch wiring in Chromium
+        run: node scripts/test-interaction-manager.browser.mjs
       - name: Confirm Floor 2 Studio source is outside this repair
         run: |
           git fetch --no-tags --depth=1 origin recovery/owner-approved-production-baseline-2026-12-20
