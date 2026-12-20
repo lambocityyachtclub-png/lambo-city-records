@@ -4,6 +4,7 @@ import {buildPracticeFacility} from "./practice.js";
 import {CLUBS,createBall,launchBall,updateBall,shotProfile} from "./physics.js";
 import {loadGolferProfile,saveGolferProfile} from "./player-profile.js";
 import {loadGolfProgress,saveGolfShot,saveCompletedRound,summarizeGolfProgress} from "./progress.js";
+import {createGolfCart,updateGolfCart} from "./cart.js";
 
 const mount=document.querySelector("#game-canvas"),loading=document.querySelector("#loading");
 const ui={hole:document.querySelector("#hole-label"),par:document.querySelector("#par-label"),strokes:document.querySelector("#strokes"),toPar:document.querySelector("#to-par"),distance:document.querySelector("#distance"),wind:document.querySelector("#wind"),club:document.querySelector("#club"),shotMode:document.querySelector("#shot-mode"),aim:document.querySelector("#aim"),aimValue:document.querySelector("#aim-value"),power:document.querySelector("#power"),powerValue:document.querySelector("#power-value"),hit:document.querySelector("#hit"),reset:document.querySelector("#reset"),next:document.querySelector("#next-hole"),restart:document.querySelector("#restart-round"),message:document.querySelector("#message"),scorecard:document.querySelector("#scorecard"),roundTotal:document.querySelector("#round-total"),caddieClub:document.querySelector("#caddie-club"),caddieAdvice:document.querySelector("#caddie-advice"),caddieUse:document.querySelector("#caddie-use"),caddieContext:document.querySelector("#caddie-context"),bagSave:document.querySelector("#bag-save"),bagInputs:Object.fromEntries(["driver","wood","wood5","iron4","iron5","iron6","iron7","iron8","iron9","wedge","gapWedge","sandWedge","lobWedge"].map(key=>[key,document.querySelector("#bag-"+key)])),greenFront:document.querySelector("#green-front"),greenCenter:document.querySelector("#green-center"),greenBack:document.querySelector("#green-back"),targetLie:document.querySelector("#target-lie"),lastShot:document.querySelector("#last-shot"),playerName:document.querySelector("#player-name"),playerHandicap:document.querySelector("#player-handicap"),playerHandedness:document.querySelector("#player-handedness"),playerProfileSave:document.querySelector("#player-profile-save"),playerProfileStatus:document.querySelector("#player-profile-status"),progressStats:document.querySelector("#progress-stats"),progressRecent:document.querySelector("#progress-recent")};
@@ -17,6 +18,7 @@ const aimGeometry=new THREE.BufferGeometry();aimGeometry.setAttribute("position"
 let courseGroup=null,practiceGroup=buildPracticeFacility(scene),practiceMode=false,practiceStation="range",practiceTarget={x:-190,z:232},practiceTee={x:-190,z:382},practiceAttempts=0,practiceReturn=null,ball=createBall(scene),holeIndex=0,strokes=0,total=0,holeFinished=false,roundFinished=false,shotPending=false;
 let shotStart=null,last=performance.now(),lastSafe={x:0,z:0,surface:'fairway'},hazardResolved=false,holeScores=Array(9).fill(null),wind={x:0,z:-1,speed:3,heading:'N',angle:0},currentShotHeading=0;
 let golfProgress=loadGolfProgress();
+const golfCart=createGolfCart(scene);let cartDriving=false;const cartInput={forward:false,reverse:false,left:false,right:false};
 let audioContext=null,caddieSignature="";
 const BAG_DEFAULTS={driver:245,wood:215,wood5:195,iron4:180,iron5:170,iron6:160,iron7:150,iron8:138,iron9:125,wedge:90,gapWedge:80,sandWedge:70,lobWedge:60};
 let playerBag={...BAG_DEFAULTS};
@@ -218,6 +220,12 @@ ui.next.addEventListener("click",()=>{if(!holeFinished)return;if(holeIndex<8)loa
 ui.restart.addEventListener("click",()=>{if(!roundFinished)return;total=0;holeScores.fill(null);loadHole(0);setMessage("New round started. Welcome back to Celebrity Country Club.");});
 function finishHole(){playSound("cup");holeFinished=true;shotPending=false;ui.hit.disabled=true;ui.next.disabled=false;holeScores[holeIndex]=strokes;updateScore();const h=HOLES[holeIndex],delta=strokes-h.par;const label=delta===-2?"Eagle":delta===-1?"Birdie":delta===0?"Par":delta===1?"Bogey":delta===2?"Double bogey":delta<0?"Under par":"Over par";setMessage("Holed! "+label+" — "+strokes+" strokes. Select Next Hole when ready.");}
 function updateCamera(dt){
+ if(cartDriving){
+  const p=golfCart.root.position,a=golfCart.heading;
+  const target=new THREE.Vector3(p.x-Math.sin(a)*9,p.y+6.5,p.z+Math.cos(a)*9);
+  const look=new THREE.Vector3(p.x+Math.sin(a)*5,1.1,p.z-Math.cos(a)*5);
+  camera.position.lerp(target,Math.min(1,dt*3));camera.lookAt(look);return;
+ }
  const p=ball.mesh.position,targetPin=activeTarget(),aim=ball.active?currentShotHeading:shotHeading();
  let target,look;
  if(ball.active){
@@ -232,7 +240,9 @@ function updateCamera(dt){
  camera.position.lerp(target,Math.min(1,dt*(ball.active?3.8:1.8)));
  camera.lookAt(look);
 }
-function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;const hNow=HOLES[holeIndex];const state=updateBall(ball,dt,(x,z)=>lieAt(x,z),(x,z)=>{
+function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;
+ if(cartDriving){const speed=updateGolfCart(golfCart,dt,cartInput,(x,z)=>lieAt(x,z));document.querySelector("#cart-speed").textContent=Math.round(Math.abs(speed)*2.23694)+" MPH";}
+ const hNow=HOLES[holeIndex];const state=updateBall(ball,dt,(x,z)=>lieAt(x,z),(x,z)=>{
  if(lieAt(x,z)!=="green")return null;
  if(practiceMode&&practiceStation==="putting"){
   const dx=x-practiceTarget.x,dz=z-practiceTarget.z;
@@ -296,6 +306,29 @@ document.querySelector("#practice-enter").addEventListener("click",()=>{
 document.querySelector("#practice-distance").addEventListener("change",()=>{
  if(practiceMode&&!ball.active&&!shotPending){setPracticeStation(practiceStation,Number(document.querySelector("#practice-distance").value));positionBall();ball.cup={...practiceTarget};ui.hit.disabled=false;refreshGreenTarget();}
 });
+const cartPanel=document.querySelector("#cart-panel"),cartEnter=document.querySelector("#cart-enter"),cartExit=document.querySelector("#cart-exit");
+function setCartInput(key,pressed){cartInput[key]=pressed;}
+function enterCart(){
+ if(cartDriving||!ball.stopped||ball.active||shotPending||holeFinished||roundFinished)return;
+ const p=ball.mesh.position;golfCart.root.position.set(p.x+4,.03,p.z+5);golfCart.heading=0;golfCart.speed=0;golfCart.root.visible=true;cartDriving=true;
+ cartEnter.disabled=true;cartExit.disabled=false;ui.hit.disabled=true;cartPanel.classList.add("driving");setMessage("You are driving the club cart. Use the steering and throttle controls; water and out-of-bounds areas stop the cart.");
+}
+function exitCart(){
+ if(!cartDriving)return;
+ cartDriving=false;golfCart.speed=0;golfCart.root.visible=false;for(const key of Object.keys(cartInput))cartInput[key]=false;
+ cartEnter.disabled=false;cartExit.disabled=true;cartPanel.classList.remove("driving");ui.hit.disabled=holeFinished||roundFinished;setMessage("You have parked the cart. Your golf ball and score are unchanged.");
+}
+cartEnter.addEventListener("click",enterCart);cartExit.addEventListener("click",exitCart);
+for(const button of cartPanel.querySelectorAll("[data-drive]")){
+ const key=button.dataset.drive;
+ const down=e=>{e.preventDefault();if(cartDriving)setCartInput(key,true);};
+ const up=e=>{e.preventDefault();setCartInput(key,false);};
+ button.addEventListener("pointerdown",down);button.addEventListener("pointerup",up);button.addEventListener("pointercancel",up);button.addEventListener("lostpointercapture",up);
+}
+const driveKeys={w:"forward",arrowup:"forward",s:"reverse",arrowdown:"reverse",a:"left",arrowleft:"left",d:"right",arrowright:"right"};
+window.addEventListener("keydown",e=>{const key=driveKeys[e.key.toLowerCase()];if(cartDriving&&key){e.preventDefault();setCartInput(key,true);}if(cartDriving&&e.key==="Escape")exitCart();});
+window.addEventListener("keyup",e=>{const key=driveKeys[e.key.toLowerCase()];if(key)setCartInput(key,false);});
+window.addEventListener("blur",()=>{for(const key of Object.keys(cartInput))cartInput[key]=false;});
 document.querySelector("#practice-exit").addEventListener("click",()=>{
  if(ball.active||shotPending)return;
  practiceMode=false;document.querySelector("#practice-enter").disabled=false;document.querySelector("#practice-exit").disabled=true;document.querySelector("#practice-station").disabled=false;document.querySelector("#practice-distance").disabled=false;
