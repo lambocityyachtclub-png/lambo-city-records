@@ -1,0 +1,141 @@
+# LAMBO CITY Private Coastal District — Spatial Survey Map
+
+**Status:** Read-only spatial survey and concept routing. No world geometry changed.
+**Branch:** `integration/celebrity-country-club-golf-lambo-city-2026-12-19`
+**Base city:** Current `main` source, inspected 2026-12-19.
+**Purpose:** Map the proposed private connection among Grand Stage, the Yacht Club Tower, Celebrity Country Club Tower, the Lamborghini yacht and a Torrey Pines-inspired coastal golf estate.
+
+## 1. Survey result at a glance
+
+The existing source establishes a clear stage-to-marina spine and a separate yacht position. It does **not** yet establish two habitable club towers or a complete private entrance behind the stage.
+
+The preferred concept remains:
+- A discreet members' entrance at the rear/landward edge of the Grand Stage event environment, subject to confirming the user's intended meaning of "behind."
+- Two distinct club destinations: LAMBO CITY Yacht Club Tower and Celebrity Country Club Tower.
+- A private pedestrian promenade linking the towers and the marina.
+- A dedicated boarding spur/gangway from the existing dock to the Lamborghini yacht.
+- A coastal golf estate beyond the club arrival zone, inspired by Torrey Pines.
+
+This is a measured concept map, not an approved construction layout. No new geometry should be placed until the full site, stage orientation, tower identities, water boundary, collisions and course footprint are verified.
+
+## 2. Verified coordinate references from current-main source
+
+World axes in `cityMap.js`: +X east/right, -X west/left, +Z inland/north, -Z ocean/stage.
+
+| Element | Source-backed geometry / location | Notes |
+|---|---|---|
+| Grand Stage | Center X=0, Z=-74; stage half-width 22, half-depth 9 | Protected landmark |
+| Stage support towers | X=-22.8 and X=+22.8; structural truss spans approximately Z=-83.58 to -84.42 | These are stage rigging supports in source, **not confirmed club towers** |
+| Circular stage pier | Center X=0, Z=-74; radius 44 | Existing circular promenade and dock connection |
+| Stage-to-dock connector | Centered at X=0 on positive-Z side of pier; 14 wide, 12 deep | Existing connector; keep intact |
+| Main dock | X=-7..+7; Z=-41..+35; deck centered on X=0 | Existing dock; protected connection |
+| Lamborghini yacht | Group origin X=38, Y=-2, Z=-28; Y rotation=30 degrees | Existing yacht; do not move |
+| Yacht hull local dimensions | 22 long x 9 wide | Approximate rotated horizontal footprint is X=26.2..49.8 and Z=-37.4..-18.6 |
+| Existing Records HQ dock spur | X=5.25..20.10; center Z=13.75; width 2.4 | This is a spur to the Records HQ elevator, **not** the yacht boarding route |
+| Marina boardwalk street | Center Z=46; X=-55..55 | Existing pedestrian waterfront street |
+| Waterfront land registry | X=-65..65, Z=10..45 | Registry description only; water edge and actual meshes still need complete audit |
+
+The yacht's approximate rotated footprint is calculated from its 22-by-9 hull dimensions and 30-degree rotation. It is an orientation-based bounding estimate, not a collision survey.
+
+## 3. Conceptual route diagram
+
+The following is a relationship diagram. It is intentionally not a coordinate-accurate site plan.
+
+```text
+                  PRIVATE COASTAL GOLF ESTATE
+             Torrey Pines-inspired nine-hole routing
+                    |                    |
+          Celebrity Country Club   Clubhouse / practice
+                    Tower                |
+                    |                    |
+          MEMBERS' PROMENADE — PRIVATE DISTRICT
+                    |
+             Yacht Club Tower
+                    |
+          Private marina promenade
+                    |
+       Yacht boarding spur / gangway
+                    |
+             LAMBORGHINI YACHT
+
+     PRIVATE ARRIVAL / CHECK-IN CONNECTION
+                    |
+          REAR EDGE OF GRAND STAGE
+                    |
+                GRAND STAGE
+                    |
+        Existing circular stage pier
+                    |
+             Existing main dock
+```
+
+Important: the exact route topology and whether the promenade branches from the dock or a separate landward plaza must be determined from the full geometry. The diagram does not imply that the golf course sits on the stage pier.
+
+## 4. Route design proposal
+
+### A. Private entrance behind Grand Stage
+
+- First identify which side the owner means by "behind the stage" from the player's normal viewing orientation.
+- Preserve the stage deck, screens, stage support trusses, event circulation, stage pier and camera sightlines.
+- Prefer a discreet, controlled pedestrian threshold integrated into an actually available approach, rather than cutting through the stage structure or blocking public event circulation.
+- The route should have clear visual wayfinding and no invisible wall or unexplained teleport.
+
+### B. Club tower pair
+
+- Confirm the two exact tower structures visible in the live world and record their object names, positions, footprints, existing uses and access.
+- Assign Yacht Club Tower and Celebrity Country Club Tower only after that identity check.
+- If the apparent "towers" are only the stage's structural truss supports at X=±22.8, do not convert them into buildings. Instead, propose separate additive club buildings or gateways on surveyed available land.
+- Keep the two club identities distinct while allowing both to access the shared private promenade.
+
+### C. Yacht Club Tower to Lamborghini yacht
+
+- The yacht is currently east of the main dock: its origin is X=38, Z=-28, while the main dock occupies X=-7..+7.
+- A dedicated east-side boarding spur is therefore a likely solution to test. It must be designed around the yacht's actual rotated hull, safe boarding side, water boundary and existing dock circulation.
+- Use a continuous pedestrian gangway with a stable landing/boarding platform, appropriate rails and a clear boarding threshold.
+- Keep the existing Records HQ elevator spur separate; it serves a different destination.
+- Do not move the yacht or widen/relocate the existing main dock as a shortcut.
+
+### D. Golf estate connection
+
+- The Celebrity Country Club Tower should provide the clear arrival/check-in gateway to the golf estate.
+- The nine-hole course should extend into surveyed coastal land beyond the arrival zone, with separate cart and pedestrian circulation.
+- The golf route must not cross the yacht boarding spur or block dock circulation.
+- Use coastal bluff holes only where safe setbacks, ball boundaries, cart paths and actual land/water geometry allow them.
+- If nine holes do not fit, report the measured footprint and recommend a phased course or separately approved expansion rather than compressing the holes into an unrealistic footprint.
+
+## 5. What is confirmed versus unresolved
+
+### Confirmed in current-main source
+- Grand Stage center and stage dimensions.
+- Two stage-support truss tower positions.
+- Circular stage pier and its connector to the main dock.
+- Main dock footprint.
+- Lamborghini yacht origin, rotation and hull dimensions.
+- Existing dock spur to Records HQ elevator.
+- Boardwalk street and provisional waterfront land registry.
+
+### Must be surveyed before selecting exact coordinates
+- Exact identity and position of the two user-referenced club towers.
+- Whether a separate pair of architectural towers already exists in runtime or a new pair is required.
+- The intended "behind stage" entrance side and player-facing left/right.
+- Full ground meshes, terrain, shoreline and water boundaries around the stage and yacht.
+- Existing dock and yacht collision volumes, player paths and safe gangway geometry.
+- Available coastal estate footprint and whether nine holes can fit at credible yardages.
+- Current camera, player spawn, event circulation and approach sightlines.
+
+## 6. Recommended implementation sequence
+
+1. **Complete the read-only site audit:** inspect the entire stage/pier/dock/yacht region and identify the referenced towers.
+2. **Draw a coordinate-backed pedestrian route:** private entrance → club tower pair → promenade → yacht boarding point.
+3. **Measure the coastal golf envelope:** map available land, shoreline, setbacks and possible nine-hole routing.
+4. **Present one integrated site plan:** include coordinates, route widths, footprints, access points, protected clearances and open questions.
+5. **Only after review:** build a separate preview on this integration branch. No production deployment or changes to protected city geometry.
+
+## 7. Preservation rules
+
+- Do not move Grand Stage, its screens, support trusses, circular pier, main dock, yacht, Records HQ, boardwalk or existing waterfront geometry.
+- Do not repurpose stage rigging as occupied club towers.
+- Do not assume a private entrance or coastal golf parcel is empty.
+- Do not route players through water or use invisible barriers as a substitute for a mapped path.
+- Keep the standalone golf game intact.
+- Keep all work on the isolated integration branch until a specific preview and release are reviewed.
