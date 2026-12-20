@@ -1,3 +1,5 @@
+import InteractionManager from "./interactionManager.js";
+
 // recordsHQElevator.js
 // LAMBO CITY RECORDS HQ — Functional Elevator
 //
@@ -50,7 +52,6 @@ let travelStartY = 1.3;
 let travelTargetY = 1.3;
 
 let currentPlayer = null;
-let lastEState = false;
 
 let landingDoorFloor = 1;
 let landingDoorProgress = 1;
@@ -103,7 +104,7 @@ function buildDOM() {
 
   promptEl.addEventListener(
     "click",
-    openMenu
+    () => InteractionManager.activate("elevator")
   );
 
   document.body.appendChild(
@@ -363,23 +364,6 @@ function buildDOM() {
 
       const key =
         e.key.toLowerCase();
-
-
-      if (
-        key === "e" &&
-        inRange &&
-        !menuOpen &&
-        !traveling
-      ) {
-
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
-
-        openMenu();
-
-        return;
-      }
 
 
       if (
@@ -847,6 +831,13 @@ export default {
     }
 
 
+    InteractionManager.register("elevator", {
+      priority: 400,
+      canActivate: () => inRange && !menuOpen && !traveling,
+      activate: () => { openMenu(); return menuOpen; },
+      isOpen: () => menuOpen || traveling
+    });
+
     // Phone shortcuts use the same elevator travel, streaming, landing,
     // and arrival systems as the physical elevator controls.
     window.__lamboCityNavigateToFloor = floor => {
@@ -1149,38 +1140,6 @@ export default {
     window.__lamboCityElevatorOpen =
       menuOpen ||
       traveling;
-
-
-    // ========================================================
-    // MOBILE / IPAD E
-    // ========================================================
-
-    const input =
-      window.__lamboCityInput;
-
-
-    const ePressed =
-      !!input?.keys?.["e"];
-
-
-    if (
-      ePressed &&
-      !lastEState &&
-      inRange &&
-      !menuOpen &&
-      !traveling
-    ) {
-
-      openMenu();
-
-      input.keys["e"] =
-        false;
-
-    }
-
-
-    lastEState =
-      ePressed;
 
 
     // ========================================================
