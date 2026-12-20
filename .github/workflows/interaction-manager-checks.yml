@@ -1,0 +1,42 @@
+name: LAMBO CITY single-owner interaction checks
+
+on:
+  pull_request:
+    branches:
+      - recovery/owner-approved-production-baseline-2026-12-20
+    paths:
+      - "interactionManager.js"
+      - "input.js"
+      - "recordsHQElevator.js"
+      - "recordsHQMerchDetails.js"
+      - "heroCareerCenter.js"
+      - "stageVideo.js"
+      - "scripts/test-interaction-manager.mjs"
+      - ".github/workflows/interaction-manager-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  interaction-manager:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check JavaScript syntax
+        run: |
+          node --check interactionManager.js
+          node --check input.js
+          node --check recordsHQElevator.js
+          node --check recordsHQMerchDetails.js
+          node --check heroCareerCenter.js
+          node --check stageVideo.js
+          node --check scripts/test-interaction-manager.mjs
+      - name: Test single-owner arbitration
+        run: node scripts/test-interaction-manager.mjs
+      - name: Confirm Floor 2 Studio source is outside this repair
+        run: |
+          git diff --exit-code origin/recovery/owner-approved-production-baseline-2026-12-20...HEAD -- floor2StudioApp.js recordsHQFloor2Studio.js floor2StudioNavigation.js
