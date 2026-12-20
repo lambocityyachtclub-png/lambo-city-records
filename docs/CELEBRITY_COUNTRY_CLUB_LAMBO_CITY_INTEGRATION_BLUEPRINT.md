@@ -192,3 +192,38 @@ Potential future formats include invitation tournaments, celebrity/amateur event
 ### Implementation consequence
 
 This direction informs the art brief, clubhouse program, district signage system and future event/sponsor configuration. It does **not** change the spatial safety gate: first complete the read-only world survey and establish a genuinely available footprint. No protected land, production geography or existing destination is to be moved to make room.
+
+
+## 13. Owner's preferred site concept — coastal estate behind Grand Stage
+
+The owner has proposed a more specific concept for the golf destination, inspired by the cliffside coastal setting of Torrey Pines in San Diego. This is the leading design direction for the next spatial survey, not yet a confirmed buildable footprint.
+
+### Concept
+
+- Explore the land and coastal environment behind the Grand Stage as the potential location for a private golf-and-yacht-club district.
+- Explore a discreet private arrival route behind the stage, connecting eligible LAMBO CITY Yacht Club and Celebrity Country Club members to the private district.
+- The tower to the **right of the stage from the agreed player-facing orientation** is proposed as the LAMBO CITY Yacht Club Tower.
+- The tower to the **left of the stage from that same orientation** is proposed as the Celebrity Country Club Tower.
+- Treat the towers as club identity, arrival, hospitality and access landmarks. The playable nine-hole course should extend into the surveyed coastal estate beyond the entrance, not be forced into the towers.
+- Develop the golf atmosphere around dramatic coastal views, cliffside holes where safe and spatially feasible, refined landscaping and championship-club presentation.
+
+### Experience purpose
+
+The private district should support the feeling that meaningful relationships, introductions and business conversations can happen through golf and club hospitality. Potential spaces include a discreet members' lounge, private meeting/dining rooms, tournament hospitality and a post-round terrace. These are experience design goals, not claims about real-world business outcomes.
+
+The Yacht Club and Celebrity Country Club should share a private-destination relationship while keeping distinct identities and membership experiences. Any actual restricted access must ultimately be enforced by a verified permission system; visual gates or client-side flags alone are not security.
+
+### Mandatory spatial checks before implementation
+
+The next read-only survey must verify:
+- Which direction defines stage-left and stage-right in the live player approach, and the exact identity and footprint of both towers.
+- Whether the space behind the stage is physically available, what current geometry/terrain/water boundaries occupy it, and whether there is sufficient contiguous land for nine playable holes.
+- Whether the proposed private approach can be added without changing the stage, screen, event circulation, camera sightlines, ocean edge, dock approach or existing player routes.
+- Cliff setbacks, playable safety boundaries, ball recovery, cart/walking circulation and realistic course yardages.
+- Whether the towers can receive club identity and hospitality functions additively without rebuilding or displacing their existing uses.
+
+Do not assume that the area behind the stage is empty or that the course fits. If the nine-hole layout cannot fit safely and credibly, report the measured constraint and propose a phased or separately approved expansion option. No stage, tower, coastline or protected city geometry is to be moved as part of this survey.
+
+### Current design decision
+
+This is now the preferred concept to test first: **a private Torrey Pines-inspired coastal golf estate accessed behind Grand Stage, with the Yacht Club Tower and Celebrity Country Club Tower framing the club identities.** It supersedes the earlier generic suggestion to look first at an unspecified outer-edge parcel, while retaining the same no-assumed-land and no-production-change safeguards.
