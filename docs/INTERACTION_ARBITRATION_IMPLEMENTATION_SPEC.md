@@ -144,3 +144,41 @@ A fresh read-only GitHub/Vercel check was performed before any runtime implement
 - PR #273 remains a draft documentation-only plan; it is not a runtime fix. The preview deployments generated from documentation branches are not the public production domains.
 
 **Decision:** No production alias, deployment, source file, or existing branch was changed during this check. The interaction implementation remains blocked until the project owner explicitly identifies an approved recovery point and the required capability/branch reconciliation is complete. When that gate is satisfied, build the task branch from a verified integration baseline that preserves the current live startup repairs and any newer approved mainline work; do not blindly branch from either side of the divergence.
+
+## 2026-12-20 deeper live-source interaction findings
+
+A second source pass was performed against the exact protected live commit `6ff83d52a3881f83f2c40a4837ce4569eb3f9608`, not only current `main`.
+
+Additional findings that change the eventual implementation scope:
+
+- `recordsHQFloor3Experience.js` is another active E-key consumer. It selects the nearest executive room and independently reads `window.__lamboCityInput.keys.e`; it must be included in the arbitration plan. It also clears the shared E state after opening, which can make behavior depend on update order.
+- `heroMentorInteraction.js` is a click-prompt interaction tied to HERO's post-performance state; it does not currently consume E. It should be checked for prompt conflicts, but it must not be converted to E without a separate product reason.
+- `stageVideo.js` already suppresses its prompt/action when elevator or merch is active, but it does not check the HERO Career Center or Floor 3 experience state.
+- `recordsHQMerchDetails.js` has both a keyboard keydown handler and a separate per-frame shared-input edge detector. The duplicate dispatch paths must be consolidated.
+- `heroCareerCenter.js` uses the shared input E state in its update loop and does not currently coordinate with the broad stage-video activation area.
+- `recordsHQElevator.js` handles E through a keyboard keydown listener and stops propagation. It does not consume the shared mobile E state through the same path as the other modules.
+- `stageVideo.js` also opens from a keyboard keydown listener. The mobile E button in `input.js` sets `keys.e` for 200 ms; it does not synthesize a keyboard event. Therefore keyboard and iPad currently do not activate all of these interactions consistently.
+- `recordsHQFloor3Experience.js` and the Career Center / merchandise systems consume shared E state in their frame updates; stage video and elevator listen for keyboard events. Event-listener order and update order are not a reliable substitute for a single dispatcher.
+
+### Updated implementation scope
+
+The eventual single-owner interaction layer must cover at least:
+- Records HQ elevator.
+- Records HQ official performance video station.
+- Records HQ Floor 1 merchandise panel.
+- HERO Career Center.
+- Records HQ Floor 3 executive experience.
+
+It must also preserve and account for click-only prompts such as HERO Mentor without forcing them onto E. The manager should support late registration because Floor 3 modules are loaded dynamically after the initial world startup.
+
+### Updated acceptance tests
+
+Add tests for:
+- Floor 3 executive room activation never colliding with elevator travel/landing interaction.
+- Stage video never opening simultaneously with Career Center or Floor 3 executive experience.
+- Merch keyboard and mobile activation each dispatching exactly once.
+- Elevator and stage video working from the mobile E button as well as keyboard E, if that is the intended existing control affordance.
+- Dynamic Floor 3 module registration/unregistration and floor transitions.
+- HERO Mentor's click prompt and existing post-performance availability remaining unchanged.
+
+This deeper pass still did not change runtime source. It supersedes the earlier four-item candidate list in this spec.
