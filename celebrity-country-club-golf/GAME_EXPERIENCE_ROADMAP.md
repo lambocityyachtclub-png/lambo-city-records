@@ -98,3 +98,9 @@ The design response is not to copy one game's control scheme. Offer both a satis
 - A collapsible dashboard summarizes shot volume, practice use, completed rounds, average carry, average leave, putts, 10-yard proximity, and average round score.
 - The most recent six shots are displayed. Storage is isolated from golfer identity and bag settings, bounded to 300 shots and 50 rounds, and remains device-local.
 - This is a first personal feedback log, not a verified handicap index, strokes-gained engine, GPS measurement, or cloud account service. Browser/iPad QA and statistical calibration remain required.
+
+## Golf cart driving milestone (source implemented; device play-test pending)
+- Added a modular two-seat electric cart scene with body, roof, windshield, seats, wheels, and gold detailing.
+- Enter/exit preserves ball position and score. Driving has acceleration, coasting, braking/reverse, steering, speed feedback, and a follow camera.
+- Keyboard WASD/arrow keys and on-screen touch controls are supported. Water and out-of-bounds areas stop the cart; rough and sand reduce speed.
+- Authored cart paths, player/passenger avatar rigs, NPC traffic, passenger interaction, and desktop/iPad Safari QA remain future work.
