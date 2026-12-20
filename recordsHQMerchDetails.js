@@ -1,3 +1,5 @@
+import InteractionManager from "./interactionManager.js";
+
 // recordsHQMerchDetails.js
 // LAMBO CITY RECORDS — FLOOR 1 MERCHANDISE EXPERIENCE
 //
@@ -11,7 +13,6 @@ let detailEl = null;
 let sceneRef = null;
 let inRange = false;
 let modalOpen = false;
-let lastEState = false;
 
 const MERCH_POSITION = { x: 36.48, z: 22.4 };
 const ACTIVATION_DISTANCE = 5.25;
@@ -86,7 +87,7 @@ function buildInterface() {
     cursor: "pointer",
     boxShadow: "0 8px 32px rgba(0,0,0,.4)"
   });
-  promptEl.addEventListener("click", openModal);
+  promptEl.addEventListener("click", () => InteractionManager.activate("merch"));
   document.body.appendChild(promptEl);
 
   modalEl = document.createElement("div");
@@ -320,19 +321,18 @@ function closeModal() {
 }
 
 function onKeyDown(event) {
-  if (event.key === "Escape" && modalOpen) {
-    closeModal();
-    return;
-  }
-  if (event.key && event.key.toLowerCase() === "e" && inRange && !lastEState && !modalOpen) {
-    event.preventDefault();
-    openModal();
-  }
+  if (event.key === "Escape" && modalOpen) closeModal();
 }
 
 export default {
   init() {
     if (!promptEl) buildInterface();
+    InteractionManager.register("merch", {
+      priority: 300,
+      canActivate: () => inRange && !modalOpen,
+      activate: () => { openModal(); return modalOpen; },
+      isOpen: () => modalOpen
+    });
     return null;
   },
 
@@ -346,15 +346,6 @@ export default {
 
     inRange = distance <= ACTIVATION_DISTANCE;
     window.__lamboCityMerchInRange = inRange;
-
-    const input = window.__lamboCityInput;
-    const ePressed = !!(input && input.keys && input.keys.e);
-
-    if (ePressed && !lastEState && inRange && !modalOpen) {
-      openModal();
-      if (input && input.keys) input.keys.e = false;
-    }
-    lastEState = ePressed;
 
     if (promptEl) {
       promptEl.style.display = inRange && !modalOpen ? "block" : "none";
