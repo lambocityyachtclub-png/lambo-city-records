@@ -227,3 +227,32 @@ Do not assume that the area behind the stage is empty or that the course fits. I
 ### Current design decision
 
 This is now the preferred concept to test first: **a private Torrey Pines-inspired coastal golf estate accessed behind Grand Stage, with the Yacht Club Tower and Celebrity Country Club Tower framing the club identities.** It supersedes the earlier generic suggestion to look first at an unspecified outer-edge parcel, while retaining the same no-assumed-land and no-production-change safeguards.
+
+
+## 14. Yacht Club tower-to-marina connection and Lamborghini yacht access
+
+The owner has emphasized that the LAMBO CITY Yacht Club Tower must have a clear, intentional route to the Lamborghini yacht boarding experience. The route is a core part of the destination, not optional decorative landscaping.
+
+### Preferred experience sequence
+
+1. Grand Stage remains the public-facing entertainment landmark.
+2. A discreet private entrance behind the stage leads into the exclusive district.
+3. Members arrive at the Yacht Club Tower for reception, hospitality and gathering.
+4. A dedicated private promenade connects the Yacht Club Tower toward the existing marina and designated yacht dock.
+5. The route terminates at a clear, safe boarding point for the Lamborghini yacht.
+6. The Celebrity Country Club Tower and golf estate connect to this same private district through a separate, legible pedestrian route, preserving the distinct identity of each club.
+
+### Creative direction
+
+- Treat the tower-to-marina link as a luxury members' promenade: elegant paving, subtle wayfinding, landscape lighting and carefully placed planting, with views toward the water.
+- Keep it primarily pedestrian. Do not create a new road or vehicle corridor unless the spatial survey proves one is necessary and it is separately approved.
+- Make the yacht visible as a destination where appropriate, so the route has a clear visual purpose.
+- Provide a distinct arrival/boarding threshold at the dock, with safe access and enough clear space for players/visitors to approach without obstructing marina circulation.
+- The route should feel continuous and intuitive from the tower to the yacht, without confusing dead ends, invisible barriers or unexplained teleportation.
+- Keep the golf route and yacht route legible as related but distinct experiences; golf carts must not conflict with pedestrian yacht access.
+
+### Mandatory survey checks
+
+The read-only spatial survey must trace the actual path from the proposed Yacht Club Tower entrance to the current Lamborghini yacht and dock. Verify tower identity and orientation, marina/dock coordinates, intervening buildings and props, water boundaries, pedestrian widths, existing dock approaches, collision and access behavior. Preserve the existing dock and yacht positions unless a later, explicitly approved change is supported by the survey.
+
+**Design requirement:** no Yacht Club Tower concept is complete until a continuous, understandable and safe path to the Lamborghini yacht boarding point has been mapped and tested. This connection is a required part of the overall private-district master plan.
