@@ -182,3 +182,15 @@ Add tests for:
 - HERO Mentor's click prompt and existing post-performance availability remaining unchanged.
 
 This deeper pass still did not change runtime source. It supersedes the earlier four-item candidate list in this spec.
+
+## Final scope correction after live-source audit
+
+The earlier "Approved file scope" list must be read with this correction:
+
+- Add `recordsHQFloor3Experience.js` to the minimum expected runtime scope because it independently consumes the shared E key.
+- The interaction manager must support dynamic registration/unregistration for Floor 3 because its experience module is loaded after the initial startup stages.
+- Keep `heroMentorInteraction.js` click-only unless a separate overlap audit proves its prompt competes with another active prompt. Preserve its post-performance availability and content.
+- Route all interaction prompt clicks through the same ownership validation as E dispatch; do not allow a stale prompt's direct callback to bypass arbitration.
+- Keep `input.js` responsible for keyboard/mobile state normalization. The manager should consume one pressed edge and feature modules must no longer independently consume the same E edge.
+
+The exact implementation file list must be re-confirmed against the selected integration baseline immediately before coding. Do not copy this list blindly if current source registrations have changed.
