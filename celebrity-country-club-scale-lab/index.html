@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Celebrity Country Club — LAMBO CITY Scale Lab</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:#071217;color:#f5f1e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#173a3c,#071217 62%);min-height:100vh}
+header{padding:22px clamp(16px,4vw,42px) 10px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{letter-spacing:.18em;font-size:11px;color:#d8c79e}.tag{font-size:11px;color:#aebdb5;border:1px solid #49615a;border-radius:99px;padding:7px 10px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(27px,4vw,44px);margin:12px 0 4px}
+.sub{color:#b8c7bf;font-size:14px;max-width:760px;line-height:1.55}
+main{padding:0 clamp(16px,4vw,42px) 36px}.stage{height:min(61vh,570px);min-height:360px;border:1px solid #29413c;border-radius:18px;overflow:hidden;position:relative;background:#0b2226;margin-top:18px}
+canvas{display:block;width:100%;height:100%}.overlay{position:absolute;left:16px;top:14px;pointer-events:none;text-shadow:0 2px 12px #000}.overlay strong{display:block;font-size:12px;letter-spacing:.14em}.overlay span{font-size:11px;color:#c5d2ca}
+.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-top:14px}
+.panel{background:#102328;border:1px solid #29413c;border-radius:14px;padding:15px}
+.panel label{display:block;font-size:11px;color:#a9bdb3;letter-spacing:.1em;margin-bottom:10px}
+.scale-options{display:flex;gap:8px;flex-wrap:wrap}.scale-options button{background:#1b3436;color:#e8e1d0;border:1px solid #49615a;border-radius:9px;padding:10px 13px;font-weight:650}
+.scale-options button[aria-pressed=true]{background:#d4c39a;color:#15201c;border-color:#d4c39a}
+.metric{font:26px Georgia,serif;color:#f4e8c8}.hint{font-size:12px;color:#aebdb5;line-height:1.5;margin-top:5px}
+.note{margin-top:14px;color:#9fb2a8;font-size:12px;line-height:1.6;max-width:980px}
+@media(max-width:760px){.controls{grid-template-columns:1fr 1fr}.controls .panel:first-child{grid-column:1/-1}.stage{min-height:330px;height:54vh}}
+</style>
+</head>
+<body>
+<header><div class="brand">LAMBO CITY · ALIVE DESTINATIONS</div><div class="tag">PRIVATE DEVELOPMENT PREVIEW</div></header>
+<main>
+<h1>Celebrity Country Club</h1>
+<div class="sub">A destination-local scale test. This preview compares the standalone golf simulation's yard-based measurements against LAMBO CITY's existing character scale. It is a test bench—not a change to the live city or a final island placement.</div>
+<div class="stage"><canvas id="view"></canvas><div class="overlay"><strong>GOLF SCALE LAB</strong><span>TEE · FAIRWAY · GREEN · BUNKER · WATER</span></div></div>
+<div class="controls">
+<section class="panel"><label>YARD-TO-CITY SCALE · TEST ONLY</label><div class="scale-options">
+<button data-scale="0.08" aria-pressed="false">0.08×</button><button data-scale="0.10" aria-pressed="true">0.10×</button><button data-scale="0.15" aria-pressed="false">0.15×</button><button data-scale="0.20" aria-pressed="false">0.20×</button>
+</div><div class="hint">Change the conversion to see how a 150-yard shot and full hole compare with the existing city avatar.</div></section>
+<section class="panel"><label>150-YARD SHOT IN CITY SPACE</label><div class="metric" id="shot">15.0 units</div><div class="hint" id="shotHint">About 3.7 city-avatar heights</div></section>
+<section class="panel"><label>535-YARD LONGEST HOLE</label><div class="metric" id="hole">53.5 units</div><div class="hint" id="holeHint">Destination-local course length</div></section>
+</div>
+<div class="note">The standing figure is a 4.1-unit height reference based on the current LAMBO CITY character—not a replacement avatar. Ball, cart, terrain, camera, collision, movement and displayed yardage must all use one consistent conversion in the eventual integrated build. No global city scale, player settings, marina, stage, yacht routes or production geometry are modified by this lab.</div>
+</main>
+<script type="module">
+import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
+const canvas=document.querySelector("#view"),scene=new THREE.Scene();scene.background=new THREE.Color(0x0c2529);scene.fog=new THREE.Fog(0x0c2529,90,240);
+const camera=new THREE.PerspectiveCamera(42,1,.1,500);camera.position.set(17,29,62);camera.lookAt(0,0,-4);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+scene.add(new THREE.HemisphereLight(0xd7e8df,0x34463c,2));
+const sun=new THREE.DirectionalLight(0xffe2b4,2.2);sun.position.set(-25,45,28);sun.castShadow=true;scene.add(sun);
+const mat=(c,r=1,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(190,130),mat(0x536b4c));ground.rotation.x=-Math.PI/2;ground.position.z=-8;ground.receiveShadow=true;scene.add(ground);
+const water=new THREE.Mesh(new THREE.PlaneGeometry(190,60),mat(0x1d6674,.28,.18));water.rotation.x=-Math.PI/2;water.position.set(0,-.15,-62);scene.add(water);
+const fairway=new THREE.Mesh(new THREE.BoxGeometry(15,.16,58),mat(0x8baa69));fairway.position.set(0,.08,-10);fairway.receiveShadow=true;scene.add(fairway);
+const green=new THREE.Mesh(new THREE.CircleGeometry(8,48),mat(0x9ebd79));green.rotation.x=-Math.PI/2;green.position.set(0,.18,-40);scene.add(green);
+const tee=new THREE.Mesh(new THREE.CircleGeometry(4,32),mat(0x75945b));tee.rotation.x=-Math.PI/2;tee.position.set(0,.17,20);scene.add(tee);
+const bunker=new THREE.Mesh(new THREE.SphereGeometry(1,24,12),mat(0xd8c69e));bunker.scale.set(4,.16,2.4);bunker.position.set(8,.24,-27);scene.add(bunker);
+const cup=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.06,20),mat(0x171b17));cup.position.set(0,.25,-40);scene.add(cup);
+const ball=new THREE.Mesh(new THREE.SphereGeometry(.38,24,16),mat(0xf5f3e8,.3));ball.position.set(0,.55,20);ball.castShadow=true;scene.add(ball);
+const avatar=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.72,1.7,5,10),mat(0x17252a,.65,.25));body.position.y=2.1;body.castShadow=true;avatar.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.58,16,12),mat(0xc99d76));head.position.y=3.65;avatar.add(head);avatar.position.set(-9,0,20);scene.add(avatar);
+const cart=new THREE.Group();const base=new THREE.Mesh(new THREE.BoxGeometry(3.2,.65,4.4),mat(0x172b2b,.35,.65));base.position.y=1.15;cart.add(base);const roof=new THREE.Mesh(new THREE.BoxGeometry(3.4,.18,2.6),mat(0xd8c79e,.35,.25));roof.position.y=3;cart.add(roof);for(const x of [-1.25,1.25])for(const z of [-1.45,1.45]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.3,18),mat(0x111719));w.rotation.z=Math.PI/2;w.position.set(x,.65,z);cart.add(w)}cart.position.set(10,0,18);scene.add(cart);
+const measure=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,.4,20),new THREE.Vector3(0,.4,-40)]),new THREE.LineDashedMaterial({color:0xf0d9a4,dashSize:1,gapSize:.7}));measure.computeLineDistances();scene.add(measure);
+let scale=.10;
+function updateScale(v){scale=v;document.querySelectorAll("[data-scale]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.scale)===v)));const shot=150*v,hole=535*v;document.querySelector("#shot").textContent=shot.toFixed(1)+" units";document.querySelector("#hole").textContent=hole.toFixed(1)+" units";document.querySelector("#shotHint").textContent="About "+(shot/4.1).toFixed(1)+" city-avatar heights";document.querySelector("#holeHint").textContent="Longest hole envelope: "+hole.toFixed(1)+" city units";const s=v/.10;fairway.scale.set(s,1,s);green.scale.setScalar(s);tee.scale.setScalar(s);bunker.scale.set(4*s,.16,2.4*s);cup.scale.set(s,1,s);ball.scale.setScalar(Math.max(.6,s));measure.geometry.dispose();measure.geometry=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,.4,20),new THREE.Vector3(0,.4,20-150*v)]);measure.computeLineDistances();}
+document.querySelectorAll("[data-scale]").forEach(b=>b.addEventListener("click",()=>updateScale(Number(b.dataset.scale))));
+function resize(){const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
+let t=0;function animate(){requestAnimationFrame(animate);t+=.008;ball.position.y=.55+Math.sin(t)*.05;renderer.render(scene,camera)}animate();
+</script>
+</body></html>
