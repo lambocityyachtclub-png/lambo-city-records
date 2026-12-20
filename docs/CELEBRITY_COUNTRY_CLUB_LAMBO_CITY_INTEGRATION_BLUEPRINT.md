@@ -137,7 +137,6 @@ This blueprint does not implement or authorize:
 - A replacement of the standalone game or its existing nine-hole gameplay.
 - An invented golf-course location or unverified claim that nine holes fit within current available land.
 
-
 ## 11. Additional branch and property-inventory findings
 
 A related preserved branch, `feature/lambo-city-creative-district-blueprint-2026-12-06`, contains a founder-approved creative-district blueprint and a source-based property inventory. Those documents were reviewed as planning evidence.
@@ -152,3 +151,44 @@ They record that:
 A comparison of `feature/arena-district-full-upgrade` against current `main` showed it is 7 commits ahead and 98 behind, with changes concentrated in `conferenceCenterDistrict.js` and `characterSystem.js`. It is not a clean golf-site source and must not be merged wholesale or used to replace current-main geometry.
 
 **Result:** no suitable, owner-approved golf footprint has yet been established. The current evidence argues against assuming the arena's villa parcels, waterfront properties, or protected central districts are available. The next spatial survey must inspect the broader world source and preserved planning branches before any location recommendation is made.
+
+## 12. Luxury destination identity and sponsor-ready design direction
+
+The owner's creative direction is to treat Celebrity Country Club as a prestigious sporting institution within one connected luxury LAMBO CITY lifestyle destination. Golf should complement—not compete with—the Yacht Club, Records HQ, Convention Center, Grand Stage and waterfront.
+
+### Destination relationship
+
+- **LAMBO CITY Yacht Club:** waterfront prestige, yachts, private docks, marina arrivals and private dock gatherings.
+- **Celebrity Country Club:** golf, sportsmanship, practice, competition, hospitality and club events.
+- **LAMBO CITY Records:** artists, music, entertainment and culture.
+- **Convention Center / Grand Stage:** major events, exhibitions, launches, ceremonies and celebrations.
+- **ALIVE:** the underlying technology layer where appropriate, without making ALIVE branding dominate the physical club experience.
+
+Each destination should retain its own visual identity while sharing a consistent standard of luxury, detail, hospitality and world-building. The golf club should feel like a natural part of the same city and lifestyle.
+
+### Visual and hospitality direction
+
+- Southern California coastal country-club atmosphere, with refined landscaping, palms, premium materials, carefully controlled lighting and views that respond to the surveyed site.
+- A signature clubhouse and arrival sequence that feel prestigious without overwhelming the golf course.
+- A focused first release: arrival, starter/check-in, pro-shop presentation, lounge/terrace, practice warm-up where space permits, and the playable nine-hole route.
+- The Yacht Club and golf club can share the broader city's event calendar and social identity, while retaining separate venues and activities.
+- Preserve a premium visual balance: no cluttered sponsor walls, excessive logos, or arcade-like advertising.
+
+### Sponsor-ready architecture—not assumed partnerships
+
+The owner cited Rolex and State Farm as examples of the caliber of established sponsors associated with prestigious sports and golf. These are creative references only; no partnership, endorsement, permission, or sponsorship relationship is claimed.
+
+Design the experience so future approved sponsors can be incorporated cleanly:
+- Reserved, appropriately scaled sponsor placements at tournament scoreboards, tee signage, event hospitality and selected clubhouse displays.
+- Sponsor placements should be configurable and removable without rebuilding course geometry.
+- Use official logos, brand assets, product claims and sponsor names in public-facing production only with the relevant authorization.
+- Keep the club's own identity primary. Sponsors should elevate the event and player experience, not make the destination feel like an advertising environment.
+- Do not promise sponsorship revenue, paid activations, or real-world partnerships before agreements exist.
+
+### Event concepts for a later phase
+
+Potential future formats include invitation tournaments, celebrity/amateur events, club championships, charity or community events where appropriate, and golf-to-Yacht-Club social evenings. These are experience concepts, not currently implemented features or confirmed event commitments.
+
+### Implementation consequence
+
+This direction informs the art brief, clubhouse program, district signage system and future event/sponsor configuration. It does **not** change the spatial safety gate: first complete the read-only world survey and establish a genuinely available footprint. No protected land, production geography or existing destination is to be moved to make room.
