@@ -257,3 +257,53 @@ This remains a read-only planning phase. No production runtime files, terrain, c
 The World System documentation in the current repository describes capabilities that are not all present in the current production runtime tree. Do not treat that documentation as proof that an outer district or terrain builder is already active in production. Any future integration must first verify the exact runtime modules and initialization path on the target branch.
 
 **Decision gate:** present the two coordinate-backed estate concepts and recommend one before creating runtime geometry. Do not deploy or modify the live LAMBO CITY world as part of this survey.
+
+
+## 10. Creative direction update — nearshore private island resort
+
+### User-approved experience direction
+
+The Celebrity Country Club golf destination should be a **nearshore private island**, visually close to the existing LAMBO CITY world. It should not be a distant separate world, and it should not be reachable by an ordinary public road or pedestrian route.
+
+The island should evoke a prestigious coastal golf resort with a Torrey Pines-inspired atmosphere: dramatic ocean-facing cliffs, sculpted coastal landscape, mature planting, a refined clubhouse, and nine genuinely playable holes. This is an aesthetic and environmental reference, not a copy of Torrey Pines' course design.
+
+The short water crossing is part of the identity and arrival ritual:
+- Guests depart from a verified LAMBO CITY marina/private embarkation point.
+- Guests may travel by boat or jet ski, subject to the intended access rules.
+- The island has a dedicated private arrival dock/landing area.
+- The crossing should feel exclusive but remain short and convenient, approximately comparable in perceived travel scale to the Records HQ elevator journey rather than a long voyage.
+- The island should be visible from suitable LAMBO CITY viewpoints so the destination feels connected to the city.
+
+### Access control concept
+
+**Water access does not equal permission to enter.** The dock/landing is a controlled threshold. A visitor without the required Celebrity Country Club membership, invitation, or other explicitly approved credential may approach the island but must not be able to enter its private grounds.
+
+The access system should eventually verify credentials at the landing/entry point and control the physical gate/arrival transition. Do not treat proximity, arriving on a jet ski, owning a boat, or being able to reach the dock as authorization.
+
+Credential rules, membership tiers, guest invitations, and enforcement implementation remain to be specified. No real identity, payment, blockchain, or paid service should be assumed for the initial build.
+
+### Relationship to the other LAMBO CITY destinations
+
+- **Grand Stage:** remains the cinematic introduction to the private-district experience.
+- **LAMBO CITY Yacht Club Tower:** retains its separate marina-facing identity and direct relationship to the Lamborghini yacht.
+- **Celebrity Country Club Tower:** becomes the city-side country-club arrival/dispatch landmark, clearly branded and separate from the Yacht Club Tower. It should guide authorized guests toward the correct private departure point.
+- **Celebrity Country Club island:** is the actual golf destination, not merely a game portal or remote mini-game. The nine-hole resort, clubhouse, practice facilities, paths, cart circulation and social areas belong physically on the island.
+- **LAMBO CITY marina:** remains protected. The final departure point and any new gangway/boarding spur must fit verified geometry without displacing existing docks or yacht access.
+
+The two club identities must remain explicit in all plans and signage: **LAMBO CITY Yacht Club** and **Celebrity Country Club**. Do not shorten the Yacht Club's brand name to "Yacht Club" in formal plans.
+
+### Revised site-selection decision
+
+The next comparison is no longer between a faraway detached estate and a stage-rear peninsula. It is between carefully surveyed **nearshore island placements** that satisfy the user's short-crossing requirement.
+
+Survey at least:
+1. A compact island concept near the existing marina, with a protected boat/jet-ski arrival channel and a short controlled crossing.
+2. A nearshore island concept visually aligned with the Grand Stage/private entrance reveal, without blocking the stage, marina, yacht, or protected sightlines.
+
+For each, verify actual water distance, usable island land area, nine-hole course fit, cliff edge and fairway safety, arrival dock location, vessel approach/departure clearance, player movement/collision, credential gate placement, camera reveal, and iPad performance.
+
+Do not invent a land bridge or pedestrian connection. The intended island identity depends on water-only access. Do not lock coordinates until the full geometry and route checks are complete.
+
+### Build boundary
+
+This is an approved creative direction for the next design milestone, not approval to alter protected production geometry or deploy. Keep all work isolated on the golf integration branch until the nearshore island site plan is reviewed. The existing LAMBO CITY world, camera, controls, marina, yacht, stage, Convention Center, villas, and Records HQ remain unchanged.
