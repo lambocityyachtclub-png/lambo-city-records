@@ -8,6 +8,16 @@
     "api/alive/auth/[...all].js": {
       "includeFiles": "alive/server/**/*",
       "maxDuration": 30
+    },
+    "api/alive/auth-handler.js": {
+      "includeFiles": "alive/server/**/*",
+      "maxDuration": 30
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/api/alive/auth/:path*",
+      "destination": "/api/alive/auth-handler?path=:path*"
+    }
+  ]
 }
