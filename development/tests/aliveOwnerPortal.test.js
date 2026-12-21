@@ -13,9 +13,13 @@ test("ALIVE owner portal keeps its enrollment invitation in the URL fragment onl
   assert.doesNotMatch(html, /api\/alive\/auth\/sign-in\/email/);
   assert.match(html, /@better-auth\/passkey/);
   assert.match(html, /authClient\.passkey\.addPasskey/);
-  assert.match(html, /authClient\.signIn\.passkey/);
-  assert.match(html, /randomTemporaryPassword/);
-  assert.doesNotMatch(html, /id="setupPassword"|id="setupConfirm"|id="loginPassword"/);
+  assert.match(html, /authClient\.signIn\.email/);
+  assert.doesNotMatch(html, /randomTemporaryPassword|signInWithPasskey/);
+  assert.match(html, /id="setupPassword"/);
+  assert.match(html, /id="setupPasswordConfirm"/);
+  assert.match(html, /id="loginEmail"/);
+  assert.match(html, /id="loginPassword"/);
+  assert.match(html, /Face ID/);
   assert.doesNotMatch(html, /localStorage|sessionStorage/);
   assert.doesNotMatch(html, /ALIVE_OWNER_ENROLLMENT_SECRET/);
 });
