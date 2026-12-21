@@ -9,7 +9,14 @@ test("ALIVE owner portal keeps its enrollment invitation in the URL fragment onl
   assert.match(html, /history\.replaceState/);
   assert.match(html, /x-alive-owner-enrollment-token/);
   assert.match(html, /api\/alive\/auth\/sign-up\/email/);
+  assert.match(html, /api\/alive\/auth\/founder-enrollment-info/);
+  assert.match(html, /api\/alive\/auth\/sign-up\/email/);
   assert.match(html, /api\/alive\/auth\/sign-in\/email/);
+  assert.match(html, /@better-auth\/passkey/);
+  assert.match(html, /authClient\.passkey\.addPasskey/);
+  assert.match(html, /authClient\.signIn\.passkey/);
+  assert.match(html, /randomTemporaryPassword/);
+  assert.doesNotMatch(html, /id="setupPassword"|id="setupConfirm"|id="loginPassword"/);
   assert.doesNotMatch(html, /localStorage|sessionStorage/);
   assert.doesNotMatch(html, /ALIVE_OWNER_ENROLLMENT_SECRET/);
 });
@@ -34,4 +41,11 @@ test("telemetry dashboard read returns bounded, sanitized report data", async ()
   assert.equal(calls[1].values[0], 12);
   assert.equal(result.reports[0].metrics.fps, 12);
   assert.equal("ownerEmail" in result.reports[0].metrics, false);
+});
+
+
+test("ALIVE owner sessions use a long rolling lifetime", async () => {
+  const source = await readFile(new URL("../../alive/server/ownerAuth.js", import.meta.url), "utf8");
+  assert.match(source, /expiresIn: 60 \\* 60 \\* 24 \\* 90/);
+  assert.match(source, /updateAge: 60 \\* 60 \\* 24 \\* 7/);
 });
