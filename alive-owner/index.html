@@ -189,10 +189,6 @@ import { passkeyClient } from "https://esm.sh/@better-auth/passkey@1.7.23/client
         body: JSON.stringify({ name: "LAMBO CITY Owner", email: ownerEmail, password })
       });
       enrollmentToken = null;
-      await request("/api/alive/auth/sign-in/email", {
-        method: "POST",
-        body: JSON.stringify({ email: ownerEmail, password, rememberMe: true })
-      });
       $("authView").classList.add("hidden");
       $("dashboard").classList.remove("hidden");
       $("dashboardMessage").textContent = "Account created. Complete the Face ID / passkey prompt to finish owner setup.";
