@@ -16,7 +16,7 @@ test("player auth uses a separate cookie namespace and no account auto-linking",
   ]);
   assert.match(player, /cookiePrefix:\s*"lambo-player"/);
   assert.match(owner, /cookiePrefix:\s*"alive-owner"/);
-  assert.match(player, /accountLinking:\s*\{\s*enabled:\s*true,\s*disableImplicitLinking:\s*true\s*\}/);
+  assert.match(player, /accountLinking:\s*\{\s*enabled:\s*true,\s*disableImplicitLinking:\s*true,\s*allowDifferentEmails:\s*true\s*\}/);
   assert.match(player, /encryptOAuthTokens:\s*true/);
   assert.match(player, /GOOGLE_CLIENT_ID/);
   assert.match(player, /APPLE_CLIENT_ID/);
