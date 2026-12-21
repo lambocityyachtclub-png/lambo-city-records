@@ -3,16 +3,21 @@
 Before inspecting, planning, editing, testing, merging, restoring, or deploying this repository, read these files in order:
 
 1. `PROJECT_GUARDRAILS.md`
-2. `docs/PROJECT_RECOVERY_AND_RECONCILIATION_PROTOCOL.md`
-3. `docs/PROJECT_CAPABILITY_LEDGER.md`
-4. `docs/PROJECT_RECONCILIATION_STATUS.md`
-5. `LAMBO_CITY_NORTHSTAR.md`
-6. `LAMBO_CITY_MASTER_BLUEPRINT.md`
-7. `docs/LAMBO_CITY_FIVE_STEP_MASTER_ROADMAP.md`
-8. `docs/LAMBO_CITY_CREATIVE_DIRECTION_AND_HARD_ROLLOUT.md`
-9. `development/blueprints/departmentCatalog.json`
-10. `development/blueprints/dependencyGraph.mjs`
-11. The relevant department blueprints, source modules, tests, and change history.
+2. `docs/LAMBO_CITY_WORKING_AGREEMENT.md`
+3. `docs/PROJECT_RECOVERY_AND_RECONCILIATION_PROTOCOL.md`
+4. `docs/PROJECT_CAPABILITY_LEDGER.md`
+5. `docs/PROJECT_RECONCILIATION_STATUS.md`
+6. `LAMBO_CITY_NORTHSTAR.md`
+7. `LAMBO_CITY_MASTER_BLUEPRINT.md`
+8. `docs/LAMBO_CITY_FIVE_STEP_MASTER_ROADMAP.md`
+9. `docs/LAMBO_CITY_CREATIVE_DIRECTION_AND_HARD_ROLLOUT.md`
+10. `development/blueprints/departmentCatalog.json`
+11. `development/blueprints/dependencyGraph.mjs`
+12. The relevant department blueprints, source modules, tests, and change history.
+
+## Current execution priority
+
+Follow Section 10 of `docs/LAMBO_CITY_WORKING_AGREEMENT.md`: complete and verify the private ALIVE owner-access and telemetry milestone before taking on unrelated optional work. The priority remains active until its explicit completion gate is met or the owner changes it. This does not authorize production deployment, billing changes, security exceptions, or unrelated changes.
 
 ## Never assume one branch is the whole project
 
