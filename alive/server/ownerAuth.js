@@ -74,6 +74,7 @@ export function getAliveOwnerAuth() {
     baseURL,
     basePath: "/api/alive/auth",
     secret,
+    advanced: { cookiePrefix: "alive-owner" },
     trustedOrigins,
     database: pool,
     user: { modelName: "alive_owner_user" },
@@ -132,6 +133,7 @@ export function getAliveOwnerAuth() {
         schema: {
           passkey: { modelName: "alive_owner_passkey" }
         },
+        advanced: { webAuthnChallengeCookie: "alive-owner-passkey" },
         authenticatorSelection: {
           userVerification: "required"
         }
