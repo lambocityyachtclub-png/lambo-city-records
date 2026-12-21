@@ -144,8 +144,10 @@ export function getAliveOwnerAuth() {
     ],
     session: {
       modelName: "alive_owner_session",
-      expiresIn: 60 * 60 * 24 * 14,
-      updateAge: 60 * 60 * 12
+      // Long-lived, persistent owner access with rolling renewal while actively used.
+      // The owner can still revoke a lost device or sign out deliberately.
+      expiresIn: 60 * 60 * 24 * 90,
+      updateAge: 60 * 60 * 24 * 7
     },
     rateLimit: {
       enabled: true,
