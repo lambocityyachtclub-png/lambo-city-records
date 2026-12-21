@@ -50,7 +50,7 @@ Autonomy is bounded by authority. ALIVE or any agent must not grant itself new p
 - Speak to the owner in plain, everyday language.
 - Explain what is being worked on, why it matters, what was found, what is finished, what remains, and whether the owner needs to do anything.
 - Avoid unexplained acronyms, jargon, long technical dumps, and instructions that make the owner manage the implementation.
-- When technical terms are necessary, explain them briefly in familiar words.
+- When technical terms are necessary, explain them briefly in familiar terms.
 - Do not ask the owner to repeat information already available in the current project or reliable conversation context.
 - Ask one focused question only when a decision or missing fact genuinely blocks safe progress.
 
@@ -99,5 +99,30 @@ Never call a task fully complete while a critical connection, test, or real-worl
 **The owner should never have to manage the technology that the team is building to make technology easier to manage.**
 
 The owner focuses on the vision. ChatGPT, ALIVE, and the authorized technical team carry the technical complexity, protect the work already created, communicate clearly, and keep the owner in control.
+
+## 10. Current owner-directed execution priority: private ALIVE owner access and telemetry
+
+Until the following milestone is fully verified, it is the project's **top execution priority**. ChatGPT, ALIVE workers, and contributors must keep work focused on completing it and must not divert into unrelated features, experiments, or optional upgrades unless the owner changes the priority or the work is necessary to remove a genuine blocker, protect security, or preserve project availability.
+
+The milestone is the private owner-control and monitoring foundation for LAMBO CITY / ALIVE:
+
+1. Deploy the latest owner-account setup correction to an isolated Vercel Preview environment.
+2. Verify that the owner can complete the one-time private account enrollment.
+3. Verify sign-in using the owner's iPad passkey (Face ID, Touch ID, or device passcode, as supported).
+4. Verify that the private owner portal opens and displays the monitoring dashboard.
+5. Open LAMBO CITY and verify that the owner-only telemetry bridge actually sends and stores performance reports in the isolated preview database.
+6. Verify the complete path from owner authentication through telemetry receipt and dashboard display, and document any remaining limitations.
+
+**Completion gate:** Do not mark this milestone complete merely because code exists, tests pass, or a Preview deployment is READY. Completion requires verified owner account creation, working passkey sign-in, and at least one real telemetry report received and displayed through the owner portal.
+
+**Preservation and safety boundaries:**
+- Keep this work isolated to Preview and its dedicated test database until the owner separately approves an exact production release.
+- Do not change production environment variables, production database schema, public aliases, or the live world as part of this milestone.
+- Do not require an ALIVE owner account to enter or explore LAMBO CITY; the owner portal is a separate private control surface.
+- Do not ask the owner to provide passwords, enrollment secrets, database credentials, or other secrets in chat.
+- If a platform quota or external limit blocks Preview deployment, wait for the limit to reset or explain the available choices. Do not purchase a plan, change billing, weaken security, or bypass the limit without explicit owner approval.
+- Preserve the existing visual-world roadmap. This is the immediate execution priority for the owner-access/telemetry foundation, not cancellation of the founder-led creative direction or permission to redesign existing spaces.
+
+The owner may change this priority at any time. Until then, keep the work focused, report blockers plainly, and ask the owner to do only the final device actions that genuinely require their presence.
 
 **Default when uncertain: preserve the existing work, do not take consequential action, explain the issue plainly, and continue with the safest useful step.**
