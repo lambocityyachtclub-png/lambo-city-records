@@ -1,5 +1,5 @@
 import { Pool } from "pg";
-import { authenticateAliveOwner } from "../../alive/server/ownerAuth.js";
+import { authenticateAliveOwner, getAliveDatabaseUrl } from "../../alive/server/ownerAuth.js";
 import { isSameOriginRequest } from "../../alive/server/originPolicy.js";
 import { createPerformanceTelemetryStore } from "../../alive/server/performanceTelemetry.js";
 import { createHostedAliveControlPlane } from "../../development/runtime/hostedAliveControlPlane.js";
@@ -18,11 +18,9 @@ function send(res, status, payload) {
 
 function getControlPlane() {
   if (controlPlane) return controlPlane;
-  if (typeof process.env.DATABASE_URL !== "string" || !process.env.DATABASE_URL.trim()) {
-    throw new Error("DATABASE_URL is not configured.");
-  }
+  const databaseUrl = getAliveDatabaseUrl();
   pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
+    connectionString: databaseUrl,
     ssl: { rejectUnauthorized: false },
     max: 3,
     idleTimeoutMillis: 10000,
