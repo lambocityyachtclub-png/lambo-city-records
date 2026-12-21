@@ -8,7 +8,6 @@ test("ALIVE owner portal keeps its enrollment invitation in the URL fragment onl
   assert.match(html, /location\.hash/);
   assert.match(html, /history\.replaceState/);
   assert.match(html, /x-alive-owner-enrollment-token/);
-  assert.match(html, /api\/alive\/auth\/sign-up\/email/);
   assert.match(html, /api\/alive\/auth\/founder-enrollment-info/);
   assert.match(html, /api\/alive\/auth\/sign-up\/email/);
   assert.match(html, /api\/alive\/auth\/sign-in\/email/);
@@ -46,6 +45,6 @@ test("telemetry dashboard read returns bounded, sanitized report data", async ()
 
 test("ALIVE owner sessions use a long rolling lifetime", async () => {
   const source = await readFile(new URL("../../alive/server/ownerAuth.js", import.meta.url), "utf8");
-  assert.match(source, /expiresIn: 60 \\* 60 \\* 24 \\* 90/);
-  assert.match(source, /updateAge: 60 \\* 60 \\* 24 \\* 7/);
+  assert.match(source, /expiresIn: 60 \* 60 \* 24 \* 90/);
+  assert.match(source, /updateAge: 60 \* 60 \* 24 \* 7/);
 });
