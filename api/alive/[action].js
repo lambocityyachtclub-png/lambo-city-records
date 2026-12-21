@@ -1,10 +1,12 @@
 import { Pool } from "pg";
 import { authenticateAliveOwner } from "../../alive/server/ownerAuth.js";
 import { isSameOriginRequest } from "../../alive/server/originPolicy.js";
+import { createPerformanceTelemetryStore } from "../../alive/server/performanceTelemetry.js";
 import { createHostedAliveControlPlane } from "../../development/runtime/hostedAliveControlPlane.js";
 
 let pool;
 let controlPlane;
+let telemetryStore;
 
 function send(res, status, payload) {
   res.statusCode = status;
@@ -28,6 +30,13 @@ function getControlPlane() {
   });
   controlPlane = createHostedAliveControlPlane({ pool });
   return controlPlane;
+}
+
+function getTelemetryStore() {
+  if (telemetryStore) return telemetryStore;
+  getControlPlane();
+  telemetryStore = createPerformanceTelemetryStore({ pool });
+  return telemetryStore;
 }
 
 function getAction(req) {
@@ -73,6 +82,13 @@ export default async function aliveAction(req, res) {
   }
 
   const action = getAction(req);
+  if (action === "telemetry-session" && method === "GET") {
+    return send(res, 200, {
+      enabled: process.env.ALIVE_PERFORMANCE_TELEMETRY_ENABLED === "true",
+      intervalSeconds: 30
+    });
+  }
+
   if (action === "status" && method === "GET") {
     try {
       const control = getControlPlane();
@@ -104,6 +120,21 @@ export default async function aliveAction(req, res) {
     control = getControlPlane();
   } catch {
     return send(res, 503, { error: "ALIVE hosted storage is not configured." });
+  }
+
+  if (action === "telemetry" && method === "POST") {
+    if (process.env.ALIVE_PERFORMANCE_TELEMETRY_ENABLED !== "true") {
+      return send(res, 409, { error: "Owner performance telemetry is not enabled for this deployment." });
+    }
+    let body;
+    try { body = readBody(req); }
+    catch (error) { return send(res, 413, { error: error.message }); }
+    try {
+      const result = await getTelemetryStore().record(body);
+      return send(res, 202, { accepted: result.stored, reason: result.reason || null });
+    } catch {
+      return send(res, 503, { error: "ALIVE telemetry storage is unavailable or its migration has not been applied." });
+    }
   }
 
   if (action === "performance" && method === "GET") {
