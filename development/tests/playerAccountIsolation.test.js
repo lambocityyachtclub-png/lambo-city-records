@@ -57,6 +57,19 @@ test("Preview passkeys are scoped to the stable branch origin", () => {
   assert.deepEqual(config.passkeyOrigins, ["https://player-accounts.example.vercel.app"]);
 });
 
+test("dedicated player Preview domain overrides deployment aliases for OAuth and passkeys", () => {
+  const config = getPlayerAuthOriginConfig({
+    VERCEL_ENV: "preview",
+    BETTER_AUTH_URL: "https://player-preview.lambocityrecords.com",
+    VERCEL_BRANCH_URL: "lambo-city-records-git-45c3a6-lambocityyachtclub-2911s-projects.vercel.app",
+    VERCEL_URL: "deployment.example.vercel.app"
+  });
+  assert.equal(config.baseURL, "https://player-preview.lambocityrecords.com");
+  assert.equal(config.rpID, "player-preview.lambocityrecords.com");
+  assert.deepEqual(config.passkeyOrigins, ["https://player-preview.lambocityrecords.com"]);
+  assert.ok(config.trustedOrigins.includes("https://lambo-city-records-git-45c3a6-lambocityyachtclub-2911s-projects.vercel.app"));
+});
+
 test("player profile writes reject cross-origin requests", () => {
   const env = { VERCEL_ENV: "preview", VERCEL_BRANCH_URL: "player-accounts.example.vercel.app" };
   assert.equal(isSameOriginRequest({ headers: { origin: "https://player-accounts.example.vercel.app", "sec-fetch-site": "same-origin" } }, env), true);
