@@ -48,3 +48,13 @@ test("ALIVE owner sessions use a long rolling lifetime", async () => {
   assert.match(source, /expiresIn: 60 \* 60 \* 24 \* 90/);
   assert.match(source, /updateAge: 60 \* 60 \* 24 \* 7/);
 });
+
+
+test("owner enrollment identity check has a dedicated exact API route", async () => {
+  const route = await readFile(new URL("../../api/alive/auth/founder-enrollment-info.js", import.meta.url), "utf8");
+  assert.match(route, /isValidOwnerEnrollmentToken/);
+  assert.match(route, /SELECT EXISTS \(SELECT 1 FROM alive_owner_user LIMIT 1\)/);
+  assert.match(route, /Cache-Control/);
+  assert.match(route, /status, payload/);
+  assert.doesNotMatch(route, /ALIVE_OWNER_ENROLLMENT_SECRET/);
+});
