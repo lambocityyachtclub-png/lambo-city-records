@@ -4,6 +4,11 @@ export default class Engine {
     this.lastTime = 0;
     this.context = { startupPending: new Set(), systemFailures: [] };
     this.failedSystems = new Set();
+    // Per-system timing is opt-in and only enabled for explicit ?perf=1 diagnostics.
+    this.performanceDiagnosticsEnabled = typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("perf") === "1";
+    this.systemPerformance = new Map();
+    this.lastSystemPerformancePublishAt = 0;
   }
   registerSystems(systems) {
     this.systems = systems;
@@ -118,10 +123,46 @@ export default class Engine {
     for (const name in this.systems) {
       if (!Object.prototype.hasOwnProperty.call(this.systems, name)) continue;
       if (this.context.startupPending?.has(name) || this.failedSystems.has(name)) continue;
+      const startedAt = this.performanceDiagnosticsEnabled ? performance.now() : 0;
       try {
         this.systems[name]?.update?.(delta, this.context);
       } catch (error) {
         this.disableSystem(name, "update", error);
+      } finally {
+        if (this.performanceDiagnosticsEnabled) {
+          const durationMs = Math.max(0, performance.now() - startedAt);
+          const record = this.systemPerformance.get(name) || {
+            system: name, totalMs: 0, calls: 0, maxMs: 0, lastMs: 0
+          };
+          record.totalMs += durationMs;
+          record.calls += 1;
+          record.maxMs = Math.max(record.maxMs, durationMs);
+          record.lastMs = durationMs;
+          this.systemPerformance.set(name, record);
+        }
+      }
+    }
+
+    if (this.performanceDiagnosticsEnabled) {
+      const now = performance.now();
+      if (now - this.lastSystemPerformancePublishAt >= 1000) {
+        const systems = [...this.systemPerformance.values()]
+          .sort((a, b) => b.totalMs - a.totalMs)
+          .slice(0, 12)
+          .map(item => ({
+            system: item.system,
+            totalMs: Number(item.totalMs.toFixed(2)),
+            averageMs: Number((item.totalMs / Math.max(1, item.calls)).toFixed(3)),
+            maxMs: Number(item.maxMs.toFixed(3)),
+            calls: item.calls
+          }));
+        window.__lamboCitySystemPerformance = {
+          sampledAt: Math.round(now),
+          sampleWindowMs: Math.round(now - this.lastSystemPerformancePublishAt) || 1000,
+          systems
+        };
+        this.systemPerformance.clear();
+        this.lastSystemPerformancePublishAt = now;
       }
     }
   }
