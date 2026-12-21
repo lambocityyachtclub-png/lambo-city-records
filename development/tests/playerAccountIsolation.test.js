@@ -26,6 +26,9 @@ test("player profile API authenticates through player auth and protects writes b
   assert.match(api, /auth\.api\.getSession/);
   assert.match(api, /isSameOriginRequest\(req\)/);
   assert.match(api, /player_profiles/);
+  const hud = await readFile(new URL("../../hud.js", import.meta.url), "utf8");
+  assert.match(hud, /import\("\.\/playerAccounts\.js"\)/);
+  assert.match(hud, /lc-open-player-account/);
 });
 
 test("player database migration contains no ALIVE owner tables", async () => {
