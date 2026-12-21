@@ -98,7 +98,7 @@ export const auth = betterAuth({
   // Same-email OAuth sign-ins never silently merge with an existing player account.
   account: {
     encryptOAuthTokens: true,
-    accountLinking: { enabled: true, disableImplicitLinking: true }
+    accountLinking: { enabled: true, disableImplicitLinking: true, allowDifferentEmails: true }
   },
   socialProviders: {
     ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET ? {
