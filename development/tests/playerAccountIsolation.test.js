@@ -20,6 +20,11 @@ test("player auth uses a separate cookie namespace and no account auto-linking",
   assert.match(player, /encryptOAuthTokens:\s*true/);
   assert.match(player, /GOOGLE_CLIENT_ID/);
   assert.match(player, /APPLE_CLIENT_ID/);
+  assert.match(player, /APPLE_TEAM_ID/);
+  assert.match(player, /APPLE_KEY_ID/);
+  assert.match(player, /APPLE_PRIVATE_KEY/);
+  assert.match(player, /apple\.placeholder\.invalid/);
+  assert.match(player, /https:\/\/appleid\.apple\.com/);
   assert.match(player, /webAuthnChallengeCookie:\s*"lambo-player-passkey"/);
   assert.match(owner, /alive-owner-passkey/);
 });
@@ -61,7 +66,7 @@ test("player profile writes reject cross-origin requests", () => {
 test("social providers are exposed only when Preview credentials are configured", async () => {
   const providers = await readFile(new URL("../../api/player/providers.js", import.meta.url), "utf8");
   assert.match(providers, /GOOGLE_CLIENT_ID && process\.env\.GOOGLE_CLIENT_SECRET/);
-  assert.match(providers, /APPLE_CLIENT_ID && process\.env\.APPLE_CLIENT_SECRET/);
+  assert.match(providers, /APPLE_CLIENT_ID && process\.env\.APPLE_TEAM_ID && process\.env\.APPLE_KEY_ID && process\.env\.APPLE_PRIVATE_KEY/);
   assert.match(providers, /RESEND_API_KEY && process\.env\.EMAIL_FROM/);
   const client = await readFile(new URL("../../playerAccounts.js", import.meta.url), "utf8");
   assert.match(client, /client\.signIn\.social/);
