@@ -4,7 +4,7 @@ import Engine from "../engine.js";
 
 const originalWindow = globalThis.window;
 const originalConsoleError = console.error;
-globalThis.window = {};
+globalThis.window = { location: { search: "" } };
 console.error = () => {};
 
 try {
