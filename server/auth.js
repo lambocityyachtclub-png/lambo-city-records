@@ -61,8 +61,26 @@ export const auth = betterAuth({
   trustedOrigins: [...authOrigin.trustedOrigins],
   database: pool,
   emailAndPassword: { enabled: false },
-  // Player credentials are independent. No automatic account linking to ALIVE Owner or HERO.
-  account: { accountLinking: { enabled: false } },
+  // Player accounts may add another provider only after an authenticated, explicit link action.
+  // Same-email OAuth sign-ins never silently merge with an existing player account.
+  account: {
+    encryptOAuthTokens: true,
+    accountLinking: { enabled: true, disableImplicitLinking: true }
+  },
+  socialProviders: {
+    ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET ? {
+      google: {
+        clientId: process.env.GOOGLE_CLIENT_ID,
+        clientSecret: process.env.GOOGLE_CLIENT_SECRET
+      }
+    } : {}),
+    ...(process.env.APPLE_CLIENT_ID && process.env.APPLE_CLIENT_SECRET ? {
+      apple: {
+        clientId: process.env.APPLE_CLIENT_ID,
+        clientSecret: process.env.APPLE_CLIENT_SECRET
+      }
+    } : {})
+  },
   plugins: [
     emailOTP({
       otpLength: 6,
