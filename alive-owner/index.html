@@ -117,7 +117,9 @@ import { passkeyClient } from "https://esm.sh/@better-auth/passkey@1.7.23/client
     $("dashboard").classList.remove("hidden");
     try {
       const result = await authClient.passkey.listUserPasskeys();
-      $("secureDeviceButton").classList.toggle("hidden", Boolean(result.data && result.data.length));
+      $("secureDeviceButton").textContent = result.data && result.data.length
+        ? "Add another device / recovery passkey"
+        : "Set up Face ID / Passkey";
     } catch {
       $("secureDeviceButton").classList.remove("hidden");
     }
@@ -165,7 +167,8 @@ import { passkeyClient } from "https://esm.sh/@better-auth/passkey@1.7.23/client
         authenticatorAttachment: "platform"
       });
       if (result.error) throw new Error(result.error.message || "Your device did not finish setting up the passkey.");
-      button.classList.add("hidden");
+      button.textContent = "Add another device / recovery passkey";
+      button.disabled = false;
       $("dashboardMessage").textContent = "Your owner access is now protected by your device passkey.";
       await refreshDashboard();
     } catch (error) {
