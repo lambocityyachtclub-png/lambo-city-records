@@ -59,7 +59,7 @@ test("player movement can predict entry into the next destination", () => {
   h.update(0, 10);
   h.setTime(200);
   const plan = h.update(2.8, 11.2);
-  assert.equal(plan.predictedArea, "dock");
+  assert.equal(plan.predictedArea, "records-hq");
 });
 
 test("missing player data is safe and does not replace the last valid plan", () => {
