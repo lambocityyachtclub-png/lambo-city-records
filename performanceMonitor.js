@@ -10,6 +10,8 @@ let lastFrameAt = 0;
 let smoothedFrameMs = 0;
 let snapshot = null;
 let startupStartedAt = 0;
+let scene = null;
+let lastSceneCensusAt = 0;
 
 function makeOverlay() {
   const element = document.createElement("div");
@@ -58,6 +60,43 @@ function captureReadiness(now) {
   }
 }
 
+function readSceneCensus() {
+  if (!scene) return null;
+  const census = {
+    objects: 0,
+    meshes: 0,
+    visibleFlagMeshes: 0,
+    drawCallCandidates: 0,
+    lights: 0,
+    ambientLights: 0,
+    directionalLights: 0,
+    pointLights: 0,
+    spotLights: 0,
+    hemisphereLights: 0,
+    otherLights: 0
+  };
+  scene.traverse(object => {
+    census.objects += 1;
+    if (object.isMesh) {
+      census.meshes += 1;
+      if (object.visible) {
+        census.visibleFlagMeshes += 1;
+        census.drawCallCandidates += Math.max(1, object.geometry?.groups?.length || 0);
+      }
+    }
+    if (object.isLight) {
+      census.lights += 1;
+      if (object.isAmbientLight) census.ambientLights += 1;
+      else if (object.isDirectionalLight) census.directionalLights += 1;
+      else if (object.isPointLight) census.pointLights += 1;
+      else if (object.isSpotLight) census.spotLights += 1;
+      else if (object.isHemisphereLight) census.hemisphereLights += 1;
+      else census.otherLights += 1;
+    }
+  });
+  return census;
+}
+
 function readPaintMetrics() {
   const paints = performance.getEntriesByType?.("paint") || [];
   const firstContentfulPaint = paints.find(item => item.name === "first-contentful-paint");
@@ -67,8 +106,9 @@ function readPaintMetrics() {
 }
 
 export default {
-  init(renderer_) {
+  init(renderer_, context = {}) {
     renderer = renderer_;
+    scene = context.scene || null;
     lastSampleAt = performance.now();
     lastFrameAt = lastSampleAt;
     startupStartedAt = lastSampleAt;
@@ -103,20 +143,23 @@ export default {
       resourceCount: 0,
       networkResourceCount: 0,
       zeroTransferSizeResourceCount: 0,
-      longTasks: 0,
+      longTasks: null,
+      longTaskStatus: typeof PerformanceObserver === "undefined" ? "unsupported" : "pending",
+      sceneCensus: null,
       loadMetricsSampledAt: null
     };
 
-    // Navigation timings are relative to the document navigation start.
-    const navigation = performance.getEntriesByType?.("navigation")?.[0];
-    if (navigation) {
-      snapshot.responseStartMs = Math.round(navigation.responseStart || 0);
-      snapshot.domInteractiveMs = Math.round(navigation.domInteractive || 0);
-      snapshot.domContentLoadedMs = Math.round(navigation.domContentLoadedEventEnd || 0);
-      snapshot.loadEventMs = Math.round(navigation.loadEventEnd || 0);
-    }
-
     const readLoadMetrics = () => {
+      // Navigation entries can still be incomplete during init. Refresh them
+      // after load rather than freezing early zero values as valid timings.
+      const navigation = performance.getEntriesByType?.("navigation")?.[0];
+      if (navigation) {
+        const timing = value => Number.isFinite(value) && value > 0 ? Math.round(value) : null;
+        snapshot.responseStartMs = timing(navigation.responseStart);
+        snapshot.domInteractiveMs = timing(navigation.domInteractive);
+        snapshot.domContentLoadedMs = timing(navigation.domContentLoadedEventEnd);
+        snapshot.loadEventMs = timing(navigation.loadEventEnd);
+      }
       const resources = performance.getEntriesByType?.("resource") || [];
       let networkBytes = 0;
       let encodedBytes = 0;
@@ -157,7 +200,11 @@ export default {
           snapshot.longTasks = (snapshot.longTasks || 0) + list.getEntries().length;
         });
         this._longTaskObserver.observe({ type: "longtask", buffered: true });
-      } catch {}
+        snapshot.longTaskStatus = "available";
+        snapshot.longTasks = 0;
+      } catch {
+        snapshot.longTaskStatus = "unavailable";
+      }
     }
 
     window.__lamboCityPerformance = snapshot;
@@ -192,8 +239,17 @@ export default {
     snapshot.pixelRatio = renderer.getPixelRatio();
     snapshot.viewport = window.innerWidth + "x" + window.innerHeight;
     if (now - (snapshot.loadMetricsSampledAt || 0) >= 2000) this._readLoadMetrics?.();
+    if (overlay && now - lastSceneCensusAt >= 5000) {
+      snapshot.sceneCensus = readSceneCensus();
+      lastSceneCensusAt = now;
+    }
 
     if (overlay) {
+      const topSystems = window.__lamboCitySystemPerformance?.systems || [];
+      const systemLines = topSystems.slice(0, 3).map(item =>
+        item.system + " " + item.totalMs + " ms"
+      );
+      const census = snapshot.sceneCensus;
       overlay.textContent = [
         "LAMBO CITY  /  PERF",
         "QUALITY      " + snapshot.graphicsTier.toUpperCase(),
@@ -213,7 +269,12 @@ export default {
         "NETWORK TX   " + Math.round(snapshot.resourceBytes / 1024) + " KB / " + snapshot.networkResourceCount + " files",
         "RESOURCE     " + Math.round(snapshot.encodedResourceBytes / 1024) + " KB encoded / " + snapshot.resourceCount + " files",
         "ZERO TX SIZE " + snapshot.zeroTransferSizeResourceCount + " (cache/restricted)",
-        "LONG TASKS   " + snapshot.longTasks,
+        "LONG TASKS   " + (snapshot.longTaskStatus === "available" ? snapshot.longTasks : snapshot.longTaskStatus),
+        "SCENE MESHES " + (census ? census.meshes + " total / " + census.visibleFlagMeshes + " visible flags" : "sampling"),
+        "DRAW CAND.   " + (census ? census.drawCallCandidates + " (approx.)" : "sampling"),
+        "LIGHTS       " + (census ? census.lights + " total" : "sampling"),
+        "LIGHT TYPES  " + (census ? "A" + census.ambientLights + " D" + census.directionalLights + " P" + census.pointLights + " S" + census.spotLights : "sampling"),
+        "SYSTEM CPU   " + (systemLines.length ? systemLines.join(" / ") : "sampling"),
         "VIEWPORT     " + snapshot.viewport
       ].join("\n");
     }
