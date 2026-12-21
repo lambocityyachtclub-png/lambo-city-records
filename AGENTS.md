@@ -17,7 +17,7 @@ Before inspecting, planning, editing, testing, merging, restoring, or deploying 
 
 ## Current execution priority
 
-Follow Section 10 of `docs/LAMBO_CITY_WORKING_AGREEMENT.md`: complete and verify the private ALIVE owner-access and telemetry milestone before taking on unrelated optional work. The priority remains active until its explicit completion gate is met or the owner changes it. This does not authorize production deployment, billing changes, security exceptions, or unrelated changes.
+Follow Section 10 of `docs/LAMBO_CITY_WORKING_AGREEMENT.md`: complete and verify the private ALIVE owner-access and telemetry milestone before taking on unrelated optional work. The priority automatically ends when its explicit completion gate is met, unless the owner changes it sooner. At completion, remove the temporary priority instructions from this file, the working agreement, and the README as directed in Section 10. This does not authorize production deployment, billing changes, security exceptions, or unrelated changes.
 
 ## Never assume one branch is the whole project
 
