@@ -6,6 +6,7 @@ let authClientPromise;
 let modal;
 let statusNode;
 let activeUser = null;
+let availableProviders = { google: false, apple: false, email: false };
 
 async function getAuthClient() {
   if (!authClientPromise) {
@@ -112,85 +113,86 @@ function renderSignIn() {
   panel.replaceChildren();
 
   const intro = document.createElement("p");
-  intro.textContent = "Create your LAMBO CITY identity with your email and a device passkey. No traditional password is needed.";
-  intro.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 14px;";
+  intro.textContent = "Choose how you want to enter LAMBO CITY. Your player identity stays separate from HERO and private ALIVE Owner access.";
+  intro.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 16px;";
+  panel.append(intro);
 
-  const username = makeInput("Choose a username (3–20 characters)");
-  const email = makeInput("Your email address", "email");
-  const code = makeInput("6-digit email code");
-  code.inputMode = "numeric";
-  code.maxLength = 6;
-  code.style.display = "none";
-
-  const sendCode = makeButton("SEND EMAIL CODE", async () => {
-    const cleanEmail = email.value.trim().toLowerCase();
-    const cleanName = username.value.trim();
-    if (!/^[a-zA-Z0-9_]{3,20}$/.test(cleanName)) {
-      setStatus("Choose a username with 3–20 letters, numbers, or underscores.", true);
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-      setStatus("Enter a valid email address.", true);
-      return;
-    }
+  const providerButton = (provider, label) => makeButton(label, async () => {
     try {
-      setStatus("SENDING YOUR SECURE CODE...");
+      setStatus("CONNECTING SECURELY...");
       const client = await getAuthClient();
-      const result = await client.emailOtp.sendVerificationOtp({
-        email: cleanEmail,
-        type: "sign-in"
+      const result = await client.signIn.social({
+        provider,
+        callbackURL: window.location.href
       });
-      if (result.error) throw new Error(result.error.message || "The email code could not be sent.");
-      code.style.display = "block";
-      verifyCode.style.display = "block";
-      setStatus("Check your email. The code expires in five minutes.");
+      if (result?.error) throw new Error(result.error.message || "Sign-in could not be started.");
+      setStatus("CONTINUE IN THE SECURE SIGN-IN WINDOW...");
     } catch (error) {
       setStatus(error.message, true);
     }
   }, true);
 
-  const verifyCode = makeButton("VERIFY EMAIL & CREATE PASSKEY", async () => {
-    const cleanEmail = email.value.trim().toLowerCase();
-    const cleanName = username.value.trim();
-    const otp = code.value.trim();
-    if (!/^\d{6}$/.test(otp)) {
-      setStatus("Enter the 6-digit code from your email.", true);
-      return;
-    }
-    try {
-      setStatus("VERIFYING YOUR EMAIL...");
-      const client = await getAuthClient();
-      const result = await client.signIn.emailOtp({
-        email: cleanEmail,
-        otp,
-        name: cleanName
-      });
-      if (result.error) throw new Error(result.error.message || "Email verification failed.");
+  if (availableProviders.google) panel.append(providerButton("google", "CONTINUE WITH GOOGLE"));
+  if (availableProviders.apple) panel.append(providerButton("apple", "CONTINUE WITH APPLE"));
 
-      setStatus("NOW CREATE YOUR DEVICE PASSKEY...");
-      const passkeyResult = await client.passkey.addPasskey({
-        name: "LAMBO CITY Passkey"
-      });
-      if (passkeyResult.error) {
-        throw new Error(passkeyResult.error.message || "Passkey setup was not completed.");
+  if (!availableProviders.google && !availableProviders.apple) {
+    const waiting = document.createElement("div");
+    waiting.textContent = "Google and Apple sign-in are being connected. This Preview is ready for provider credentials; no account needs to be created yet.";
+    waiting.style.cssText = "padding:14px;border:1px solid rgba(218,190,130,.25);border-radius:10px;color:#d8c28e;font-size:12px;line-height:1.6;";
+    panel.append(waiting);
+  }
+
+  if (availableProviders.email) {
+    const divider = document.createElement("div");
+    divider.textContent = "OR USE EMAIL";
+    divider.style.cssText = "text-align:center;color:#8e887e;font-size:9px;letter-spacing:1.5px;margin:18px 0 10px;";
+    const email = makeInput("Your email address", "email");
+    const code = makeInput("6-digit email code");
+    code.inputMode = "numeric";
+    code.maxLength = 6;
+    code.style.display = "none";
+    const sendCode = makeButton("SEND EMAIL CODE", async () => {
+      const cleanEmail = email.value.trim().toLowerCase();
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(cleanEmail)) {
+        setStatus("Enter a valid email address.", true);
+        return;
       }
-
-      await api("/api/player/profile", {
-        method: "PUT",
-        body: JSON.stringify({ username: cleanName, avatarImages: [], bio: "" })
-      });
-      const session = await client.getSession();
-      await showSignedIn(session.data?.user || result.data?.user || { name: cleanName, email: cleanEmail });
-    } catch (error) {
-      setStatus(error.message, true);
-    }
-  }, true);
-  verifyCode.style.display = "none";
+      try {
+        setStatus("SENDING YOUR SECURE CODE...");
+        const client = await getAuthClient();
+        const result = await client.emailOtp.sendVerificationOtp({ email: cleanEmail, type: "sign-in" });
+        if (result.error) throw new Error(result.error.message || "The email code could not be sent.");
+        code.style.display = "block";
+        verifyCode.style.display = "block";
+        setStatus("Check your email. The code expires in five minutes.");
+      } catch (error) {
+        setStatus(error.message, true);
+      }
+    });
+    const verifyCode = makeButton("VERIFY EMAIL & SIGN IN", async () => {
+      const otp = code.value.trim();
+      if (!/^\\d{6}$/.test(otp)) {
+        setStatus("Enter the 6-digit code from your email.", true);
+        return;
+      }
+      try {
+        setStatus("VERIFYING YOUR EMAIL...");
+        const client = await getAuthClient();
+        const result = await client.signIn.emailOtp({ email: email.value.trim().toLowerCase(), otp });
+        if (result.error) throw new Error(result.error.message || "Email verification failed.");
+        const session = await client.getSession();
+        await showSignedIn(session.data?.user || result.data?.user);
+      } catch (error) {
+        setStatus(error.message, true);
+      }
+    }, true);
+    verifyCode.style.display = "none";
+    panel.append(divider, email, sendCode, code, verifyCode);
+  }
 
   const divider = document.createElement("div");
   divider.textContent = "ALREADY HAVE AN ACCOUNT?";
   divider.style.cssText = "text-align:center;color:#8e887e;font-size:9px;letter-spacing:1.5px;margin:18px 0 10px;";
-
   const passkeySignIn = makeButton("SIGN IN WITH PASSKEY", async () => {
     try {
       setStatus("FOLLOW THE PASSKEY PROMPT ON YOUR DEVICE...");
@@ -204,10 +206,8 @@ function renderSignIn() {
       setStatus(error.message, true);
     }
   });
-
-  panel.append(intro, username, email, sendCode, code, verifyCode, divider, passkeySignIn);
+  panel.append(divider, passkeySignIn);
 }
-
 function openModal() {
   if (modal) return;
   modal = document.createElement("div");
@@ -236,7 +236,9 @@ function openModal() {
   });
   document.body.appendChild(modal);
 
-  getAuthClient()
+  fetch("/api/player/providers", { credentials: "same-origin", cache: "no-store" })
+    .then(response => response.ok ? response.json() : {})
+    .then(providers => { availableProviders = { google: !!providers.google, apple: !!providers.apple, email: !!providers.email }; return getAuthClient(); })
     .then(client => client.getSession())
     .then(result => {
       if (result.data?.user) showSignedIn(result.data.user);
