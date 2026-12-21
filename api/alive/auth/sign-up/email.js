@@ -1,6 +1,6 @@
 import { toNodeHandler } from "better-auth/node";
-import { getAliveOwnerAuth, isAliveOwnerEnrollmentOpen } from "../../../../../alive/server/ownerAuth.js";
-import { isValidOwnerEnrollmentToken } from "../../../../../alive/server/ownerEnrollment.js";
+import { getAliveOwnerAuth, isAliveOwnerEnrollmentOpen } from "../../../../alive/server/ownerAuth.js";
+import { isValidOwnerEnrollmentToken } from "../../../../alive/server/ownerEnrollment.js";
 
 export const config = {
   api: { bodyParser: false }
