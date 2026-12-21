@@ -1,0 +1,43 @@
+name: LAMBO CITY Player Account Checks
+
+on:
+  push:
+    paths:
+      - "api/auth/**"
+      - "api/player/**"
+      - "server/auth.js"
+      - "server/databaseTargets.js"
+      - "server/http.js"
+      - "server/origin.js"
+      - "migrations/**"
+      - "development/tests/playerAccountIsolation.test.js"
+      - "playerAccounts.js"
+      - "package.json"
+      - "vercel.json"
+      - ".github/workflows/player-account-checks.yml"
+  pull_request:
+    paths:
+      - "api/auth/**"
+      - "api/player/**"
+      - "server/auth.js"
+      - "server/databaseTargets.js"
+      - "server/http.js"
+      - "server/origin.js"
+      - "migrations/**"
+      - "development/tests/playerAccountIsolation.test.js"
+      - "playerAccounts.js"
+      - "package.json"
+      - "vercel.json"
+      - ".github/workflows/player-account-checks.yml"
+  workflow_dispatch:
+
+jobs:
+  player-account-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: node --test development/tests/playerAccountIsolation.test.js
