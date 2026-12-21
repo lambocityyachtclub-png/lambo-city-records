@@ -21,7 +21,7 @@ function generateAppleClientSecret() {
   const clientId = process.env.APPLE_CLIENT_ID;
   const teamId = process.env.APPLE_TEAM_ID;
   const keyId = process.env.APPLE_KEY_ID;
-  const privateKey = process.env.APPLE_PRIVATE_KEY?.replace(/\\\\n/g, "\\n");
+  const privateKey = process.env.APPLE_PRIVATE_KEY?.replace(/\\n/g, "\n");
   if (!clientId || !teamId || !keyId || !privateKey) {
     throw new Error("Sign in with Apple credentials are incomplete.");
   }
