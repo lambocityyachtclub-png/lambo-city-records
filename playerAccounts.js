@@ -121,7 +121,32 @@ async function showSignedIn(user) {
       }));
     }
   }
-  panel.append(heading, identity, email, description, ...linkButtons, signOut);
+  if (!profile) {
+    const setupLabel = document.createElement("div");
+    setupLabel.textContent = "CHOOSE YOUR CITY USERNAME";
+    setupLabel.style.cssText = "color:#e4c47f;font-size:10px;letter-spacing:1.5px;margin:8px 0;";
+    const username = makeInput("3–20 letters, numbers, or underscores");
+    const saveProfile = makeButton("SAVE MY PLAYER PROFILE", async () => {
+      const cleanName = username.value.trim();
+      if (!/^[a-zA-Z0-9_]{3,20}$/.test(cleanName)) {
+        setStatus("Choose a username with 3–20 letters, numbers, or underscores.", true);
+        return;
+      }
+      try {
+        await api("/api/player/profile", {
+          method: "PUT",
+          body: JSON.stringify({ username: cleanName, avatarImages: [], bio: "" })
+        });
+        const session = await client.getSession();
+        await showSignedIn(session.data?.user || user);
+      } catch (error) {
+        setStatus(error.message, true);
+      }
+    }, true);
+    panel.append(heading, identity, email, description, setupLabel, username, saveProfile, ...linkButtons, signOut);
+  } else {
+    panel.append(heading, identity, email, description, ...linkButtons, signOut);
+  }
   setStatus("ACCOUNT CONNECTED");
 }
 
