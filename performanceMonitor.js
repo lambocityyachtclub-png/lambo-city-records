@@ -12,6 +12,10 @@ let snapshot = null;
 let startupStartedAt = 0;
 let scene = null;
 let lastSceneCensusAt = 0;
+let unhealthySampleStreak = 0;
+let healthySampleStreak = 0;
+let lastAlertAt = 0;
+let activeHealthAlert = null;
 
 function makeOverlay() {
   const element = document.createElement("div");
@@ -95,6 +99,19 @@ function readSceneCensus() {
     }
   });
   return census;
+}
+
+export function evaluatePerformanceHealth(metrics) {
+  const signals = [];
+  if (Number.isFinite(metrics?.fps) && metrics.fps < 20) signals.push("low_fps");
+  if (Number.isFinite(metrics?.frameMs) && metrics.frameMs > 50) signals.push("high_frame_time");
+  if (Number.isFinite(metrics?.drawCalls) && metrics.drawCalls > 4000) signals.push("high_draw_calls");
+  if (Number.isFinite(metrics?.programs) && metrics.programs > 150) signals.push("high_shader_programs");
+  return Object.freeze({
+    healthy: signals.length === 0,
+    severity: signals.length >= 3 ? "critical" : signals.length ? "warning" : "healthy",
+    signals: Object.freeze(signals)
+  });
 }
 
 function readPaintMetrics() {
@@ -238,6 +255,34 @@ export default {
     snapshot.programs = stats.programs ?? 0;
     snapshot.pixelRatio = renderer.getPixelRatio();
     snapshot.viewport = window.innerWidth + "x" + window.innerHeight;
+    const health = evaluatePerformanceHealth(snapshot);
+    unhealthySampleStreak = health.healthy ? 0 : unhealthySampleStreak + 1;
+    healthySampleStreak = health.healthy ? healthySampleStreak + 1 : 0;
+    if (unhealthySampleStreak >= 3 && (!activeHealthAlert || now - lastAlertAt >= 60000)) {
+      activeHealthAlert = {
+        status: "attention_required",
+        severity: health.severity,
+        signals: [...health.signals],
+        detectedAt: new Date().toISOString(),
+        message: "ALIVE detected sustained performance degradation."
+      };
+      lastAlertAt = now;
+      window.__lamboCityHealthAlert = activeHealthAlert;
+      console.warn("[ALIVE HEALTH ALERT]", activeHealthAlert);
+    } else if (activeHealthAlert && healthySampleStreak >= 5) {
+      activeHealthAlert = null;
+      window.__lamboCityHealthAlert = {
+        status: "recovered",
+        detectedAt: new Date().toISOString(),
+        message: "LAMBO CITY performance returned to monitored thresholds."
+      };
+    }
+    window.__lamboCityHealth = {
+      status: activeHealthAlert ? "attention_required" : health.healthy ? "healthy" : "degraded",
+      severity: health.severity,
+      signals: [...health.signals],
+      sampledAt: new Date().toISOString()
+    };
     if (now - (snapshot.loadMetricsSampledAt || 0) >= 2000) this._readLoadMetrics?.();
     if (overlay && now - lastSceneCensusAt >= 5000) {
       snapshot.sceneCensus = readSceneCensus();
@@ -275,6 +320,7 @@ export default {
         "LIGHTS       " + (census ? census.lights + " total" : "sampling"),
         "LIGHT TYPES  " + (census ? "A" + census.ambientLights + " D" + census.directionalLights + " P" + census.pointLights + " S" + census.spotLights : "sampling"),
         "SYSTEM CPU   " + (systemLines.length ? systemLines.join(" / ") : "sampling"),
+        "ALIVE HEALTH " + (window.__lamboCityHealth?.status || "sampling") + (window.__lamboCityHealthAlert?.status === "attention_required" ? " — ALERT" : ""),
         "VIEWPORT     " + snapshot.viewport
       ].join("\n");
     }
