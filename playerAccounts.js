@@ -171,7 +171,7 @@ function renderSignIn() {
     code.style.display = "none";
     const sendCode = makeButton("SEND EMAIL CODE", async () => {
       const cleanEmail = email.value.trim().toLowerCase();
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(cleanEmail)) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
         setStatus("Enter a valid email address.", true);
         return;
       }
@@ -189,7 +189,7 @@ function renderSignIn() {
     });
     const verifyCode = makeButton("VERIFY EMAIL & SIGN IN", async () => {
       const otp = code.value.trim();
-      if (!/^\\d{6}$/.test(otp)) {
+      if (!/^\d{6}$/.test(otp)) {
         setStatus("Enter the 6-digit code from your email.", true);
         return;
       }
