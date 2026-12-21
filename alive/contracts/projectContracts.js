@@ -124,7 +124,9 @@ const CONTRACTS = [
     allowedPaths: [
       "deviceGraphics.js",
       "performanceMonitor.js",
-      "development/blueprints/"
+      "engine.js",
+      "development/blueprints/",
+      "development/tests/"
     ],
     allowedOperations: [
       "inspect",
@@ -156,8 +158,8 @@ const CONTRACTS = [
     ],
     productionDeployment: "owner-approval",
     resourceBudget: {
-      maxChangedFiles: 3,
-      maxLinesChanged: 250,
+      maxChangedFiles: 5,
+      maxLinesChanged: 500,
       maxNewDependencies: 0,
       maxAddedFrameLoopWorkMs: 0.1
     },
