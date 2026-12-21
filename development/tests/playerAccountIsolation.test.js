@@ -1,0 +1,53 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { getPlayerDatabaseUrl } from "../../server/databaseTargets.js";
+import { getPlayerAuthOriginConfig, isSameOriginRequest } from "../../server/origin.js";
+
+test("player accounts require their own database and never fall back to ALIVE storage", () => {
+  assert.equal(getPlayerDatabaseUrl({ PLAYER_DATABASE_URL: "postgres://player", ALIVE_DATABASE_URL: "postgres://owner" }), "postgres://player");
+  assert.equal(getPlayerDatabaseUrl({ ALIVE_DATABASE_URL: "postgres://owner", DATABASE_URL: "postgres://legacy" }), "");
+});
+
+test("player auth uses a separate cookie namespace and no account auto-linking", async () => {
+  const [player, owner] = await Promise.all([
+    readFile(new URL("../../server/auth.js", import.meta.url), "utf8"),
+    readFile(new URL("../../alive/server/ownerAuth.js", import.meta.url), "utf8")
+  ]);
+  assert.match(player, /cookiePrefix:\s*"lambo-player"/);
+  assert.match(owner, /cookiePrefix:\s*"alive-owner"/);
+  assert.match(player, /accountLinking:\s*\{\s*enabled:\s*false\s*\}/);
+  assert.match(player, /webAuthnChallengeCookie:\s*"lambo-player-passkey"/);
+  assert.match(owner, /alive-owner-passkey/);
+});
+
+test("player profile API authenticates through player auth and protects writes by origin", async () => {
+  const api = await readFile(new URL("../../api/player/profile.js", import.meta.url), "utf8");
+  assert.match(api, /auth\.api\.getSession/);
+  assert.match(api, /isSameOriginRequest\(req\)/);
+  assert.match(api, /player_profiles/);
+});
+
+test("player database migration contains no ALIVE owner tables", async () => {
+  const sql = await readFile(new URL("../../migrations/001_player_accounts.sql", import.meta.url), "utf8");
+  assert.match(sql, /CREATE TABLE IF NOT EXISTS "user"/);
+  assert.match(sql, /CREATE TABLE IF NOT EXISTS player_profiles/);
+  assert.doesNotMatch(sql, /alive_owner|ALIVE_DATABASE_URL/i);
+});
+
+test("Preview passkeys are scoped to the stable branch origin", () => {
+  const config = getPlayerAuthOriginConfig({
+    VERCEL_ENV: "preview",
+    VERCEL_BRANCH_URL: "player-accounts.example.vercel.app",
+    VERCEL_URL: "deployment.example.vercel.app"
+  });
+  assert.equal(config.baseURL, "https://player-accounts.example.vercel.app");
+  assert.equal(config.rpID, "player-accounts.example.vercel.app");
+  assert.deepEqual(config.passkeyOrigins, ["https://player-accounts.example.vercel.app"]);
+});
+
+test("player profile writes reject cross-origin requests", () => {
+  const env = { VERCEL_ENV: "preview", VERCEL_BRANCH_URL: "player-accounts.example.vercel.app" };
+  assert.equal(isSameOriginRequest({ headers: { origin: "https://player-accounts.example.vercel.app", "sec-fetch-site": "same-origin" } }, env), true);
+  assert.equal(isSameOriginRequest({ headers: { origin: "https://attacker.example", "sec-fetch-site": "cross-site" } }, env), false);
+});
