@@ -10,6 +10,7 @@ import Player from "./player.js";
 import PerformanceMonitor from "./performanceMonitor.js";
 import { createAdaptiveExecutionEngine } from "./alive/runtime/adaptiveExecutionEngine.js";
 import { createExecutionScheduler } from "./alive/runtime/executionScheduler.js";
+import { createDockFirstActivation } from "./alive/runtime/dockFirstActivation.js";
 
 const engine = new Engine();
 const adaptiveExecutionEngine = createAdaptiveExecutionEngine();
@@ -100,6 +101,16 @@ engine.registerSystems({
 // camera, renderer, and the animation loop are ready before world add-ons load.
 engine.init();
 
+const dockFirstActivation = createDockFirstActivation({
+  controlsReady: Boolean(engine.systems.input && engine.systems.player && engine.systems.collision)
+});
+
+const dockFirstStage = [
+  ["water", () => import("./water.js")],
+  ["dock", () => import("./dock.js")],
+  ["dockPath", () => import("./dockPath.js")]
+];
+
 const startupStages = [
   [
     ["world", () => import("./world.js")],
@@ -108,10 +119,7 @@ const startupStages = [
     ["festivalStageFinishing", () => import("./festivalStageFinishing.js"), "sceneContext"]
   ],
   [
-    ["festivalAudienceZone", () => import("./festivalAudienceZone.js"), "sceneContext"],
-    ["water", () => import("./water.js")],
-    ["dock", () => import("./dock.js")],
-    ["dockPath", () => import("./dockPath.js")]
+    ["festivalAudienceZone", () => import("./festivalAudienceZone.js"), "sceneContext"]
   ],
   [
     ["sky", () => import("./sky.js")],
@@ -220,15 +228,73 @@ function recordStartupFailure(name, phase, error) {
   }
 }
 
+async function loadDockFirstCore() {
+  dockFirstActivation.begin(engine.context);
+  window.__lamboCityStartupProgress = {
+    stage: 1,
+    totalStages: startupStages.length + 1,
+    phase: "dock-core-importing",
+    modules: dockFirstStage.map(([name]) => name),
+    currentModule: null,
+    completedModules: 0
+  };
+
+  const loaded = await Promise.all(dockFirstStage.map(async ([name, load]) => {
+    try {
+      return { name, system: (await load()).default, failed: false };
+    } catch (error) {
+      recordStartupFailure(name, "import", error);
+      return { name, system: null, failed: true, error };
+    }
+  }));
+
+  for (const item of loaded) {
+    const { name, system, failed, error } = item;
+    window.__lamboCityStartupProgress.currentModule = name;
+    window.__lamboCityStartupProgress.phase = "dock-core-initializing";
+
+    if (failed) {
+      dockFirstActivation.markFailed(name, error, engine.context);
+      window.__lamboCityStartupProgress.completedModules += 1;
+      continue;
+    }
+    if (!system || typeof system.init !== "function") {
+      const validationError = new Error("Dock core module is invalid: " + name);
+      recordStartupFailure(name, "validation", validationError);
+      dockFirstActivation.markFailed(name, validationError, engine.context);
+      window.__lamboCityStartupProgress.completedModules += 1;
+      continue;
+    }
+
+    engine.context.startupPending.add(name);
+    engine.systems[name] = system;
+    try {
+      system.init(engine.scene);
+      dockFirstActivation.markReady(name, engine.context);
+    } catch (initError) {
+      recordStartupFailure(name, "init", initError);
+      dockFirstActivation.markFailed(name, initError, engine.context);
+    } finally {
+      engine.context.startupPending.delete(name);
+    }
+
+    window.__lamboCityStartupProgress.completedModules += 1;
+    await yieldToRender();
+  }
+
+  dockFirstActivation.publish(engine.context);
+}
+
 async function loadWorldInStages() {
   window.__lamboCityStartupFailures = [];
   window.__lamboCityStartupStatus = "loading";
+  await loadDockFirstCore();
 
   for (let stageIndex = 0; stageIndex < startupStages.length; stageIndex++) {
     const stage = startupStages[stageIndex];
     window.__lamboCityStartupProgress = {
-      stage: stageIndex + 1,
-      totalStages: startupStages.length,
+      stage: stageIndex + 2,
+      totalStages: startupStages.length + 1,
       phase: "importing",
       modules: stage.map(([name]) => name),
       currentModule: null,
@@ -279,7 +345,7 @@ async function loadWorldInStages() {
     }
   }
 
-  window.__lamboCityStartupProgress = { stage: startupStages.length, totalStages: startupStages.length, phase: "complete", completed: true };
+  window.__lamboCityStartupProgress = { stage: startupStages.length + 1, totalStages: startupStages.length + 1, phase: "complete", completed: true };
   window.__lamboCityWorldReady = true;
   window.__lamboCityStartupStatus =
     window.__lamboCityStartupFailures.length > 0 ? "degraded" : "ready";
