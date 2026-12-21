@@ -244,8 +244,8 @@ test("Development System initializes all modules", async () => {
     DEVELOPMENT_SYSTEM_STATUS.READY
   );
 
-  assert.equal(snapshot.registry.totalModules, 8);
-  assert.equal(snapshot.registry.enabledModules, 8);
+  assert.equal(snapshot.registry.totalModules, 9);
+  assert.equal(snapshot.registry.enabledModules, 9);
   assert.equal(snapshot.studioRunner.id, "studio");
   assert.equal(snapshot.worldRunner.id, "world");
   assert.equal(snapshot.performanceAdvisor.status, "ready");
@@ -255,6 +255,8 @@ test("Development System initializes all modules", async () => {
   assert.equal(snapshot.projectDiscovery.enabled, true);
   assert.equal(snapshot.livingContractEngine.enabled, true);
   assert.equal(snapshot.livingContractEngine.executionEnabled, false);
+  assert.equal(snapshot.crossSystemCoordinator.executionEnabled, false);
+  assert.equal(snapshot.registry.modules.some(module => module.id === "alive-cross-system-coordinator"), true);
   assert.equal(snapshot.contracts.length, 7);
   assert.ok(snapshot.contracts.some(contract => contract.id === "world-material-quality"));
 });
@@ -531,4 +533,20 @@ test("Development System restores tasks after a restart", async () => {
       force: true
     });
   }
+});
+
+
+test("Development System exposes cross-system coordination without submitting tasks", async () => {
+  const system = await createDevelopmentSystem();
+  const plan = system.coordinateIntent("Improve waterfront dock entrance and storefront quality with performance optimization");
+  assert.equal(plan.status, "coordinated");
+  assert.equal(plan.totalSteps, 3);
+  assert.equal(plan.steps[2].moduleId, "alive-local-performance-advisor");
+  assert.equal(system.director.listTasks().length, 0);
+});
+
+test("Disabled Development System refuses cross-system coordination", async () => {
+  const system = await createDevelopmentSystem();
+  system.disable();
+  assert.throws(() => system.coordinateIntent("Improve Convention Center glass realism"), /development system is disabled/);
 });
