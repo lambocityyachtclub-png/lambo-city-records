@@ -35,9 +35,8 @@ test("scheduler limits concurrent preparation to the current device budget", asy
   assert.equal(scheduler.getSnapshot().running, 1);
   gates[0].resolve("first");
   assert.equal(await jobs[0], "first");
-  await Promise.resolve();
-  await Promise.resolve();
-  assert.deepEqual(started, [0, 1]);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual([...started], [0, 1]);
   gates[1].resolve("second");
   gates[2].resolve("third");
   assert.deepEqual(await Promise.all(jobs), ["first", "second", "third"]);
