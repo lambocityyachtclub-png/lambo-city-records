@@ -16,7 +16,10 @@ test("player auth uses a separate cookie namespace and no account auto-linking",
   ]);
   assert.match(player, /cookiePrefix:\s*"lambo-player"/);
   assert.match(owner, /cookiePrefix:\s*"alive-owner"/);
-  assert.match(player, /accountLinking:\s*\{\s*enabled:\s*false\s*\}/);
+  assert.match(player, /accountLinking:\s*\{\s*enabled:\s*true,\s*disableImplicitLinking:\s*true\s*\}/);
+  assert.match(player, /encryptOAuthTokens:\s*true/);
+  assert.match(player, /GOOGLE_CLIENT_ID/);
+  assert.match(player, /APPLE_CLIENT_ID/);
   assert.match(player, /webAuthnChallengeCookie:\s*"lambo-player-passkey"/);
   assert.match(owner, /alive-owner-passkey/);
 });
@@ -53,4 +56,15 @@ test("player profile writes reject cross-origin requests", () => {
   const env = { VERCEL_ENV: "preview", VERCEL_BRANCH_URL: "player-accounts.example.vercel.app" };
   assert.equal(isSameOriginRequest({ headers: { origin: "https://player-accounts.example.vercel.app", "sec-fetch-site": "same-origin" } }, env), true);
   assert.equal(isSameOriginRequest({ headers: { origin: "https://attacker.example", "sec-fetch-site": "cross-site" } }, env), false);
+});
+
+test("social providers are exposed only when Preview credentials are configured", async () => {
+  const providers = await readFile(new URL("../../api/player/providers.js", import.meta.url), "utf8");
+  assert.match(providers, /GOOGLE_CLIENT_ID && process\.env\.GOOGLE_CLIENT_SECRET/);
+  assert.match(providers, /APPLE_CLIENT_ID && process\.env\.APPLE_CLIENT_SECRET/);
+  assert.match(providers, /RESEND_API_KEY && process\.env\.EMAIL_FROM/);
+  const client = await readFile(new URL("../../playerAccounts.js", import.meta.url), "utf8");
+  assert.match(client, /client\.signIn\.social/);
+  assert.match(client, /client\.linkSocial/);
+  assert.match(client, /api\/player\/providers/);
 });
