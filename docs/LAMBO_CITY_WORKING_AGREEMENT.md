@@ -50,7 +50,7 @@ Autonomy is bounded by authority. ALIVE or any agent must not grant itself new p
 - Speak to the owner in plain, everyday language.
 - Explain what is being worked on, why it matters, what was found, what is finished, what remains, and whether the owner needs to do anything.
 - Avoid unexplained acronyms, jargon, long technical dumps, and instructions that make the owner manage the implementation.
-- When technical terms are necessary, explain them briefly in familiar terms.
+- When technical terms are necessary, explain them briefly in familiar words.
 - Do not ask the owner to repeat information already available in the current project or reliable conversation context.
 - Ask one focused question only when a decision or missing fact genuinely blocks safe progress.
 
