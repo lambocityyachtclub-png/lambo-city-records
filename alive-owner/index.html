@@ -32,29 +32,21 @@ button{border:0;border-radius:10px;background:var(--gold);color:#11140f;font-wei
 <p class="sub">A private place to oversee ALIVE and review the health of LAMBO CITY. This portal is separate from the Citizen Phone and the public world.</p>
 <div class="panel">
 <div id="setupView" class="hidden">
-<div class="eyebrow">One-time account setup</div>
-<h2 style="margin:0 0 8px;font-size:23px">Create your owner access</h2>
-<p class="sub" style="margin-bottom:8px">Choose the password you want to use for ALIVE. Use the owner email address already assigned to this private preview.</p>
-<form id="setupForm">
-<label for="setupEmail">Owner email</label><input id="setupEmail" type="email" autocomplete="username" required>
-<label for="setupPassword">Create password</label><input id="setupPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
-<label for="setupConfirm">Confirm password</label><input id="setupConfirm" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
-<button class="primary" type="submit">Create secure owner account</button>
-</form>
-<p class="note">Your password is stored as a protected password hash in the private database. The setup invitation is one-time and expires.</p>
+<div class="eyebrow">One-time secure setup</div>
+<h2 style="margin:0 0 8px;font-size:23px">Set up your owner access</h2>
+<p class="sub" style="margin-bottom:8px">No password to invent or remember. We'll create your private owner account and secure this iPad with its built-in passkey.</p>
+<p id="setupIdentity" class="message">Verifying your private owner invitation…</p>
+<button id="createOwnerButton" class="primary" type="button" disabled>Create owner access &amp; set up Face ID</button>
+<p class="note">Your iPad will ask you to approve a passkey using Face ID, Touch ID, or your device passcode. Your biometric information stays on your device; ALIVE never receives it.</p>
 </div>
 <div id="loginView">
-<div class="eyebrow">Secure sign in</div>
+<div class="eyebrow">Secure owner sign-in</div>
 <h2 style="margin:0 0 8px;font-size:23px">Welcome back</h2>
-<p class="sub" style="margin-bottom:8px">Sign in with the owner email and password you created for ALIVE.</p>
-<form id="loginForm">
-<label for="loginEmail">Owner email</label><input id="loginEmail" type="email" autocomplete="username" required>
-<label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required>
-<button class="primary" type="submit">Sign in to ALIVE</button>
-</form>
+<p class="sub" style="margin-bottom:8px">Use the passkey saved to your Apple account or this device. No password needed.</p>
+<button id="passkeyLoginButton" class="primary" type="button">Continue with Face ID / Passkey</button>
 <p id="authMessage" class="message" role="status" aria-live="polite"></p>
-<p class="note">This is the private preview portal. It does not change or control the live LAMBO CITY world.</p>
-</div>
+<p class="note">If you use iCloud Keychain, your passkey can sync across your Apple devices signed in to the same Apple account.</p>
+</div></div>
 </div>
 </section>
 <section id="dashboard" class="hidden">
@@ -79,19 +71,26 @@ button{border:0;border-radius:10px;background:var(--gold);color:#11140f;font-wei
 </section>
 <p class="foot">ALIVE · OWNER CONTROL · PRIVATE PREVIEW</p>
 </main>
-<script>
+<script type="module">
+import { createAuthClient } from "https://esm.sh/better-auth@1.7.23/client?bundle";
+import { passkeyClient } from "https://esm.sh/@better-auth/passkey@1.7.23/client?bundle";
+
 (() => {
   const $ = id => document.getElementById(id);
+  const authClient = createAuthClient({
+    baseURL: location.origin,
+    basePath: "/api/alive/auth",
+    plugins: [passkeyClient()]
+  });
   let enrollmentToken = null;
+  let ownerEmail = null;
   const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
   enrollmentToken = hash.get("invite");
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-  if (enrollmentToken) {
-    $("setupView").classList.remove("hidden");
-    $("loginView").classList.add("hidden");
-  }
+
   const message = (text, kind = "") => {
     const node = $("authMessage");
+    if (!node) return;
     node.textContent = text;
     node.className = "message " + kind;
   };
@@ -103,8 +102,15 @@ button{border:0;border-radius:10px;background:var(--gold);color:#11140f;font-wei
       headers: { "Content-Type": "application/json", ...(options.headers || {}) }
     });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.message || data.error || "The request could not be completed.");
+    if (!response.ok) throw new Error(data.message || data.error || ("Request failed (" + response.status + ")."));
     return data;
+  }
+  function randomTemporaryPassword() {
+    const bytes = new Uint8Array(48);
+    crypto.getRandomValues(bytes);
+    let binary = "";
+    for (const value of bytes) binary += String.fromCharCode(value);
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
   }
   async function showDashboard() {
     $("authView").classList.add("hidden");
@@ -143,55 +149,81 @@ button{border:0;border-radius:10px;background:var(--gold);color:#11140f;font-wei
       $("dashboardMessage").className = "message error";
     }
   }
-  $("setupForm").addEventListener("submit", async event => {
-    event.preventDefault();
-    const email = $("setupEmail").value.trim();
-    const password = $("setupPassword").value;
-    if (password !== $("setupConfirm").value) return message("Those passwords do not match.", "error");
-    if (!enrollmentToken) return message("The one-time setup invitation is missing or expired. Reopen the private setup link.", "error");
-    const button = $("setupForm").querySelector("button");
-    button.disabled = true;
-    message("Creating your private owner account…");
+  async function registerPasskey() {
+    $("createOwnerButton").disabled = true;
+    $("dashboardMessage").textContent = "Your iPad will now ask you to create a secure passkey…";
     try {
+      const result = await authClient.passkey.addPasskey({
+        name: "LAMBO CITY Owner iPad",
+        authenticatorAttachment: "platform"
+      });
+      if (result.error) throw new Error(result.error.message || "Your device did not finish setting up the passkey.");
+      $("dashboardMessage").textContent = "Your owner access is now protected by your device passkey.";
+      await refreshDashboard();
+    } catch (error) {
+      $("dashboardMessage").textContent = "Your owner account is active, but passkey setup did not finish: " + error.message + " You can try again with the button below.";
+      $("dashboardMessage").className = "message error";
+      $("createOwnerButton").disabled = false;
+    }
+  }
+  async function createOwnerAccess() {
+    const button = $("createOwnerButton");
+    button.disabled = true;
+    $("setupIdentity").textContent = "Creating your private owner account…";
+    try {
+      const password = randomTemporaryPassword();
       await request("/api/alive/auth/sign-up/email", {
         method: "POST",
         headers: { "x-alive-owner-enrollment-token": enrollmentToken },
-        body: JSON.stringify({ name: "LAMBO CITY Owner", email, password })
+        body: JSON.stringify({ name: "LAMBO CITY Owner", email: ownerEmail, password })
       });
       enrollmentToken = null;
-      message("Owner account created. Signing you in…", "ok");
       await request("/api/alive/auth/sign-in/email", {
         method: "POST",
-        body: JSON.stringify({ email, password, rememberMe: true })
+        body: JSON.stringify({ email: ownerEmail, password, rememberMe: true })
       });
-      await showDashboard();
+      $("authView").classList.add("hidden");
+      $("dashboard").classList.remove("hidden");
+      $("dashboardMessage").textContent = "Account created. Complete the Face ID / passkey prompt to finish owner setup.";
+      await registerPasskey();
     } catch (error) {
-      message(error.message, "error");
-    } finally {
+      $("setupIdentity").textContent = error.message;
+      $("setupIdentity").className = "message error";
       button.disabled = false;
     }
-  });
-  $("loginForm").addEventListener("submit", async event => {
-    event.preventDefault();
-    const button = $("loginForm").querySelector("button");
+  }
+  async function signInWithPasskey() {
+    const button = $("passkeyLoginButton");
     button.disabled = true;
-    message("Signing in securely…");
+    message("Waiting for your device to verify your passkey…");
     try {
-      await request("/api/alive/auth/sign-in/email", {
-        method: "POST",
-        body: JSON.stringify({
-          email: $("loginEmail").value.trim(),
-          password: $("loginPassword").value,
-          rememberMe: true
-        })
-      });
+      const result = await authClient.signIn.passkey();
+      if (result.error) throw new Error(result.error.message || "Passkey sign-in was not completed.");
       await showDashboard();
     } catch (error) {
       message(error.message, "error");
     } finally {
       button.disabled = false;
     }
-  });
+  }
+  if (enrollmentToken) {
+    $("setupView").classList.remove("hidden");
+    $("loginView").classList.add("hidden");
+    request("/api/alive/auth/founder-enrollment-info", {
+      headers: { "x-alive-owner-enrollment-token": enrollmentToken }
+    }).then(data => {
+      ownerEmail = data.email;
+      $("setupIdentity").textContent = "Private owner identity verified. No email address or password needs to be entered.";
+      $("setupIdentity").className = "message ok";
+      $("createOwnerButton").disabled = false;
+    }).catch(error => {
+      $("setupIdentity").textContent = error.message;
+      $("setupIdentity").className = "message error";
+    });
+    $("createOwnerButton").addEventListener("click", createOwnerAccess);
+  } else {
+    $("passkeyLoginButton").addEventListener("click", signInWithPasskey);
+  }
   $("refreshButton").addEventListener("click", refreshDashboard);
   $("signOutButton").addEventListener("click", async () => {
     try { await request("/api/alive/auth/sign-out", { method: "POST", body: "{}" }); } catch {}
