@@ -1,6 +1,6 @@
 import { toNodeHandler } from "better-auth/node";
-import { getAliveOwnerAuth, getAliveDatabaseUrl, isAliveOwnerEnrollmentOpen } from "../alive/server/ownerAuth.js";
-import { isOwnerSignupRequest, isValidOwnerEnrollmentToken } from "../alive/server/ownerEnrollment.js";
+import { getAliveOwnerAuth, getAliveDatabaseUrl, isAliveOwnerEnrollmentOpen } from "../../alive/server/ownerAuth.js";
+import { isOwnerSignupRequest, isValidOwnerEnrollmentToken } from "../../alive/server/ownerEnrollment.js";
 import { Pool } from "pg";
 
 export const config = {
