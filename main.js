@@ -9,9 +9,11 @@ import Collision from "./collision.js";
 import Player from "./player.js";
 import PerformanceMonitor from "./performanceMonitor.js";
 import { createAdaptiveExecutionEngine } from "./alive/runtime/adaptiveExecutionEngine.js";
+import { createExecutionScheduler } from "./alive/runtime/executionScheduler.js";
 
 const engine = new Engine();
 const adaptiveExecutionEngine = createAdaptiveExecutionEngine();
+const executionScheduler = createExecutionScheduler();
 engine.registerSystems({
   // Keep the original system key order so the per-frame update sequence
   // remains unchanged while optional systems are imported later.
@@ -88,6 +90,8 @@ engine.registerSystems({
   player: Player,
   // Runs after Player.update so ALIVE sees the current world position.
   aliveAdaptiveExecution: adaptiveExecutionEngine,
+  // Runs immediately after spatial planning; only drains approved preparation jobs.
+  aliveExecutionScheduler: executionScheduler,
   hud: undefined,
   performanceMonitor: PerformanceMonitor
 });
@@ -291,7 +295,10 @@ const destinationLoads = new Map();
 window.__lamboCityPrepareFloor = floor => {
   if (floor !== 3 && floor !== 4) return Promise.resolve();
   if (!destinationLoads.has(floor)) {
-    const load = (async () => {
+    const load = executionScheduler.schedule({
+      id: "records-hq-floor-" + floor,
+      area: "records-hq",
+      run: async () => {
       if (floor === 3) {
         window.__lamboCityFloor3Ready = false;
         const [executive, details, experience] = await Promise.all([
@@ -323,7 +330,8 @@ window.__lamboCityPrepareFloor = floor => {
         engine.context.systems = engine.systems;
         engine.systems.recordsHQRooftopVIP?.init?.(engine.scene);
       }
-    })().catch(error => {
+      }
+    }).catch(error => {
       destinationLoads.delete(floor);
       throw error;
     });
