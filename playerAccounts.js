@@ -88,7 +88,7 @@ async function showSignedIn(user) {
   identity.textContent = profile?.username || user.name || user.email;
   identity.style.cssText = "font-size:22px;font-weight:700;color:#fff;margin-bottom:4px;overflow-wrap:anywhere;";
   const email = document.createElement("div");
-  email.textContent = user.email || "";
+  email.textContent = user.email && !user.email.endsWith("@apple.placeholder.invalid") ? user.email : "";
   email.style.cssText = "font-size:12px;color:#aaa;margin-bottom:16px;";
   const description = document.createElement("p");
   description.textContent = "Your LAMBO CITY identity is connected. Your account can carry your profile and messages across supported devices.";
