@@ -48,3 +48,14 @@ test("published readiness snapshots are immutable", () => {
   assert.throws(() => { snapshot.status = "ready"; }, TypeError);
   assert.throws(() => { snapshot.systems.water = "ready"; }, TypeError);
 });
+
+test("dock readiness cannot become ready when the controls foundation is unavailable", () => {
+  const manager = createDockFirstActivation({ controlsReady: false });
+  manager.begin();
+  manager.markReady("water");
+  manager.markReady("dock");
+  const snapshot = manager.markReady("dockPath");
+  assert.equal(snapshot.status, "degraded");
+  assert.equal(snapshot.controlsReady, false);
+  assert.equal(snapshot.ready, false);
+});

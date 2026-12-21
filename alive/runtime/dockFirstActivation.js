@@ -21,8 +21,10 @@ export function createDockFirstActivation({
 
   function currentStatus() {
     const values = Object.values(states);
-    if (values.length && values.every(value => value === "ready")) return "ready";
-    if (values.length && values.every(value => TERMINAL_STATES.has(value))) return "degraded";
+    const allReady = values.length > 0 && values.every(value => value === "ready");
+    const allTerminal = values.length > 0 && values.every(value => TERMINAL_STATES.has(value));
+    if (allReady) return controlsReady ? "ready" : "degraded";
+    if (allTerminal) return "degraded";
     return phase;
   }
 
