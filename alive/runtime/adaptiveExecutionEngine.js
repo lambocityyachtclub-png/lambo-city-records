@@ -130,6 +130,8 @@ export function createAdaptiveExecutionEngine(options = {}) {
   const evaluationIntervalMs = Math.max(50, Number(options.evaluationIntervalMs) || 150);
   let lastEvaluationAt = -Infinity;
   let previousPosition = null;
+  let debugOverlay = null;
+  let debugOverlayChecked = false;
   let snapshot = freezePlan({
     version: "0.1.0",
     mode: "observe-only",
@@ -219,7 +221,38 @@ export function createAdaptiveExecutionEngine(options = {}) {
     });
 
     context.aliveExecutionPlan = snapshot;
-    if (typeof window !== "undefined") window.__lamboCityAdaptiveExecution = snapshot;
+    if (typeof window !== "undefined") {
+      window.__lamboCityAdaptiveExecution = snapshot;
+      if (!debugOverlayChecked) {
+        debugOverlayChecked = true;
+        if (new URLSearchParams(window.location.search).get("alive") === "1" && document.body) {
+          debugOverlay = document.createElement("div");
+          debugOverlay.id = "lambo-city-alive-execution";
+          debugOverlay.style.cssText = [
+            "position:fixed", "top:10px", "right:10px", "z-index:9998",
+            "max-width:260px", "padding:10px 12px",
+            "border:1px solid rgba(216,180,117,.6)", "border-radius:8px",
+            "background:rgba(5,8,13,.88)", "color:#f4e8d2",
+            "font:11px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace",
+            "white-space:pre-wrap", "pointer-events:none",
+            "backdrop-filter:blur(8px)"
+          ].join(";");
+          document.body.appendChild(debugOverlay);
+        }
+      }
+      if (debugOverlay) {
+        debugOverlay.textContent = [
+          "ALIVE / ADAPTIVE EXECUTION",
+          "AREA       " + snapshot.activeAreaLabel,
+          "NEXT       " + (snapshot.predictedArea || "not predicted"),
+          "MODE       " + snapshot.mode.toUpperCase(),
+          "ACTIVE     " + snapshot.activeSystems.length + " systems",
+          "PREPARE    " + snapshot.preparationSystems.length + " systems",
+          "DEVICE     " + snapshot.resourceBudget.tier,
+          "POSITION   " + snapshot.playerPosition.x + ", " + snapshot.playerPosition.z
+        ].join("\\n");
+      }
+    }
     return snapshot;
   }
 
