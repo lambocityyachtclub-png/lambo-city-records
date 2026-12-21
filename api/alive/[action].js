@@ -95,7 +95,7 @@ export default async function aliveAction(req, res) {
       return send(res, 200, {
         service: "lambo-city-alive",
         owner: { email: owner.email },
-        databaseConfigured: Boolean(process.env.DATABASE_URL),
+        databaseConfigured: Boolean(process.env.ALIVE_DATABASE_URL || process.env.DATABASE_URL),
         persistentTaskStorage: true,
         developmentSystem,
         aiProviderConfigured: controlPlane.aiProviderConfigured,
