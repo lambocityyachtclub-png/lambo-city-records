@@ -26,7 +26,7 @@ const ZONES = Object.freeze([
     label: "LAMBO CITY Records HQ",
     priority: 90,
     bounds: Object.freeze({ minX: 12, maxX: 44, minZ: 4, maxZ: 40 }),
-    approach: Object.freeze({ minX: -4, maxX: 60, minZ: -12, maxZ: 56 }),
+    approach: Object.freeze({ minX: 4, maxX: 52, minZ: -4, maxZ: 48 }),
     systems: Object.freeze([
       "recordsHQ", "recordsHQFoundation", "recordsHQFloor1",
       "elevator", "recordsHQElevator", "heroCareerCenter"
