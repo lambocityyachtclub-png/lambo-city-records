@@ -144,7 +144,8 @@ export function createAdaptiveExecutionEngine(options = {}) {
     priorities: {},
     resourceBudget: readDeviceBudget(),
     playerPosition: null,
-    evaluatedAt: null
+    evaluatedAt: null,
+    dockReadiness: null
   });
 
   function update(_delta, context = {}) {
@@ -217,7 +218,8 @@ export function createAdaptiveExecutionEngine(options = {}) {
         x: Math.round(current.x * 100) / 100,
         z: Math.round(current.z * 100) / 100
       }),
-      evaluatedAt: timestamp
+      evaluatedAt: timestamp,
+      dockReadiness: context.aliveDockReadiness || null
     });
 
     context.aliveExecutionPlan = snapshot;
@@ -249,6 +251,7 @@ export function createAdaptiveExecutionEngine(options = {}) {
           "ACTIVE     " + snapshot.activeSystems.length + " systems",
           "PREPARE    " + snapshot.preparationSystems.length + " systems",
           "DEVICE     " + snapshot.resourceBudget.tier,
+          "DOCK CORE  " + (snapshot.dockReadiness?.status || "waiting"),
           "POSITION   " + snapshot.playerPosition.x + ", " + snapshot.playerPosition.z
         ].join("\n");
       }

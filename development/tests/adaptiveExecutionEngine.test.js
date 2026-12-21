@@ -83,3 +83,22 @@ test("evaluation is rate-limited and plans are immutable", () => {
   const next = h.update(28, 22);
   assert.equal(next.activeArea, "records-hq");
 });
+
+
+test("dock-first readiness is exposed to the spatial plan without changing area priorities", () => {
+  const h = harness();
+  h.setTime(100);
+  const readiness = Object.freeze({
+    status: "ready",
+    controlsReady: true,
+    ready: true,
+    systems: Object.freeze({ water: "ready", dock: "ready", dockPath: "ready" })
+  });
+  const plan = h.engine.update(0, {
+    player: { position: { x: 0, y: 1.3, z: 10 } },
+    aliveDockReadiness: readiness
+  });
+  assert.equal(plan.activeArea, "dock");
+  assert.equal(plan.priorities.water, 100);
+  assert.equal(plan.dockReadiness, readiness);
+});
