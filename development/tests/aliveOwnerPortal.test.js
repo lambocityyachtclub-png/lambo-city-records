@@ -20,6 +20,16 @@ test("ALIVE owner portal keeps its enrollment invitation in the URL fragment onl
   assert.doesNotMatch(html, /ALIVE_OWNER_ENROLLMENT_SECRET/);
 });
 
+test("owner signup is handled by an explicit Vercel API route", async () => {
+  const route = await readFile(new URL("../../api/alive/auth/sign-up/email.js", import.meta.url), "utf8");
+  assert.match(route, /isValidOwnerEnrollmentToken/);
+  assert.match(route, /isAliveOwnerEnrollmentOpen/);
+  assert.match(route, /toNodeHandler\(auth\.handler\)/);
+  assert.match(route, /bodyParser: false/);
+  assert.match(route, /Cache-Control/);
+  assert.doesNotMatch(route, /ALIVE_OWNER_ENROLLMENT_SECRET/);
+});
+
 test("telemetry dashboard read returns bounded, sanitized report data", async () => {
   const calls = [];
   const pool = {
