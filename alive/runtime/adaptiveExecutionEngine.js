@@ -145,7 +145,7 @@ export function createAdaptiveExecutionEngine(options = {}) {
     evaluatedAt: null
   });
 
-  function update(context = {}) {
+  function update(_delta, context = {}) {
     const position = context.player?.position;
     if (!position || !Number.isFinite(position.x) || !Number.isFinite(position.z)) {
       return snapshot;
