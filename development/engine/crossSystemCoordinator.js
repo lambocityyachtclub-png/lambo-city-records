@@ -57,7 +57,10 @@ export function createCrossSystemCoordinator({ registry, livingContractEngine } 
       }
       seen.add(id);
 
-      const capability = CAPABILITY_BY_PROJECT_CONTRACT[projectContractId];
+      const capability = typeof projectContractId === "string" &&
+        Object.hasOwn(CAPABILITY_BY_PROJECT_CONTRACT, projectContractId)
+        ? CAPABILITY_BY_PROJECT_CONTRACT[projectContractId]
+        : null;
       if (!capability) {
         return result("unsupported_contract",
           "No registered capability route exists for project contract: " + String(projectContractId), sourcePlan);

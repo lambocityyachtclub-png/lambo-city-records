@@ -104,3 +104,14 @@ test("disabled coordinator refuses planning and exposes disabled state", async (
   assert.equal(system.getSnapshot().crossSystemCoordinator.enabled, false);
   assert.throws(() => system.crossSystemCoordinator.planIntent("Improve Convention Center glass realism"), /disabled/);
 });
+
+test("coordinator rejects inherited object keys as unsupported contract IDs", async () => {
+  const system = await createSystem();
+  const plan = system.crossSystemCoordinator.coordinatePlan({
+    status: "planned",
+    intent: "prototype safety",
+    tasks: [{ contractId: "custom", projectContractId: "toString", dependsOn: [] }]
+  });
+  assert.equal(plan.status, "unsupported_contract");
+  assert.equal(plan.totalSteps, 0);
+});
