@@ -7,9 +7,17 @@
   <style>
     * { margin: 0; padding: 0; }
     body { overflow: hidden; background: #000; }
+    #lc-startup-screen { position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; background:radial-gradient(ellipse at center, #21182a 0%, #09080d 58%, #000 100%); color:#f1d38a; font-family:Arial,sans-serif; letter-spacing:3px; transition:opacity .4s ease; }
+    #lc-startup-screen .lc-startup-inner { text-align:center; padding:28px; }
+    #lc-startup-screen .lc-startup-title { font-size:clamp(20px,3vw,30px); font-weight:700; text-shadow:0 0 22px rgba(218,174,83,.25); }
+    #lc-startup-screen .lc-startup-subtitle { margin-top:12px; color:#b8a98b; font-size:10px; letter-spacing:2px; }
+    #lc-startup-screen .lc-startup-line { width:180px; height:2px; margin:22px auto 0; background:rgba(241,211,138,.15); overflow:hidden; }
+    #lc-startup-screen .lc-startup-line:after { content:""; display:block; width:40%; height:100%; background:#d9b66f; animation:lc-startup-pulse 1.2s ease-in-out infinite; }
+    @keyframes lc-startup-pulse { from { transform:translateX(-110%); } to { transform:translateX(360%); } }
   </style>
 </head>
 <body>
+  <div id="lc-startup-screen" role="status" aria-live="polite"><div class="lc-startup-inner"><div class="lc-startup-title">LAMBO CITY</div><div class="lc-startup-subtitle">PREPARING YOUR WORLD</div><div class="lc-startup-line"></div></div></div>
   <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
   <script type="module" src="./main.js"></script>
 </body>
