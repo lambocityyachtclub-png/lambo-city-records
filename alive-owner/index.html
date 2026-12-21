@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b0a">
+<title>ALIVE Owner Portal | LAMBO CITY</title>
+<style>
+:root{color-scheme:dark;--bg:#090b0a;--panel:#111512;--line:#343a32;--gold:#d8b675;--muted:#a8ada4;--text:#f4f1e9;--green:#9bc6a2;--red:#e5a19a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#273026 0,#101510 42%,var(--bg) 78%);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:28px 16px 56px}
+main{width:min(100%,760px);margin:0 auto}.brand{letter-spacing:.28em;color:var(--gold);font-size:11px;font-weight:700}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:42px}.top a,.quiet{color:var(--muted);font-size:13px;text-decoration:none}
+h1{font-size:clamp(32px,7vw,54px);line-height:1.05;letter-spacing:-.04em;margin:14px 0 12px;font-weight:600}.sub{color:var(--muted);max-width:560px;margin:0 0 28px}
+.panel{background:linear-gradient(145deg,rgba(25,31,25,.96),rgba(13,16,13,.98));border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,34px);box-shadow:0 24px 80px #0008}
+.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;font-weight:700;margin-bottom:9px}
+label{display:block;font-size:13px;color:#d8d8ce;margin:18px 0 7px}input{width:100%;padding:14px 15px;border:1px solid #41483e;border-radius:10px;background:#090c09;color:white;font-size:16px;outline:none}input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b67522}
+button{border:0;border-radius:10px;background:var(--gold);color:#11140f;font-weight:750;font-size:14px;padding:14px 18px;min-height:48px;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.primary{width:100%;margin-top:24px}.linkbtn{background:transparent;color:var(--muted);border:1px solid var(--line);padding:10px 13px;min-height:40px}
+.message{min-height:24px;color:var(--muted);font-size:13px;margin-top:14px}.message.error{color:var(--red)}.message.ok{color:var(--green)}
+.note{font-size:12px;color:var(--muted);margin-top:18px}.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.metric{border:1px solid var(--line);background:#0c100d;border-radius:13px;padding:17px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:clamp(22px,5vw,30px);margin-top:5px;font-weight:650;font-variant-numeric:tabular-nums}
+.statusline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.statusline:last-child{border:0}.pill{border:1px solid #66765d;color:var(--green);border-radius:99px;padding:4px 9px;font-size:11px;white-space:nowrap}.pill.warn{border-color:#805b42;color:#efbd8f}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 10px}.sectionhead h2{font-size:17px;margin:0}.foot{color:#7e867c;font-size:11px;margin-top:26px}
+@media(max-width:480px){body{padding:20px 13px 42px}.top{margin-bottom:34px}.grid{gap:8px}.metric{padding:13px}.statusline{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="brand">LAMBO CITY RECORDS</div><a href="/">Return to the city ↗</a></header>
+<section id="authView">
+<div class="eyebrow">Private founder access</div>
+<h1>ALIVE Owner Portal</h1>
+<p class="sub">A private place to oversee ALIVE and review the health of LAMBO CITY. This portal is separate from the Citizen Phone and the public world.</p>
+<div class="panel">
+<div id="setupView" class="hidden">
+<div class="eyebrow">One-time account setup</div>
+<h2 style="margin:0 0 8px;font-size:23px">Create your owner access</h2>
+<p class="sub" style="margin-bottom:8px">Choose the password you want to use for ALIVE. Use the owner email address already assigned to this private preview.</p>
+<form id="setupForm">
+<label for="setupEmail">Owner email</label><input id="setupEmail" type="email" autocomplete="username" required>
+<label for="setupPassword">Create password</label><input id="setupPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+<label for="setupConfirm">Confirm password</label><input id="setupConfirm" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+<button class="primary" type="submit">Create secure owner account</button>
+</form>
+<p class="note">Your password is stored as a protected password hash in the private database. The setup invitation is one-time and expires.</p>
+</div>
+<div id="loginView">
+<div class="eyebrow">Secure sign in</div>
+<h2 style="margin:0 0 8px;font-size:23px">Welcome back</h2>
+<p class="sub" style="margin-bottom:8px">Sign in with the owner email and password you created for ALIVE.</p>
+<form id="loginForm">
+<label for="loginEmail">Owner email</label><input id="loginEmail" type="email" autocomplete="username" required>
+<label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required>
+<button class="primary" type="submit">Sign in to ALIVE</button>
+</form>
+<p id="authMessage" class="message" role="status" aria-live="polite"></p>
+<p class="note">This is the private preview portal. It does not change or control the live LAMBO CITY world.</p>
+</div>
+</div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="eyebrow">Private founder access</div>
+<h1>ALIVE Overview</h1>
+<p class="sub" id="ownerLabel">Your private ALIVE workspace.</p>
+<div class="panel">
+<div class="statusline"><span>Owner session</span><span class="pill" id="sessionStatus">Verified</span></div>
+<div class="statusline"><span>Performance monitoring</span><span class="pill" id="monitorStatus">Waiting for first report</span></div>
+<div class="sectionhead"><h2>Latest LAMBO CITY reading</h2><button class="linkbtn" id="refreshButton" type="button">Refresh</button></div>
+<div class="grid">
+<div class="metric"><span>Frame rate</span><strong id="fpsValue">—</strong></div>
+<div class="metric"><span>Frame time</span><strong id="frameValue">—</strong></div>
+<div class="metric"><span>Draw calls</span><strong id="drawValue">—</strong></div>
+<div class="metric"><span>Shader programs</span><strong id="programValue">—</strong></div>
+</div>
+<div class="statusline"><span>Reports received</span><strong id="countValue">0</strong></div>
+<div class="statusline"><span>Most recent report</span><strong id="timeValue">Not received yet</strong></div>
+<p id="dashboardMessage" class="message" role="status" aria-live="polite">Loading your private status…</p>
+</div>
+<div style="display:flex;justify-content:flex-end;margin-top:16px"><button id="signOutButton" class="linkbtn" type="button">Sign out</button></div>
+</section>
+<p class="foot">ALIVE · OWNER CONTROL · PRIVATE PREVIEW</p>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let enrollmentToken = null;
+  const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
+  enrollmentToken = hash.get("invite");
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  if (enrollmentToken) {
+    $("setupView").classList.remove("hidden");
+    $("loginView").classList.add("hidden");
+  }
+  const message = (text, kind = "") => {
+    const node = $("authMessage");
+    node.textContent = text;
+    node.className = "message " + kind;
+  };
+  async function request(path, options = {}) {
+    const response = await fetch(path, {
+      credentials: "same-origin",
+      cache: "no-store",
+      ...options,
+      headers: { "Content-Type": "application/json", ...(options.headers || {}) }
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.message || data.error || "The request could not be completed.");
+    return data;
+  }
+  async function showDashboard() {
+    $("authView").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+    await refreshDashboard();
+  }
+  async function refreshDashboard() {
+    $("dashboardMessage").textContent = "Checking ALIVE and its latest private report…";
+    try {
+      const [status, report] = await Promise.all([
+        request("/api/alive/status"),
+        request("/api/alive/telemetry-report")
+      ]);
+      $("ownerLabel").textContent = status.owner?.email ? "Signed in as " + status.owner.email : "Your private ALIVE workspace.";
+      const latest = report.reports?.[0];
+      $("countValue").textContent = String(report.count ?? 0);
+      $("monitorStatus").textContent = report.enabled ? (latest ? "Receiving reports" : "Enabled · awaiting first report") : "Not enabled";
+      $("monitorStatus").className = "pill" + (report.enabled ? "" : " warn");
+      if (latest) {
+        const metrics = latest.metrics || {};
+        $("fpsValue").textContent = metrics.fps == null ? "—" : String(metrics.fps);
+        $("frameValue").textContent = metrics.frameMs == null ? "—" : metrics.frameMs + " ms";
+        $("drawValue").textContent = metrics.drawCalls == null ? "—" : Number(metrics.drawCalls).toLocaleString();
+        $("programValue").textContent = metrics.programs == null ? "—" : String(metrics.programs);
+        $("timeValue").textContent = latest.receivedAt ? new Date(latest.receivedAt).toLocaleString() : "Available";
+        $("dashboardMessage").textContent = metrics.health?.status === "attention_required"
+          ? "ALIVE has detected a performance issue that needs attention. It has not changed visual quality or modified the world."
+          : "Private performance reports are available. Refresh to check for the latest reading.";
+      } else {
+        $("dashboardMessage").textContent = report.enabled
+          ? "Owner access is working. Open the matching LAMBO CITY preview in another tab and leave it running for at least 30 seconds to send the first report."
+          : "Owner access is working, but performance reporting is disabled for this preview.";
+      }
+    } catch (error) {
+      $("dashboardMessage").textContent = error.message;
+      $("dashboardMessage").className = "message error";
+    }
+  }
+  $("setupForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const email = $("setupEmail").value.trim();
+    const password = $("setupPassword").value;
+    if (password !== $("setupConfirm").value) return message("Those passwords do not match.", "error");
+    if (!enrollmentToken) return message("The one-time setup invitation is missing or expired. Reopen the private setup link.", "error");
+    const button = $("setupForm").querySelector("button");
+    button.disabled = true;
+    message("Creating your private owner account…");
+    try {
+      await request("/api/alive/auth/sign-up/email", {
+        method: "POST",
+        headers: { "x-alive-owner-enrollment-token": enrollmentToken },
+        body: JSON.stringify({ name: "LAMBO CITY Owner", email, password })
+      });
+      enrollmentToken = null;
+      message("Owner account created. Signing you in…", "ok");
+      await request("/api/alive/auth/sign-in/email", {
+        method: "POST",
+        body: JSON.stringify({ email, password, rememberMe: true })
+      });
+      await showDashboard();
+    } catch (error) {
+      message(error.message, "error");
+    } finally {
+      button.disabled = false;
+    }
+  });
+  $("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = $("loginForm").querySelector("button");
+    button.disabled = true;
+    message("Signing in securely…");
+    try {
+      await request("/api/alive/auth/sign-in/email", {
+        method: "POST",
+        body: JSON.stringify({
+          email: $("loginEmail").value.trim(),
+          password: $("loginPassword").value,
+          rememberMe: true
+        })
+      });
+      await showDashboard();
+    } catch (error) {
+      message(error.message, "error");
+    } finally {
+      button.disabled = false;
+    }
+  });
+  $("refreshButton").addEventListener("click", refreshDashboard);
+  $("signOutButton").addEventListener("click", async () => {
+    try { await request("/api/alive/auth/sign-out", { method: "POST", body: "{}" }); } catch {}
+    location.reload();
+  });
+  request("/api/alive/auth/get-session").then(data => {
+    if (data?.user) showDashboard();
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>
