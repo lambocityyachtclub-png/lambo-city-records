@@ -10,7 +10,7 @@ test("ALIVE owner portal keeps its enrollment invitation in the URL fragment onl
   assert.match(html, /x-alive-owner-enrollment-token/);
   assert.match(html, /api\/alive\/auth\/founder-enrollment-info/);
   assert.match(html, /api\/alive\/auth\/sign-up\/email/);
-  assert.doesNotMatch(html, /api\\/alive\\/auth\\/sign-in\\/email/);
+  assert.doesNotMatch(html, /api\/alive\/auth\/sign-in\/email/);
   assert.match(html, /@better-auth\/passkey/);
   assert.match(html, /authClient\.passkey\.addPasskey/);
   assert.match(html, /authClient\.signIn\.passkey/);
