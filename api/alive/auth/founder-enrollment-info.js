@@ -1,5 +1,5 @@
-import { getAliveDatabaseUrl, isAliveOwnerEnrollmentOpen } from "../../../../alive/server/ownerAuth.js";
-import { isValidOwnerEnrollmentToken } from "../../../../alive/server/ownerEnrollment.js";
+import { getAliveDatabaseUrl } from "../../../alive/server/ownerAuth.js";
+import { isValidOwnerEnrollmentToken } from "../../../alive/server/ownerEnrollment.js";
 import { Pool } from "pg";
 
 let pool;
