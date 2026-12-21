@@ -34,18 +34,26 @@ button{border:0;border-radius:10px;background:var(--gold);color:#11140f;font-wei
 <div id="setupView" class="hidden">
 <div class="eyebrow">One-time secure setup</div>
 <h2 style="margin:0 0 8px;font-size:23px">Set up your owner access</h2>
-<p class="sub" style="margin-bottom:8px">No password to invent or remember. We'll create your private owner account and secure this iPad with its built-in passkey.</p>
+<p class="sub" style="margin-bottom:8px">Create one private password for your owner account. Face ID and passkeys can be added later, if you want them.</p>
 <p id="setupIdentity" class="message">Verifying your private owner invitation…</p>
-<button id="createOwnerButton" class="primary" type="button" disabled>Create owner access &amp; set up Face ID</button>
-<p class="note">Your iPad will ask you to approve a passkey using Face ID, Touch ID, or your device passcode. Your biometric information stays on your device; ALIVE never receives it.</p>
+<label for="setupPassword">Create owner password</label>
+<input id="setupPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" placeholder="At least 12 characters">
+<label for="setupPasswordConfirm">Confirm owner password</label>
+<input id="setupPasswordConfirm" type="password" minlength="12" maxlength="128" autocomplete="new-password" placeholder="Enter it again">
+<button id="createOwnerButton" class="primary" type="button" disabled>Create my owner account</button>
+<p class="note">Your owner identity is restricted to the email address already configured for ALIVE. Face ID / passkey setup is optional and can be done after sign-in.</p>
 </div>
 <div id="loginView">
 <div class="eyebrow">Secure owner sign-in</div>
 <h2 style="margin:0 0 8px;font-size:23px">Welcome back</h2>
-<p class="sub" style="margin-bottom:8px">Use the passkey saved to your Apple account or this device. No password needed.</p>
-<button id="passkeyLoginButton" class="primary" type="button">Continue with Face ID / Passkey</button>
+<p class="sub" style="margin-bottom:8px">Sign in with the owner email and password you created. No passkey or daily owner-dashboard setup is required.</p>
+<label for="loginEmail">Owner email</label>
+<input id="loginEmail" type="email" autocomplete="username" inputmode="email" placeholder="Your configured owner email">
+<label for="loginPassword">Password</label>
+<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your owner password">
+<button id="emailLoginButton" class="primary" type="button">Sign in securely</button>
 <p id="authMessage" class="message" role="status" aria-live="polite"></p>
-<p class="note">If you use iCloud Keychain, your passkey can sync across your Apple devices signed in to the same Apple account.</p>
+<p class="note">Face ID / passkeys remain optional. You can add one after signing in for faster access on your devices.</p>
 </div></div>
 </div>
 </section>
@@ -104,13 +112,6 @@ import { passkeyClient } from "https://esm.sh/@better-auth/passkey@1.7.23/client
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.message || data.error || ("Request failed (" + response.status + ")."));
     return data;
-  }
-  function randomTemporaryPassword() {
-    const bytes = new Uint8Array(48);
-    crypto.getRandomValues(bytes);
-    let binary = "";
-    for (const value of bytes) binary += String.fromCharCode(value);
-    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
   }
   async function showDashboard() {
     $("authView").classList.add("hidden");
@@ -179,10 +180,21 @@ import { passkeyClient } from "https://esm.sh/@better-auth/passkey@1.7.23/client
   }
   async function createOwnerAccess() {
     const button = $("createOwnerButton");
+    const password = $("setupPassword").value;
+    const confirmation = $("setupPasswordConfirm").value;
+    if (password.length < 12 || password.length > 128) {
+      $("setupIdentity").textContent = "Choose a password between 12 and 128 characters.";
+      $("setupIdentity").className = "message error";
+      return;
+    }
+    if (password !== confirmation) {
+      $("setupIdentity").textContent = "The two passwords do not match.";
+      $("setupIdentity").className = "message error";
+      return;
+    }
     button.disabled = true;
     $("setupIdentity").textContent = "Creating your private owner account…";
     try {
-      const password = randomTemporaryPassword();
       await request("/api/alive/auth/sign-up/email", {
         method: "POST",
         headers: { "x-alive-owner-enrollment-token": enrollmentToken },
@@ -191,21 +203,24 @@ import { passkeyClient } from "https://esm.sh/@better-auth/passkey@1.7.23/client
       enrollmentToken = null;
       $("authView").classList.add("hidden");
       $("dashboard").classList.remove("hidden");
-      $("dashboardMessage").textContent = "Account created. Complete the Face ID / passkey prompt to finish owner setup.";
-      await registerPasskey();
+      $("dashboardMessage").textContent = "Your owner account is active. You can add Face ID / a passkey whenever you choose.";
+      await refreshDashboard();
     } catch (error) {
       $("setupIdentity").textContent = error.message;
       $("setupIdentity").className = "message error";
       button.disabled = false;
     }
   }
-  async function signInWithPasskey() {
-    const button = $("passkeyLoginButton");
+  async function signInWithEmail() {
+    const button = $("emailLoginButton");
     button.disabled = true;
-    message("Waiting for your device to verify your passkey…");
+    message("Verifying your owner sign-in…");
     try {
-      const result = await authClient.signIn.passkey();
-      if (result.error) throw new Error(result.error.message || "Passkey sign-in was not completed.");
+      const result = await authClient.signIn.email({
+        email: $("loginEmail").value.trim(),
+        password: $("loginPassword").value
+      });
+      if (result.error) throw new Error(result.error.message || "Owner sign-in was not completed.");
       await showDashboard();
     } catch (error) {
       message(error.message, "error");
@@ -229,7 +244,7 @@ import { passkeyClient } from "https://esm.sh/@better-auth/passkey@1.7.23/client
     });
     $("createOwnerButton").addEventListener("click", createOwnerAccess);
   } else {
-    $("passkeyLoginButton").addEventListener("click", signInWithPasskey);
+    $("emailLoginButton").addEventListener("click", signInWithEmail);
   }
   $("refreshButton").addEventListener("click", refreshDashboard);
   $("secureDeviceButton").addEventListener("click", registerPasskey);
