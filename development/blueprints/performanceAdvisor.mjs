@@ -8,7 +8,7 @@ import { getProjectContract } from "../../alive/contracts/projectContracts.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-export const PERFORMANCE_ADVISOR_VERSION = "1.0.0";
+export const PERFORMANCE_ADVISOR_VERSION = "1.1.0";
 const CONTRACT_ID = "performance-quality";
 const THRESHOLDS = Object.freeze({
   worldReadyMs: 15000,
@@ -38,14 +38,57 @@ function normalizeEvidence(input = {}) {
       metrics[key] = value;
     }
   }
-  return { metrics, missing, device: ["ipad", "desktop", "mobile"].includes(source.device) ? source.device : "unknown" };
+  const optional = {};
+  if (typeof source.deviceMemoryGB === "number" && Number.isFinite(source.deviceMemoryGB) && source.deviceMemoryGB > 0) optional.deviceMemoryGB = source.deviceMemoryGB;
+  if (Number.isInteger(source.hardwareThreads) && source.hardwareThreads > 0) optional.hardwareThreads = source.hardwareThreads;
+  if (typeof source.graphicsTier === "string") optional.graphicsTier = source.graphicsTier.toLowerCase();
+  return {
+    metrics, missing, optional,
+    device: ["ipad", "desktop", "mobile"].includes(source.device) ? source.device : "unknown"
+  };
+}
+
+function recommendResourceGovernance(metrics, optional, device) {
+  const constrained = (optional.deviceMemoryGB > 0 && optional.deviceMemoryGB <= 4) ||
+    (optional.hardwareThreads > 0 && optional.hardwareThreads <= 4) ||
+    /low|mobile|conserve/.test(optional.graphicsTier || "");
+  const highCapacity = optional.deviceMemoryGB >= 8 && optional.hardwareThreads >= 8 &&
+    !/low|mobile|conserve/.test(optional.graphicsTier || "");
+  const deviceTier = constrained ? "constrained" : highCapacity ? "high-capacity" : "balanced";
+  const signals = [];
+  if (metrics.fps < 30) signals.push("fps_below_30");
+  else if (metrics.fps < THRESHOLDS.fpsMinimum) signals.push("fps_below_target");
+  if (metrics.frameMs > 33.3) signals.push("frame_time_above_33ms");
+  else if (metrics.frameMs > THRESHOLDS.frameMsMaximum) signals.push("frame_time_above_target");
+  if (metrics.longTasks >= 8) signals.push("repeated_long_tasks");
+  else if (metrics.longTasks > THRESHOLDS.longTasksMaximum) signals.push("long_tasks_above_target");
+  if (metrics.drawCalls > THRESHOLDS.drawCallsMaximum) signals.push("draw_calls_above_target");
+  if (metrics.triangles > THRESHOLDS.trianglesMaximum) signals.push("triangles_above_target");
+  if (metrics.textures > THRESHOLDS.texturesMaximum) signals.push("textures_above_target");
+  if (metrics.resourceBytes > THRESHOLDS.resourceBytes) signals.push("transfer_above_target");
+  const critical = metrics.fps < 30 || metrics.frameMs > 33.3 || metrics.longTasks >= 8;
+  const pressure = critical ? "critical" : signals.length ? "elevated" : "stable";
+  return Object.freeze({
+    version: "1.0.0",
+    authority: "advisory-only",
+    pressure,
+    deviceTier,
+    recommendedMaxConcurrentPreparations: pressure !== "stable" || constrained ? 1 : highCapacity ? 3 : 2,
+    recommendedPreparationBudgetMs: critical ? 0.25 : pressure !== "stable" || constrained ? 0.5 : highCapacity ? 1.25 : 0.8,
+    signals: Object.freeze(signals),
+    applied: false,
+    worldSystemsThrottled: false,
+    visualQualityChanged: false,
+    rendererChanged: false,
+    device
+  });
 }
 
 export function analyzePerformanceEvidence(evidence = {}) {
   const contract = getProjectContract(CONTRACT_ID);
   if (!contract) throw new Error("The canonical ALIVE performance contract is unavailable.");
   const normalized = normalizeEvidence(evidence);
-  const { metrics, missing, device } = normalized;
+  const { metrics, missing, optional, device } = normalized;
   const recommendations = [];
 
   if (missing.length) {
@@ -57,6 +100,7 @@ export function analyzePerformanceEvidence(evidence = {}) {
       device,
       missingMetrics: Object.freeze(missing),
       recommendations: Object.freeze([]),
+      resourceGovernance: null,
       changesApplied: false,
       externalAIRequired: false
     });
@@ -91,6 +135,14 @@ export function analyzePerformanceEvidence(evidence = {}) {
     action: "Move optional generation off the critical path and yield between nonessential initialization steps."
   });
 
+  const resourceGovernance = recommendResourceGovernance(metrics, optional, device);
+  if (resourceGovernance.pressure !== "stable") recommendations.push({
+    priority: resourceGovernance.pressure === "critical" ? "high" : "medium",
+    area: "optional-preparation",
+    finding: "Measured runtime pressure suggests reducing optional preparation concurrency.",
+    action: "Use the advisory preparation ceiling of " + resourceGovernance.recommendedMaxConcurrentPreparations + " concurrent task(s); do not reduce visual quality or essential world systems."
+  });
+
   return Object.freeze({
     version: PERFORMANCE_ADVISOR_VERSION,
     contractId: CONTRACT_ID,
@@ -100,6 +152,7 @@ export function analyzePerformanceEvidence(evidence = {}) {
     device,
     metrics: Object.freeze({ ...metrics }),
     thresholds: THRESHOLDS,
+    resourceGovernance,
     recommendations: Object.freeze(recommendations.map(item => Object.freeze(item))),
     changesApplied: false,
     externalAIRequired: false,
