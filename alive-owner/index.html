@@ -67,7 +67,7 @@ button{border:0;border-radius:10px;background:var(--gold);color:#11140f;font-wei
 <div class="statusline"><span>Most recent report</span><strong id="timeValue">Not received yet</strong></div>
 <p id="dashboardMessage" class="message" role="status" aria-live="polite">Loading your private status…</p>
 </div>
-<div style="display:flex;justify-content:flex-end;margin-top:16px"><button id="signOutButton" class="linkbtn" type="button">Sign out</button></div>
+<div style="display:flex;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap"><button id="secureDeviceButton" class="linkbtn" type="button">Set up Face ID / Passkey</button><button id="signOutButton" class="linkbtn" type="button">Sign out</button></div>
 </section>
 <p class="foot">ALIVE · OWNER CONTROL · PRIVATE PREVIEW</p>
 </main>
@@ -115,6 +115,12 @@ import { passkeyClient } from "https://esm.sh/@better-auth/passkey@1.7.23/client
   async function showDashboard() {
     $("authView").classList.add("hidden");
     $("dashboard").classList.remove("hidden");
+    try {
+      const result = await authClient.passkey.listUserPasskeys();
+      $("secureDeviceButton").classList.toggle("hidden", Boolean(result.data && result.data.length));
+    } catch {
+      $("secureDeviceButton").classList.remove("hidden");
+    }
     await refreshDashboard();
   }
   async function refreshDashboard() {
@@ -150,7 +156,8 @@ import { passkeyClient } from "https://esm.sh/@better-auth/passkey@1.7.23/client
     }
   }
   async function registerPasskey() {
-    $("createOwnerButton").disabled = true;
+    const button = $("secureDeviceButton");
+    button.disabled = true;
     $("dashboardMessage").textContent = "Your iPad will now ask you to create a secure passkey…";
     try {
       const result = await authClient.passkey.addPasskey({
@@ -158,12 +165,13 @@ import { passkeyClient } from "https://esm.sh/@better-auth/passkey@1.7.23/client
         authenticatorAttachment: "platform"
       });
       if (result.error) throw new Error(result.error.message || "Your device did not finish setting up the passkey.");
+      button.classList.add("hidden");
       $("dashboardMessage").textContent = "Your owner access is now protected by your device passkey.";
       await refreshDashboard();
     } catch (error) {
-      $("dashboardMessage").textContent = "Your owner account is active, but passkey setup did not finish: " + error.message + " You can try again with the button below.";
+      $("dashboardMessage").textContent = "Your owner account is active, but passkey setup did not finish: " + error.message + " Tap Set up Face ID / Passkey to try again.";
       $("dashboardMessage").className = "message error";
-      $("createOwnerButton").disabled = false;
+      button.disabled = false;
     }
   }
   async function createOwnerAccess() {
@@ -225,6 +233,7 @@ import { passkeyClient } from "https://esm.sh/@better-auth/passkey@1.7.23/client
     $("passkeyLoginButton").addEventListener("click", signInWithPasskey);
   }
   $("refreshButton").addEventListener("click", refreshDashboard);
+  $("secureDeviceButton").addEventListener("click", registerPasskey);
   $("signOutButton").addEventListener("click", async () => {
     try { await request("/api/alive/auth/sign-out", { method: "POST", body: "{}" }); } catch {}
     location.reload();
