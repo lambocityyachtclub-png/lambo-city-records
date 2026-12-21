@@ -43,9 +43,19 @@ async function sendOwnerEmail({ to, subject, heading, url }) {
   }
 }
 
+export function getAliveDatabaseUrl(env = process.env) {
+  const dedicated = typeof env.ALIVE_DATABASE_URL === "string" ? env.ALIVE_DATABASE_URL.trim() : "";
+  const legacy = typeof env.DATABASE_URL === "string" ? env.DATABASE_URL.trim() : "";
+  const value = dedicated || legacy;
+  if (!value) {
+    throw new Error("ALIVE_DATABASE_URL or the legacy ALIVE-only DATABASE_URL must be configured.");
+  }
+  return value;
+}
+
 export function getAliveOwnerAuth() {
   if (auth) return auth;
-  const databaseUrl = required("DATABASE_URL");
+  const databaseUrl = getAliveDatabaseUrl();
   const secret = required("ALIVE_OWNER_AUTH_SECRET", 32);
   const ownerEmail = required("ALIVE_OWNER_EMAIL").trim().toLowerCase();
   const { baseURL, trustedOrigins } = getAliveOwnerOriginConfig();
@@ -134,8 +144,10 @@ export function getAliveOwnerAuth() {
     ],
     session: {
       modelName: "alive_owner_session",
-      expiresIn: 60 * 60 * 24 * 14,
-      updateAge: 60 * 60 * 12
+      // Long-lived, persistent owner access with rolling renewal while actively used.
+      // The owner can still revoke a lost device or sign out deliberately.
+      expiresIn: 60 * 60 * 24 * 90,
+      updateAge: 60 * 60 * 24 * 7
     },
     rateLimit: {
       enabled: true,

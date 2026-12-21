@@ -1,6 +1,7 @@
 // performanceMonitor.js
 // LAMBO CITY — lightweight renderer, startup, and transfer diagnostics.
-// Enable the optional overlay with ?perf=1. No default HUD or storage.
+// Enable the optional overlay with ?perf=1. Owner telemetry is separately
+// enabled by the authenticated ALIVE server; no credentials enter this module.
 
 let renderer = null;
 let overlay = null;
@@ -16,6 +17,10 @@ let unhealthySampleStreak = 0;
 let healthySampleStreak = 0;
 let lastAlertAt = 0;
 let activeHealthAlert = null;
+let telemetryEnabled = false;
+let telemetryInFlight = false;
+let nextTelemetryAt = 0;
+let telemetryFailures = 0;
 
 function makeOverlay() {
   const element = document.createElement("div");
@@ -54,11 +59,9 @@ function readRendererStats() {
 
 function captureReadiness(now) {
   if (!snapshot) return;
-  // Core-ready means controls plus water, dock, and dock path are ready.
   if (window.__lamboCityDockReadiness?.ready === true && snapshot.coreReadyMs === null) {
     snapshot.coreReadyMs = Math.round(now - startupStartedAt);
   }
-  // Full-world-ready is deliberately separate from the playable core.
   if (window.__lamboCityWorldReady === true && snapshot.worldReadyMs === null) {
     snapshot.worldReadyMs = Math.round(now - startupStartedAt);
   }
@@ -122,6 +125,96 @@ function readPaintMetrics() {
   }
 }
 
+function enableOwnerTelemetry() {
+  if (typeof fetch !== "function") return;
+  fetch("/api/alive?action=telemetry-session", {
+    method: "GET",
+    credentials: "same-origin",
+    cache: "no-store",
+    headers: { Accept: "application/json" }
+  }).then(async response => {
+    if (!response.ok) return null;
+    return response.json();
+  }).then(result => {
+    if (result?.enabled === true) {
+      telemetryEnabled = true;
+      nextTelemetryAt = performance.now() + Math.max(30, result.intervalSeconds || 30) * 1000;
+    }
+  }).catch(() => {
+    // Telemetry is optional; network or authentication failures never affect play.
+  });
+}
+
+function sendOwnerTelemetry(now, health) {
+  if (!telemetryEnabled || telemetryInFlight || now < nextTelemetryAt || typeof fetch !== "function") return;
+  telemetryInFlight = true;
+  nextTelemetryAt = now + 30000;
+
+  // A low-frequency census is collected only after the server confirms an
+  // authenticated owner session. It never runs in the render hot path.
+  snapshot.sceneCensus = readSceneCensus();
+  const systemRows = window.__lamboCitySystemPerformance?.systems || [];
+  const metrics = {
+    fps: snapshot.fps,
+    frameMs: snapshot.frameMs,
+    drawCalls: snapshot.drawCalls,
+    triangles: snapshot.triangles,
+    geometries: snapshot.geometries,
+    textures: snapshot.textures,
+    programs: snapshot.programs,
+    pixelRatio: snapshot.pixelRatio,
+    graphicsTier: ["low", "medium", "high", "ultra"].includes(snapshot.graphicsTier)
+      ? snapshot.graphicsTier : "unknown",
+    coreReadyMs: snapshot.coreReadyMs,
+    worldReadyMs: snapshot.worldReadyMs,
+    firstContentfulPaintMs: snapshot.firstContentfulPaintMs,
+    responseStartMs: snapshot.responseStartMs,
+    domInteractiveMs: snapshot.domInteractiveMs,
+    domContentLoadedMs: snapshot.domContentLoadedMs,
+    loadEventMs: snapshot.loadEventMs,
+    resourceBytes: snapshot.resourceBytes,
+    encodedResourceBytes: snapshot.encodedResourceBytes,
+    resourceCount: snapshot.resourceCount,
+    networkResourceCount: snapshot.networkResourceCount,
+    zeroTransferSizeResourceCount: snapshot.zeroTransferSizeResourceCount,
+    longTasks: snapshot.longTasks,
+    longTaskStatus: snapshot.longTaskStatus,
+    sceneCensus: snapshot.sceneCensus,
+    systems: systemRows.slice(0, 5).map(item => ({
+      system: item.system,
+      totalMs: item.totalMs
+    }))
+  };
+
+  fetch("/api/alive?action=telemetry", {
+    method: "POST",
+    credentials: "same-origin",
+    cache: "no-store",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ schemaVersion: 1, metrics, health: {
+      status: window.__lamboCityHealth?.status || "degraded",
+      severity: health.severity,
+      signals: [...health.signals]
+    } })
+  }).then(response => {
+    if (response.status === 401 || response.status === 403 || response.status === 409) {
+      telemetryEnabled = false;
+      return;
+    }
+    if (!response.ok) {
+      telemetryFailures += 1;
+      nextTelemetryAt = performance.now() + Math.min(300000, 30000 * (2 ** Math.min(telemetryFailures, 3)));
+      return;
+    }
+    telemetryFailures = 0;
+  }).catch(() => {
+    telemetryFailures += 1;
+    nextTelemetryAt = performance.now() + Math.min(300000, 30000 * (2 ** Math.min(telemetryFailures, 3)));
+  }).finally(() => {
+    telemetryInFlight = false;
+  });
+}
+
 export default {
   init(renderer_, context = {}) {
     renderer = renderer_;
@@ -167,8 +260,6 @@ export default {
     };
 
     const readLoadMetrics = () => {
-      // Navigation entries can still be incomplete during init. Refresh them
-      // after load rather than freezing early zero values as valid timings.
       const navigation = performance.getEntriesByType?.("navigation")?.[0];
       if (navigation) {
         const timing = value => Number.isFinite(value) && value > 0 ? Math.round(value) : null;
@@ -190,8 +281,6 @@ export default {
           networkBytes += transferSize;
           networkCount += 1;
         } else if (transferSize === 0) {
-          // Zero may mean cache reuse or restricted cross-origin timing; do not
-          // misreport it as a fresh network transfer.
           zeroTransferCount += 1;
         }
         if (Number.isFinite(encodedBodySize) && encodedBodySize > 0) {
@@ -225,6 +314,7 @@ export default {
     }
 
     window.__lamboCityPerformance = snapshot;
+    enableOwnerTelemetry();
     return snapshot;
   },
 
@@ -288,6 +378,8 @@ export default {
       snapshot.sceneCensus = readSceneCensus();
       lastSceneCensusAt = now;
     }
+
+    sendOwnerTelemetry(now, health);
 
     if (overlay) {
       const topSystems = window.__lamboCitySystemPerformance?.systems || [];
