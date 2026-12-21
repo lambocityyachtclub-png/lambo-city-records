@@ -250,7 +250,7 @@ export function createAdaptiveExecutionEngine(options = {}) {
           "PREPARE    " + snapshot.preparationSystems.length + " systems",
           "DEVICE     " + snapshot.resourceBudget.tier,
           "POSITION   " + snapshot.playerPosition.x + ", " + snapshot.playerPosition.z
-        ].join("\\n");
+        ].join("\n");
       }
     }
     return snapshot;
