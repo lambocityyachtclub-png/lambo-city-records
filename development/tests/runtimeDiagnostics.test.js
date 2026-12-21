@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import Engine from "../../engine.js";
 import { evaluatePerformanceHealth } from "../../performanceMonitor.js";
+import { getAliveDatabaseUrl } from "../../alive/server/ownerAuth.js";
 import {
   createPerformanceTelemetryStore,
   sanitizePerformanceTelemetry
@@ -167,4 +168,16 @@ test("telemetry store enforces a database-backed 30-second write interval", asyn
   const result = await store.record({ schemaVersion: 1, metrics: { fps: 60 } });
   assert.deepEqual(result, { stored: false, reason: "rate_limited" });
   assert.equal(statements.some(sql => sql.startsWith("INSERT INTO")), false);
+});
+
+test("ALIVE database selection prefers the dedicated ALIVE connection", () => {
+  assert.equal(getAliveDatabaseUrl({
+    ALIVE_DATABASE_URL: "postgres://alive-db",
+    DATABASE_URL: "postgres://player-db"
+  }), "postgres://alive-db");
+});
+
+test("ALIVE database selection keeps compatibility with legacy ALIVE-only previews", () => {
+  assert.equal(getAliveDatabaseUrl({ DATABASE_URL: "postgres://legacy-alive-db" }), "postgres://legacy-alive-db");
+  assert.throws(() => getAliveDatabaseUrl({}), /ALIVE_DATABASE_URL/);
 });
