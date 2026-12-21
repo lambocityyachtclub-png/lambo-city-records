@@ -107,6 +107,19 @@ async function showSignedIn(user) {
   const accountsResult = await client.listAccounts().catch(() => ({ data: [] }));
   const linked = new Set((accountsResult.data || []).map(account => account.providerId));
   const linkButtons = [];
+  const addPasskey = makeButton("SAVE THIS DEVICE WITH A PASSKEY", async () => {
+    try {
+      setStatus("FOLLOW THE SECURE PASSKEY PROMPT ON YOUR DEVICE...");
+      const result = await client.passkey.addPasskey({
+        name: "LAMBO CITY player account",
+        authenticatorAttachment: "platform"
+      });
+      if (result.error) throw new Error(result.error.message || "A passkey could not be saved.");
+      setStatus("PASSKEY SAVED. YOU CAN USE IT NEXT TIME YOU SIGN IN.");
+    } catch (error) {
+      setStatus(error.message, true);
+    }
+  });
   for (const [provider, label] of [["google", "LINK GOOGLE TO THIS ACCOUNT"], ["apple", "LINK APPLE TO THIS ACCOUNT"]]) {
     if (availableProviders[provider] && !linked.has(provider)) {
       linkButtons.push(makeButton(label, async () => {
@@ -143,9 +156,9 @@ async function showSignedIn(user) {
         setStatus(error.message, true);
       }
     }, true);
-    panel.append(heading, identity, email, description, setupLabel, username, saveProfile, ...linkButtons, signOut);
+    panel.append(heading, identity, email, description, setupLabel, username, saveProfile, addPasskey, ...linkButtons, signOut);
   } else {
-    panel.append(heading, identity, email, description, ...linkButtons, signOut);
+    panel.append(heading, identity, email, description, addPasskey, ...linkButtons, signOut);
   }
   setStatus("ACCOUNT CONNECTED");
 }
