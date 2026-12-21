@@ -66,5 +66,6 @@ test("social providers are exposed only when Preview credentials are configured"
   const client = await readFile(new URL("../../playerAccounts.js", import.meta.url), "utf8");
   assert.match(client, /client\.signIn\.social/);
   assert.match(client, /client\.linkSocial/);
+  assert.match(client, /client\.passkey\.addPasskey/);
   assert.match(client, /api\/player\/providers/);
 });
