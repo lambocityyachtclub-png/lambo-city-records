@@ -12,6 +12,7 @@ on:
       - "migrations/**"
       - "development/tests/playerAccountIsolation.test.js"
       - "playerAccounts.js"
+      - "hud.js"
       - "package.json"
       - "vercel.json"
       - ".github/workflows/player-account-checks.yml"
