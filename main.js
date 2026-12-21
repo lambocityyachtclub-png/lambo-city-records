@@ -204,10 +204,8 @@ const startupStages = [
     ["floor2CitySynth", () => import("./floor2CitySynth.js"), "sceneContext"],
     ["boardwalkOverlooks", () => import("./boardwalkOverlooks.js")]
   ],
-  [
-    ["hud", () => import("./hud.js"), "none"]
-  ]
-];
+  []
+].filter(stage => stage.length > 0);
 
 const yieldToRender = () =>
   new Promise(resolve => setTimeout(resolve, 0));
@@ -289,6 +287,26 @@ async function loadWorldInStages() {
   window.__lamboCityStartupFailures = [];
   window.__lamboCityStartupStatus = "loading";
   await loadDockFirstCore();
+
+  // Bring the player-facing HUD online as soon as the essential dock is ready.
+  // The account entry point must not wait for every optional district and studio module.
+  const startupScreen = document.getElementById("lc-startup-screen");
+  if (startupScreen) {
+    startupScreen.style.opacity = "0";
+    startupScreen.style.pointerEvents = "none";
+    setTimeout(() => startupScreen.remove(), 450);
+  }
+  try {
+    const hudModule = await import("./hud.js");
+    if (!hudModule.default || typeof hudModule.default.init !== "function") {
+      throw new Error("Player HUD module is invalid");
+    }
+    engine.systems.hud = hudModule.default;
+    hudModule.default.init();
+  } catch (error) {
+    recordStartupFailure("hud", "init", error);
+  }
+  await yieldToRender();
 
   for (let stageIndex = 0; stageIndex < startupStages.length; stageIndex++) {
     const stage = startupStages[stageIndex];
