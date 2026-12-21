@@ -12,6 +12,14 @@
     "api/alive/auth-handler.js": {
       "includeFiles": "alive/server/**/*",
       "maxDuration": 30
+    },
+    "api/auth/[...all].js": {
+      "includeFiles": "server/**/*",
+      "maxDuration": 30
+    },
+    "api/player/profile.js": {
+      "includeFiles": "server/**/*",
+      "maxDuration": 30
     }
   },
   "rewrites": [
