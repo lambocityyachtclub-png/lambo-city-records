@@ -156,8 +156,12 @@ After recovery:
 3. Ask the owner to visually verify the world on device.
 4. Only create a new owner-approved recovery point when the owner explicitly says the result is accepted/saved.
 
+### Owner & technical working agreement (mandatory)
+
+All ChatGPT, AI assistants, ALIVE workers, coding agents, developers, and contributors must follow [`docs/LAMBO_CITY_WORKING_AGREEMENT.md`](docs/LAMBO_CITY_WORKING_AGREEMENT.md). It defines the standing owner/technical-team relationship, preservation-first execution, visual-quality protection, bounded ALIVE autonomy, plain-language communication, task verification, and explicit owner approval gates. This agreement supplements the guardrails and recovery protocol; it does not grant blanket permission to deploy, merge to production, delete work, or make irreversible changes.
+
 ### Mandatory ChatGPT / AI agent startup instruction
 
-Any ChatGPT, coding agent, automated worker, or future contributor working in this repository MUST read `PROJECT_GUARDRAILS.md` and `docs/PROJECT_RECOVERY_AND_RECONCILIATION_PROTOCOL.md` before planning or editing. It must then read the applicable canonical blueprints and inspect the live project and relevant branch history. It must not treat chat memory, a prior assistant summary, a single branch, or a successful deployment as a substitute for repository inspection.
+Any ChatGPT, coding agent, automated worker, or future contributor working in this repository MUST read `PROJECT_GUARDRAILS.md`, `docs/LAMBO_CITY_WORKING_AGREEMENT.md`, and `docs/PROJECT_RECOVERY_AND_RECONCILIATION_PROTOCOL.md` before planning or editing. It must then read the applicable canonical blueprints and inspect the live project and relevant branch history. It must not treat chat memory, a prior assistant summary, a single branch, or a successful deployment as a substitute for repository inspection.
 
 **Default when uncertain: preserve all existing work, make no destructive change, and continue the audit.**
