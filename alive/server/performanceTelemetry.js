@@ -100,8 +100,8 @@ export function sanitizePerformanceTelemetry(input) {
 export function createPerformanceTelemetryStore(options = {}) {
   const pool = options.pool;
   const clock = options.now || (() => Date.now());
-  if (!pool || typeof pool.connect !== "function" || typeof pool.query !== "function") {
-    throw new Error("A PostgreSQL pool with connect() and query() is required.");
+  if (!pool || typeof pool.connect !== "function") {
+    throw new Error("A PostgreSQL pool with connect() is required.");
   }
   return Object.freeze({
     async record(input) {
@@ -143,6 +143,7 @@ export function createPerformanceTelemetryStore(options = {}) {
       }
     },
     async latest(limit = 12) {
+      if (typeof pool.query !== "function") throw new Error("A PostgreSQL pool with query() is required for report reads.");
       const safeLimit = Math.min(12, Math.max(1, Number.isInteger(limit) ? limit : 12));
       const [countResult, rowsResult] = await Promise.all([
         pool.query("SELECT COUNT(*)::int AS count FROM public.lambo_alive_performance_telemetry"),
