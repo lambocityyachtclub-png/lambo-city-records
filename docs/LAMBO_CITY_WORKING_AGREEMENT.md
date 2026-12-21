@@ -125,4 +125,6 @@ The milestone is the private owner-control and monitoring foundation for LAMBO C
 
 The owner may change this priority at any time. Until then, keep the work focused, report blockers plainly, and ask the owner to do only the final device actions that genuinely require their presence.
 
+**Automatic sunset:** Once every item in the completion gate has been verified, treat this as a completed one-time milestone rather than a permanent priority. In the same follow-up, remove the active-priority instructions from this agreement, `AGENTS.md`, and `README.md` (or replace them with a brief completed-status note only if the owner asks to retain a record). Do not leave the temporary priority active after completion. This sunset does not remove the separate standing rules for owner control, privacy, preservation, or production approval.
+
 **Default when uncertain: preserve the existing work, do not take consequential action, explain the issue plainly, and continue with the safest useful step.**
