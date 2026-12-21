@@ -103,7 +103,25 @@ async function showSignedIn(user) {
       setStatus(error.message, true);
     }
   });
-  panel.append(heading, identity, email, description, signOut);
+  const client = await getAuthClient();
+  const accountsResult = await client.listAccounts().catch(() => ({ data: [] }));
+  const linked = new Set((accountsResult.data || []).map(account => account.providerId));
+  const linkButtons = [];
+  for (const [provider, label] of [["google", "LINK GOOGLE TO THIS ACCOUNT"], ["apple", "LINK APPLE TO THIS ACCOUNT"]]) {
+    if (availableProviders[provider] && !linked.has(provider)) {
+      linkButtons.push(makeButton(label, async () => {
+        try {
+          setStatus("CONNECTING THIS SIGN-IN TO YOUR PLAYER ACCOUNT...");
+          const result = await client.linkSocial({ provider, callbackURL: window.location.href });
+          if (result?.error) throw new Error(result.error.message || "This sign-in could not be linked.");
+          setStatus("CONFIRM THE LINK IN THE SECURE SIGN-IN WINDOW...");
+        } catch (error) {
+          setStatus(error.message, true);
+        }
+      }));
+    }
+  }
+  panel.append(heading, identity, email, description, ...linkButtons, signOut);
   setStatus("ACCOUNT CONNECTED");
 }
 
