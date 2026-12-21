@@ -187,6 +187,36 @@ export default {
     `;
     tl.appendChild(rep);
 
+    // Player account access is lazy-loaded only when the visitor asks for it.
+    const accountButton = document.createElement('button');
+    accountButton.type = 'button';
+    accountButton.textContent = 'PLAYER ACCOUNT  ·  SIGN IN / JOIN';
+    accountButton.setAttribute('aria-label', 'Open LAMBO CITY player account');
+    accountButton.style.cssText = `
+      min-height:38px;padding:9px 12px;border-radius:8px;
+      border:1px solid rgba(218,190,130,.48);
+      background:rgba(8,7,12,.82);color:#e8c879;
+      font:700 9px Arial,sans-serif;letter-spacing:1.2px;
+      cursor:pointer;pointer-events:all;touch-action:manipulation;
+    `;
+    accountButton.addEventListener('click', async () => {
+      accountButton.disabled = true;
+      try {
+        const module = await import("./playerAccounts.js");
+        if (!this._playerAccountModuleInitialized) {
+          module.default.init();
+          this._playerAccountModuleInitialized = true;
+        }
+        window.dispatchEvent(new Event("lc-open-player-account"));
+      } catch (error) {
+        console.error("LAMBO CITY player account could not open:", error?.message || "unknown error");
+        accountButton.textContent = 'ACCOUNT UNAVAILABLE · TRY AGAIN';
+      } finally {
+        accountButton.disabled = false;
+      }
+    });
+    tl.appendChild(accountButton);
+
     hud.appendChild(tl);
   },
 
