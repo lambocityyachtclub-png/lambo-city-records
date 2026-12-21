@@ -94,6 +94,23 @@ test("world material resource budgets reject extra lights and oversized textures
   assert.equal(oversizedTexture.decision, "owner_approval_required");
 });
 
+test("performance contract authorizes bounded diagnostics in the runtime engine without authorizing production deployment", () => {
+  const contract = getProjectContract("performance-quality");
+  assert.ok(contract.allowedPaths.includes("engine.js"));
+  assert.ok(contract.allowedPaths.includes("performanceMonitor.js"));
+  assert.ok(contract.allowedPaths.includes("development/tests/"));
+  assert.equal(contract.resourceBudget.maxNewDependencies, 0);
+  const isolated = evaluateProjectAction("performance-quality", "prepare_isolated_change", {
+    changedPaths: ["engine.js", "performanceMonitor.js", "development/tests/runtimeDiagnostics.test.js"],
+    changedFiles: 3,
+    linesChanged: 300,
+    newDependencies: 0,
+    maxAddedFrameLoopWorkMs: 0.1
+  });
+  assert.equal(isolated.authorized, true);
+  assert.equal(evaluateProjectAction("performance-quality", "deploy_production").decision, "owner_approval_required");
+});
+
 test("performance changes require frame-loop measurement within the contract budget", () => {
   const result = evaluateProjectAction("performance-quality", "prepare_isolated_change", {
     changedPaths: ["deviceGraphics.js"],
