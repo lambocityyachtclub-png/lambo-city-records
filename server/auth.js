@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { emailOTP } from "better-auth/plugins";
 import { passkey } from "@better-auth/passkey";
 import { Pool } from "pg";
+import { sign as cryptoSign } from "node:crypto";
 import { getPlayerAuthOriginConfig } from "./origin.js";
 import { getPlayerDatabaseUrl } from "./databaseTargets.js";
 
@@ -16,6 +17,38 @@ if (typeof authSecret !== "string" || authSecret.length < 32) {
 }
 
 const authOrigin = getPlayerAuthOriginConfig();
+function generateAppleClientSecret() {
+  const clientId = process.env.APPLE_CLIENT_ID;
+  const teamId = process.env.APPLE_TEAM_ID;
+  const keyId = process.env.APPLE_KEY_ID;
+  const privateKey = process.env.APPLE_PRIVATE_KEY?.replace(/\\\\n/g, "\\n");
+  if (!clientId || !teamId || !keyId || !privateKey) {
+    throw new Error("Sign in with Apple credentials are incomplete.");
+  }
+  const now = Math.floor(Date.now() / 1000);
+  const header = Buffer.from(JSON.stringify({ alg: "ES256", kid: keyId })).toString("base64url");
+  const payload = Buffer.from(JSON.stringify({
+    iss: teamId,
+    iat: now,
+    exp: now + 180 * 24 * 60 * 60,
+    aud: "https://appleid.apple.com",
+    sub: clientId
+  })).toString("base64url");
+  const signingInput = header + "." + payload;
+  const signature = cryptoSign("sha256", Buffer.from(signingInput), {
+    key: privateKey,
+    dsaEncoding: "ieee-p1363"
+  }).toString("base64url");
+  return signingInput + "." + signature;
+}
+
+const appleConfigured = Boolean(
+  process.env.APPLE_CLIENT_ID &&
+  process.env.APPLE_TEAM_ID &&
+  process.env.APPLE_KEY_ID &&
+  process.env.APPLE_PRIVATE_KEY
+);
+
 export const pool = new Pool({
   connectionString: databaseUrl,
   ssl: { rejectUnauthorized: false },
@@ -58,7 +91,7 @@ export const auth = betterAuth({
   baseURL: authOrigin.baseURL,
   advanced: { cookiePrefix: "lambo-player" },
   secret: authSecret,
-  trustedOrigins: [...authOrigin.trustedOrigins],
+  trustedOrigins: [...authOrigin.trustedOrigins, ...(appleConfigured ? ["https://appleid.apple.com"] : [])],
   database: pool,
   emailAndPassword: { enabled: false },
   // Player accounts may add another provider only after an authenticated, explicit link action.
@@ -74,11 +107,14 @@ export const auth = betterAuth({
         clientSecret: process.env.GOOGLE_CLIENT_SECRET
       }
     } : {}),
-    ...(process.env.APPLE_CLIENT_ID && process.env.APPLE_CLIENT_SECRET ? {
-      apple: {
+    ...(appleConfigured ? {
+      apple: async () => ({
         clientId: process.env.APPLE_CLIENT_ID,
-        clientSecret: process.env.APPLE_CLIENT_SECRET
-      }
+        clientSecret: generateAppleClientSecret(),
+        mapProfileToUser: profile => ({
+          email: profile.email ?? `${profile.sub}@apple.placeholder.invalid`
+        })
+      })
     } : {})
   },
   plugins: [
