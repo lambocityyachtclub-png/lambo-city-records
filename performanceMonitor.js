@@ -152,7 +152,7 @@ function sendOwnerTelemetry(now, health) {
 
   // A low-frequency census is collected only after the server confirms an
   // authenticated owner session. It never runs in the render hot path.
-  if (!snapshot.sceneCensus) snapshot.sceneCensus = readSceneCensus();
+  snapshot.sceneCensus = readSceneCensus();
   const systemRows = window.__lamboCitySystemPerformance?.systems || [];
   const metrics = {
     fps: snapshot.fps,
