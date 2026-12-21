@@ -8,8 +8,10 @@ import Input from "./input.js";
 import Collision from "./collision.js";
 import Player from "./player.js";
 import PerformanceMonitor from "./performanceMonitor.js";
+import { createAdaptiveExecutionEngine } from "./alive/runtime/adaptiveExecutionEngine.js";
 
 const engine = new Engine();
+const adaptiveExecutionEngine = createAdaptiveExecutionEngine();
 engine.registerSystems({
   // Keep the original system key order so the per-frame update sequence
   // remains unchanged while optional systems are imported later.
@@ -84,6 +86,8 @@ engine.registerSystems({
   boardwalkOverlooks: undefined,
   input: Input,
   player: Player,
+  // Runs after Player.update so ALIVE sees the current world position.
+  aliveAdaptiveExecution: adaptiveExecutionEngine,
   hud: undefined,
   performanceMonitor: PerformanceMonitor
 });
