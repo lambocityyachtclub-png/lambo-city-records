@@ -235,7 +235,7 @@ import { passkeyClient } from "https://esm.sh/@better-auth/passkey@1.7.23/client
       headers: { "x-alive-owner-enrollment-token": enrollmentToken }
     }).then(data => {
       ownerEmail = data.email;
-      $("setupIdentity").textContent = "Private owner identity verified. No email address or password needs to be entered.";
+      $("setupIdentity").textContent = "Private owner identity verified. Create your password below to finish setup.";
       $("setupIdentity").className = "message ok";
       $("createOwnerButton").disabled = false;
     }).catch(error => {
