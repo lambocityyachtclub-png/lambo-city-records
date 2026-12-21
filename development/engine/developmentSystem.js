@@ -7,6 +7,7 @@
  */
 
 import { createDevelopmentDirector } from "./developmentDirector.js";
+import { createCrossSystemCoordinator, CROSS_SYSTEM_COORDINATOR_VERSION } from "./crossSystemCoordinator.js";
 import { createDevelopmentRegistry, MODULE_TYPES } from "./developmentRegistry.js";
 import { getDevelopmentPolicy } from "../policies/developmentPolicy.js";
 import {
@@ -30,7 +31,7 @@ import { createLivingContractEngine } from "../contracts/livingContractEngine.js
 import { createPostgresDevelopmentStorage } from "../storage/postgresDevelopmentStorage.js";
 import { createPerformanceAdvisor, PERFORMANCE_ADVISOR_VERSION } from "../blueprints/performanceAdvisor.mjs";
 
-export const DEVELOPMENT_SYSTEM_VERSION = "1.6.0";
+export const DEVELOPMENT_SYSTEM_VERSION = "1.7.0";
 
 export const DEVELOPMENT_SYSTEM_STATUS = Object.freeze({
   READY: "ready",
@@ -239,6 +240,22 @@ export async function createDevelopmentSystem(options = {}) {
     });
   }
 
+  const crossSystemCoordinator = createCrossSystemCoordinator({ registry, livingContractEngine });
+  registry.registerModule({
+    id: "alive-cross-system-coordinator",
+    name: "ALIVE Cross-System Coordinator",
+    type: MODULE_TYPES.ENGINE,
+    version: CROSS_SYSTEM_COORDINATOR_VERSION,
+    path: "development/engine/crossSystemCoordinator.js",
+    enabled: true,
+    capabilities: [
+      "cross-system-intent-routing",
+      "dependency-ordered-capability-plans",
+      "owner-approval-preserving-coordination"
+    ],
+    description: "Routes development intent plans to existing ALIVE capability owners without executing tasks or changing project files."
+  });
+
   let status = DEVELOPMENT_SYSTEM_STATUS.READY;
 
   function getStatus() {
@@ -256,6 +273,7 @@ export async function createDevelopmentSystem(options = {}) {
       projectDiscovery: projectDiscovery.getSnapshot(),
       performanceAdvisor: performanceAdvisor.getSnapshot(),
       livingContractEngine: livingContractEngine.getSnapshot(),
+      crossSystemCoordinator: crossSystemCoordinator.getSnapshot(),
       worker: worker
         ? worker.getSnapshot()
         : {
@@ -291,6 +309,8 @@ export async function createDevelopmentSystem(options = {}) {
     worldRunner.setEnabled(false);
     projectDiscovery.setEnabled(false);
     livingContractEngine.setEnabled(false);
+    crossSystemCoordinator.setEnabled(false);
+    registry.setModuleEnabled("alive-cross-system-coordinator", false);
     if (worker) {
       worker.setEnabled(false);
       registry.setModuleEnabled("development-worker", false);
@@ -304,6 +324,8 @@ export async function createDevelopmentSystem(options = {}) {
     worldRunner.setEnabled(true);
     projectDiscovery.setEnabled(true);
     livingContractEngine.setEnabled(true);
+    crossSystemCoordinator.setEnabled(true);
+    registry.setModuleEnabled("alive-cross-system-coordinator", true);
     if (worker) {
       worker.setEnabled(workerEnabled);
       registry.setModuleEnabled("development-worker", workerEnabled);
@@ -336,6 +358,13 @@ export async function createDevelopmentSystem(options = {}) {
       throw new Error("The development system is disabled.");
     }
     return livingContractEngine.planIntent(intent);
+  }
+
+  function coordinateIntent(intent) {
+    if (status !== DEVELOPMENT_SYSTEM_STATUS.READY) {
+      throw new Error("The development system is disabled.");
+    }
+    return crossSystemCoordinator.planIntent(intent);
   }
 
   async function submitIntent(intent) {
@@ -399,6 +428,7 @@ export async function createDevelopmentSystem(options = {}) {
     projectDiscovery,
     performanceAdvisor,
     livingContractEngine,
+    crossSystemCoordinator,
     getStatus,
     getSnapshot,
     evaluateAction,
@@ -406,6 +436,7 @@ export async function createDevelopmentSystem(options = {}) {
     getProjectDiscoverySnapshot,
     auditPerformance,
     planIntent,
+    coordinateIntent,
     submitIntent,
     enable,
     disable,
