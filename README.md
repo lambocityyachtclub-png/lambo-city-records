@@ -12,7 +12,7 @@ Do not treat `main`, production, or any single branch as the complete project. I
 
 ## Current owner-directed priority
 
-The immediate top execution priority is completing and verifying the **private ALIVE owner account, iPad passkey access, and owner-only performance telemetry bridge**. Follow the completion gate and safety boundaries in [Section 10 of the Owner & Technical Working Agreement](docs/LAMBO_CITY_WORKING_AGREEMENT.md#10-current-owner-directed-execution-priority-private-alive-owner-access-and-telemetry). Do not divert into unrelated optional work until that milestone is verified or the owner changes the priority.
+The immediate top execution priority is completing and verifying the **private ALIVE owner account, iPad passkey access, and owner-only performance telemetry bridge**. Follow the completion gate and safety boundaries in [Section 10 of the Owner & Technical Working Agreement](docs/LAMBO_CITY_WORKING_AGREEMENT.md#10-current-owner-directed-execution-priority-private-alive-owner-access-and-telemetry). Do not divert into unrelated optional work until that milestone is verified or the owner changes the priority. Once verified, remove this temporary priority notice as directed in the working agreement.
 
 This priority does not require account creation to enter or explore the world, and it does not authorize production deployment, billing changes, or security exceptions.
 
