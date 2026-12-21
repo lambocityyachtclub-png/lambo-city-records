@@ -1,5 +1,5 @@
 // performanceMonitor.js
-// LAMBO CITY — lightweight renderer and frame-time diagnostics.
+// LAMBO CITY — lightweight renderer, startup, and transfer diagnostics.
 // Enable the optional overlay with ?perf=1. No default HUD or storage.
 
 let renderer = null;
@@ -9,6 +9,7 @@ let frames = 0;
 let lastFrameAt = 0;
 let smoothedFrameMs = 0;
 let snapshot = null;
+let startupStartedAt = 0;
 
 function makeOverlay() {
   const element = document.createElement("div");
@@ -19,7 +20,7 @@ function makeOverlay() {
     "left:10px",
     "z-index:9999",
     "padding:9px 11px",
-    "min-width:190px",
+    "min-width:210px",
     "border:1px solid rgba(216,180,117,.55)",
     "border-radius:8px",
     "background:rgba(5,8,13,.86)",
@@ -45,11 +46,32 @@ function readRendererStats() {
   };
 }
 
+function captureReadiness(now) {
+  if (!snapshot) return;
+  // Core-ready means controls plus water, dock, and dock path are ready.
+  if (window.__lamboCityDockReadiness?.ready === true && snapshot.coreReadyMs === null) {
+    snapshot.coreReadyMs = Math.round(now - startupStartedAt);
+  }
+  // Full-world-ready is deliberately separate from the playable core.
+  if (window.__lamboCityWorldReady === true && snapshot.worldReadyMs === null) {
+    snapshot.worldReadyMs = Math.round(now - startupStartedAt);
+  }
+}
+
+function readPaintMetrics() {
+  const paints = performance.getEntriesByType?.("paint") || [];
+  const firstContentfulPaint = paints.find(item => item.name === "first-contentful-paint");
+  if (firstContentfulPaint && snapshot.firstContentfulPaintMs === null) {
+    snapshot.firstContentfulPaintMs = Math.round(firstContentfulPaint.startTime);
+  }
+}
+
 export default {
   init(renderer_) {
     renderer = renderer_;
     lastSampleAt = performance.now();
     lastFrameAt = lastSampleAt;
+    startupStartedAt = lastSampleAt;
 
     const params = new URLSearchParams(window.location.search);
     if (params.get("perf") === "1") overlay = makeOverlay();
@@ -69,30 +91,60 @@ export default {
       hardwareThreads: navigator.hardwareConcurrency ?? null,
       graphicsTier: graphics.tier || "unknown",
       graphicsLabel: graphics.label || "Unspecified",
+      coreReadyMs: null,
       worldReadyMs: null,
+      firstContentfulPaintMs: null,
       resourceBytes: 0,
+      encodedResourceBytes: 0,
       resourceCount: 0,
+      networkResourceCount: 0,
+      zeroTransferSizeResourceCount: 0,
       longTasks: 0,
       loadMetricsSampledAt: null
     };
 
-    // Aggregate timings only; never retain URLs, query strings, or user content.
+    // Navigation timings are relative to the document navigation start.
     const navigation = performance.getEntriesByType?.("navigation")?.[0];
     if (navigation) {
+      snapshot.responseStartMs = Math.round(navigation.responseStart || 0);
+      snapshot.domInteractiveMs = Math.round(navigation.domInteractive || 0);
       snapshot.domContentLoadedMs = Math.round(navigation.domContentLoadedEventEnd || 0);
       snapshot.loadEventMs = Math.round(navigation.loadEventEnd || 0);
     }
-    let worldReadyStartedAt = performance.now();
+
     const readLoadMetrics = () => {
       const resources = performance.getEntriesByType?.("resource") || [];
-      snapshot.resourceCount = resources.length;
-      snapshot.resourceBytes = resources.reduce((total, item) =>
-        total + (Number(item.transferSize) || Number(item.encodedBodySize) || 0), 0);
-      snapshot.loadMetricsSampledAt = Math.round(performance.now());
-      if (window.__lamboCityWorldReady && snapshot.worldReadyMs === null) {
-        snapshot.worldReadyMs = Math.round(performance.now() - worldReadyStartedAt);
+      let networkBytes = 0;
+      let encodedBytes = 0;
+      let networkCount = 0;
+      let zeroTransferCount = 0;
+
+      for (const item of resources) {
+        const transferSize = Number(item.transferSize);
+        const encodedBodySize = Number(item.encodedBodySize);
+        if (Number.isFinite(transferSize) && transferSize > 0) {
+          networkBytes += transferSize;
+          networkCount += 1;
+        } else if (transferSize === 0) {
+          // Zero may mean cache reuse or restricted cross-origin timing; do not
+          // misreport it as a fresh network transfer.
+          zeroTransferCount += 1;
+        }
+        if (Number.isFinite(encodedBodySize) && encodedBodySize > 0) {
+          encodedBytes += encodedBodySize;
+        }
       }
+
+      snapshot.resourceCount = resources.length;
+      snapshot.resourceBytes = networkBytes;
+      snapshot.encodedResourceBytes = encodedBytes;
+      snapshot.networkResourceCount = networkCount;
+      snapshot.zeroTransferSizeResourceCount = zeroTransferCount;
+      snapshot.loadMetricsSampledAt = Math.round(performance.now());
+      readPaintMetrics();
+      captureReadiness(performance.now());
     };
+
     readLoadMetrics();
     this._readLoadMetrics = readLoadMetrics;
     if (typeof PerformanceObserver !== "undefined") {
@@ -112,6 +164,7 @@ export default {
     if (!renderer || !snapshot) return;
 
     const now = performance.now();
+    captureReadiness(now);
     const frameMs = Math.max(0, now - lastFrameAt);
     lastFrameAt = now;
     if (frameMs > 0) {
@@ -148,8 +201,12 @@ export default {
         "TEXTURES     " + snapshot.textures,
         "PROGRAMS     " + snapshot.programs,
         "PIXEL RATIO  " + snapshot.pixelRatio,
+        "CORE READY   " + (snapshot.coreReadyMs === null ? "pending" : snapshot.coreReadyMs + " ms"),
         "WORLD READY  " + (snapshot.worldReadyMs === null ? "pending" : snapshot.worldReadyMs + " ms"),
-        "TRANSFER     " + Math.round(snapshot.resourceBytes / 1024) + " KB / " + snapshot.resourceCount + " files",
+        "FCP          " + (snapshot.firstContentfulPaintMs === null ? "pending" : snapshot.firstContentfulPaintMs + " ms"),
+        "NETWORK TX   " + Math.round(snapshot.resourceBytes / 1024) + " KB / " + snapshot.networkResourceCount + " files",
+        "RESOURCE     " + Math.round(snapshot.encodedResourceBytes / 1024) + " KB encoded / " + snapshot.resourceCount + " files",
+        "ZERO TX SIZE " + snapshot.zeroTransferSizeResourceCount + " (cache/restricted)",
         "LONG TASKS   " + snapshot.longTasks,
         "VIEWPORT     " + snapshot.viewport
       ].join("\n");
