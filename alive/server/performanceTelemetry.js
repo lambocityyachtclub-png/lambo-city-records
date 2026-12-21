@@ -155,7 +155,11 @@ export function createPerformanceTelemetryStore(options = {}) {
         count: Number(countResult.rows?.[0]?.count || 0),
         reports: (rowsResult.rows || []).map(row => ({
           receivedAt: row.received_at,
-          metrics: row.metrics && typeof row.metrics === "object" ? row.metrics : {}
+          metrics: sanitizePerformanceTelemetry({
+            schemaVersion: 1,
+            metrics: row.metrics && typeof row.metrics === "object" ? row.metrics : {},
+            health: row.metrics && typeof row.metrics === "object" ? row.metrics.health : undefined
+          })
         }))
       });
     }
