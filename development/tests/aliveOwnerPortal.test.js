@@ -14,7 +14,7 @@ test("ALIVE owner portal keeps its enrollment invitation in the URL fragment onl
   assert.doesNotMatch(html, /ALIVE_OWNER_ENROLLMENT_SECRET/);
 });
 
-test("telemetry dashboard read returns a bounded, privacy-minimized report list", async () => {
+test("telemetry dashboard read returns bounded, sanitized report data", async () => {
   const calls = [];
   const pool = {
     async query(sql, values) {
@@ -25,7 +25,7 @@ test("telemetry dashboard read returns a bounded, privacy-minimized report list"
         metrics: { fps: 12, frameMs: 80, drawCalls: 5000, ownerEmail: "must-not-be-present" }
       }] };
     },
-    async connect() { throw new Error("readLatest must not need a write connection"); }
+    async connect() { throw new Error("latest must not need a write connection"); }
   };
   const store = createPerformanceTelemetryStore({ pool });
   const result = await store.latest(500);
@@ -33,5 +33,5 @@ test("telemetry dashboard read returns a bounded, privacy-minimized report list"
   assert.equal(result.reports.length, 1);
   assert.equal(calls[1].values[0], 12);
   assert.equal(result.reports[0].metrics.fps, 12);
-  assert.equal(result.reports[0].metrics.ownerEmail, "must-not-be-present");
+  assert.equal("ownerEmail" in result.reports[0].metrics, false);
 });
