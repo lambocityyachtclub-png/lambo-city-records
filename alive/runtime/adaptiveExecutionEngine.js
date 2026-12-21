@@ -79,9 +79,9 @@ function approachZoneAt(position, excludeId = null) {
     .filter(zone => zone.id !== excludeId)
     .map(zone => ({
       zone,
-      distance: zone.center
-        ? distanceToZone(position, zone)
-        : distanceToZone(position, { bounds: zone.approach })
+      // Rank eligible approach areas by distance to the actual destination,
+      // not distance to the broad approach rectangle.
+      distance: distanceToZone(position, zone)
     }))
     .filter(item => item.zone.center
       ? item.distance <= item.zone.approachRadius
