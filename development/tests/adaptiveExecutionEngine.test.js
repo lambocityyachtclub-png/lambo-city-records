@@ -9,7 +9,7 @@ function harness() {
     engine,
     setTime(value) { time = value; },
     update(x, z) {
-      return engine.update({ player: { position: { x, y: 1.3, z } } });
+      return engine.update(0, { player: { position: { x, y: 1.3, z } } });
     }
   };
 }
@@ -67,7 +67,7 @@ test("missing player data is safe and does not replace the last valid plan", () 
   h.setTime(100);
   const valid = h.update(0, 10);
   h.setTime(300);
-  const invalid = h.engine.update({});
+  const invalid = h.engine.update(0, {});
   assert.equal(invalid, valid);
 });
 
