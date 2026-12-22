@@ -92,6 +92,18 @@ async function showSignedIn(user) {
   const description = document.createElement("p");
   description.textContent = "Your LAMBO CITY identity is connected. Your account can carry your profile and messages across supported devices.";
   description.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 16px;";
+  const passportButton = makeButton("VIEW MY PASSPORT & BOARDING PASS", async () => {
+    try {
+      const { openYachtClubPassport } = await import("./yachtClubPassportExperience.js");
+      openYachtClubPassport({
+        displayName: profile?.username || user.name || "LAMBO CITY PLAYER"
+      });
+    } catch (error) {
+      setStatus(error.message || "The passport preview could not be opened.", true);
+    }
+  }, true);
+  passportButton.style.marginBottom = "10px";
+
   const signOut = makeButton("SIGN OUT", async () => {
     try {
       const client = await getAuthClient();
@@ -102,7 +114,7 @@ async function showSignedIn(user) {
       setStatus(error.message, true);
     }
   });
-  panel.append(heading, identity, email, description, signOut);
+  panel.append(heading, identity, email, description, passportButton, signOut);
   setStatus("ACCOUNT CONNECTED");
 }
 
