@@ -143,8 +143,8 @@ export default {
     // A warm, polished arrival threshold reinforces the lobby-to-auditorium transition.
     addBox(root, "auditoriumArrivalThreshold", [32, 0.16, 2.2],
       [0, 2.32, 74.8], champagne);
-    addBox(root, "auditoriumArrivalRunner", [22, 0.08, 8.5],
-      [0, 2.24, 80.0], warmStone);
+    addBox(root, "auditoriumArrivalRunner", [22, 0.08, 2.8],
+      [0, 2.24, 76.2], warmStone);
     for (const side of [-1, 1]) {
       addBox(root, "auditoriumArrivalPortalPier_" + side, [0.7, 9.5, 0.8],
         [side * 16.2, 7.1, 75.2], obsidian);
