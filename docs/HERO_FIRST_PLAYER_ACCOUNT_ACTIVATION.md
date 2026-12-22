@@ -28,6 +28,10 @@ The dedicated Neon project is `lambo-city-player-accounts`, branch `player-accou
 
 The assistant cannot complete the email verification or device passkey ceremony on the user's behalf. No account row should be manually inserted or created without the user's verified email and passkey ceremony.
 
+## Current check status
+
+The four existing repository checks on this PR's latest commit passed: Development Engine Tests, World System Checks, Floor 2 Studio Checks, and Festival Main Stage Upgrade Checks. Vercel has not yet produced a deployment for the latest account-backend commit because the project hit its daily Preview deployment build-rate limit. The only currently listed READY deployment is an earlier commit and must not be used to test first-account enrollment.
+
 ## Release and privacy boundaries
 
 - Preview only. No production environment variables, production database, or production deployment were changed.
