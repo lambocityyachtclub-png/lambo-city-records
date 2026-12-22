@@ -93,6 +93,34 @@ test("delegated editor and viewer grants cannot replace personal ownership", () 
   assert.equal(validatePersonalIdentity(identity).length, 0);
 });
 
+test("duplicate delegated grants are collapsed without privilege escalation", () => {
+  const identity = createPersonalIdentity({
+    identityId: "identity-duplicate-guard",
+    ownerId: "owner",
+    displayName: "Shared Character",
+    characterForm: "stylized",
+    grants: [
+      { subjectId: "guest", role: "viewer", permissions: ["view"] },
+      { subjectId: "guest", role: "editor", permissions: ["view", "edit"] }
+    ]
+  });
+  assert.equal(identity.grants.length, 1);
+  assert.equal(identity.grants[0].role, "viewer");
+  assert.equal(canAccessIdentity(identity, "guest", "editor"), false);
+  assert.deepEqual(validatePersonalIdentity(identity), []);
+});
+
+test("validator rejects duplicate delegated subjects in externally loaded records", () => {
+  const identity = {
+    ...baseIdentity(),
+    grants: [
+      { subjectId: "guest", role: "viewer", permissions: ["view"] },
+      { subjectId: "guest", role: "editor", permissions: ["view", "edit"] }
+    ]
+  };
+  assert.ok(validatePersonalIdentity(identity).some(error => /one access grant/.test(error)));
+});
+
 test("invalid records cannot weaken owner-only memory or training restrictions", () => {
   const identity = { ...baseIdentity(), privacy: { memoryAccess: "public", trainingUse: true } };
   assert.ok(validatePersonalIdentity(identity).some(error => /owner-only/.test(error)));
