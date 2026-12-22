@@ -1,6 +1,6 @@
 # Player Profile, Yacht Club ID & City Phone — Integration Audit
 
-**Status:** Preview foundation audited; live player-to-player integration is not yet safe to activate.  
+**Status:** Player-account backend routes restored on the isolated Preview branch; first-player enrollment is ready for user verification. Live player-to-player social integration remains inactive.  
 **Audited ref:** `preview/player-profile-social-phone-2026-12-22`  
 **Related work:** PR #297, stacked on PR #296.  
 **Release boundary:** Preview only. No production merge, deployment, database migration, wallet action, or membership change is authorized by this audit.
@@ -17,7 +17,7 @@
 
 ## Blocking integration finding
 
-The audited repository tree contains `api/alive/*` routes, but no `api/player/profile` route. The existing account client therefore depends on a player-profile endpoint that is not present in this repository snapshot. The profile preview's fallback display must not be mistaken for successful account-backed profile storage.
+The player-profile endpoint was missing from the initial PR #297 branch snapshot. It has now been restored at `api/player/profile.js`, with a dedicated Better Auth server at `server/auth.js`, the `/api/auth/*` handler, same-origin write protection, and an explicit `PLAYER_DATABASE_URL` target. The separate Neon project `lambo-city-player-accounts` is the only player-account database target. Its preview branch currently has zero users, profiles, passkeys, and sessions. The endpoint is code-complete but still requires a successful Preview deployment and real email/passkey acceptance.
 
 Before implementing a real profile service, confirm the authoritative player identity/session source and the intended database/project/branch. Do not reuse ALIVE owner authentication or its private owner data for ordinary player accounts.
 
@@ -62,4 +62,4 @@ Before implementing a real profile service, confirm the authoritative player ide
 
 ## Current decision
 
-The safe next implementation target is the **player identity/profile service foundation**, but it must be built against the confirmed non-production auth/database configuration. The repository evidence above does not justify inventing a schema, selecting a database branch, or connecting the stage NPC system to real player accounts. Until those facts are confirmed, keep the current work as an explicitly labeled Preview foundation.
+The player identity/profile service foundation is now restored against the dedicated non-production player database. The first account is not created automatically: the user must enter an email, verify the one-time code, and register a device passkey in the Preview. The first account's display name is prefilled as `HERO`. Do not connect stage NPC personas to player accounts or treat the first enrollment as an ALIVE owner account. Continue to keep this Preview-only until deployment and desktop/iPad acceptance pass.
