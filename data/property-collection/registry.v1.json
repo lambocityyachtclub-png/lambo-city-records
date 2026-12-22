@@ -626,7 +626,7 @@
       },
       "access": {
         "status": "restricted",
-        "notes": "A valid Yacht Club Boarding Pass NFT is intended as the entrance credential, together with authoritative LCYC access authorization. A universal passport or first NFT must not automatically confer LCYC membership. Celebrity Country Club rules remain separate and undecided."
+        "notes": "Yacht Club entry requires a member-only Boarding Pass NFT issued only after approved LCYC membership, plus authoritative access authorization. Every player may receive a separate universal first LAMBO CITY collectible; it grants no LCYC entry. Celebrity Country Club rules remain separate and undecided."
       },
       "runtime": {
         "status": "source-present",
@@ -672,7 +672,7 @@
         "Keep ALIVE owner identity, HERO artist identity, ordinary player accounts, and LCYC membership separate.",
         "Do not equate the yacht vessel at (38,-2,-28) with a separate Yacht Club tower. The physical Club/tower parcel still needs a source-backed location assignment.",
         "Owner-designated existing tower is the black-and-white building to the user's right of the stage near the roundabout; reuse it, do not create a duplicate or move it.",
-        "The Yacht Club Passport is the universal player identity; the NFT Boarding Pass is a distinct access credential. Exact first-NFT onboarding versus member-pass issuance rules must be finalized so a welcome NFT cannot bypass exclusivity.",
+        "Owner-approved policy: every player receives a universal first LAMBO CITY collectible; the separate Yacht Club Boarding Pass NFT is issued only after approved LCYC membership. Neither passport nor wallet connection grants entry.",
         "Visual direction: original deep-green repeating pattern, warm ivory, and gold; inspired by luxury green patterned leather goods without copying third-party marks or trade dress."
       ]
     },
@@ -1454,7 +1454,7 @@
       },
       "access": {
         "status": "restricted",
-        "notes": "A valid Yacht Club Boarding Pass NFT plus authoritative LCYC access authorization is intended for entry. No gate behavior is active."
+        "notes": "A member-only Yacht Club Boarding Pass NFT is issued only after approved membership and paired with authoritative LCYC access authorization. Universal first collectibles do not grant entry. No gate behavior is active."
       },
       "runtime": {
         "status": "planned",
