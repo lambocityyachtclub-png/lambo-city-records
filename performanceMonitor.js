@@ -19,6 +19,9 @@ let lastAlertAt = 0;
 let activeHealthAlert = null;
 let telemetryEnabled = false;
 let telemetryInFlight = false;
+let telemetrySessionCheckInFlight = false;
+let telemetrySessionCheckTimer = null;
+let telemetrySessionCheckFailures = 0;
 let nextTelemetryAt = 0;
 let telemetryFailures = 0;
 
@@ -125,23 +128,49 @@ function readPaintMetrics() {
   }
 }
 
+function scheduleOwnerTelemetryCheck(delayMs) {
+  if (telemetryEnabled || telemetrySessionCheckTimer !== null) return;
+  telemetrySessionCheckTimer = window.setTimeout(() => {
+    telemetrySessionCheckTimer = null;
+    enableOwnerTelemetry();
+  }, delayMs);
+}
+
 function enableOwnerTelemetry() {
-  if (typeof fetch !== "function") return;
-  fetch("/api/alive?action=telemetry-session", {
+  if (telemetryEnabled || telemetrySessionCheckInFlight || typeof fetch !== "function") return;
+  telemetrySessionCheckInFlight = true;
+  fetch("/api/alive/telemetry-session", {
     method: "GET",
     credentials: "same-origin",
     cache: "no-store",
     headers: { Accept: "application/json" }
   }).then(async response => {
-    if (!response.ok) return null;
+    if (!response.ok) {
+      telemetrySessionCheckFailures += 1;
+      const retryMs = Math.min(120000, 15000 * (2 ** Math.min(telemetrySessionCheckFailures - 1, 3)));
+      scheduleOwnerTelemetryCheck(retryMs);
+      return null;
+    }
     return response.json();
   }).then(result => {
     if (result?.enabled === true) {
+      telemetrySessionCheckFailures = 0;
       telemetryEnabled = true;
-      nextTelemetryAt = performance.now() + Math.max(30, result.intervalSeconds || 30) * 1000;
+      // Send the first report on the next normal world update. Do not make a
+      // newly verified owner wait another full reporting interval.
+      nextTelemetryAt = 0;
+      window.__lamboCityTelemetry = { status: "owner_session_verified", enabled: true };
+    } else {
+      // Configuration can be enabled after a world tab has already started.
+      window.__lamboCityTelemetry = { status: "telemetry_not_enabled", enabled: false };
+      scheduleOwnerTelemetryCheck(60000);
     }
   }).catch(() => {
-    // Telemetry is optional; network or authentication failures never affect play.
+    telemetrySessionCheckFailures += 1;
+    const retryMs = Math.min(120000, 15000 * (2 ** Math.min(telemetrySessionCheckFailures - 1, 3)));
+    scheduleOwnerTelemetryCheck(retryMs);
+  }).finally(() => {
+    telemetrySessionCheckInFlight = false;
   });
 }
 
@@ -186,7 +215,7 @@ function sendOwnerTelemetry(now, health) {
     }))
   };
 
-  fetch("/api/alive?action=telemetry", {
+  fetch("/api/alive/telemetry", {
     method: "POST",
     credentials: "same-origin",
     cache: "no-store",
@@ -197,7 +226,12 @@ function sendOwnerTelemetry(now, health) {
       signals: [...health.signals]
     } })
   }).then(response => {
-    if (response.status === 401 || response.status === 403 || response.status === 409) {
+    if (response.status === 401 || response.status === 403) {
+      telemetryEnabled = false;
+      scheduleOwnerTelemetryCheck(15000);
+      return;
+    }
+    if (response.status === 409) {
       telemetryEnabled = false;
       return;
     }
