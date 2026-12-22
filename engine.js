@@ -2,7 +2,8 @@ export default class Engine {
   constructor() {
     this.systems = {};
     this.lastTime = 0;
-    this.context = { startupPending: new Set() };
+    this.context = { startupPending: new Set(), systemFailures: [] };
+    this.failedSystems = new Set();
   }
   registerSystems(systems) {
     this.systems = systems;
@@ -95,16 +96,41 @@ export default class Engine {
     this.update(delta);
     this.render();
   };
+  disableSystem(name, phase, error) {
+    if (this.failedSystems.has(name)) return;
+    this.failedSystems.add(name);
+    const record = {
+      system: name,
+      phase,
+      message: String(error?.message || error),
+      timestamp: Date.now()
+    };
+    this.context.systemFailures.push(record);
+    if (typeof window !== "undefined") {
+      window.__lamboCitySystemFailures ||= [];
+      window.__lamboCitySystemFailures.push(record);
+      window.__lamboCityStartupError ||= name + " " + phase + ": " + record.message;
+    }
+    console.error("[LAMBO CITY] " + name + "." + phase + " failed; isolating this feature.", error);
+  }
   update(delta) {
     this.context.delta = delta;
     for (const name in this.systems) {
       if (!Object.prototype.hasOwnProperty.call(this.systems, name)) continue;
-      if (this.context.startupPending?.has(name)) continue;
-      this.systems[name]?.update?.(delta, this.context);
+      if (this.context.startupPending?.has(name) || this.failedSystems.has(name)) continue;
+      try {
+        this.systems[name]?.update?.(delta, this.context);
+      } catch (error) {
+        this.disableSystem(name, "update", error);
+      }
     }
   }
   render() {
-    if (!this.scene || !this.camera || !this.renderer) return;
-    this.renderer.render(this.scene, this.camera);
+    if (!this.scene || !this.camera || !this.renderer || this.failedSystems.has("renderer")) return;
+    try {
+      this.renderer.render(this.scene, this.camera);
+    } catch (error) {
+      this.disableSystem("renderer", "render", error);
+    }
   }
 }

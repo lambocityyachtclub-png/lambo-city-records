@@ -1,22 +1,27 @@
 # LAMBO CITY — Project Capability Ledger
 
 **Audit status:** IN PROGRESS. This is an evidence ledger, not a release approval.  
-**Last updated:** 2026-12-04 (repository activity may display 2026-12-05 UTC).  
+**Last updated:** 2026-12-05 UTC (live aliases and deployment provenance rechecked).
 **Repository:** lambocityyachtclub-png/lambo-city-records.
 
 ## 1. Current production and recovery state
 
 **There is currently no owner-approved rollback point identified. Do not treat the live site or commit 08c4633 as the correct recovery point.**
 
-- The three public aliases currently resolve to deployment dpl_6eMo3AiXjk9KzpbMRhPdst841PR2, built from commit 08c463335de6ea4d12cbffb625714c2b47bc8f23:
+- **Current live alias assignment (rechecked 2026-12-05 UTC):** all three public aliases currently resolve to deployment dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC, built from the unapproved integration branch integration/complete-project-reconciliation-2026-12-04 at commit 582b1390114ba54b5183cb3f4e7489c0403abc33:
   - www.lambocityrecords.com
-  - lambocityrecords.com
+  - lambocityrecords.com (redirects to www)
   - lambo-city-records.vercel.app
-- The owner explicitly rejected this deployment as the correct rollback point. It is a preserved live snapshot only, not an approved recovery target.
-- Current GitHub main is c35358f0788be4c22d70c4d518018d40ebda2ced. Its application runtime source is unchanged from 08c4633; the intervening main commit is documentation-only.
-- Vercel deployment dpl_B8fh8iGBpvm3NY5EvKpqWoHKqcGZ is a READY production-target build of that documentation-only main commit. It was not assigned to the public aliases and contains no new application runtime.
-- **Production incident:** deployment dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC was created with target=production from integration/complete-project-reconciliation-2026-12-04 at commit 582b1390114ba54b5183cb3f4e7489c0403abc33. The three public aliases were briefly assigned to it even though this was an assistant-generated, unapproved integration branch. That assignment was reversed; all three aliases were verified back on dpl_6eMo3AiXjk9KzpbMRhPdst841PR2. Preserve dpl_Da4q and its branch for investigation, but never treat it as an approved release.
-- safety/approved-pre-walk-of-fame-2026-12-04 points to 08c4633. safety/production-baseline-2026-12-04 points to ccaf7ba. Both are preserved snapshots only; neither is an owner-approved rollback point.
+- This is an assistant-generated integration snapshot, not an owner-approved release or recovery point. The deployment is READY and has target=production; its READY status does not establish visual or gameplay correctness.
+- The previously live deployment dpl_6eMo3AiXjk9KzpbMRhPdst841PR2 (commit 08c463335de6ea4d12cbffb625714c2b47bc8f23) is no longer assigned to the public aliases. The owner explicitly rejected it as the correct rollback point; preserve it only as historical evidence.
+- Current GitHub main at the time of this update is db8bd17da79a0b49656e217a106afacdc7e8752f. Its runtime base must be treated separately from the current live integration deployment.
+- Vercel deployment dpl_B8fh8iGBpvm3NY5EvKpqWoHKqcGZ is a READY production-target build of an earlier documentation-only main commit and is not assigned to the public aliases.
+- The source diff from deployed commit 582b139 to current main includes 46 changed files, with 5,082 deletions on the deployed integration snapshot relative to main. It removes ALIVE identity/Companion sources, HERO GLB review tooling, archived creator prototypes, and other source; the world.js diff also removes the newer HERO stage side-stair work. Do not use this deployment as a complete source baseline.
+- The current live source also contains two confirmed runtime defects: camera.js assigns pointer-listener cleanup through unbound `this`, which throws during the camera update loop before rendering; characterWardrobeSystem.js calls a mesh helper that references `THREE` without receiving it, which throws during the staged NPC initialization and prevents later stages (including marina/boardwalk, storefront detail, Convention Center, and Records HQ) from completing.
+- Safety refs created during this audit:
+  - safety/verified-main-before-first-experience-2026-12-05 -> db8bd17da79a0b49656e217a106afacdc7e8752f
+  - safety/live-unapproved-integration-snapshot-2026-12-05 -> 582b1390114ba54b5183cb3f4e7489c0403abc33
+  These refs preserve both snapshots; neither is an owner-approved rollback point.
 - The earlier Walk-of-Fame deployment dpl_34WFv77bu6MQFqLVEq3uZaGzan4P is not assigned to the public aliases. Do not reintroduce the stars.
 - No complete, reconciled project candidate has been deployed to the public aliases.
 
@@ -49,6 +54,7 @@ These current implementations are the protected runtime base. Older branches mus
 ### Specific runtime checks
 
 - The current Convention Center implementation is source-defined around the arena at x=0, z=97 with a 66-by-52 footprint. The current district ground is larger. Preserve the actual current source geometry.
+- Current main defines five VIP waterfront estates in dockLuxuryOverhaul.js at x=-16 and z=-50, -35, -20, -5, and 10; each includes a building shell/roof, estate plaque, landscaping, and a private timber/checker walkway. conferenceCenterDistrict.js separately builds eight low-rise villas. Both groups are registered in late staged startup and must be visually verified after startup repairs. The legacy models/cityModels.js helper contains three primitive cabin placeholders and a block-like HERO mansion, but is not registered and must not be activated over the current map.
 - The current main city master blueprint is only 57 lines and contains older/provisional layout information. A fuller blueprint on a separate branch has valuable owner-approved layout intent but also older Convention Center coordinates and dimensions. Reconcile the intent with current source; do not copy its old coordinates over the current world.
 - cars.js exists but is not registered in current main.js. The engine has a cars call, but the main system registry does not provide that module. There is no active drivable car experience in the current runtime.
 - villaLuxuryDetails is referenced by engine.js but the corresponding module is absent from current main. Do not assume it is active.
@@ -164,3 +170,31 @@ These changes are not in current main. They were briefly included in the unappro
 10. Obtain owner approval of the exact integrated commit before production deployment. The current live alias and old safety branches are not approved rollback points.
 
 **This ledger is intentionally incomplete where evidence is incomplete. Do not mark the project fully restored until every known unique contribution has an explicit disposition and the owner approves the exact release.**
+
+## 6. Runtime repair candidate — 2026-12-05 verification update
+
+**Candidate branch:** `integration/runtime-repair-candidate-2026-12-05`  
+**Runtime and regression-test candidate commit:** `612d566a20ee9730553dcd3fbcc95dd15b17a238` (the ledger update is a documentation-only follow-up on the same branch).  
+**Draft review:** PR #255 — https://github.com/lambocityyachtclub-png/lambo-city-records/pull/255  
+**Release status:** NOT APPROVED FOR PRODUCTION.
+
+### Confirmed fixes in the candidate
+- `camera.js`: pointer-control cleanup no longer assigns through unbound `this`; a disposer is included.
+- `characterWardrobeSystem.js`: the shared mesh helper receives the Three.js namespace explicitly. Browser verification exposed two additional call sites that still omitted it (the signature-chain and close-crop details); both are now corrected.
+- `engine.js`: runtime update/render exceptions are recorded and isolated so one feature does not terminate unrelated systems.
+- `main.js`: staged imports and initialization are isolated per module; startup reports `loading`, `ready`, `degraded`, or `failed`, with progress by stage/module. The loader yields with a zero-delay timer rather than waiting for animation-frame delivery, avoiding a startup stall when requestAnimationFrame is throttled.
+- `scripts/test-startup-isolation.mjs`: regression checks cover camera cleanup, isolated runtime failures, startup progress/yield behavior, and every wardrobe mesh-helper call passing `THREE`.
+
+### Verification evidence
+- GitHub Actions **World System Checks** passed on candidate commit `612d566a20ee9730553dcd3fbcc95dd15b17a238` (run #1738).
+- **Floor 2 Studio Checks** passed on the same candidate commit (run #2266).
+- **Festival Main Stage Upgrade Checks** passed on the same candidate commit (run #235).
+- **LAMBO CITY Change Scope Guard** passed after the PR body recorded the exact authorized file scope and founder approval (run #961).
+- A Chromium WebGL2 browser test injected the latest candidate `main.js` into the existing preview deployment (the remaining modules came from that preview's earlier commit). It reached `ready` across all 16 startup stages, loaded 73 systems, and built a scene with 4,790 objects. The audit found five VIP estate groups at the five documented coordinates, three storefront-detail roots (Club Vista, Music Store, Producer Store), seven boardwalk-named objects, fourteen runway objects, eleven Records HQ objects, both HERO security escorts, and 43 Grand Stage pier-detail objects. It recorded zero startup/system failures, zero console errors, and zero failed network requests. A mobile-sized browser context rendered the scene, showed the joystick and action buttons, and verified keyboard movement (player Z changed from 10 to 9.076); a synthetic touch event updated the joystick state. This is strong integration evidence, but it is **not** an actual iPad Safari test or owner visual acceptance, and the exact latest candidate has not yet been deployed.
+
+### Deployment and remaining release gates
+- The most recent Vercel preview deployment is still commit `b1cd46b62e94774a623f37e671c3f5912411c6ce`; it predates the latest staged-loader change in commit `334c7afc8c320175bd9567652b2b2c2159e99083` and the corrected regression test in the current head.
+- A fresh preview deployment request was blocked by Vercel's `api-deployments-free-per-day` limit (100 deployments per 24 hours; retry window 86,400 seconds). No CLI deployment fallback was available in the sandbox. Do not attempt to evade the quota.
+- Preview deployments are protected by Vercel SSO. A READY deployment or successful build alone does not prove that the owner can open the world or that it renders correctly.
+- After the deployment quota resets: deploy the exact current candidate to preview only; verify the real deployed build in Chromium and iPad Safari; inspect actual screenshots and player movement; confirm the marina, boardwalk, storefronts, five VIP waterfront estates, eight district villas, Convention Center/runway, Records HQ/Floor 2 Studio, Grand Stage, and full HERO performance.
+- Keep PR #255 draft and unmerged until those checks pass. Do not change production aliases, use the live deployment as a rollback point, or declare the first-open experience complete before owner review.
