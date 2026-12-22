@@ -114,8 +114,8 @@
         "label": "West-side waterfront storefront position in the 2026-12-06 source inventory; revalidate current source."
       },
       "access": {
-        "status": "private",
-        "notes": "Source inventory identifies Club Vista as a private waterfront club; exact runtime gate behavior needs verification."
+        "status": "unknown",
+        "notes": "The prior source inventory described the property as a private waterfront club. The owner-approved rename changes its identity to H.E.R.O Arcade, but does not by itself change any existing gate or access behavior; preserve current runtime behavior until separately audited."
       },
       "runtime": {
         "status": "source-present",
@@ -1546,12 +1546,6 @@
       "type": "candidate-host-for",
       "to": "waterfront-estate-movie",
       "note": "Movie Estate is the nearest source-built waterfront estate to the Jumbotron and is the strongest source-backed candidate for the previously described cinema cabin. No repurposing or cinema implementation is authorized by this record."
-    },
-    {
-      "from": "club-vista",
-      "type": "renamed-as",
-      "to": "club-vista",
-      "note": "Owner-approved property rename: Club Vista is now H.E.R.O Arcade. The stable property ID, parcel, physical building, and location remain unchanged; no second property exists."
     },
     {
       "from": "records-hq-floor-3",
