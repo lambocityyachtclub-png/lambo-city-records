@@ -47,8 +47,6 @@ export function getEventHallSeats(mode) {
       }
     }
     appendBalconySeats(seats, "C");
-    appendBalconySeats(seats, "F");
-    appendBalconySeats(seats, "I");
     return seats;
   }
 
@@ -70,6 +68,7 @@ export function getEventHallSeats(mode) {
         }
       }
     }
+    appendBalconySeats(seats, "F");
     return seats;
   }
 
@@ -88,6 +87,7 @@ export function getEventHallSeats(mode) {
         });
       }
     }
+    appendBalconySeats(seats, "I");
     return seats;
   }
 
