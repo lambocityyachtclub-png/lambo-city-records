@@ -14,10 +14,13 @@ function addBox(parent, name, size, position, material, options = {}) {
   return mesh;
 }
 
-function addRail(parent, name, x, y, z, width, depth, glass, trim) {
-  addBox(parent, name + "_glass", [width, 1.05, depth], [x, y + 0.72, z], glass);
-  addBox(parent, name + "_top", [width + 0.12, 0.12, depth + 0.12], [x, y + 1.3, z], trim);
-  addBox(parent, name + "_base", [width + 0.12, 0.12, depth + 0.12], [x, y + 0.12, z], trim);
+function addRail(parent, name, x, y, z, width, depth, glass, trim, rotation = 0) {
+  const panel = addBox(parent, name + "_glass", [width, 1.05, depth], [x, y + 0.72, z], glass);
+  const top = addBox(parent, name + "_top", [width + 0.12, 0.12, depth + 0.12], [x, y + 1.3, z], trim);
+  const base = addBox(parent, name + "_base", [width + 0.12, 0.12, depth + 0.12], [x, y + 0.12, z], trim);
+  panel.rotation.y = rotation;
+  top.rotation.y = rotation;
+  base.rotation.y = rotation;
 }
 
 function disposeTree(root) {
@@ -63,22 +66,26 @@ export default {
     for (const side of [-1, 1]) {
       for (let level = 0; level < 2; level += 1) {
         const deckY = level === 0 ? 6.55 : 10.55;
-        const x = side * 23.7;
-        addBox(root, "auditoriumGalleryDeck_" + side + "_" + level,
-          [7.4, 0.48, 19.5], [x, deckY, CENTER_Z], obsidian, { castShadow: true });
-        addBox(root, "auditoriumGalleryGoldReveal_" + side + "_" + level,
-          [7.5, 0.12, 19.6], [x, deckY - 0.28, CENTER_Z], champagne);
-        addRail(root, "auditoriumGalleryRail_" + side + "_" + level,
-          side * 26.9, deckY - 0.54, CENTER_Z, 0.16, 19.3, glass, champagne);
-        for (const end of [-1, 1]) {
-          addRail(root, "auditoriumGalleryEndRail_" + side + "_" + level + "_" + end,
-            x, deckY - 0.54, CENTER_Z + end * 9.55, 7.1, 0.16, glass, champagne);
+        for (let segment = 0; segment < 8; segment += 1) {
+          const z = 89 + segment * 1.7;
+          const curve = 1.4 * Math.sin((segment / 7) * Math.PI);
+          const x = side * (22.5 + curve);
+          const rotation = side * (0.22 * Math.cos((segment / 7) * Math.PI));
+          const deck = addBox(root, "auditoriumGalleryDeck_" + side + "_" + level + "_" + segment,
+            [7.4, 0.48, 2.45], [x, deckY, z], obsidian, { castShadow: true });
+          deck.rotation.y = rotation;
+          const reveal = addBox(root, "auditoriumGalleryGoldReveal_" + side + "_" + level + "_" + segment,
+            [7.5, 0.12, 2.5], [x, deckY - 0.28, z], champagne);
+          reveal.rotation.y = rotation;
+          addRail(root, "auditoriumGalleryRail_" + side + "_" + level + "_" + segment,
+            side * (26.2 + curve), deckY - 0.54, z, 0.16, 2.3, glass, champagne, rotation);
+          const fascia = addBox(root, "auditoriumGalleryFascia_" + side + "_" + level + "_" + segment,
+            [7.5, 0.72, 2.5], [x, deckY - 0.54, z], velvet);
+          fascia.rotation.y = rotation;
+          const fasciaLine = addBox(root, "auditoriumGalleryFasciaLine_" + side + "_" + level + "_" + segment,
+            [0.12, 0.12, 2.35], [side * (26.72 + curve), deckY - 0.78, z], glow);
+          fasciaLine.rotation.y = rotation;
         }
-        // Sculpted fascia makes the stepped tiers read clearly from the floor.
-        addBox(root, "auditoriumGalleryFascia_" + side + "_" + level,
-          [7.5, 0.72, 19.6], [x, deckY - 0.54, CENTER_Z], velvet);
-        addBox(root, "auditoriumGalleryFasciaLine_" + side + "_" + level,
-          [0.12, 0.12, 19.1], [side * 27.42, deckY - 0.78, CENTER_Z], glow);
       }
 
       // Private VIP viewing suites sit above the galleries without closing the sightlines.
