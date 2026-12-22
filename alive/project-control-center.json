@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "title": "LAMBO CITY project portfolio",
+  "snapshotDate": "2026-12-21",
+  "mode": "read-only",
+  "note": "Evidence-backed planning snapshot. A branch, blueprint, test, or Preview is not the same as an owner-accepted production release.",
+  "workstreams": [
+    {
+      "id": "convention-center",
+      "name": "Convention Center",
+      "status": "IN PROGRESS",
+      "summary": "Event-hall foundation and auditorium expansion are in isolated Preview candidates; exact-head CI, Preview, desktop review, and iPad Safari acceptance remain outstanding.",
+      "next": "Verify PR #290 exact-head checks and Preview, then review the full world on desktop and iPad. No merge or production release without separate approval.",
+      "evidence": [
+        {
+          "label": "PR #289",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/289"
+        },
+        {
+          "label": "PR #290",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/290"
+        }
+      ]
+    },
+    {
+      "id": "yacht-club",
+      "name": "LAMBO CITY Yacht Club",
+      "status": "FOUNDATION EXISTS",
+      "summary": "Passport direction, runway show, and character/wardrobe foundations exist. Account-connected passport persistence and membership operations are not yet verified.",
+      "next": "Reconcile passport and member-seal requirements against player accounts; keep owner, HERO, player, and membership identities separate.",
+      "evidence": [
+        {
+          "label": "PR #256",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/256"
+        },
+        {
+          "label": "PR #231",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/231"
+        },
+        {
+          "label": "PR #234",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/234"
+        }
+      ]
+    },
+    {
+      "id": "headquarters",
+      "name": "LAMBO CITY Headquarters",
+      "status": "INVENTORY REQUIRED",
+      "summary": "Existing protected HQ, elevator, private floors, Studio, and rooftop remain part of the world. Whole-destination completion has not been freshly audited.",
+      "next": "Inventory arrival, elevator, Floors 1–3, Studio, and rooftop without changing the HQ elevator or Floor 2 Studio.",
+      "evidence": []
+    },
+    {
+      "id": "cabins",
+      "name": "Cabins",
+      "status": "INVENTORY REQUIRED",
+      "summary": "Five waterfront cabin restoration work and eight arena-district villa exteriors are distinct assets; source and visual acceptance discrepancies remain.",
+      "next": "Reconcile each cabin and villa against source and full-world Preview evidence before proposing changes.",
+      "evidence": [
+        {
+          "label": "PR #270",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/270"
+        }
+      ]
+    },
+    {
+      "id": "surrounding-properties",
+      "name": "Surrounding Properties & Stores",
+      "status": "FOUNDATIONS EXIST",
+      "summary": "Three waterfront storefront facades and display windows exist; Fashion Atelier is a Preview candidate; other destination programming remains blueprint-stage.",
+      "next": "Verify each property separately and complete one destination at a time without moving parcels or duplicating HQ Studio.",
+      "evidence": [
+        {
+          "label": "PR #65",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/65"
+        },
+        {
+          "label": "PR #227",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/227"
+        },
+        {
+          "label": "PR #268",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/268"
+        },
+        {
+          "label": "PR #259",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/259"
+        },
+        {
+          "label": "PR #260",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/260"
+        }
+      ]
+    },
+    {
+      "id": "property-collection",
+      "name": "Citywide Store & Property Collection",
+      "status": "ARCHITECTURE REQUIRED",
+      "summary": "A consolidated, runtime-connected property registry and owner-facing catalog have not been verified. Existing blueprints are not an active marketplace or payment system.",
+      "next": "Reconcile inventory, then define one canonical registry for identity, location, purpose, access, runtime status, dependencies, and future commerce status. Do not activate payments.",
+      "evidence": [
+        {
+          "label": "PR #259",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/259"
+        },
+        {
+          "label": "PR #260",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/260"
+        }
+      ]
+    },
+    {
+      "id": "rooftop-skate-park",
+      "name": "Rooftop Skate Park + Dedicated Elevator",
+      "status": "APPROVED FUTURE MILESTONE",
+      "summary": "Approved as its own future workstream; no implementation candidate has been verified. It remains separate from the existing HQ elevator.",
+      "next": "Begin only after the Convention Center is accepted, with its own isolated branch and Preview.",
+      "evidence": []
+    },
+    {
+      "id": "alive",
+      "name": "ALIVE Operating System",
+      "status": "INTEGRATION IN PROGRESS",
+      "summary": "Existing owner console, contract registry, task queue, and local performance audit are present. Owner enrollment, telemetry round-trip, and complete portfolio reconciliation remain separate verification gates.",
+      "next": "Verify email-first owner access and private telemetry, then continue source/branch reconciliation. Owner enrollment must not block ordinary development.",
+      "evidence": [
+        {
+          "label": "PR #283",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/283"
+        },
+        {
+          "label": "PR #286",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/286"
+        },
+        {
+          "label": "PR #291",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/291"
+        }
+      ]
+    }
+  ],
+  "safeguards": [
+    "Read-only portfolio display; no task submission or execution is triggered by viewing it.",
+    "No secrets, credentials, private player data, or telemetry payloads are included.",
+    "No merge, production deployment, spending, deletion, or permission change is performed."
+  ]
+}
