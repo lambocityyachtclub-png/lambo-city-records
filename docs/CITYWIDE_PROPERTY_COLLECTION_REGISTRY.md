@@ -75,6 +75,53 @@ The existing Creative District property inventory was inspected against an earli
 
 The five waterfront cabins described in PR #270 and the eight arena-district villas in the older source inventory must never be merged into one count. The “last cabin beside the Jumbotron” cinema concept also remains unassigned to a specific cabin until its exact asset is identified.
 
+## First property-by-property reconciliation — 22 December 2026
+
+This pass revalidated the current `main` source at `6134353c9d0e45ca3820db031a094abda682c310` and expanded the registry with individual records for the eight arena villas and five waterfront estate/cabin properties. These are source findings, not live visual or iPad acceptance.
+
+### Eight Arena District Villas
+
+The current `conferenceCenterDistrict.js` module defines eight villa specifications and instantiates each through `addVilla`. The main building volume is 12 x 10 world units. The entry faces the boulevard and the balcony faces outward:
+
+| Record | X | Z | Balcony faces | Entry faces |
+|---|---:|---:|---|---|
+| Arena District Villa 01 | -68 | 78 | West | East |
+| Arena District Villa 02 | -68 | 112 | West | East |
+| Arena District Villa 03 | 68 | 78 | East | West |
+| Arena District Villa 04 | 68 | 112 | East | West |
+| Arena District Villa 05 | -36 | 164 | North | South |
+| Arena District Villa 06 | -12 | 164 | North | South |
+| Arena District Villa 07 | 12 | 164 | North | South |
+| Arena District Villa 08 | 36 | 164 | North | South |
+
+**Source conflict:** `cityMap.js` still marks `villaParcels.status` as `planned-not-built`, while `conferenceCenterDistrict.js` creates the eight buildings and `main.js`/ `engine.js` load and initialize the district. This registry records the actual module implementation and preserves the conflict for a separate map-contract correction. No map code or property position was changed.
+
+### Five Waterfront Cabins / VIP Estates
+
+The current `dockLuxuryOverhaul.js` module builds five named two-level VIP waterfront estates. Their main lower volume is 9 x 7 world units; each has a private timber approach extending toward the dock. The module's names are retained because they are the source's property identities:
+
+| Property | X | Z | Source identity |
+|---|---:|---:|---|
+| Movie Estate | -16 | -50 | Movie |
+| Gaming Estate | -16 | -35 | Gaming |
+| Music Estate | -16 | -20 | Music |
+| Creator Estate | -16 | -5 | Creator |
+| Executive Estate | -16 | 10 | Executive |
+
+The source calls these structures **VIP waterfront estates**; `dockPath.js` refers to their approaches as **private cabin walkways**, and PR #270 describes restoration of **five waterfront cabins**. The three references are treated as the same five-property group, not as separate sets.
+
+### Jumbotron-adjacent cabin candidate
+
+The main-stage inner LED/Jumbotron screen is source-positioned at `(X=0, Y=12, Z=-82.8)`. Of the five waterfront estates, **Movie Estate at (-16, -50)** is the closest, approximately 36.5 world units from the screen center. It is recorded as the strongest source-backed match for the previously described Jumbotron-side cinema cabin, but the registry does not rename it, repurpose it, or claim that a cinema is already installed.
+
+### Preservation and verification limits
+
+- The eight arena villas remain distinct from the five waterfront estate/cabin properties.
+- No buildings, footprints, roads, entrances, collision, cameras, or property positions were changed.
+- No access rules, ownership, bookings, commerce, payments, or tokens were activated.
+- Coordinates and dimensions are source-derived. Visual confirmation against the live world and iPad Safari remains separate.
+- The Convention Center/Jumbotron, Records HQ, Floor 2 Studio, boardwalk, and dock geometry were not edited.
+
 ## Non-negotiable preservation rules
 
 - No changes to runtime code, world geometry, property positions, roads, sidewalks, marina, dock, boardwalk, Convention Center, stage/Jumbotron, Records HQ, Floor 2 Studio, camera, player movement, collision, or account systems in this milestone.

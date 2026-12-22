@@ -62,9 +62,12 @@
       "verification": "source-review-only",
       "purpose": "Separate major public performance landmark and media destination; retain its existing relationship to the waterfront and city.",
       "location": {
-        "z": -74,
-        "coordinateStatus": "partial",
-        "label": "Source inventory records the stage system around Z=-74; X coordinate and footprint not recorded here."
+        "x": 0,
+        "z": -82.8,
+        "width": 22,
+        "depth": 0.5,
+        "coordinateStatus": "source-recorded",
+        "label": "Center of the inner main-stage LED screen at (0, 12, -82.8); the stage deck itself is centered at Z=-74."
       },
       "access": {
         "status": "unknown",
@@ -84,10 +87,17 @@
           "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/feature/lambo-city-creative-district-blueprint-2026-12-06/docs/LAMBO_CITY_CREATIVE_DISTRICT_PROPERTY_INVENTORY.md",
           "kind": "source-inventory",
           "note": "Source inventory baseline c35358f."
+        },
+        {
+          "label": "Main-stage Jumbotron screen position",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/world.js#L107-L118",
+          "kind": "source-inventory",
+          "note": "The inner LED screen is centered at X=0, Y=12, Z=-82.8."
         }
       ],
       "notes": [
-        "Do not merge this landmark into the Convention Center record."
+        "Do not merge this landmark into the Convention Center record.",
+        "Use the actual screen-panel position (0, -82.8) when evaluating nearby properties; the Grand Stage deck center is Z=-74."
       ]
     },
     {
@@ -262,8 +272,8 @@
       "verification": "source-review-only",
       "purpose": "Eight existing low-rise villa buildings on outer Convention Center district parcels; preserve as distinct assets pending per-parcel review.",
       "location": {
-        "coordinateStatus": "provisional",
-        "label": "Eight outer arena-district parcels; individual coordinates and IDs must be extracted from current source."
+        "coordinateStatus": "source-recorded",
+        "label": "Eight source-built arena villas at (-68,78), (-68,112), (68,78), (68,112), (-36,164), (-12,164), (12,164), and (36,164); individual records carry orientation and footprint."
       },
       "access": {
         "status": "unknown",
@@ -271,7 +281,7 @@
       },
       "runtime": {
         "status": "source-present",
-        "notes": "Eight villa buildings are identified in conferenceCenterDistrict.js in the 2026-12-06 source inventory."
+        "notes": "conferenceCenterDistrict.js defines and instantiates eight villa groups; main.js staged-loads that module and engine.js initializes it. This is source/runtime wiring evidence, not live visual or device acceptance. cityMap.js still labels villaParcels planned-not-built, so the map contract conflicts with the actual district module and must be reconciled separately."
       },
       "commerce": {
         "status": "not-verified",
@@ -283,30 +293,55 @@
           "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/feature/lambo-city-creative-district-blueprint-2026-12-06/docs/LAMBO_CITY_CREATIVE_DISTRICT_PROPERTY_INVENTORY.md",
           "kind": "source-inventory",
           "note": "Eight villas counted at source baseline c35358f; individual parcels not enumerated here."
+        },
+        {
+          "label": "Current arena villa construction and positions",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L636-L648",
+          "kind": "source-inventory",
+          "note": "The current source enumerates eight exact centers and calls addVilla for each."
+        },
+        {
+          "label": "Arena villa geometry and orientation",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L103-L176",
+          "kind": "source-inventory",
+          "note": "The source defines 12x10 main volumes, outward-facing balconies, boulevard-facing entries, and collision boundaries."
+        },
+        {
+          "label": "Runtime module registration",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/main.js",
+          "kind": "source-inventory",
+          "note": "The staged startup imports conferenceCenterDistrict.js."
+        },
+        {
+          "label": "Runtime module initialization",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/engine.js#L40-L46",
+          "kind": "source-inventory",
+          "note": "The engine initializes the registered conferenceCenterDistrict module."
         }
       ],
       "notes": [
-        "Do not conflate these eight villas with the five waterfront cabins or other back-street apartments."
+        "Do not conflate these eight villas with the five waterfront cabins or other back-street apartments.",
+        "Source conflict: cityMap.js still says villaParcels status is planned-not-built although conferenceCenterDistrict.js builds eight villas. Do not change cityMap.js or move parcels as part of this documentation/data reconciliation."
       ]
     },
     {
       "id": "waterfront-cabins-collection",
-      "name": "Waterfront Cabins",
+      "name": "Five Waterfront Cabins / VIP Estates",
       "recordType": "property-collection",
-      "lifecycle": "preview-candidate",
-      "verification": "preview-reported",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
       "purpose": "Five waterfront cabins referenced by the dock/cabin restoration candidate; exact identity and current appearance require comparison to the protected production baseline and a full-world Preview.",
       "location": {
-        "coordinateStatus": "not-recorded",
-        "label": "Waterfront cabin group; individual coordinates and cabin IDs not reconciled."
+        "coordinateStatus": "source-recorded",
+        "label": "Five source-built VIP waterfront estates at X=-16 and Z=-50, -35, -20, -5, and 10; individual property records carry theme and coordinates."
       },
       "access": {
         "status": "unknown",
         "notes": "Individual access/interior state not verified."
       },
       "runtime": {
-        "status": "preview-candidate",
-        "notes": "PR #270 describes restoration of five cabins and reports a READY Preview; iPad Safari acceptance remains outstanding."
+        "status": "source-present",
+        "notes": "dockLuxuryOverhaul.js builds five named VIP waterfront estates at exact coordinates; dockPath.js refers to their approaches as private cabin walkways. PR #270 separately describes restoring five waterfront cabins. The source calls them estates, so both names are retained without creating a second group."
       },
       "commerce": {
         "status": "not-verified",
@@ -318,10 +353,36 @@
           "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/270",
           "kind": "pull-request",
           "note": "Preview candidate; visual/iPad acceptance and exact asset mapping remain outstanding."
+        },
+        {
+          "label": "Five VIP waterfront estate themes",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockLuxuryOverhaul.js#L84-L92",
+          "kind": "source-inventory",
+          "note": "Defines Movie, Gaming, Music, Creator, and Executive Estate identities."
+        },
+        {
+          "label": "Five estate positions and runtime construction",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockLuxuryOverhaul.js#L1032-L1110",
+          "kind": "source-inventory",
+          "note": "Builds five estate structures at X=-16 and Z=-50, -35, -20, -5, and 10."
+        },
+        {
+          "label": "Private cabin walkway reference",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockPath.js#L1-L5",
+          "kind": "source-inventory",
+          "note": "The source explicitly refers to private cabin walkways in dockLuxuryOverhaul.js."
+        },
+        {
+          "label": "Five waterfront cabin restoration candidate PR #270",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/270",
+          "kind": "pull-request",
+          "note": "PR scope describes restoring five waterfront cabins; it does not enumerate individual property IDs or coordinates."
         }
       ],
       "notes": [
-        "Do not equate this five-cabin group with the eight arena villas."
+        "Do not equate this five-cabin group with the eight arena villas.",
+        "The current source names these five structures VIP waterfront estates; dockPath.js calls their access routes private cabin walkways, and PR #270 calls the five properties waterfront cabins. They are treated as one five-property group, not as a second set.",
+        "The five estate structures are source-present and individually located below; no interior/interaction/device acceptance is asserted."
       ]
     },
     {
@@ -577,6 +638,655 @@
       "notes": [
         "Keep ALIVE owner identity, HERO artist identity, ordinary player accounts, and LCYC membership separate."
       ]
+    },
+    {
+      "id": "arena-villa-01",
+      "name": "Arena District Villa 01",
+      "recordType": "property",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing low-rise arena-district villa; retain as a distinct property asset pending separate use/access decisions.",
+      "location": {
+        "x": -68,
+        "z": 78,
+        "width": 12,
+        "depth": 10,
+        "coordinateStatus": "source-recorded",
+        "label": "Source-defined center (-68, 78); 12x10 main building volume; outward balcony faces west, entry faces east toward the boulevard."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "The source defines an entry opening and collision boundaries, but no property-level permission or occupancy rule is established."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "conferenceCenterDistrict.js creates group arenaDistrictVilla_0; main.js staged-loads the district module and engine.js initializes it. No current visual/iPad acceptance is claimed."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No ownership, sale, rental, booking, or payment capability is established."
+      },
+      "evidence": [
+        {
+          "label": "Arena villa coordinates and instantiation",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L636-L648",
+          "kind": "source-inventory",
+          "note": "Defines this villa as source index 0 at (-68, 78), facing west."
+        },
+        {
+          "label": "Arena villa structure and entry orientation",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L103-L176",
+          "kind": "source-inventory",
+          "note": "Defines the 12x10 main volume, outward balcony, boulevard-facing entry, and wall collision."
+        }
+      ],
+      "notes": [
+        "Source group name: arenaDistrictVilla_0.",
+        "Parent collection: Arena District Villas.",
+        "Entry faces east; outward balcony faces west.",
+        "No move, rebuild, duplication, interior conversion, or access change is included."
+      ]
+    },
+    {
+      "id": "arena-villa-02",
+      "name": "Arena District Villa 02",
+      "recordType": "property",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing low-rise arena-district villa; retain as a distinct property asset pending separate use/access decisions.",
+      "location": {
+        "x": -68,
+        "z": 112,
+        "width": 12,
+        "depth": 10,
+        "coordinateStatus": "source-recorded",
+        "label": "Source-defined center (-68, 112); 12x10 main building volume; outward balcony faces west, entry faces east toward the boulevard."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "The source defines an entry opening and collision boundaries, but no property-level permission or occupancy rule is established."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "conferenceCenterDistrict.js creates group arenaDistrictVilla_1; main.js staged-loads the district module and engine.js initializes it. No current visual/iPad acceptance is claimed."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No ownership, sale, rental, booking, or payment capability is established."
+      },
+      "evidence": [
+        {
+          "label": "Arena villa coordinates and instantiation",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L636-L648",
+          "kind": "source-inventory",
+          "note": "Defines this villa as source index 1 at (-68, 112), facing west."
+        },
+        {
+          "label": "Arena villa structure and entry orientation",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L103-L176",
+          "kind": "source-inventory",
+          "note": "Defines the 12x10 main volume, outward balcony, boulevard-facing entry, and wall collision."
+        }
+      ],
+      "notes": [
+        "Source group name: arenaDistrictVilla_1.",
+        "Parent collection: Arena District Villas.",
+        "Entry faces east; outward balcony faces west.",
+        "No move, rebuild, duplication, interior conversion, or access change is included."
+      ]
+    },
+    {
+      "id": "arena-villa-03",
+      "name": "Arena District Villa 03",
+      "recordType": "property",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing low-rise arena-district villa; retain as a distinct property asset pending separate use/access decisions.",
+      "location": {
+        "x": 68,
+        "z": 78,
+        "width": 12,
+        "depth": 10,
+        "coordinateStatus": "source-recorded",
+        "label": "Source-defined center (68, 78); 12x10 main building volume; outward balcony faces east, entry faces west toward the boulevard."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "The source defines an entry opening and collision boundaries, but no property-level permission or occupancy rule is established."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "conferenceCenterDistrict.js creates group arenaDistrictVilla_2; main.js staged-loads the district module and engine.js initializes it. No current visual/iPad acceptance is claimed."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No ownership, sale, rental, booking, or payment capability is established."
+      },
+      "evidence": [
+        {
+          "label": "Arena villa coordinates and instantiation",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L636-L648",
+          "kind": "source-inventory",
+          "note": "Defines this villa as source index 2 at (68, 78), facing east."
+        },
+        {
+          "label": "Arena villa structure and entry orientation",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L103-L176",
+          "kind": "source-inventory",
+          "note": "Defines the 12x10 main volume, outward balcony, boulevard-facing entry, and wall collision."
+        }
+      ],
+      "notes": [
+        "Source group name: arenaDistrictVilla_2.",
+        "Parent collection: Arena District Villas.",
+        "Entry faces west; outward balcony faces east.",
+        "No move, rebuild, duplication, interior conversion, or access change is included."
+      ]
+    },
+    {
+      "id": "arena-villa-04",
+      "name": "Arena District Villa 04",
+      "recordType": "property",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing low-rise arena-district villa; retain as a distinct property asset pending separate use/access decisions.",
+      "location": {
+        "x": 68,
+        "z": 112,
+        "width": 12,
+        "depth": 10,
+        "coordinateStatus": "source-recorded",
+        "label": "Source-defined center (68, 112); 12x10 main building volume; outward balcony faces east, entry faces west toward the boulevard."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "The source defines an entry opening and collision boundaries, but no property-level permission or occupancy rule is established."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "conferenceCenterDistrict.js creates group arenaDistrictVilla_3; main.js staged-loads the district module and engine.js initializes it. No current visual/iPad acceptance is claimed."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No ownership, sale, rental, booking, or payment capability is established."
+      },
+      "evidence": [
+        {
+          "label": "Arena villa coordinates and instantiation",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L636-L648",
+          "kind": "source-inventory",
+          "note": "Defines this villa as source index 3 at (68, 112), facing east."
+        },
+        {
+          "label": "Arena villa structure and entry orientation",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L103-L176",
+          "kind": "source-inventory",
+          "note": "Defines the 12x10 main volume, outward balcony, boulevard-facing entry, and wall collision."
+        }
+      ],
+      "notes": [
+        "Source group name: arenaDistrictVilla_3.",
+        "Parent collection: Arena District Villas.",
+        "Entry faces west; outward balcony faces east.",
+        "No move, rebuild, duplication, interior conversion, or access change is included."
+      ]
+    },
+    {
+      "id": "arena-villa-05",
+      "name": "Arena District Villa 05",
+      "recordType": "property",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing low-rise arena-district villa; retain as a distinct property asset pending separate use/access decisions.",
+      "location": {
+        "x": -36,
+        "z": 164,
+        "width": 12,
+        "depth": 10,
+        "coordinateStatus": "source-recorded",
+        "label": "Source-defined center (-36, 164); 12x10 main building volume; outward balcony faces north, entry faces south toward the boulevard."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "The source defines an entry opening and collision boundaries, but no property-level permission or occupancy rule is established."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "conferenceCenterDistrict.js creates group arenaDistrictVilla_4; main.js staged-loads the district module and engine.js initializes it. No current visual/iPad acceptance is claimed."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No ownership, sale, rental, booking, or payment capability is established."
+      },
+      "evidence": [
+        {
+          "label": "Arena villa coordinates and instantiation",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L636-L648",
+          "kind": "source-inventory",
+          "note": "Defines this villa as source index 4 at (-36, 164), facing north."
+        },
+        {
+          "label": "Arena villa structure and entry orientation",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L103-L176",
+          "kind": "source-inventory",
+          "note": "Defines the 12x10 main volume, outward balcony, boulevard-facing entry, and wall collision."
+        }
+      ],
+      "notes": [
+        "Source group name: arenaDistrictVilla_4.",
+        "Parent collection: Arena District Villas.",
+        "Entry faces south; outward balcony faces north.",
+        "No move, rebuild, duplication, interior conversion, or access change is included."
+      ]
+    },
+    {
+      "id": "arena-villa-06",
+      "name": "Arena District Villa 06",
+      "recordType": "property",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing low-rise arena-district villa; retain as a distinct property asset pending separate use/access decisions.",
+      "location": {
+        "x": -12,
+        "z": 164,
+        "width": 12,
+        "depth": 10,
+        "coordinateStatus": "source-recorded",
+        "label": "Source-defined center (-12, 164); 12x10 main building volume; outward balcony faces north, entry faces south toward the boulevard."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "The source defines an entry opening and collision boundaries, but no property-level permission or occupancy rule is established."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "conferenceCenterDistrict.js creates group arenaDistrictVilla_5; main.js staged-loads the district module and engine.js initializes it. No current visual/iPad acceptance is claimed."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No ownership, sale, rental, booking, or payment capability is established."
+      },
+      "evidence": [
+        {
+          "label": "Arena villa coordinates and instantiation",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L636-L648",
+          "kind": "source-inventory",
+          "note": "Defines this villa as source index 5 at (-12, 164), facing north."
+        },
+        {
+          "label": "Arena villa structure and entry orientation",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L103-L176",
+          "kind": "source-inventory",
+          "note": "Defines the 12x10 main volume, outward balcony, boulevard-facing entry, and wall collision."
+        }
+      ],
+      "notes": [
+        "Source group name: arenaDistrictVilla_5.",
+        "Parent collection: Arena District Villas.",
+        "Entry faces south; outward balcony faces north.",
+        "No move, rebuild, duplication, interior conversion, or access change is included."
+      ]
+    },
+    {
+      "id": "arena-villa-07",
+      "name": "Arena District Villa 07",
+      "recordType": "property",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing low-rise arena-district villa; retain as a distinct property asset pending separate use/access decisions.",
+      "location": {
+        "x": 12,
+        "z": 164,
+        "width": 12,
+        "depth": 10,
+        "coordinateStatus": "source-recorded",
+        "label": "Source-defined center (12, 164); 12x10 main building volume; outward balcony faces north, entry faces south toward the boulevard."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "The source defines an entry opening and collision boundaries, but no property-level permission or occupancy rule is established."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "conferenceCenterDistrict.js creates group arenaDistrictVilla_6; main.js staged-loads the district module and engine.js initializes it. No current visual/iPad acceptance is claimed."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No ownership, sale, rental, booking, or payment capability is established."
+      },
+      "evidence": [
+        {
+          "label": "Arena villa coordinates and instantiation",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L636-L648",
+          "kind": "source-inventory",
+          "note": "Defines this villa as source index 6 at (12, 164), facing north."
+        },
+        {
+          "label": "Arena villa structure and entry orientation",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L103-L176",
+          "kind": "source-inventory",
+          "note": "Defines the 12x10 main volume, outward balcony, boulevard-facing entry, and wall collision."
+        }
+      ],
+      "notes": [
+        "Source group name: arenaDistrictVilla_6.",
+        "Parent collection: Arena District Villas.",
+        "Entry faces south; outward balcony faces north.",
+        "No move, rebuild, duplication, interior conversion, or access change is included."
+      ]
+    },
+    {
+      "id": "arena-villa-08",
+      "name": "Arena District Villa 08",
+      "recordType": "property",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing low-rise arena-district villa; retain as a distinct property asset pending separate use/access decisions.",
+      "location": {
+        "x": 36,
+        "z": 164,
+        "width": 12,
+        "depth": 10,
+        "coordinateStatus": "source-recorded",
+        "label": "Source-defined center (36, 164); 12x10 main building volume; outward balcony faces north, entry faces south toward the boulevard."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "The source defines an entry opening and collision boundaries, but no property-level permission or occupancy rule is established."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "conferenceCenterDistrict.js creates group arenaDistrictVilla_7; main.js staged-loads the district module and engine.js initializes it. No current visual/iPad acceptance is claimed."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No ownership, sale, rental, booking, or payment capability is established."
+      },
+      "evidence": [
+        {
+          "label": "Arena villa coordinates and instantiation",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L636-L648",
+          "kind": "source-inventory",
+          "note": "Defines this villa as source index 7 at (36, 164), facing north."
+        },
+        {
+          "label": "Arena villa structure and entry orientation",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/conferenceCenterDistrict.js#L103-L176",
+          "kind": "source-inventory",
+          "note": "Defines the 12x10 main volume, outward balcony, boulevard-facing entry, and wall collision."
+        }
+      ],
+      "notes": [
+        "Source group name: arenaDistrictVilla_7.",
+        "Parent collection: Arena District Villas.",
+        "Entry faces south; outward balcony faces north.",
+        "No move, rebuild, duplication, interior conversion, or access change is included."
+      ]
+    },
+    {
+      "id": "waterfront-estate-movie",
+      "name": "Movie Estate",
+      "recordType": "property",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing two-level VIP waterfront estate with the Movie Estate identity and a private timber approach; preserve its identity and footprint pending separate programming decisions.",
+      "location": {
+        "x": -16,
+        "z": -50,
+        "width": 9,
+        "depth": 7,
+        "coordinateStatus": "source-recorded",
+        "label": "Source-defined estate group center (-16, -50); lower structure footprint 9x7; private timber walkway extends east toward the dock."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "The source calls the approach a private walkway but does not establish a property-level access gate or account permission."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "dockLuxuryOverhaul.js creates this named estate as part of its five-estate build; main.js staged-loads the module and engine.js initializes it. No live visual/iPad acceptance is claimed."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No ownership, booking, rental, checkout, or payment capability is established."
+      },
+      "evidence": [
+        {
+          "label": "Estate identity and theme order",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockLuxuryOverhaul.js#L84-L92",
+          "kind": "source-inventory",
+          "note": "Identifies Movie Estate as one of five VIP waterfront estates."
+        },
+        {
+          "label": "Estate footprint and two-level structure",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockLuxuryOverhaul.js#L757-L820",
+          "kind": "source-inventory",
+          "note": "Defines the 9x7 lower structure, upper volume, glass, roof, and presentation details."
+        },
+        {
+          "label": "Estate coordinates and runtime construction",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockLuxuryOverhaul.js#L1032-L1110",
+          "kind": "source-inventory",
+          "note": "Builds Movie Estate at (-16, -50) as one of the five estates."
+        }
+      ],
+      "notes": [
+        "Parent collection: Five Waterfront Cabins / VIP Estates.",
+        "Source theme: MOVIE ESTATE.",
+        "This is a source-defined location, not proof of current public production appearance or working interior interaction."
+      ]
+    },
+    {
+      "id": "waterfront-estate-gaming",
+      "name": "Gaming Estate",
+      "recordType": "property",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing two-level VIP waterfront estate with the Gaming Estate identity and a private timber approach; preserve its identity and footprint pending separate programming decisions.",
+      "location": {
+        "x": -16,
+        "z": -35,
+        "width": 9,
+        "depth": 7,
+        "coordinateStatus": "source-recorded",
+        "label": "Source-defined estate group center (-16, -35); lower structure footprint 9x7; private timber walkway extends east toward the dock."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "The source calls the approach a private walkway but does not establish a property-level access gate or account permission."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "dockLuxuryOverhaul.js creates this named estate as part of its five-estate build; main.js staged-loads the module and engine.js initializes it. No live visual/iPad acceptance is claimed."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No ownership, booking, rental, checkout, or payment capability is established."
+      },
+      "evidence": [
+        {
+          "label": "Estate identity and theme order",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockLuxuryOverhaul.js#L84-L92",
+          "kind": "source-inventory",
+          "note": "Identifies Gaming Estate as one of five VIP waterfront estates."
+        },
+        {
+          "label": "Estate footprint and two-level structure",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockLuxuryOverhaul.js#L757-L820",
+          "kind": "source-inventory",
+          "note": "Defines the 9x7 lower structure, upper volume, glass, roof, and presentation details."
+        },
+        {
+          "label": "Estate coordinates and runtime construction",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockLuxuryOverhaul.js#L1032-L1110",
+          "kind": "source-inventory",
+          "note": "Builds Gaming Estate at (-16, -35) as one of the five estates."
+        }
+      ],
+      "notes": [
+        "Parent collection: Five Waterfront Cabins / VIP Estates.",
+        "Source theme: GAMING ESTATE.",
+        "This is a source-defined location, not proof of current public production appearance or working interior interaction."
+      ]
+    },
+    {
+      "id": "waterfront-estate-music",
+      "name": "Music Estate",
+      "recordType": "property",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing two-level VIP waterfront estate with the Music Estate identity and a private timber approach; preserve its identity and footprint pending separate programming decisions.",
+      "location": {
+        "x": -16,
+        "z": -20,
+        "width": 9,
+        "depth": 7,
+        "coordinateStatus": "source-recorded",
+        "label": "Source-defined estate group center (-16, -20); lower structure footprint 9x7; private timber walkway extends east toward the dock."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "The source calls the approach a private walkway but does not establish a property-level access gate or account permission."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "dockLuxuryOverhaul.js creates this named estate as part of its five-estate build; main.js staged-loads the module and engine.js initializes it. No live visual/iPad acceptance is claimed."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No ownership, booking, rental, checkout, or payment capability is established."
+      },
+      "evidence": [
+        {
+          "label": "Estate identity and theme order",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockLuxuryOverhaul.js#L84-L92",
+          "kind": "source-inventory",
+          "note": "Identifies Music Estate as one of five VIP waterfront estates."
+        },
+        {
+          "label": "Estate footprint and two-level structure",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockLuxuryOverhaul.js#L757-L820",
+          "kind": "source-inventory",
+          "note": "Defines the 9x7 lower structure, upper volume, glass, roof, and presentation details."
+        },
+        {
+          "label": "Estate coordinates and runtime construction",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockLuxuryOverhaul.js#L1032-L1110",
+          "kind": "source-inventory",
+          "note": "Builds Music Estate at (-16, -20) as one of the five estates."
+        }
+      ],
+      "notes": [
+        "Parent collection: Five Waterfront Cabins / VIP Estates.",
+        "Source theme: MUSIC ESTATE.",
+        "This is a source-defined location, not proof of current public production appearance or working interior interaction."
+      ]
+    },
+    {
+      "id": "waterfront-estate-creator",
+      "name": "Creator Estate",
+      "recordType": "property",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing two-level VIP waterfront estate with the Creator Estate identity and a private timber approach; preserve its identity and footprint pending separate programming decisions.",
+      "location": {
+        "x": -16,
+        "z": -5,
+        "width": 9,
+        "depth": 7,
+        "coordinateStatus": "source-recorded",
+        "label": "Source-defined estate group center (-16, -5); lower structure footprint 9x7; private timber walkway extends east toward the dock."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "The source calls the approach a private walkway but does not establish a property-level access gate or account permission."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "dockLuxuryOverhaul.js creates this named estate as part of its five-estate build; main.js staged-loads the module and engine.js initializes it. No live visual/iPad acceptance is claimed."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No ownership, booking, rental, checkout, or payment capability is established."
+      },
+      "evidence": [
+        {
+          "label": "Estate identity and theme order",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockLuxuryOverhaul.js#L84-L92",
+          "kind": "source-inventory",
+          "note": "Identifies Creator Estate as one of five VIP waterfront estates."
+        },
+        {
+          "label": "Estate footprint and two-level structure",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockLuxuryOverhaul.js#L757-L820",
+          "kind": "source-inventory",
+          "note": "Defines the 9x7 lower structure, upper volume, glass, roof, and presentation details."
+        },
+        {
+          "label": "Estate coordinates and runtime construction",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockLuxuryOverhaul.js#L1032-L1110",
+          "kind": "source-inventory",
+          "note": "Builds Creator Estate at (-16, -5) as one of the five estates."
+        }
+      ],
+      "notes": [
+        "Parent collection: Five Waterfront Cabins / VIP Estates.",
+        "Source theme: CREATOR ESTATE.",
+        "This is a source-defined location, not proof of current public production appearance or working interior interaction."
+      ]
+    },
+    {
+      "id": "waterfront-estate-executive",
+      "name": "Executive Estate",
+      "recordType": "property",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing two-level VIP waterfront estate with the Executive Estate identity and a private timber approach; preserve its identity and footprint pending separate programming decisions.",
+      "location": {
+        "x": -16,
+        "z": 10,
+        "width": 9,
+        "depth": 7,
+        "coordinateStatus": "source-recorded",
+        "label": "Source-defined estate group center (-16, 10); lower structure footprint 9x7; private timber walkway extends east toward the dock."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "The source calls the approach a private walkway but does not establish a property-level access gate or account permission."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "dockLuxuryOverhaul.js creates this named estate as part of its five-estate build; main.js staged-loads the module and engine.js initializes it. No live visual/iPad acceptance is claimed."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No ownership, booking, rental, checkout, or payment capability is established."
+      },
+      "evidence": [
+        {
+          "label": "Estate identity and theme order",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockLuxuryOverhaul.js#L84-L92",
+          "kind": "source-inventory",
+          "note": "Identifies Executive Estate as one of five VIP waterfront estates."
+        },
+        {
+          "label": "Estate footprint and two-level structure",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockLuxuryOverhaul.js#L757-L820",
+          "kind": "source-inventory",
+          "note": "Defines the 9x7 lower structure, upper volume, glass, roof, and presentation details."
+        },
+        {
+          "label": "Estate coordinates and runtime construction",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/dockLuxuryOverhaul.js#L1032-L1110",
+          "kind": "source-inventory",
+          "note": "Builds Executive Estate at (-16, 10) as one of the five estates."
+        }
+      ],
+      "notes": [
+        "Parent collection: Five Waterfront Cabins / VIP Estates.",
+        "Source theme: EXECUTIVE ESTATE.",
+        "This is a source-defined location, not proof of current public production appearance or working interior interaction."
+      ]
     }
   ],
   "relationships": [
@@ -603,6 +1313,96 @@
       "type": "proposed-location-on",
       "to": "convention-center",
       "note": "Rooftop area and access require a separate visual/safety survey."
+    },
+    {
+      "from": "arena-villa-01",
+      "type": "member-of",
+      "to": "arena-villas-collection",
+      "note": "Individual source-built villa record within the eight-property Arena District Villas collection."
+    },
+    {
+      "from": "arena-villa-02",
+      "type": "member-of",
+      "to": "arena-villas-collection",
+      "note": "Individual source-built villa record within the eight-property Arena District Villas collection."
+    },
+    {
+      "from": "arena-villa-03",
+      "type": "member-of",
+      "to": "arena-villas-collection",
+      "note": "Individual source-built villa record within the eight-property Arena District Villas collection."
+    },
+    {
+      "from": "arena-villa-04",
+      "type": "member-of",
+      "to": "arena-villas-collection",
+      "note": "Individual source-built villa record within the eight-property Arena District Villas collection."
+    },
+    {
+      "from": "arena-villa-05",
+      "type": "member-of",
+      "to": "arena-villas-collection",
+      "note": "Individual source-built villa record within the eight-property Arena District Villas collection."
+    },
+    {
+      "from": "arena-villa-06",
+      "type": "member-of",
+      "to": "arena-villas-collection",
+      "note": "Individual source-built villa record within the eight-property Arena District Villas collection."
+    },
+    {
+      "from": "arena-villa-07",
+      "type": "member-of",
+      "to": "arena-villas-collection",
+      "note": "Individual source-built villa record within the eight-property Arena District Villas collection."
+    },
+    {
+      "from": "arena-villa-08",
+      "type": "member-of",
+      "to": "arena-villas-collection",
+      "note": "Individual source-built villa record within the eight-property Arena District Villas collection."
+    },
+    {
+      "from": "waterfront-estate-movie",
+      "type": "member-of",
+      "to": "waterfront-cabins-collection",
+      "note": "Individual source-built VIP waterfront estate within the five-property waterfront cabin/estate collection."
+    },
+    {
+      "from": "waterfront-estate-gaming",
+      "type": "member-of",
+      "to": "waterfront-cabins-collection",
+      "note": "Individual source-built VIP waterfront estate within the five-property waterfront cabin/estate collection."
+    },
+    {
+      "from": "waterfront-estate-music",
+      "type": "member-of",
+      "to": "waterfront-cabins-collection",
+      "note": "Individual source-built VIP waterfront estate within the five-property waterfront cabin/estate collection."
+    },
+    {
+      "from": "waterfront-estate-creator",
+      "type": "member-of",
+      "to": "waterfront-cabins-collection",
+      "note": "Individual source-built VIP waterfront estate within the five-property waterfront cabin/estate collection."
+    },
+    {
+      "from": "waterfront-estate-executive",
+      "type": "member-of",
+      "to": "waterfront-cabins-collection",
+      "note": "Individual source-built VIP waterfront estate within the five-property waterfront cabin/estate collection."
+    },
+    {
+      "from": "waterfront-estate-movie",
+      "type": "nearest-to",
+      "to": "main-stage-jumbotron",
+      "note": "Movie Estate at (-16,-50) is the nearest of the five source-built waterfront estates to the inner Jumbotron screen at (0,-82.8), approximately 36.5 world units center-to-center. This is a proximity finding, not a claim of physical adjacency."
+    },
+    {
+      "from": "pier-side-cinema-concept",
+      "type": "candidate-host-for",
+      "to": "waterfront-estate-movie",
+      "note": "Movie Estate is the nearest source-built waterfront estate to the Jumbotron and is the strongest source-backed candidate for the previously described cinema cabin. No repurposing or cinema implementation is authorized by this record."
     }
   ]
 }
