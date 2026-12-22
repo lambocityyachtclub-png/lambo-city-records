@@ -90,6 +90,7 @@ engine.registerSystems({
   input: Input,
   player: Player,
   conventionCenterEventHall: undefined,
+  conventionCenterAuditoriumArchitecture: undefined,
   // Runs after Player.update so ALIVE sees the current world position.
   aliveAdaptiveExecution: adaptiveExecutionEngine,
   // Runs immediately after spatial planning; only drains approved preparation jobs.
@@ -148,6 +149,7 @@ const startupStages = [
     ["conferenceCenterDistrict", () => import("./conferenceCenterDistrict.js"), "sceneContext"],
     ["conventionCenterMonumentalLuxury", () => import("./conventionCenterMonumentalLuxury.js"), "sceneContext"],
     ["conventionCenterEventHall", () => import("./conventionCenterEventHall.js"), "sceneContext"],
+    ["conventionCenterAuditoriumArchitecture", () => import("./conventionCenterAuditoriumArchitecture.js"), "sceneContext"],
     ["heroFashionExperience", () => import("./heroFashionExperience.js"), "sceneContext"],
     ["heroFashionRunwayShow", () => import("./heroFashionRunwayShow.js"), "sceneContext"],
     ["premiumFashionCharacters", () => import("./premiumFashionCharacters.js"), "sceneContext"]
