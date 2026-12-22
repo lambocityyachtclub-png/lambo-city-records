@@ -17,11 +17,24 @@ test("fashion plan has two clear seating banks beside the runway", () => {
   assert.ok(seats.every(seat => seat.side === "L" ? seat.yaw > 0 : seat.yaw < 0));
 });
 
+test("technology and creator summit has a stable central audience plan", () => {
+  const seats = getEventHallSeats("innovation");
+  assert.equal(EVENT_HALL_LAYOUTS.innovation.implemented, true);
+  assert.equal(seats.length, 72);
+  assert.equal(new Set(seats.map(seat => seat.id)).size, seats.length);
+  assert.ok(seats.every(seat => Math.abs(seat.x) <= 9.91 && seat.z >= 90 && seat.z <= 97.5));
+});
+
 test("seat camera previews sit behind the selected seat and face the event", () => {
   const concertSeat = getEventHallSeats("concert")[0];
   const concertView = getEventHallSeatView(concertSeat, "concert");
   assert.ok(concertView.position.z < concertSeat.z);
   assert.ok(concertView.target.z > concertSeat.z);
+
+  const innovationSeat = getEventHallSeats("innovation")[0];
+  const innovationView = getEventHallSeatView(innovationSeat, "innovation");
+  assert.ok(innovationView.position.z < innovationSeat.z);
+  assert.equal(innovationView.target.z, 105);
 
   const fashionSeat = getEventHallSeats("fashion").find(seat => seat.side === "L");
   const fashionView = getEventHallSeatView(fashionSeat, "fashion");
