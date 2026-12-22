@@ -19,7 +19,7 @@ export function getEventHallSeats(mode) {
           row: ROWS[row],
           column: column + 1,
           side: "center",
-          x: -21.45 + column * 3.3,
+          x: -9.75 + column * 1.5,
           y: 2.42,
           z: 91 + row * 1.25,
           yaw: 0
