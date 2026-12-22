@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.lambocityrecords.com/schemas/property-collection-registry.schema.json",
+  "title": "LAMBO CITY Property Collection Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "registryId",
+    "snapshot",
+    "records"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "registryId": {
+      "const": "lambo-city-property-collection"
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "repository",
+        "sourceCommit",
+        "scopeNote"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "repository": {
+          "type": "string"
+        },
+        "sourceCommit": {
+          "type": "string",
+          "minLength": 40,
+          "maxLength": 40
+        },
+        "scopeNote": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      },
+      "minItems": 1
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "type",
+          "to",
+          "note"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "recordType",
+        "lifecycle",
+        "verification",
+        "purpose",
+        "location",
+        "access",
+        "runtime",
+        "commerce",
+        "evidence",
+        "notes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recordType": {
+          "enum": [
+            "property",
+            "venue",
+            "landmark",
+            "location",
+            "property-collection",
+            "experience",
+            "destination-concept"
+          ]
+        },
+        "lifecycle": {
+          "enum": [
+            "source-identified",
+            "preview-candidate",
+            "planned",
+            "unresolved"
+          ]
+        },
+        "verification": {
+          "enum": [
+            "source-review-only",
+            "preview-reported",
+            "not-verified"
+          ]
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "coordinateStatus",
+            "label"
+          ],
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "z": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "depth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "coordinateStatus": {
+              "enum": [
+                "source-recorded",
+                "partial",
+                "not-recorded",
+                "provisional"
+              ]
+            },
+            "label": {
+              "type": "string"
+            }
+          }
+        },
+        "access": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "notes"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "public-facing",
+                "private",
+                "restricted",
+                "unknown",
+                "not-applicable"
+              ]
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "runtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "notes"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "source-present",
+                "preview-candidate",
+                "planned",
+                "not-verified"
+              ]
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "commerce": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "notes"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "not-verified",
+                "blueprint-only",
+                "not-applicable",
+                "not-authorized"
+              ]
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "url",
+              "kind",
+              "note"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "kind": {
+                "enum": [
+                  "source-inventory",
+                  "pull-request",
+                  "blueprint",
+                  "working-agreement"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

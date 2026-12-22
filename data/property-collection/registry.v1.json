@@ -1,0 +1,608 @@
+{
+  "schemaVersion": 1,
+  "registryId": "lambo-city-property-collection",
+  "snapshot": {
+    "date": "2026-12-22",
+    "repository": "lambocityyachtclub-png/lambo-city-records",
+    "sourceCommit": "6134353c9d0e45ca3820db031a094abda682c310",
+    "scopeNote": "Initial evidence-backed registry seed. Several source facts come from the 2026-12-06 source inventory at baseline c35358f; that older inventory is not proof of current main, public production, or visual/iPad state. Unknowns remain explicit."
+  },
+  "records": [
+    {
+      "id": "convention-center",
+      "name": "Convention Center / Arena District",
+      "recordType": "venue",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Signature event venue and district anchor; preserve the existing shell, stage/runway, Jumbotron/presentation wall, entrances, and surrounding circulation.",
+      "location": {
+        "x": 0,
+        "z": 97,
+        "width": 66,
+        "depth": 52,
+        "coordinateStatus": "source-recorded",
+        "label": "Arena center and footprint recorded in the 2026-12-06 source inventory; revalidate against current runtime before geometry work."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "Destination exists in source; exact current public/invite access behavior needs runtime verification."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "Source inventory identifies the Convention Center and district modules. PR #289/#290 are separate isolated auditorium candidates; do not treat their acceptance as complete."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No ticket inventory, booking, checkout, or payment capability is established by this registry."
+      },
+      "evidence": [
+        {
+          "label": "Creative District property inventory",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/feature/lambo-city-creative-district-blueprint-2026-12-06/docs/LAMBO_CITY_CREATIVE_DISTRICT_PROPERTY_INVENTORY.md",
+          "kind": "source-inventory",
+          "note": "Source inventory inspected against baseline c35358f; coordinate and footprint require current-source revalidation."
+        },
+        {
+          "label": "Convention Center visual auditorium PR #290",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/290",
+          "kind": "pull-request",
+          "note": "Isolated Preview candidate; automated and visual/device acceptance remain separate."
+        }
+      ],
+      "notes": [
+        "Keep Convention Center as its own workstream.",
+        "Rooftop skate park and its dedicated elevator are separate future records, not part of the existing HQ elevator."
+      ]
+    },
+    {
+      "id": "main-stage-jumbotron",
+      "name": "Main Stage and Jumbotron",
+      "recordType": "landmark",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Separate major public performance landmark and media destination; retain its existing relationship to the waterfront and city.",
+      "location": {
+        "z": -74,
+        "coordinateStatus": "partial",
+        "label": "Source inventory records the stage system around Z=-74; X coordinate and footprint not recorded here."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "Current interaction and access behavior not freshly verified."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "Stage and HERO systems are identified in source inventory; current visual/device state not verified by this registry."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No ticketing or event commerce status asserted."
+      },
+      "evidence": [
+        {
+          "label": "Creative District property inventory",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/feature/lambo-city-creative-district-blueprint-2026-12-06/docs/LAMBO_CITY_CREATIVE_DISTRICT_PROPERTY_INVENTORY.md",
+          "kind": "source-inventory",
+          "note": "Source inventory baseline c35358f."
+        }
+      ],
+      "notes": [
+        "Do not merge this landmark into the Convention Center record."
+      ]
+    },
+    {
+      "id": "club-vista",
+      "name": "Club Vista",
+      "recordType": "property",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing private waterfront club; retain its distinct identity unless a separately approved change resolves its future use.",
+      "location": {
+        "x": -20,
+        "z": 31,
+        "coordinateStatus": "source-recorded",
+        "label": "West-side waterfront storefront position in the 2026-12-06 source inventory; revalidate current source."
+      },
+      "access": {
+        "status": "private",
+        "notes": "Source inventory identifies Club Vista as a private waterfront club; exact runtime gate behavior needs verification."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "Existing storefront/facade identified in marina.js and waterfrontStorefrontDetails.js by the source inventory."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No active catalog, checkout, inventory, or payment system verified."
+      },
+      "evidence": [
+        {
+          "label": "Creative District property inventory",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/feature/lambo-city-creative-district-blueprint-2026-12-06/docs/LAMBO_CITY_CREATIVE_DISTRICT_PROPERTY_INVENTORY.md",
+          "kind": "source-inventory",
+          "note": "Source inventory baseline c35358f."
+        },
+        {
+          "label": "Creative District property/revenue blueprint PR #260",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/260",
+          "kind": "blueprint",
+          "note": "Contains a proposed arcade direction; it does not prove arcade runtime implementation or authorize repurposing Club Vista."
+        }
+      ],
+      "notes": [
+        "Keep private-club identity separate from the proposed arcade concept until an explicit property decision is made."
+      ]
+    },
+    {
+      "id": "music-store",
+      "name": "Music Store",
+      "recordType": "property",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Music, beats, and releases discovery storefront; distinct from the professional Records HQ Floor 2 Studio.",
+      "location": {
+        "x": -32,
+        "z": 31,
+        "coordinateStatus": "source-recorded",
+        "label": "West-side waterfront storefront position in the 2026-12-06 source inventory; revalidate current source."
+      },
+      "access": {
+        "status": "public-facing",
+        "notes": "Identified as a public-facing storefront; actual interaction and access behavior not freshly verified."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "Storefront and facade are identified in source inventory and PR #65."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "Catalog, seller rights, checkout, delivery, refunds, and payouts are not verified as active."
+      },
+      "evidence": [
+        {
+          "label": "Creative District property inventory",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/feature/lambo-city-creative-district-blueprint-2026-12-06/docs/LAMBO_CITY_CREATIVE_DISTRICT_PROPERTY_INVENTORY.md",
+          "kind": "source-inventory",
+          "note": "Source inventory baseline c35358f."
+        },
+        {
+          "label": "Waterfront storefront facade PR #65",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/65",
+          "kind": "pull-request",
+          "note": "Merged facade detailing; not a store interior, product catalog, or checkout."
+        }
+      ],
+      "notes": [
+        "Do not duplicate the HQ Studio's DAW/production workflows here."
+      ]
+    },
+    {
+      "id": "producer-store",
+      "name": "Producer Store",
+      "recordType": "property",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Sound kits, presets, and producer-resource discovery storefront, distinct from the Music Store.",
+      "location": {
+        "x": -44,
+        "z": 31,
+        "coordinateStatus": "source-recorded",
+        "label": "West-side waterfront storefront position in the 2026-12-06 source inventory; revalidate current source."
+      },
+      "access": {
+        "status": "public-facing",
+        "notes": "Identified as a public-facing storefront; actual interaction and access behavior not freshly verified."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "Storefront and facade are identified in source inventory and PR #65."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No active seller catalog, licensing workflow, checkout, or payout system verified."
+      },
+      "evidence": [
+        {
+          "label": "Creative District property inventory",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/feature/lambo-city-creative-district-blueprint-2026-12-06/docs/LAMBO_CITY_CREATIVE_DISTRICT_PROPERTY_INVENTORY.md",
+          "kind": "source-inventory",
+          "note": "Source inventory baseline c35358f."
+        },
+        {
+          "label": "Waterfront storefront facade PR #65",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/65",
+          "kind": "pull-request",
+          "note": "Merged facade detailing; not a product catalog or checkout."
+        }
+      ],
+      "notes": [
+        "Keep this destination distinct from Music Store offerings."
+      ]
+    },
+    {
+      "id": "west-boardwalk-overlook",
+      "name": "West Boardwalk Overlook",
+      "recordType": "location",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Scenic social/photo destination with timber deck, railings, benches, palms, and lantern detail.",
+      "location": {
+        "coordinateStatus": "partial",
+        "label": "West end of boardwalk; exact coordinates not recorded in this registry."
+      },
+      "access": {
+        "status": "public-facing",
+        "notes": "Open-world destination in source inventory; exact interaction behavior not freshly verified."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "boardwalkOverlooks.js is identified by the source inventory."
+      },
+      "commerce": {
+        "status": "not-applicable",
+        "notes": "No commercial function assigned."
+      },
+      "evidence": [
+        {
+          "label": "Creative District property inventory",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/feature/lambo-city-creative-district-blueprint-2026-12-06/docs/LAMBO_CITY_CREATIVE_DISTRICT_PROPERTY_INVENTORY.md",
+          "kind": "source-inventory",
+          "note": "Source inventory baseline c35358f."
+        }
+      ],
+      "notes": [
+        "East boardwalk end is intentionally left open and flush for the Records HQ connection; do not add a duplicate endpoint deck."
+      ]
+    },
+    {
+      "id": "arena-villas-collection",
+      "name": "Arena District Villas",
+      "recordType": "property-collection",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Eight existing low-rise villa buildings on outer Convention Center district parcels; preserve as distinct assets pending per-parcel review.",
+      "location": {
+        "coordinateStatus": "provisional",
+        "label": "Eight outer arena-district parcels; individual coordinates and IDs must be extracted from current source."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "Per-villa access and occupancy are not established by the source inventory."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "Eight villa buildings are identified in conferenceCenterDistrict.js in the 2026-12-06 source inventory."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No ownership, rental, sale, or booking system verified."
+      },
+      "evidence": [
+        {
+          "label": "Creative District property inventory",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/feature/lambo-city-creative-district-blueprint-2026-12-06/docs/LAMBO_CITY_CREATIVE_DISTRICT_PROPERTY_INVENTORY.md",
+          "kind": "source-inventory",
+          "note": "Eight villas counted at source baseline c35358f; individual parcels not enumerated here."
+        }
+      ],
+      "notes": [
+        "Do not conflate these eight villas with the five waterfront cabins or other back-street apartments."
+      ]
+    },
+    {
+      "id": "waterfront-cabins-collection",
+      "name": "Waterfront Cabins",
+      "recordType": "property-collection",
+      "lifecycle": "preview-candidate",
+      "verification": "preview-reported",
+      "purpose": "Five waterfront cabins referenced by the dock/cabin restoration candidate; exact identity and current appearance require comparison to the protected production baseline and a full-world Preview.",
+      "location": {
+        "coordinateStatus": "not-recorded",
+        "label": "Waterfront cabin group; individual coordinates and cabin IDs not reconciled."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "Individual access/interior state not verified."
+      },
+      "runtime": {
+        "status": "preview-candidate",
+        "notes": "PR #270 describes restoration of five cabins and reports a READY Preview; iPad Safari acceptance remains outstanding."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "No property ownership, rental, booking, or checkout system verified."
+      },
+      "evidence": [
+        {
+          "label": "Dock and waterfront cabin restoration PR #270",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/270",
+          "kind": "pull-request",
+          "note": "Preview candidate; visual/iPad acceptance and exact asset mapping remain outstanding."
+        }
+      ],
+      "notes": [
+        "Do not equate this five-cabin group with the eight arena villas."
+      ]
+    },
+    {
+      "id": "records-headquarters",
+      "name": "LAMBO CITY Records Headquarters",
+      "recordType": "property",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Protected creative headquarters with existing lobby, floors, elevator, private/team areas, and rooftop.",
+      "location": {
+        "coordinateStatus": "not-recorded",
+        "label": "Existing HQ destination; coordinates not recorded in this initial registry."
+      },
+      "access": {
+        "status": "restricted",
+        "notes": "Existing floor and private/team access boundaries must be preserved; exact current permissions not audited here."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "recordsHQ.js and related modules are identified by the source inventory."
+      },
+      "commerce": {
+        "status": "not-applicable",
+        "notes": "Not a public storefront."
+      },
+      "evidence": [
+        {
+          "label": "Creative District property inventory",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/feature/lambo-city-creative-district-blueprint-2026-12-06/docs/LAMBO_CITY_CREATIVE_DISTRICT_PROPERTY_INVENTORY.md",
+          "kind": "source-inventory",
+          "note": "Source inventory baseline c35358f."
+        }
+      ],
+      "notes": [
+        "Do not alter the HQ elevator or Floor 2 Studio during unrelated work."
+      ]
+    },
+    {
+      "id": "records-hq-floor-2-studio",
+      "name": "Records HQ Floor 2 Studio",
+      "recordType": "experience",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing professional music-production and Studio workflow destination inside Records HQ.",
+      "location": {
+        "coordinateStatus": "not-recorded",
+        "label": "Inside Records HQ, Floor 2."
+      },
+      "access": {
+        "status": "restricted",
+        "notes": "Preserve existing invite/demo and HERO access rules; do not infer new permissions."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "recordsHQFloor2Studio.js and shared Studio modules are identified by source inventory."
+      },
+      "commerce": {
+        "status": "not-applicable",
+        "notes": "Not a public storefront or general marketplace."
+      },
+      "evidence": [
+        {
+          "label": "Creative District property inventory",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/feature/lambo-city-creative-district-blueprint-2026-12-06/docs/LAMBO_CITY_CREATIVE_DISTRICT_PROPERTY_INVENTORY.md",
+          "kind": "source-inventory",
+          "note": "Source inventory baseline c35358f."
+        }
+      ],
+      "notes": [
+        "Protected system: no duplicate public DAW/Studio is proposed."
+      ]
+    },
+    {
+      "id": "creator-estate-fashion-atelier",
+      "name": "Creator Estate Fashion Atelier",
+      "recordType": "experience",
+      "lifecycle": "preview-candidate",
+      "verification": "preview-reported",
+      "purpose": "Fashion-design studio foundation inside the existing Creator Estate, including local design-concept saving.",
+      "location": {
+        "x": -16,
+        "z": -5,
+        "coordinateStatus": "source-recorded",
+        "label": "Creator Estate position stated in PR #268; revalidate on its exact Preview."
+      },
+      "access": {
+        "status": "public-facing",
+        "notes": "Walk-in entrance is described by PR #268; real device/access review remains pending."
+      },
+      "runtime": {
+        "status": "preview-candidate",
+        "notes": "PR #268 reports automated checks and a READY Preview; desktop and iPad/mobile Safari visual acceptance remains outstanding."
+      },
+      "commerce": {
+        "status": "not-verified",
+        "notes": "Local saved design concepts are not a manufacturing service, marketplace, or checkout."
+      },
+      "evidence": [
+        {
+          "label": "Creator Estate Fashion Atelier PR #268",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/268",
+          "kind": "pull-request",
+          "note": "Preview candidate with reported automated checks; visual/device acceptance outstanding."
+        }
+      ],
+      "notes": [
+        "Preserve the existing Creator Estate footprint and other estates."
+      ]
+    },
+    {
+      "id": "pier-side-cinema-concept",
+      "name": "Pier-side Cinema (proposed)",
+      "recordType": "destination-concept",
+      "lifecycle": "unresolved",
+      "verification": "not-verified",
+      "purpose": "Proposed small cinema in the last cabin beside the Jumbotron, with a classic pier-cinema identity and rights-cleared content path.",
+      "location": {
+        "coordinateStatus": "not-recorded",
+        "label": "Target described as the last cabin beside the Jumbotron; exact source asset ID and coordinates not resolved."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "Concept only; no access behavior exists to verify."
+      },
+      "runtime": {
+        "status": "planned",
+        "notes": "Blueprint concept only; do not claim an operational cinema."
+      },
+      "commerce": {
+        "status": "blueprint-only",
+        "notes": "Sponsorship, ticketing, or premium access are future opportunities requiring separate approval and real systems."
+      },
+      "evidence": [
+        {
+          "label": "Creative District property and revenue blueprint PR #260",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/260",
+          "kind": "blueprint",
+          "note": "Records the proposed cinema direction; does not identify a verified cabin asset."
+        }
+      ],
+      "notes": [
+        "Do not assign this concept to one of the five restored waterfront cabins until the exact asset is reconciled."
+      ]
+    },
+    {
+      "id": "hero-arcade",
+      "name": "H.E.R.O Arcade",
+      "recordType": "destination-concept",
+      "lifecycle": "unresolved",
+      "verification": "not-verified",
+      "purpose": "Proposed LAMBO CITY-owned H.E.R.O Arcade destination, initially including chess and other social games, subject to confirming the exact property assignment and preserving existing Club Vista identity.",
+      "location": {
+        "coordinateStatus": "not-recorded",
+        "label": "No physical parcel or interior assigned yet; Club Vista is explicitly not assigned to H.E.R.O Arcade."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "Concept only; no arcade access behavior verified."
+      },
+      "runtime": {
+        "status": "planned",
+        "notes": "Blueprint concept only; no operational arcade/chess game claimed."
+      },
+      "commerce": {
+        "status": "blueprint-only",
+        "notes": "Basic entry was proposed as free; no payments or commercial system activated."
+      },
+      "evidence": [
+        {
+          "label": "Creative District property and revenue blueprint PR #260",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/260",
+          "kind": "blueprint",
+          "note": "Proposal only; existing Club Vista private-club status remains a preservation constraint."
+        }
+      ],
+      "notes": [
+        "H.E.R.O Arcade is the intended experience name; Club Vista remains a separate source-identified private-club property.",
+        "Do not assume the arcade occupies Club Vista or convert Club Vista without an explicit property decision and asset review."
+      ]
+    },
+    {
+      "id": "rooftop-skate-park",
+      "name": "Convention Center Rooftop Skate Park and Dedicated Elevator",
+      "recordType": "destination-concept",
+      "lifecycle": "planned",
+      "verification": "not-verified",
+      "purpose": "Approved future skate destination with its own dedicated elevator, separate from the existing Records HQ elevator.",
+      "location": {
+        "coordinateStatus": "provisional",
+        "label": "Potential Convention Center rooftop; usable roof area and safe circulation still require visual survey."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "No runtime access or elevator exists in the evidence reviewed."
+      },
+      "runtime": {
+        "status": "planned",
+        "notes": "Approved future milestone; do not begin before Convention Center acceptance."
+      },
+      "commerce": {
+        "status": "not-authorized",
+        "notes": "No paid access or tournament commerce is authorized."
+      },
+      "evidence": [
+        {
+          "label": "Architectural reference and rooftop plan PR #288",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/288",
+          "kind": "blueprint",
+          "note": "Source-level roof survey documented; visual roof survey and gameplay implementation remain outstanding."
+        }
+      ],
+      "notes": [
+        "Must use a dedicated elevator; never modify or reuse the HQ elevator."
+      ]
+    },
+    {
+      "id": "lambo-city-yacht-club",
+      "name": "LAMBO CITY Yacht Club",
+      "recordType": "experience",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Separate Yacht Club identity and membership experience; passport/wardrobe/runway foundations exist, while account-connected passport persistence and membership operations remain unverified.",
+      "location": {
+        "coordinateStatus": "not-recorded",
+        "label": "Physical destination/tower placement not recorded in this registry."
+      },
+      "access": {
+        "status": "restricted",
+        "notes": "Membership is separately earned/approved; ordinary player identity and Yacht Club membership remain distinct."
+      },
+      "runtime": {
+        "status": "not-verified",
+        "notes": "Visual and identity foundations exist, but no complete runtime-connected membership system is claimed."
+      },
+      "commerce": {
+        "status": "not-authorized",
+        "notes": "No token, coin, or paid membership system is activated by this registry."
+      },
+      "evidence": [
+        {
+          "label": "Yacht Club passport foundation PR #256",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/256",
+          "kind": "pull-request",
+          "note": "Passport/membership direction; persistence and membership adjudication not proven."
+        },
+        {
+          "label": "Yacht Club runway show PR #231",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/231",
+          "kind": "pull-request",
+          "note": "Visual runway show foundation."
+        }
+      ],
+      "notes": [
+        "Keep ALIVE owner identity, HERO artist identity, ordinary player accounts, and LCYC membership separate."
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "records-hq-floor-2-studio",
+      "type": "located-within",
+      "to": "records-headquarters",
+      "note": "Floor 2 Studio is a protected internal experience within Records HQ."
+    },
+    {
+      "from": "hero-arcade",
+      "type": "distinct-from",
+      "to": "club-vista",
+      "note": "H.E.R.O Arcade is a separate proposed experience; Club Vista remains its own private-club property. H.E.R.O Arcade's physical location is not yet assigned."
+    },
+    {
+      "from": "pier-side-cinema-concept",
+      "type": "proposed-location-near",
+      "to": "main-stage-jumbotron",
+      "note": "The exact cabin asset beside the Jumbotron has not been identified."
+    },
+    {
+      "from": "rooftop-skate-park",
+      "type": "proposed-location-on",
+      "to": "convention-center",
+      "note": "Rooftop area and access require a separate visual/safety survey."
+    }
+  ]
+}
