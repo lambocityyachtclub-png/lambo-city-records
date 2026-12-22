@@ -6,6 +6,7 @@ let authClientPromise;
 let modal;
 let statusNode;
 let activeUser = null;
+let playerAccountModuleInitialized = false;
 let availableProviders = { google: false, apple: false, email: false };
 
 async function getAuthClient() {
@@ -75,6 +76,8 @@ function closeModal() {
 
 async function showSignedIn(user) {
   activeUser = user;
+  window.__aliveAccountConnected = true;
+  window.dispatchEvent(new Event("lc-player-account-connected"));
   const profileData = await api("/api/player/profile").catch(() => null);
   const profile = profileData?.profile;
   const panel = modal?.querySelector("[data-account-content]");
@@ -98,6 +101,8 @@ async function showSignedIn(user) {
       const client = await getAuthClient();
       await client.signOut();
       activeUser = null;
+      window.__aliveAccountConnected = false;
+      window.dispatchEvent(new Event("lc-player-account-disconnected"));
       renderSignIn();
     } catch (error) {
       setStatus(error.message, true);
@@ -305,6 +310,8 @@ function openModal() {
 
 export default {
   init() {
+    if (playerAccountModuleInitialized) return;
+    playerAccountModuleInitialized = true;
     window.addEventListener("lc-open-player-account", openModal);
     window.addEventListener("keydown", event => {
       if (event.key === "Escape") closeModal();
