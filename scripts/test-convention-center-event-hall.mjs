@@ -15,7 +15,7 @@ test("concert plan has floor seating plus two selectable elevated balcony levels
   const leftGallery = balconies.filter(seat => seat.side === "left-balcony");
   assert.notEqual(leftGallery[0].x, leftGallery[3].x, "gallery seats should follow a curved bank");
   assert.ok(leftGallery.every(seat => seat.yaw > 0), "left gallery seats should face toward the stage");
-  assert.ok(seats.every(seat => Math.abs(seat.x) <= 24 && seat.z >= 89 && seat.z <= 101));
+  assert.ok(seats.every(seat => Math.abs(seat.x) <= 24 && seat.z >= 89 && seat.z <= 97));
 });
 
 test("fashion plan keeps runway-side floor seating and adds elevated side galleries", () => {
@@ -38,6 +38,20 @@ test("technology and creator summit retains its floor plan and adds two balcony 
   assert.equal(floor.length, 72);
   assert.ok(floor.every(seat => Math.abs(seat.x) <= 9.91 && seat.z >= 90 && seat.z <= 97.5));
   assert.equal(seats.filter(seat => seat.y > 2.42).length, 32);
+});
+
+test("balcony seats and their camera positions clear the existing upper-gallery slab", () => {
+  // Existing concourse gallery begins at z=98; its underside is y=12.04.
+  // Balcony chairs are kept fully south of that edge, and preview cameras start south of it.
+  for (const mode of ["concert", "fashion", "innovation"]) {
+    const balconies = getEventHallSeats(mode).filter(seat => seat.y > 2.42);
+    assert.equal(balconies.length, 32);
+    for (const seat of balconies) {
+      assert.ok(seat.z + 0.41 < 98, mode + " balcony chair must clear existing gallery slab");
+      const view = getEventHallSeatView(seat, mode);
+      assert.ok(view.position.z < 98, mode + " seat camera must begin in front of existing gallery slab");
+    }
+  }
 });
 
 test("seat camera previews work from floor and elevated balcony positions", () => {
