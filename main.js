@@ -85,7 +85,8 @@ engine.registerSystems({
   input: Input,
   player: Player,
   hud: undefined,
-  performanceMonitor: PerformanceMonitor
+  performanceMonitor: PerformanceMonitor,
+  playerProfilePhoneExperience: undefined
 });
 
 // Core startup completes synchronously: keyboard listeners, collision, HERO,
@@ -190,6 +191,9 @@ const startupStages = [
   ],
   [
     ["hud", () => import("./hud.js"), "none"]
+  ],
+  [
+    ["playerProfilePhoneExperience", () => import("./playerProfilePhoneExperience.js"), "none"]
   ]
 ];
 
