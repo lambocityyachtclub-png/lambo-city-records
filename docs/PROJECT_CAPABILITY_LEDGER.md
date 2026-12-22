@@ -217,6 +217,7 @@ This addendum supersedes stale deployment/branch references in earlier dated sec
 - Draft PR #287 remains open and unmerged; it targets the isolated player-account branch, not production.
 - Convention Center event-hall task branch: `preview/convention-center-event-hall-milestone-2026-12-21`, created directly from the ALIVE Preview commit above.
 - The event-hall task branch remains isolated. It has not been merged into the ALIVE Preview branch, main, or production.
+- Draft PR #289 targets the ALIVE Preview branch and remains open/unmerged for review: https://github.com/lambocityyachtclub-png/lambo-city-records/pull/289.
 - Main remains divergent; the task branch is not a mass merge and does not claim the full branch inventory is complete.
 
 ### Convention Center event-hall implementation status
@@ -225,8 +226,9 @@ This addendum supersedes stale deployment/branch references in earlier dated sec
 - Added reversible concert and fashion-show seating configurations, instanced seating geometry, touch/keyboard interaction prompt, selectable 3D seats, seat-specific camera viewpoints, overview return, and a clearly labeled preview-only confirmation state.
 - Added a camera override that is active only during venue preview and leaves the ordinary player camera path in place when the panel closes.
 - Added `scripts/test-convention-center-event-hall.mjs` and registered it in World System Checks.
-- GitHub Actions World System Checks passed on commit `f7afd43f0a489c821fdae9a5ac37a5ce52e9c0ec`, including syntax validation and the new seating/camera-plan tests.
+- GitHub Actions passed on current task head `753e0716229c5224089e2dc1ed83e184bb5f9aca`: World System Checks (PR run #50973444852 and push run #50973438429), Floor 2 Studio Checks (#50973444930), and Festival Main Stage Upgrade Checks (#50973444857). World System Checks explicitly passed module syntax, the new seating/camera-plan tests, and staged-startup regression tests.
 - Premiere/awards and convention/expo configurations remain planned, not implemented in this first prototype.
+- A fresh Vercel Preview deployment for the exact candidate is blocked by the team's `api-deployments-free-per-day` limit (more than 100 deployments in 24 hours); Vercel bot reported the same limit on PR #289. No quota bypass or production deployment was attempted.
 - Browser visual inspection, actual desktop interaction, iPad Safari testing, and owner acceptance remain outstanding. Automated tests do not substitute for those checks.
 
 ### ALIVE owner verification boundary
