@@ -65,7 +65,7 @@ The seed catalog intentionally records only what the inspected evidence supports
 - The eight arena-district villas and five waterfront cabins are separate property collections. Their individual asset IDs/coordinates are not yet reconciled.
 - Records HQ and its Floor 2 Studio are separate parent/child records; the Studio is not a public storefront.
 - Creator Estate Fashion Atelier is a Preview candidate, not a production-accepted property.
-- The pier-side cinema and Club Vista arcade are concepts, not active experiences.
+- The pier-side cinema and H.E.R.O Arcade are concepts, not active experiences.
 - The rooftop skate park and its dedicated elevator remain a future milestone, separate from the HQ elevator.
 - Yacht Club identity/membership is recorded as an experience, not assumed to be a verified tower/building location.
 
