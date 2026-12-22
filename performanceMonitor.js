@@ -127,7 +127,7 @@ function readPaintMetrics() {
 
 function enableOwnerTelemetry() {
   if (typeof fetch !== "function") return;
-  fetch("/api/alive?action=telemetry-session", {
+  fetch("/api/alive/telemetry-session", {
     method: "GET",
     credentials: "same-origin",
     cache: "no-store",
@@ -186,7 +186,7 @@ function sendOwnerTelemetry(now, health) {
     }))
   };
 
-  fetch("/api/alive?action=telemetry", {
+  fetch("/api/alive/telemetry", {
     method: "POST",
     credentials: "same-origin",
     cache: "no-store",
