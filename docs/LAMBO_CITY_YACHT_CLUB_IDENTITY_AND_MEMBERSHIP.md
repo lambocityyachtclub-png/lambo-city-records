@@ -214,3 +214,21 @@ Acceptance criteria:
 Current state: **Owner-approved blueprint saved in the project documentation; runtime implementation pending separate account/presence reconciliation.** No account runtime, inventory, passport UI, hoodie asset, VIP entitlement, membership engine, domain, or trademark has been changed or released by this document.
 
 Move to **Building** only after the account/profile audit identifies the existing implementation and exact files. Move to **Ready** only after automated checks and relevant device review. Move to **Released** only after the owner approves the exact candidate and production change.
+
+
+## Owner-approved update — green passport and NFT boarding pass (22 December 2026)
+
+This section supersedes any earlier wording in this document that describes the Yacht Club Boarding Pass as an ordinary non-NFT entitlement or rules out an NFT boarding-pass direction.
+
+- The universal **LAMBO CITY Yacht Club Passport** remains the identity/progression document for every player. It is not proof of LCYC membership.
+- The **LAMBO CITY Yacht Club Boarding Pass is intended to be an NFT credential**. It is the credential presented at the Yacht Club entrance, together with authoritative LCYC access authorization.
+- The owner intends every new player to experience their first NFT through LAMBO CITY onboarding. The exact issuance relationship between a universal first-NFT welcome item and the restricted LCYC admission pass must be resolved before implementation; universal NFT onboarding must never silently grant Yacht Club membership.
+- The passport and boarding pass should share an original deep-green repeating LAMBO CITY pattern, warm ivory, and restrained gold detailing, inspired by the luxury feel of green patterned leather goods without copying Goyard's protected pattern, marks, or trade dress.
+- Players should be introduced to wallet creation and NFT storage in plain language. A pre-existing external wallet, crypto purchase, or gas payment must not be a prerequisite for ordinary city play. Any embedded/account-managed wallet, minting, custody, recovery, export, or transfer flow requires separate security and legal approval.
+- The NFT must not be represented as minted or externally owned until a real blockchain transaction and ownership verification exist.
+
+The physical destination is now owner-designated: reuse the existing black-and-white building to the user's right of the Main Stage, around the stage toward the roundabout, as the gold luxury LAMBO CITY Yacht Club Tower. Its red-carpet controlled entrance should connect architecturally to the existing roundabout. A dedicated bridge is planned from the tower waterfront approach to the existing BIG LAMBO Yacht at (38, -2, -28), rotated 30 degrees. Do not move or duplicate the existing building or yacht; exact geometry and coordinates require source survey.
+
+The separate existing building to the left of the Main Stage is assigned to the Celebrity Country Club, with a STRAT-inspired vertical landmark and proposed rooftop roller coaster and bungee-jumping attractions. Its admission rules remain undecided and must not inherit LCYC rules by assumption.
+
+The detailed current implementation contract is maintained in [LAMBO CITY Yacht Club — Passport, NFT Boarding Pass & Tower Experience](LAMBO_CITY_YACHT_CLUB_PASSPORT_NFT_AND_TOWER_EXPERIENCE.md). This remains a Preview-only architecture direction: no production deployment, NFT mint, wallet, token, payment, membership issuance, or runtime geometry change is activated.
