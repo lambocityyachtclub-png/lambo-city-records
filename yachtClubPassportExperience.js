@@ -107,8 +107,8 @@ export function openYachtClubPassport({ displayName = "LAMBO CITY PLAYER" } = {}
   });
   boarding.append(
     makeElement("div", "LAMBO CITY YACHT CLUB", { color: GOLD, font: "700 10px Arial,sans-serif", letterSpacing: "2px" }),
-    makeElement("div", "BOARDING PASS", { color: IVORY, font: "600 25px Georgia,serif", marginTop: "12px", letterSpacing: "1px" }),
-    makeElement("div", "LAMBO CITY  →  PRIVATE MARINA", { color: "#e7dcbf", font: "10px Arial,sans-serif", letterSpacing: "1px", marginTop: "8px" })
+    makeElement("div", "FIRST DIGITAL COLLECTIBLE", { color: IVORY, font: "600 20px Georgia,serif", marginTop: "12px", letterSpacing: "1px" }),
+    makeElement("div", "LAMBO CITY  •  YOUR FIRST COLLECTIBLE", { color: "#e7dcbf", font: "10px Arial,sans-serif", letterSpacing: "1px", marginTop: "8px" })
   );
   const divider = makeElement("div", undefined, {
     borderTop: "1px dashed rgba(215,189,120,.8)", margin: "22px 0 16px"
@@ -116,16 +116,31 @@ export function openYachtClubPassport({ displayName = "LAMBO CITY PLAYER" } = {}
   const passName = makeElement("div", displayName, {
     color: IVORY, font: "600 18px Georgia,serif", overflowWrap: "anywhere"
   });
-  const passMeta = makeElement("div", "CREDENTIAL CLASS  •  LCYC ACCESS", {
+  const passMeta = makeElement("div", "UNIVERSAL PLAYER COLLECTIBLE  •  NFT-READY", {
     color: GOLD, font: "700 9px Arial,sans-serif", letterSpacing: "1.2px", marginTop: "8px"
   });
-  const previewStamp = makeElement("div", "NFT DESIGN PREVIEW — NOT MINTED", {
+  const previewStamp = makeElement("div", "NFT PREVIEW — NOT MINTED", {
     marginTop: "auto", alignSelf: "flex-start", padding: "8px 10px",
     border: "1px solid rgba(215,189,120,.65)", borderRadius: "5px",
     color: GOLD, font: "700 9px Arial,sans-serif", letterSpacing: "1px"
   });
   boarding.append(divider, passName, passMeta, previewStamp);
-  cards.append(passport, boarding);
+  const membershipPass = makeElement("article", undefined, {
+    minHeight: "350px", padding: "20px", boxSizing: "border-box",
+    border: "1px solid rgba(215,189,120,.8)", borderRadius: "13px",
+    background: "linear-gradient(155deg,#183b2d,#081b15)",
+    display: "flex", flexDirection: "column",
+    boxShadow: "inset 0 0 0 5px rgba(215,189,120,.08)"
+  });
+  membershipPass.append(
+    makeElement("div", "LAMBO CITY YACHT CLUB", { color: GOLD, font: "700 10px Arial,sans-serif", letterSpacing: "2px" }),
+    makeElement("div", "BOARDING PASS", { color: IVORY, font: "600 25px Georgia,serif", marginTop: "12px", letterSpacing: "1px" }),
+    makeElement("div", "EXCLUSIVE PRIVATE MARINA ACCESS", { color: "#e7dcbf", font: "10px Arial,sans-serif", letterSpacing: "1px", marginTop: "8px" }),
+    makeElement("div", "MEMBERS ONLY", { color: GOLD, font: "700 11px Arial,sans-serif", letterSpacing: "2px", marginTop: "auto", padding: "10px 0" }),
+    makeElement("div", "ISSUED ONLY AFTER APPROVED YACHT CLUB ADMISSION", { color: "#d9d0bc", font: "9px/1.5 Arial,sans-serif", letterSpacing: ".8px" }),
+    makeElement("div", "NFT DESIGN PREVIEW — NOT MINTED", { marginTop: "14px", alignSelf: "flex-start", padding: "8px 10px", border: "1px solid rgba(215,189,120,.65)", borderRadius: "5px", color: GOLD, font: "700 9px Arial,sans-serif", letterSpacing: "1px" })
+  );
+  cards.append(passport, boarding, membershipPass);
 
   const status = makeElement("div", undefined, {
     marginTop: "16px", padding: "14px 15px", borderRadius: "9px",
@@ -134,7 +149,7 @@ export function openYachtClubPassport({ displayName = "LAMBO CITY PLAYER" } = {}
   });
   status.append(
     makeElement("div", "PASSPORT HOLDER", { color: GOLD, fontWeight: "700", letterSpacing: "1.2px", marginBottom: "4px" }),
-    makeElement("div", "This preview does not issue an NFT or grant Yacht Club entry. The future boarding pass will require verified credential status and approved LCYC access. Wallet and blockchain features are not active here.")
+    makeElement("div", "Every player is intended to receive a first LAMBO CITY digital collectible. It does not grant Yacht Club membership. The separate NFT Boarding Pass is issued only after approved LCYC admission and requires authoritative access verification. This preview does not mint NFTs; wallet and blockchain features are not active.")
   );
 
   shell.append(header, intro, cards, status);
