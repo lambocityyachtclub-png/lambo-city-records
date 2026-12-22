@@ -75,3 +75,13 @@ button:disabled { opacity:.55; cursor:wait; }
 .code-preview { margin-top:10px; border:1px solid var(--line); border-radius:8px; background:#080b09; }
 .code-preview summary { padding:10px 12px; color:var(--gold); font-size:12px; cursor:pointer; overflow-wrap:anywhere; }
 .code-preview pre { max-height:360px; overflow:auto; padding:12px; margin:0; border-top:1px solid var(--line); color:#d7dfd4; font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; white-space:pre; }
+
+.portfolio-panel { border-color:#4b432d; }
+.portfolio-item .task-deps { line-height:1.6; }
+.portfolio-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; font-size:12px; }
+.portfolio-links a, .portfolio-panel a { color:var(--gold); text-decoration:none; }
+.portfolio-links a:hover, .portfolio-panel a:hover { text-decoration:underline; }
+.portfolio-item .pill { max-width:100%; white-space:normal; text-align:right; }
+@media (max-width:640px) {
+  .portfolio-item .pill { text-align:left; }
+}

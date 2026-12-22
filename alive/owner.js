@@ -207,6 +207,48 @@ function renderReviews(reviews) {
   }).join("");
 }
 
+
+function renderProjectPortfolio(data) {
+  const root = $("portfolio-list");
+  const projects = Array.isArray(data?.workstreams) ? data.workstreams : [];
+  $("portfolio-meta").textContent = "SNAPSHOT: " + (data.snapshotDate || "undated") +
+    " · MODE: READ-ONLY · " + projects.length + " WORKSTREAMS";
+  if (!projects.length) {
+    root.innerHTML = '<p class="muted">No portfolio entries are available.</p>';
+    return;
+  }
+  root.innerHTML = projects.map(project => {
+    const links = Array.isArray(project.evidence) ? project.evidence : [];
+    return '<article class="item portfolio-item"><div class="item-head"><div><h3>' +
+      escapeHTML(project.name) + '</h3><div class="meta">' + escapeHTML(project.id) +
+      '</div></div><span class="pill">' + escapeHTML(project.status) +
+      '</span></div><p>' + escapeHTML(project.summary) +
+      '</p><div class="task-deps"><strong>NEXT:</strong> ' + escapeHTML(project.next) +
+      '</div>' + (links.length ? '<div class="portfolio-links">' + links.map(link =>
+        '<a href="' + escapeHTML(link.url) + '" target="_blank" rel="noopener">' +
+        escapeHTML(link.label) + '</a>').join(" · ") + '</div>' : "") +
+      '</article>';
+  }).join("");
+}
+async function loadProjectPortfolio() {
+  const root = $("portfolio-list");
+  try {
+    const response = await fetch("/alive/project-control-center.json", {
+      credentials: "same-origin", cache: "no-store"
+    });
+    if (!response.ok) throw new Error("Project map unavailable (" + response.status + ").");
+    const data = await response.json();
+    if (data.schemaVersion !== 1 || data.mode !== "read-only") {
+      throw new Error("Project map version or access mode is not supported.");
+    }
+    renderProjectPortfolio(data);
+  } catch (error) {
+    $("portfolio-meta").textContent = "PORTFOLIO STATUS UNAVAILABLE";
+    root.innerHTML = '<p class="muted">' + escapeHTML(error.message) +
+      ' The existing ALIVE owner tools remain available.</p>';
+  }
+}
+
 async function refreshAll() {
   const [status, tasks, reviews] = await Promise.all([
     request("status"),
@@ -216,6 +258,7 @@ async function refreshAll() {
   renderStatus(status);
   renderTasks(tasks.tasks);
   renderReviews(reviews.reviews);
+  await loadProjectPortfolio();
 }
 
 $("owner-form").addEventListener("submit", async event => {
@@ -275,6 +318,13 @@ $("performance-audit-button").addEventListener("click", async () => {
   } finally {
     button.disabled = false;
   }
+});
+
+$("portfolio-refresh-button").addEventListener("click", async () => {
+  const button = $("portfolio-refresh-button");
+  button.disabled = true;
+  await loadProjectPortfolio();
+  button.disabled = false;
 });
 
 $("refresh-button").addEventListener("click", async () => {
