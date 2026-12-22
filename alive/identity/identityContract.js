@@ -37,6 +37,7 @@ export function createPersonalIdentity(input = {}) {
   }
 
   const grants = Array.isArray(input.grants) ? input.grants : [];
+  const seenSubjects = new Set();
   const safeGrants = grants
     .filter(grant => grant && typeof grant === "object")
     .map(grant => ({
@@ -44,7 +45,12 @@ export function createPersonalIdentity(input = {}) {
       role: IDENTITY_ROLES.includes(grant.role) && grant.role !== "owner" ? grant.role : "viewer",
       permissions: listOfText(grant.permissions, 12, 48)
     }))
-    .filter(grant => grant.subjectId && grant.subjectId !== ownerId);
+    .filter(grant => {
+      if (!grant.subjectId || grant.subjectId === ownerId || seenSubjects.has(grant.subjectId)) return false;
+      // First grant wins: duplicate records can never silently upgrade a subject's role.
+      seenSubjects.add(grant.subjectId);
+      return true;
+    });
 
   const identity = {
     schema: "alive-personal-identity",
@@ -108,10 +114,14 @@ export function validatePersonalIdentity(identity) {
   if (identity.memoryPolicy?.sharing !== "private") errors.push("Memory sharing must remain private by default.");
   if (!Array.isArray(identity.grants)) errors.push("Identity grants must be an array.");
   else {
+    const seenSubjects = new Set();
     for (const grant of identity.grants) {
-      if (!text(grant?.subjectId, 128)) errors.push("Every access grant needs a subject ID.");
-      if (grant?.subjectId === identity.ownerId) errors.push("The owner must not be represented as a delegated grant.");
+      const subjectId = text(grant?.subjectId, 128);
+      if (!subjectId) errors.push("Every access grant needs a subject ID.");
+      if (subjectId === identity.ownerId) errors.push("The owner must not be represented as a delegated grant.");
       if (!["editor", "viewer"].includes(grant?.role)) errors.push("Delegated grants may only be editor or viewer.");
+      if (subjectId && seenSubjects.has(subjectId)) errors.push("Each delegated subject may have only one access grant.");
+      if (subjectId) seenSubjects.add(subjectId);
     }
   }
   return errors;
