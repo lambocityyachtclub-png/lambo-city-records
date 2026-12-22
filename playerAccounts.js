@@ -104,6 +104,36 @@ async function showSignedIn(user) {
   }, true);
   passportButton.style.marginBottom = "10px";
 
+  const profileButton = makeButton("VIEW MY CHARACTER PROFILE", async () => {
+    try {
+      const { openPlayerProfile } = await import("./playerProfilePhoneExperience.js");
+      openPlayerProfile({
+        username: profile?.username || user.name || "LAMBO CITY PLAYER",
+        bio: profile?.bio || "",
+        avatarImages: Array.isArray(profile?.avatarImages) ? profile.avatarImages : [],
+        isSelf: true
+      });
+    } catch (error) {
+      setStatus(error.message || "Your profile could not be opened.", true);
+    }
+  });
+  profileButton.style.marginBottom = "10px";
+
+  const phoneButton = makeButton("OPEN MY LAMBO CITY PHONE", async () => {
+    try {
+      const { openLamboPhone } = await import("./playerProfilePhoneExperience.js");
+      openLamboPhone({
+        username: profile?.username || user.name || "LAMBO CITY PLAYER",
+        bio: profile?.bio || "",
+        avatarImages: Array.isArray(profile?.avatarImages) ? profile.avatarImages : [],
+        isSelf: true
+      });
+    } catch (error) {
+      setStatus(error.message || "Your city phone could not be opened.", true);
+    }
+  });
+  phoneButton.style.marginBottom = "10px";
+
   const signOut = makeButton("SIGN OUT", async () => {
     try {
       const client = await getAuthClient();
@@ -114,7 +144,7 @@ async function showSignedIn(user) {
       setStatus(error.message, true);
     }
   });
-  panel.append(heading, identity, email, description, passportButton, signOut);
+  panel.append(heading, identity, email, description, passportButton, profileButton, phoneButton, signOut);
   setStatus("ACCOUNT CONNECTED");
 }
 
