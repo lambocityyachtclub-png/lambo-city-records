@@ -111,6 +111,56 @@ function addFashionRunway(parent) {
   return runway;
 }
 
+function addInnovationShowcase(parent) {
+  const showcase = new THREE.Group();
+  showcase.name = "eventHallTechnologyCreatorShowcase";
+  const floorMaterial = new THREE.MeshStandardMaterial({
+    color: 0x252a30, roughness: 0.58, metalness: 0.42
+  });
+  const podiumMaterial = new THREE.MeshStandardMaterial({
+    color: 0x3a4149, roughness: 0.42, metalness: 0.48
+  });
+  const screenColors = [0x4b91d8, 0x8c6bd1, 0x53a68b, 0xd2a75d, 0x5e9eb8, 0xb87868];
+  let index = 0;
+  for (const side of [-1, 1]) {
+    for (let row = 0; row < 3; row += 1) {
+      const x = side * 20.2;
+      const z = 89.5 + row * 8;
+      const booth = new THREE.Group();
+      booth.name = "eventHallInnovationBooth_" + (++index);
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.14, 3.0), floorMaterial);
+      plinth.position.set(x, FLOOR_Y + 0.07, z);
+      plinth.receiveShadow = true;
+      booth.add(plinth);
+      const podium = new THREE.Mesh(new THREE.BoxGeometry(2.35, 1.0, 1.35), podiumMaterial);
+      podium.position.set(x, FLOOR_Y + 0.64, z);
+      podium.castShadow = true;
+      podium.receiveShadow = true;
+      booth.add(podium);
+      const screenMaterial = new THREE.MeshStandardMaterial({
+        color: screenColors[index - 1],
+        emissive: screenColors[index - 1],
+        emissiveIntensity: 0.38,
+        roughness: 0.3,
+        metalness: 0.22
+      });
+      const screen = new THREE.Mesh(new THREE.PlaneGeometry(2.45, 1.42), screenMaterial);
+      screen.position.set(x, FLOOR_Y + 2.05, z + (side < 0 ? 0.72 : -0.72));
+      screen.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+      booth.add(screen);
+      const header = new THREE.Mesh(
+        new THREE.BoxGeometry(2.7, 0.12, 0.12),
+        new THREE.MeshStandardMaterial({ color: 0xd8bd83, metalness: 0.72, roughness: 0.28 })
+      );
+      header.position.set(x, FLOOR_Y + 2.88, z);
+      booth.add(header);
+      showcase.add(booth);
+    }
+  }
+  parent.add(showcase);
+  return showcase;
+}
+
 function disposeTree(root) {
   root.traverse(object => {
     object.geometry?.dispose?.();
@@ -169,7 +219,8 @@ function createPanel(onMode, onOverview, onClear, onConfirm, onExit) {
   modes.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:8px";
   modes.append(
     makeButton("Concert", () => onMode("concert"), "primary"),
-    makeButton("Fashion show", () => onMode("fashion"))
+    makeButton("Fashion show", () => onMode("fashion")),
+    makeButton("Tech + Creator", () => onMode("innovation"))
   );
   const status = document.createElement("div");
   status.id = "lambo-city-event-hall-seat-status";
@@ -190,7 +241,7 @@ function createPanel(onMode, onOverview, onClear, onConfirm, onExit) {
   exit.style.width = "100%";
   exit.style.marginTop = "8px";
   const foot = document.createElement("div");
-  foot.textContent = "PREVIEW ONLY · Sample seating · No tickets or reservations are created. Other event formats are planned.";
+  foot.textContent = "PREVIEW ONLY · Sample seating · No tickets or reservations are created. Premiere and convention formats are planned."
   foot.style.cssText = "margin-top:12px;color:#9d9a92;font-size:10px;letter-spacing:.04em";
   panel.append(title, heading, note, modes, status, controls, exit, foot);
   document.body.appendChild(panel);
@@ -210,10 +261,14 @@ export default {
 
     const concert = makeSeatLayout("concert", getEventHallSeats("concert"));
     const fashion = makeSeatLayout("fashion", getEventHallSeats("fashion"));
-    root.add(concert.group, fashion.group);
+    const innovation = makeSeatLayout("innovation", getEventHallSeats("innovation"));
+    root.add(concert.group, fashion.group, innovation.group);
     fashion.group.visible = false;
+    innovation.group.visible = false;
     const runway = addFashionRunway(root);
     runway.visible = false;
+    const innovationShowcase = addInnovationShowcase(root);
+    innovationShowcase.visible = false;
 
     const state = {
       active: false, mode: "concert", selected: null, confirmed: null,
@@ -283,25 +338,31 @@ export default {
         [view.position.x, view.position.y, view.position.z],
         [view.target.x, view.target.y, view.target.z]
       );
-      updateStatus("Seat " + state.selected.id + " · " + (state.mode === "concert" ? "Concert" : "Fashion show") + " viewpoint");
+      const modeLabel = state.mode === "concert" ? "Concert" : state.mode === "fashion" ? "Fashion show" : "Technology & creator summit";
+      updateStatus("Seat " + state.selected.id + " · " + modeLabel + " viewpoint");
     };
 
     const setMode = mode => {
-      if (mode !== "concert" && mode !== "fashion") return;
+      if (!["concert", "fashion", "innovation"].includes(mode)) return;
       state.mode = mode;
       state.selected = null;
       state.confirmed = null;
       concert.group.visible = mode === "concert";
       fashion.group.visible = mode === "fashion";
+      innovation.group.visible = mode === "innovation";
       runway.visible = mode === "fashion";
+      innovationShowcase.visible = mode === "innovation";
       resetSeatHighlights(concert);
       resetSeatHighlights(fashion);
+      resetSeatHighlights(innovation);
       cameraOverview();
       updateStatus(mode === "concert"
         ? "Concert layout · Tap a chair to preview"
-        : "Fashion runway layout · Tap a chair to preview");
+        : mode === "fashion"
+          ? "Fashion runway layout · Tap a chair to preview"
+          : "Technology & creator summit · Demo booths and presentation seating");
       panel.modeButtons.forEach((button, index) => {
-        const active = (index === 0 && mode === "concert") || (index === 1 && mode === "fashion");
+        const active = ["concert", "fashion", "innovation"][index] === mode;
         button.style.background = active
           ? "linear-gradient(135deg,#d7bd84,#9b7840)"
           : "rgba(17,22,29,.92)";
@@ -310,7 +371,7 @@ export default {
     };
 
     const closePanel = () => {
-      if (state.selected) resetSeatHighlights(state.selected.mode === "concert" ? concert : fashion);
+      if (state.selected) resetSeatHighlights(state.selected.mode === "concert" ? concert : state.selected.mode === "fashion" ? fashion : innovation);
       state.active = false;
       state.selected = null;
       state.confirmed = null;
@@ -326,7 +387,7 @@ export default {
       cameraOverview,
       () => {
         if (!state.selected) return;
-        resetSeatHighlights(state.selected.mode === "concert" ? concert : fashion);
+        resetSeatHighlights(state.selected.mode === "concert" ? concert : state.selected.mode === "fashion" ? fashion : innovation);
         state.selected = null;
         state.confirmed = null;
         cameraOverview();
@@ -366,7 +427,7 @@ export default {
           -((event.clientY - rect.top) / rect.height) * 2 + 1
         );
         raycaster.setFromCamera(pointer, camera);
-        const layout = state.mode === "concert" ? concert : fashion;
+        const layout = state.mode === "concert" ? concert : state.mode === "fashion" ? fashion : innovation;
         const hits = raycaster.intersectObject(layout.pickMesh, false);
         if (hits.length && Number.isInteger(hits[0].instanceId)) {
           selectSeat(layout, hits[0].instanceId);
