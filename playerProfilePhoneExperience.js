@@ -39,7 +39,7 @@ function profileCard(profile = {}) {
   const bio=profile.bio||"This player is building their story in LAMBO CITY.";
   const top=node("div",undefined,{display:"flex",gap:"14px",alignItems:"center",padding:"15px",borderRadius:"13px",background:"rgba(255,255,255,.045)",border:"1px solid rgba(217,189,122,.2)"});
   const avatar=node("div",profile.avatarImages?.[0]?"":"LC",{width:"70px",height:"70px",flex:"0 0 70px",borderRadius:"50%",display:"grid",placeItems:"center",background:GREEN,border:"2px solid "+GOLD,color:GOLD,font:"700 20px Georgia,serif",overflow:"hidden"});
-  if(profile.avatarImages?.[0]) { avatar.textContent=""; avatar.style.backgroundImage="url("+profile.avatarImages[0]+")";avatar.style.backgroundSize="cover";avatar.style.backgroundPosition="center"; }
+  if(typeof profile.avatarImages?.[0] === "string" && /^https:\/\//i.test(profile.avatarImages[0])) { avatar.textContent=""; avatar.style.backgroundImage="url("+profile.avatarImages[0].replace(/[\\"()]/g,"")+ ")";avatar.style.backgroundSize="cover";avatar.style.backgroundPosition="center"; }
   const meta=node("div");
   meta.append(node("div",name,{color:IVORY,font:"700 20px Arial,sans-serif",overflowWrap:"anywhere"}),node("div","LAMBO CITY PLAYER",{color:GOLD,font:"9px Arial,sans-serif",letterSpacing:"1.5px",marginTop:"5px"}));
   top.append(avatar,meta);
