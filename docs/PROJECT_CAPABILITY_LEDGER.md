@@ -215,6 +215,7 @@ This addendum supersedes stale deployment/branch references in earlier dated sec
 ### Current ALIVE Preview and task provenance
 - ALIVE/Companion Preview branch: `alive/finish-accounts-character-preview-2026-12-21`, starting commit `26b99bebb02aa9a7981af9d11c0d7771ec9e8b20`.
 - Draft PR #287 remains open and unmerged; it targets the isolated player-account branch, not production.
+- The ALIVE/Companion Preview deployment is READY as `dpl_5H9gro3sgwAsBzAGXFCRTjHNKFXL`, built from `26b99bebb02aa9a7981af9d11c0d7771ec9e8b20`. Six CI suites passed on that commit. Real owner sign-in, private telemetry session, and device acceptance remain manual verification items.
 - Convention Center event-hall task branch: `preview/convention-center-event-hall-milestone-2026-12-21`, created directly from the ALIVE Preview commit above.
 - The event-hall task branch remains isolated. It has not been merged into the ALIVE Preview branch, main, or production.
 - Draft PR #289 targets the ALIVE Preview branch and remains open/unmerged for review: https://github.com/lambocityyachtclub-png/lambo-city-records/pull/289.
@@ -226,7 +227,7 @@ This addendum supersedes stale deployment/branch references in earlier dated sec
 - Added reversible concert and fashion-show seating configurations, instanced seating geometry, touch/keyboard interaction prompt, selectable 3D seats, smooth seat-specific camera transitions, overview return, clear-selection control, and a clearly labeled preview-only confirmation state. Added resource cleanup for the event-hall scene objects and listeners.
 - Added a camera override that is active only during venue preview and leaves the ordinary player camera path in place when the panel closes.
 - Added `scripts/test-convention-center-event-hall.mjs` and registered it in World System Checks.
-- GitHub Actions passed on current task head `e9acf711e03e1a5afc5f2552213e88634d81bce0`: World System Checks (PR run #50973672673 and push run #50973666711), Floor 2 Studio Checks (#50973672789), and Festival Main Stage Upgrade Checks (#50973672671). World System Checks explicitly passed module syntax, the new seating/camera-plan tests, and staged-startup regression tests.
+- Runtime code commit `e9acf711e03e1a5afc5f2552213e88634d81bce0` passed World System Checks (PR run #50973672673 and push run #50973666711), Floor 2 Studio Checks (#50973672789), and Festival Main Stage Upgrade Checks (#50973672671). World System Checks explicitly passed module syntax, the new seating/camera-plan tests, and staged-startup regression tests. The latest PR head is documentation-only commit `03d864b534719a96a9945ebcc79e9debf86fcd6d`.
 - Premiere/awards and convention/expo configurations remain planned, not implemented in this first prototype.
 - A fresh Vercel Preview deployment for the exact candidate is blocked by the team's `api-deployments-free-per-day` limit (more than 100 deployments in 24 hours); Vercel bot reported the same limit on PR #289. No quota bypass or production deployment was attempted.
 - Browser visual inspection, actual desktop interaction, iPad Safari testing, and owner acceptance remain outstanding. Automated tests do not substitute for those checks.
