@@ -467,12 +467,12 @@
       ]
     },
     {
-      "id": "club-vista-arcade-concept",
-      "name": "Club Vista Arcade (proposed)",
+      "id": "hero-arcade",
+      "name": "H.E.R.O Arcade",
       "recordType": "destination-concept",
       "lifecycle": "unresolved",
       "verification": "not-verified",
-      "purpose": "Proposed LAMBO CITY-owned arcade direction, initially including chess, subject to resolving the conflict with Club Vista's existing private-club identity.",
+      "purpose": "Proposed LAMBO CITY-owned H.E.R.O Arcade destination, initially including chess and other social games, subject to confirming the exact property assignment and preserving existing Club Vista identity.",
       "location": {
         "coordinateStatus": "not-recorded",
         "label": "Proposed target is Club Vista; no approved conversion or exact interior assignment recorded."
@@ -498,7 +498,8 @@
         }
       ],
       "notes": [
-        "Keep this concept separate from the source-identified Club Vista property record."
+        "H.E.R.O Arcade is the intended experience name; Club Vista remains a separate source-identified private-club property.",
+        "Do not assume the arcade occupies Club Vista or convert Club Vista without an explicit property decision and asset review."
       ]
     },
     {
@@ -586,10 +587,10 @@
       "note": "Floor 2 Studio is a protected internal experience within Records HQ."
     },
     {
-      "from": "club-vista-arcade-concept",
-      "type": "proposed-use-of",
+      "from": "hero-arcade",
+      "type": "candidate-location-at",
       "to": "club-vista",
-      "note": "Proposal conflicts with the source inventory's private-club identity and must be explicitly resolved before implementation."
+      "note": "Club Vista was an earlier candidate only; no approved conversion or final property assignment exists."
     },
     {
       "from": "pier-side-cinema-concept",
