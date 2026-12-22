@@ -60,6 +60,10 @@ on:
       - "scripts/test-premium-fashion-characters.mjs"
       - "conventionCenterMonumentalLuxury.js"
       - "conventionCenterEventHall.js"
+      - "conventionCenterAuditoriumArchitecture.js"
+      - "conventionCenterEventHallConfig.js"
+      - "scripts/test-convention-center-event-hall.mjs"
+      - "conventionCenterAuditoriumArchitecture.js"
       - "conventionCenterEventHallConfig.js"
       - "scripts/test-convention-center-event-hall.mjs"
       - "scripts/test-hero-fashion-experience.mjs"
@@ -183,7 +187,7 @@ jobs:
         run: node scripts/test-interaction-manager.browser.mjs
       - name: Check world module syntax
         run: |
-          for file in main.js palms.js engine.js camera.js npc.js characterSystem.js characterWardrobeSystem.js dockLife.js stageMusic.js ambientMusic.js stageCrowdPulse.js stageSpotlights.js stageLasers.js stageLiveDrummer.js stageFireworks.js heroPerformance.js heroSecurityExperience.js input.js player.js marina.js waterfrontStorefrontDetails.js world.js cityMap.js conferenceCenterDistrict.js conventionCenterMonumentalLuxury.js conventionCenterEventHall.js conventionCenterEventHallConfig.js heroFashionExperience.js heroFashionRunwayShow.js premiumFashionCharacters.js dock.js dockPath.js dockLuxuryOverhaul.js grandStagePier.js dockMaterialPalette.js sidewalkSurface.js water.js
+          for file in main.js palms.js engine.js camera.js npc.js characterSystem.js characterWardrobeSystem.js dockLife.js stageMusic.js ambientMusic.js stageCrowdPulse.js stageSpotlights.js stageLasers.js stageLiveDrummer.js stageFireworks.js heroPerformance.js heroSecurityExperience.js input.js player.js marina.js waterfrontStorefrontDetails.js world.js cityMap.js conferenceCenterDistrict.js conventionCenterMonumentalLuxury.js conventionCenterEventHall.js conventionCenterAuditoriumArchitecture.js conventionCenterEventHallConfig.js heroFashionExperience.js heroFashionRunwayShow.js premiumFashionCharacters.js dock.js dockPath.js dockLuxuryOverhaul.js grandStagePier.js dockMaterialPalette.js sidewalkSurface.js water.js
           do
             node --experimental-default-type=module --check "$file"
           done
