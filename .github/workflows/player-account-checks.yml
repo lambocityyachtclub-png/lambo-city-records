@@ -12,6 +12,10 @@ on:
       - "alive/server/ownerAuth.js"
       - "migrations/**"
       - "development/tests/playerAccountIsolation.test.js"
+      - "development/tests/aliveIdentityApi.test.js"
+      - "development/tests/guestIdentity.test.js"
+      - "development/tests/companionAppearance.test.js"
+      - "development/tests/companionAvatarVisual.test.js"
       - "playerAccounts.js"
       - "hud.js"
       - "package.json"
@@ -43,4 +47,4 @@ jobs:
         with:
           node-version: 24
       - run: npm install --ignore-scripts --no-audit --no-fund
-      - run: node --test development/tests/playerAccountIsolation.test.js
+      - run: node --test development/tests/playerAccountIsolation.test.js development/tests/aliveIdentityApi.test.js development/tests/guestIdentity.test.js development/tests/companionAppearance.test.js development/tests/companionAvatarVisual.test.js
