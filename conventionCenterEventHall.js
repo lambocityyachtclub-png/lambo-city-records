@@ -65,7 +65,7 @@ function makeSeatLayout(mode, seats) {
 
     legOffsets.forEach(([offsetX, offsetZ], legIndex) => {
       local.set(offsetX, -0.03, offsetZ).applyQuaternion(quaternion);
-      world.set(seat.x + local.x, FLOOR_Y + 0.21, seat.z + local.z);
+      world.set(seat.x + local.x, seat.y - 0.21, seat.z + local.z);
       matrix.compose(world, quaternion, scale);
       legs.setMatrixAt(index * 4 + legIndex, matrix);
     });
