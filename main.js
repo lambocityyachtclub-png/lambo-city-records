@@ -89,6 +89,7 @@ engine.registerSystems({
   boardwalkOverlooks: undefined,
   input: Input,
   player: Player,
+  conventionCenterEventHall: undefined,
   // Runs after Player.update so ALIVE sees the current world position.
   aliveAdaptiveExecution: adaptiveExecutionEngine,
   // Runs immediately after spatial planning; only drains approved preparation jobs.
@@ -146,6 +147,7 @@ const startupStages = [
     ["waterfrontStorefrontDetails", () => import("./waterfrontStorefrontDetails.js"), "sceneContext"],
     ["conferenceCenterDistrict", () => import("./conferenceCenterDistrict.js"), "sceneContext"],
     ["conventionCenterMonumentalLuxury", () => import("./conventionCenterMonumentalLuxury.js"), "sceneContext"],
+    ["conventionCenterEventHall", () => import("./conventionCenterEventHall.js"), "sceneContext"],
     ["heroFashionExperience", () => import("./heroFashionExperience.js"), "sceneContext"],
     ["heroFashionRunwayShow", () => import("./heroFashionRunwayShow.js"), "sceneContext"],
     ["premiumFashionCharacters", () => import("./premiumFashionCharacters.js"), "sceneContext"]
