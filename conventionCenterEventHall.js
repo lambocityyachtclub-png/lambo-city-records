@@ -130,7 +130,7 @@ function makeButton(label, action, style = "secondary") {
   return button;
 }
 
-function createPanel(onMode, onOverview, onConfirm, onExit) {
+function createPanel(onMode, onOverview, onClear, onConfirm, onExit) {
   const panel = document.createElement("section");
   panel.id = "lambo-city-event-hall-panel";
   panel.setAttribute("aria-label", "Convention Center event hall seat preview");
@@ -168,21 +168,24 @@ function createPanel(onMode, onOverview, onConfirm, onExit) {
   const controls = document.createElement("div");
   controls.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:8px";
   const overview = makeButton("Overview", onOverview);
+  const clear = makeButton("Clear seat", onClear);
+  clear.disabled = true;
+  clear.style.opacity = ".48";
   const confirm = makeButton("Confirm preview", onConfirm, "primary");
   confirm.disabled = true;
   confirm.style.opacity = ".48";
   confirm.style.cursor = "not-allowed";
-  controls.append(overview, confirm);
+  controls.append(overview, clear, confirm);
   const exit = makeButton("Return to city", onExit);
   exit.style.width = "100%";
   exit.style.marginTop = "8px";
   const foot = document.createElement("div");
-  foot.textContent = "PREVIEW ONLY · Sample seating · No tickets or reservations are created.";
+  foot.textContent = "PREVIEW ONLY · Sample seating · No tickets or reservations are created. Other event formats are planned.";
   foot.style.cssText = "margin-top:12px;color:#9d9a92;font-size:10px;letter-spacing:.04em";
   panel.append(title, heading, note, modes, status, controls, exit, foot);
   document.body.appendChild(panel);
   panel.hidden = true;
-  return { panel, status, confirm, modeButtons: [...modes.children] };
+  return { panel, status, clear, confirm, modeButtons: [...modes.children] };
 }
 
 export default {
@@ -223,6 +226,8 @@ export default {
       panel.status.textContent = message;
       panel.confirm.disabled = !state.selected;
       panel.confirm.style.opacity = state.selected ? "1" : ".48";
+      panel.clear.disabled = !state.selected;
+      panel.clear.style.opacity = state.selected ? "1" : ".48";
       panel.confirm.style.cursor = state.selected ? "pointer" : "not-allowed";
     };
 
@@ -287,6 +292,14 @@ export default {
     const panel = createPanel(
       setMode,
       cameraOverview,
+      () => {
+        if (!state.selected) return;
+        resetSeatHighlights(state.selected.mode === "concert" ? concert : fashion);
+        state.selected = null;
+        state.confirmed = null;
+        cameraOverview();
+        updateStatus("Seat selection cleared");
+      },
       () => {
         if (!state.selected) return;
         state.confirmed = { ...state.selected, confirmedAt: Date.now() };
