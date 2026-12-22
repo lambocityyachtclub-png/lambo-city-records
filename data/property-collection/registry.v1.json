@@ -588,9 +588,9 @@
     },
     {
       "from": "hero-arcade",
-      "type": "candidate-location-at",
+      "type": "distinct-from",
       "to": "club-vista",
-      "note": "Club Vista was an earlier candidate only; no approved conversion or final property assignment exists."
+      "note": "H.E.R.O Arcade is a separate proposed experience; Club Vista remains its own private-club property. H.E.R.O Arcade's physical location is not yet assigned."
     },
     {
       "from": "pier-side-cinema-concept",
