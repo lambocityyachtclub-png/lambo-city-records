@@ -45,14 +45,16 @@ function profileCard(profile = {}) {
   top.append(avatar,meta);
   const bioBox=node("p",bio,{color:"#d4d0c6",font:"12px/1.65 Arial,sans-serif",margin:"15px 2px"});
   const passport=node("div",undefined,{padding:"13px",borderRadius:"12px",background:"repeating-linear-gradient(135deg,#153b2b,#153b2b 8px,#1b4734 8px,#1b4734 10px)",border:"1px solid rgba(217,189,122,.55)"});
-  passport.append(node("div","LAMBO CITY YACHT CLUB",{color:GOLD,font:"700 9px Arial,sans-serif",letterSpacing:"2px"}),node("div","PLAYER PASSPORT",{color:IVORY,font:"600 19px Georgia,serif",marginTop:"7px"}),node("div","PLAYER ID  •  PROFILE LINKED",{color:"#e4d8bd",font:"9px Arial,sans-serif",letterSpacing:"1px",marginTop:"6px"}),node("div","Passport identity is displayed with this player profile. Membership and boarding-pass status are shown only when verified.",{color:"#d8d1c3",font:"10px/1.5 Arial,sans-serif",marginTop:"10px"}));
+  passport.append(node("div","LAMBO CITY YACHT CLUB",{color:GOLD,font:"700 9px Arial,sans-serif",letterSpacing:"2px"}),node("div","PLAYER PASSPORT",{color:IVORY,font:"600 19px Georgia,serif",marginTop:"7px"}),node("div","PLAYER PROFILE  •  PASSPORT IDENTITY",{color:"#e4d8bd",font:"9px Arial,sans-serif",letterSpacing:"1px",marginTop:"6px"}),node("div","Passport identity is displayed with this player profile. Membership and boarding-pass status are shown only when verified.",{color:"#d8d1c3",font:"10px/1.5 Arial,sans-serif",marginTop:"10px"}));
   const actions=node("div",undefined,{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"9px",marginTop:"14px"});
   let following=false, friend=false;
   const follow=button("FOLLOW",()=>{following=!following;follow.textContent=following?"FOLLOWING (PREVIEW)":"FOLLOW";note.textContent="Preview only — this action is not saved or sent to another player.";});
-  const add=button("ADD FRIEND",()=>{friend=!friend;add.textContent=friend?"REQUESTED (PREVIEW)":"ADD FRIEND";note.textContent="Preview only — friend requests are not sent or persisted.";},true);
+  const add=button("ADD FRIEND",()=>{friend=!friend;add.textContent=friend?"REQUESTED (PREVIEW)":"ADD FRIEND";},true);
   actions.append(follow,add);
   const note=previewNote("Follow and friend-request controls are visual interaction previews; connected social services are not active.");
-  card.append(top,bioBox,passport,actions,note);
+  card.append(top,bioBox,passport);
+  if(!profile.isSelf) card.append(actions);
+  card.append(note);
   return card;
 }
 function phone(profile = {}) {
