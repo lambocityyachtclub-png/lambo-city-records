@@ -156,7 +156,14 @@ function enableOwnerTelemetry() {
     if (result?.enabled === true) {
       telemetrySessionCheckFailures = 0;
       telemetryEnabled = true;
-      nextTelemetryAt = performance.now() + Math.max(30, result.intervalSeconds || 30) * 1000;
+      // Send the first report on the next normal world update. Do not make a
+      // newly verified owner wait another full reporting interval.
+      nextTelemetryAt = 0;
+      window.__lamboCityTelemetry = { status: "owner_session_verified", enabled: true };
+    } else {
+      // Configuration can be enabled after a world tab has already started.
+      window.__lamboCityTelemetry = { status: "telemetry_not_enabled", enabled: false };
+      scheduleOwnerTelemetryCheck(60000);
     }
   }).catch(() => {
     telemetrySessionCheckFailures += 1;
