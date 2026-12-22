@@ -157,7 +157,7 @@ function renderSignIn() {
   intro.textContent = "Create your LAMBO CITY identity with your email and a device passkey. No traditional password is needed.";
   intro.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 14px;";
 
-  const username = makeInput("Choose a username (3–20 characters)");
+  const username = makeInput("Choose a username (3–20 characters)", "text", "HERO");
   const email = makeInput("Your email address", "email");
   const code = makeInput("6-digit email code");
   code.inputMode = "numeric";
