@@ -14,7 +14,9 @@ function appendBalconySeats(seats, prefix) {
   for (let level = 0; level < 2; level += 1) {
     for (const side of [-1, 1]) {
       for (let row = 0; row < 8; row += 1) {
-        const z = 89 + row * 1.7;
+        // Keep every balcony seat in front of the existing upper-gallery slab (z >= 98).
+        // The chair depth and camera offset also remain clear of its front edge.
+        const z = 89 + row * 1.1;
         const x = side * (22.5 + 1.4 * Math.sin((row / 7) * Math.PI));
         seats.push({
           id: prefix + "-VIP-" + (level + 1) + "-" + (side < 0 ? "L" : "R") + "-" + (row + 1),
