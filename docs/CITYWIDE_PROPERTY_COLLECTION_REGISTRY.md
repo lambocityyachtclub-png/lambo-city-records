@@ -190,3 +190,33 @@ The identity specification keeps the universal LAMBO CITY passport separate from
 - No runtime or production files are changed.
 
 **This is a trustworthy foundation, not a claim that the entire city inventory or a live marketplace is finished.**
+
+
+## Owner-approved landmark assignments — Yacht Club and Celebrity Country Club (22 December 2026)
+
+The owner has now identified the existing buildings to use for these two institutions. These are assignments of existing structures, not approval to create duplicate parcels or move buildings.
+
+### LAMBO CITY Yacht Club Tower
+
+Use the existing **black-and-white building to the user's right of the Main Stage**, reached by going around the stage toward the building that nearly meets the roundabout. Its future identity is the gold luxury LAMBO CITY Yacht Club Tower.
+
+- Reuse the existing building and parcel.
+- Create an architectural/arrival connection to the existing roundabout.
+- Plan a red-carpet approach, controlled entrance, and boarding-pass verification point.
+- Use an original gold luxury design inspired by the gold appearance of Trump International Hotel Las Vegas, without copying its branding.
+- A dedicated bridge is planned from the tower's waterfront approach to the existing BIG LAMBO Yacht. The yacht remains at source position (38, -2, -28), rotated 30 degrees.
+- Exact building object, transform, footprint, entrance face, roundabout join, bridge route, and collision remain to be surveyed. No coordinates are inferred from the user's relative description.
+
+### Yacht Club passport and NFT boarding pass
+
+The universal LAMBO CITY Yacht Club Passport remains the player's identity/progression document, not proof of LCYC membership. The Yacht Club Boarding Pass is intended to be an NFT credential presented at the controlled entrance, together with authoritative access authorization. The owner also intends every new player to experience their first NFT through onboarding. The exact relationship between universal first-NFT issuance and restricted LCYC boarding-pass issuance must be finalized before credential code is written; a welcome NFT must not automatically grant LCYC membership.
+
+Visual direction: original deep-green repeating LAMBO CITY pattern, warm ivory, restrained gold, and an original LCYC crest. The Goyard reference is limited to broad color/material/pattern inspiration; do not copy protected patterns, marks, or trade dress. No wallet, chain, NFT mint, token, payment, or transfer has been activated.
+
+### Celebrity Country Club Tower
+
+Use the separate existing building **to the left of the Main Stage** as the Celebrity Country Club landmark. Its future vertical architecture is inspired by The STRAT in Las Vegas, with proposed rooftop roller coaster and bungee-jumping experiences. Reuse the existing building and parcel. The ride structure, safety envelope, access, and collision require a later survey. Celebrity Country Club access rules are deliberately undecided and must not inherit Yacht Club rules.
+
+### Preservation boundary
+
+These assignments do not change geometry, coordinates, roads, roundabout, stage/Jumbotron, yacht, water, dock, camera, controls, or production. The registry records owner-approved intent and unresolved survey work only. Implementation must remain isolated in Preview until separately reviewed and approved.
