@@ -179,6 +179,19 @@ Before any rooftop construction:
 4. Confirm the existing stage/runway sightlines, boardwalk approach, villa district and player movement are unaffected.
 5. Establish a recoverable, isolated development branch and a source-level change plan.
 
+### Source-level roof survey — completed; visual survey still required
+
+Inspection of the current Convention Center source on the Preview candidate found:
+
+- The existing arena shell is centered at (0, 97), with a 66 × 52 footprint.
+- The existing building has an upper roof cap whose top is approximately Y=30.94.
+- The separate monumental architectural layer adds a higher central cap approximately 58 × 45 units, with its top at approximately Y=37.70, plus four taller corner blade towers.
+- The central cap is the first candidate for a rooftop destination, but source dimensions alone do not prove the surface is clear, safe, or reachable. Its edges, structural blades, roof detailing, and actual in-browser appearance must be checked before assigning the skate course.
+- The current `collision.js` registers the Records HQ rooftop perimeter, but no Convention Center rooftop boundary or skateable surface is registered.
+- The current runtime has no dedicated Convention Center rooftop elevator and no skateboarding gameplay module was found in the inspected Preview candidate or in repository branch-name/commit searches.
+
+This is a source inspection, not a visual or gameplay verification. The next implementation plan must use the actual Preview candidate as the preservation reference and must not assume the public site or `main` contains every approved change.
+
 ### Rooftop skate park design
 
 The roof should become a real skate destination, not a decorative collection of skate props.
@@ -280,7 +293,7 @@ Production remains unchanged until the owner approves the exact verified release
 - Architectural reference collection: documented.
 - Property-to-precedent assignments: proposed and founder-directed.
 - Shared architecture system: specified; not yet implemented in runtime.
-- Convention Center roof survey: not yet completed.
+- Convention Center source-level roof survey: completed; in-browser visual survey and safe access survey remain outstanding.
 - Rooftop skate park: planned; not yet implemented.
 - Dedicated Convention Center elevator: planned; not yet implemented.
 - Skateboard gameplay and filming: planned; not yet implemented.
