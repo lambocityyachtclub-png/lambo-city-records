@@ -298,3 +298,107 @@ Production remains unchanged until the owner approves the exact verified release
 - Dedicated Convention Center elevator: planned; not yet implemented.
 - Skateboard gameplay and filming: planned; not yet implemented.
 - Production: unchanged by this document.
+
+## 10. Convention Center transformable auditorium + interactive 3D seating
+
+**Founder-approved direction:** The Convention Center auditorium should be a transformable event hall, not a permanently fixed opera house. Its interior should become a signature LAMBO CITY entertainment destination with more visual energy, architectural style and interactivity than the VRSeat reference, while preserving the existing Convention Center shell, established interior/runway experience, stage systems and sightlines.
+
+### Design intent
+
+Use the VRSeat Opera House demonstration by Neotix as a product/interaction reference only:
+- https://vrseat.vercel.app/
+- The demonstration illustrates a Three.js venue with three-dimensional seat selection, viewpoint preview and spatial-audio concepts.
+- Its public demo is not proof that its source code is open for reuse. No source-code license has been confirmed for VRSeat. Do not copy its source, assets, interface artwork or proprietary implementation unless Neotix grants permission or publishes a license that clearly allows the intended use.
+- Three.js and separately verified permissively licensed components may be used within their license terms. Every reused dependency, code file, model, texture, font and sound must have its own recorded provenance and license review.
+
+The LAMBO CITY implementation must be original: original auditorium architecture, seating design, seat map, UI, stage treatments, event presets, materials, lighting, graphics and camera behavior. Do not reproduce the VRSeat page or another venue's protected design.
+
+### Transformable event configurations
+
+The hall should support distinct configurations using reusable, independently controlled venue components. Initial configuration concepts:
+
+1. **Concert / live performance:** main stage, audience floor, tiered seating, premium balcony sections, VIP boxes and clear stage sightlines.
+2. **Fashion show / runway:** central or extended runway, audience rows on both sides, front-row/VIP seating and camera-friendly viewing corridors.
+3. **Premiere / awards / screening:** presentation stage or screen wall, theater-style seating, VIP sections and a focused audience layout.
+4. **Convention / exhibition:** configurable open floor, removable or retracted seating groups, presentation zones and circulation aisles.
+
+Event changes should be driven by explicit configuration data rather than destructive rebuilding. Seating groups, stage extensions, runway segments, screens, lighting states and audience-floor elements should have stable IDs and clear ownership. Switching layouts must cleanly restore the prior state, avoid duplicate geometry/listeners, and never alter the building shell or unrelated Convention Center systems.
+
+### Interactive 3D seat selection
+
+Create a functional seat-selection experience, not a decorative 3D model:
+
+- Show the venue in 3D with distinguishable seating sections and available/selected/unavailable states where seat availability data exists.
+- Let a visitor choose a section and an individual seat.
+- Move the camera to the selected seat's actual eye position and viewing direction, using the real stage/runway/screen geometry for the view.
+- Allow comparison between seats without losing the current event configuration.
+- Provide a clear return-to-overview action and a way to confirm or cancel a selection.
+- Keep controls usable on desktop and touch/iPad Safari, with non-color-only selection cues and readable labels.
+- Seat status must not be represented as live inventory or a ticket reservation unless a real ticketing/inventory service is separately integrated and verified.
+
+The camera preview must use a dedicated venue-preview camera state or isolated camera controller. It must not take ownership of or break the normal player camera, movement, joystick, keyboard controls or existing venue interactions. On exit, restore the previous camera and player state reliably.
+
+### Spatial audio and immersion
+
+Spatial audio preview is a later optional enhancement. If implemented, it should let the visitor compare the sound experience from different seat positions using a clearly labeled simulation. Do not imply that a simulated preview is a measured acoustic guarantee. Audio must respect browser autoplay restrictions and existing LAMBO CITY audio ownership/routing.
+
+### Architecture and visual character
+
+The auditorium should feel like a major LAMBO CITY destination:
+- A dramatic arrival and clear view into the main volume.
+- Multiple seating levels, premium balconies and carefully composed VIP boxes.
+- Sculptural architectural framing, expressive ceiling/lighting elements and layered materials.
+- A signature stage and screen composition that can adapt to different event modes.
+- Color, light and media that can make each event feel distinct without relying on excessive real-time lights.
+- Strong sightlines from every seating tier; no ceiling, balcony, decorative beam or screen support may obscure the established runway or stage views.
+- Original LAMBO CITY detailing and signage; no copied Louis Vuitton or third-party branded motifs.
+
+The Maison Seoul precedent may inform the overall sculptural cultural-destination character, while the Champs-Élysées precedent may inform the visitor journey and monumental interior sequence. These references must be translated into original forms and must not override the existing approved building design.
+
+### Technical boundaries and dependencies
+
+- Continue with the existing Three.js 0.160.0 browser-native runtime; no React, TypeScript, bundler or new framework.
+- Inspect the actual current runtime and all relevant branches before choosing the implementation base. The architecture reference branch and the account/character Preview branch are separate; do not merge them blindly.
+- Reuse existing Convention Center stage, runway, screen, event and interaction systems where they already exist. Do not create parallel duplicates.
+- Keep event configuration, seating geometry, seat metadata, selection UI and preview-camera behavior modular.
+- Use deterministic seat IDs and a single source of truth for section/row/seat transforms.
+- Use efficient instancing or shared geometry/materials where appropriate, with lifecycle cleanup for all created objects and event listeners.
+- No real ticket sales, payment handling, seat inventory, user data collection or booking claims are part of this milestone.
+- No production deployment, merge to production, or public-alias change is authorized by this design approval.
+
+### Delivery sequence
+
+**A. Source and branch reconciliation**
+- Verify the actual production baseline and all current relevant Convention Center branches.
+- Read the canonical Convention Center, event, world architecture, camera/input and performance guidance.
+- Identify existing auditorium, stage, runway, seat, event and camera functionality before adding anything.
+- Select a safe isolated implementation branch and record its exact starting commit and recovery point.
+
+**B. Interior and configuration prototype**
+- Produce an original auditorium layout that preserves the current building shell and established runway/stage behavior.
+- Add at least two reversible event configurations to prove the transformable system: concert and fashion show.
+- Validate that switching configurations does not duplicate objects or disturb unrelated venue systems.
+
+**C. Seat-selection prototype**
+- Add section/seat selection, camera travel to the true seat viewpoint, seat comparison and safe return to player view.
+- Use clearly labeled sample seat states only; do not imply real inventory or ticketing.
+
+**D. Verification and owner preview**
+- Run relevant syntax, unit, integration, scene-lifecycle and regression checks.
+- Inspect all changed files and verify the Convention Center, Grand Stage/runway, Jumbotron, normal player camera and movement remain intact.
+- Verify desktop and iPad Safari behavior in a private Preview.
+- Report automated checks separately from manual visual/device checks. The owner reviews the exact Preview before any production release.
+
+### Acceptance criteria
+
+This auditorium milestone is complete only when:
+- The existing Convention Center shell, district, stage/runway and established interactions remain intact.
+- At least concert and fashion-show configurations can be switched reversibly.
+- Visitors can select a seat in 3D and preview its actual view of the configured stage/runway.
+- The seat-preview camera exits cleanly and restores normal player control.
+- No ticket availability, purchase or reservation claim is made without a separately verified ticketing integration.
+- The experience works on desktop and iPad Safari, with outstanding manual checks clearly identified.
+- Relevant automated checks pass and the exact change is available in private Preview for owner review.
+- Production remains unchanged until the owner approves the exact release candidate.
+
+**Status:** Founder-approved design direction and implementation requirements documented. Runtime implementation, seat-selection behavior, event switching and production changes have not yet been made.
