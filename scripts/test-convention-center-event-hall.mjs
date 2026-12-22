@@ -12,6 +12,9 @@ test("concert plan has floor seating plus two selectable elevated balcony levels
   assert.equal(floor.length, 98);
   assert.equal(balconies.length, 32);
   assert.deepEqual([...new Set(balconies.map(seat => seat.y))].sort((a, b) => a - b), [7.05, 11.05]);
+  const leftGallery = balconies.filter(seat => seat.side === "left-balcony");
+  assert.notEqual(leftGallery[0].x, leftGallery[3].x, "gallery seats should follow a curved bank");
+  assert.ok(leftGallery.every(seat => seat.yaw > 0), "left gallery seats should face toward the stage");
   assert.ok(seats.every(seat => Math.abs(seat.x) <= 24 && seat.z >= 89 && seat.z <= 101));
 });
 
