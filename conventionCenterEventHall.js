@@ -111,6 +111,16 @@ function addFashionRunway(parent) {
   return runway;
 }
 
+function disposeTree(root) {
+  root.traverse(object => {
+    object.geometry?.dispose?.();
+    const materials = Array.isArray(object.material)
+      ? object.material
+      : object.material ? [object.material] : [];
+    materials.forEach(material => material.dispose?.());
+  });
+}
+
 function makeButton(label, action, style = "secondary") {
   const button = document.createElement("button");
   button.type = "button";
@@ -205,7 +215,14 @@ export default {
     const runway = addFashionRunway(root);
     runway.visible = false;
 
-    const state = { active: false, mode: "concert", selected: null, confirmed: null };
+    const state = {
+      active: false, mode: "concert", selected: null, confirmed: null,
+      cameraPosition: new THREE.Vector3(),
+      cameraTarget: new THREE.Vector3(),
+      cameraGoalPosition: new THREE.Vector3(),
+      cameraGoalTarget: new THREE.Vector3(),
+      cameraInitialized: false
+    };
     const rendererCanvas = context?.renderer?.domElement || null;
     const camera = context?.camera || null;
     const raycaster = new THREE.Raycaster();
@@ -214,13 +231,28 @@ export default {
     let unregisterInteraction = null;
     let hint = null;
 
-    const cameraOverview = () => {
+    const setCameraGoal = (position, target) => {
+      if (!camera) return;
+      if (!state.cameraInitialized) {
+        state.cameraPosition.copy(camera.position);
+        state.cameraTarget.copy(camera.position).addScaledVector(
+          camera.getWorldDirection(new THREE.Vector3()), 18
+        );
+        state.cameraInitialized = true;
+      }
+      state.cameraGoalPosition.set(...position);
+      state.cameraGoalTarget.set(...target);
       window.__lamboCityVenueCameraOverride = {
         active: true,
-        position: [0, 18.5, 78],
-        target: [0, 4.2, 101]
+        position: state.cameraPosition.toArray(),
+        target: state.cameraTarget.toArray()
       };
     };
+
+    const cameraOverview = () => setCameraGoal(
+      [0, 18.5, 78],
+      [0, 4.2, 101]
+    );
 
     const updateStatus = message => {
       panel.status.textContent = message;
@@ -247,11 +279,10 @@ export default {
       layout.cushions.setColorAt(index, new THREE.Color(0xe0bf79));
       layout.cushions.instanceColor.needsUpdate = true;
       const view = getEventHallSeatView(state.selected, state.mode);
-      window.__lamboCityVenueCameraOverride = {
-        active: true,
-        position: [view.position.x, view.position.y, view.position.z],
-        target: [view.target.x, view.target.y, view.target.z]
-      };
+      setCameraGoal(
+        [view.position.x, view.position.y, view.position.z],
+        [view.target.x, view.target.y, view.target.z]
+      );
       updateStatus("Seat " + state.selected.id + " · " + (state.mode === "concert" ? "Concert" : "Fashion show") + " viewpoint");
     };
 
@@ -287,6 +318,7 @@ export default {
       if (hint) hint.hidden = true;
       window.__lamboCityVenueCameraOverride = { active: false };
       window.__lamboCityVenuePreviewActive = false;
+      state.cameraInitialized = false;
     };
 
     const panel = createPanel(
@@ -377,6 +409,12 @@ export default {
     document.body.appendChild(hint);
     hint.hidden = true;
     const onHintClick = () => InteractionManager.activate("convention-center-event-hall");
+    const onHintKeyDown = event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        onHintClick();
+      }
+    };
     const onKeyDown = event => {
       if (state.active && event.key === "Escape") {
         event.preventDefault();
@@ -384,11 +422,11 @@ export default {
       }
     };
     hint.addEventListener("click", onHintClick);
-    hint.addEventListener("keydown", onHintClick);
+    hint.addEventListener("keydown", onHintKeyDown);
     window.addEventListener("keydown", onKeyDown);
     this._removeWindowListeners = () => {
       hint.removeEventListener("click", onHintClick);
-      hint.removeEventListener("keydown", onHintClick);
+      hint.removeEventListener("keydown", onHintKeyDown);
       window.removeEventListener("keydown", onKeyDown);
     };
 
@@ -402,6 +440,17 @@ export default {
 
   update(delta, context) {
     if (!this._state) return;
+    const state = this._state;
+    if (state.active && state.cameraInitialized) {
+      const blend = 1 - Math.exp(-Math.max(0, delta) * 4.5);
+      state.cameraPosition.lerp(state.cameraGoalPosition, blend);
+      state.cameraTarget.lerp(state.cameraGoalTarget, blend);
+      window.__lamboCityVenueCameraOverride = {
+        active: true,
+        position: state.cameraPosition.toArray(),
+        target: state.cameraTarget.toArray()
+      };
+    }
     const player = context?.player;
     if (!player?.position) return;
     if (this._hint) {
@@ -418,7 +467,8 @@ export default {
     this._unregisterInteraction?.();
     this._hint?.remove();
     this._panel?.remove();
-    this._root?.parent?.remove(this._root);
+    if (this._root?.parent) this._root.parent.remove(this._root);
+    if (this._root) disposeTree(this._root);
     this._root = null;
     this._state = null;
     this._panel = null;
