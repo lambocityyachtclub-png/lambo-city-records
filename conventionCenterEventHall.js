@@ -274,6 +274,7 @@ export default {
     };
 
     const closePanel = () => {
+      if (state.selected) resetSeatHighlights(state.selected.mode === "concert" ? concert : fashion);
       state.active = false;
       state.selected = null;
       state.confirmed = null;
@@ -355,10 +356,28 @@ export default {
       "z-index:10010", "padding:9px 14px", "border-radius:8px",
       "background:rgba(8,12,18,.86)", "border:1px solid rgba(218,190,135,.58)",
       "color:#f4efe5", "font:600 12px system-ui,sans-serif",
-      "pointer-events:none", "white-space:nowrap"
+      "pointer-events:auto", "cursor:pointer", "white-space:nowrap"
     ].join(";");
+    hint.setAttribute("role", "button");
+    hint.setAttribute("tabindex", "0");
+    hint.setAttribute("aria-label", "Open Convention Center event layouts");
     document.body.appendChild(hint);
     hint.hidden = true;
+    const onHintClick = () => InteractionManager.activate("convention-center-event-hall");
+    const onKeyDown = event => {
+      if (state.active && event.key === "Escape") {
+        event.preventDefault();
+        closePanel();
+      }
+    };
+    hint.addEventListener("click", onHintClick);
+    hint.addEventListener("keydown", onHintClick);
+    window.addEventListener("keydown", onKeyDown);
+    this._removeWindowListeners = () => {
+      hint.removeEventListener("click", onHintClick);
+      hint.removeEventListener("keydown", onHintClick);
+      window.removeEventListener("keydown", onKeyDown);
+    };
 
     this._root = root;
     this._state = state;
@@ -382,6 +401,7 @@ export default {
   dispose() {
     this._closePanel?.();
     this._removeCanvasListeners?.();
+    this._removeWindowListeners?.();
     this._unregisterInteraction?.();
     this._hint?.remove();
     this._panel?.remove();
@@ -392,6 +412,7 @@ export default {
     this._hint = null;
     this._closePanel = null;
     this._removeCanvasListeners = null;
+    this._removeWindowListeners = null;
     this._unregisterInteraction = null;
   }
 };
