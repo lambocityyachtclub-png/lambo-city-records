@@ -79,7 +79,7 @@ The five waterfront cabins described in PR #270 and the eight arena-district vil
 
 - No changes to runtime code, world geometry, property positions, roads, sidewalks, marina, dock, boardwalk, Convention Center, stage/Jumbotron, Records HQ, Floor 2 Studio, camera, player movement, collision, or account systems in this milestone.
 - Do not move, rebuild, duplicate, or repurpose an existing property based only on a blueprint.
-- Preserve Club Vista's source-identified private-club identity until its proposed arcade use is explicitly reconciled.
+- H.E.R.O Arcade is a distinct proposed experience with no physical parcel assigned yet. Preserve Club Vista's source-identified private-club identity; it is not assigned to H.E.R.O Arcade.
 - Keep Music Store and Producer Store separate.
 - Keep Records HQ Floor 2 Studio distinct from public creator storefronts.
 - Keep ALIVE owner identity, HERO artist identity, ordinary player accounts, and Yacht Club membership separate.
