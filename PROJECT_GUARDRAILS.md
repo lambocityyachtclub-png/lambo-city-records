@@ -4,10 +4,11 @@
 
 ## Current production state — NOT AN APPROVED ROLLBACK POINT
 
-- The public aliases currently resolve to deployment `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` at commit `08c463335de6ea4d12cbffb625714c2b47bc8f23`.
-- The owner explicitly rejected this deployment as the correct rollback point. Preserve it, but do not restore, reset, promote, or reassign aliases to it as a recovery decision.
-- Current GitHub main is `c35358f0788be4c22d70c4d518018d40ebda2ced`; its application runtime is unchanged from 08c4633 and the intervening commit is documentation-only.
-- Vercel deployment `dpl_B8fh8iGBpvm3NY5EvKpqWoHKqcGZ` is a documentation-only production-target build and is not assigned to the public aliases.
+- The public aliases currently resolve to Vercel production deployment `dpl_8DDRFekhtjbQLjghA2mJxdU47Nhd`, built from commit `fc5f224bc0352568c501e1a4416ba1e8f96d17ab` on `release/interaction-manager-candidate-2026-12-20` (verified 2026-12-21 UTC). The assigned aliases are `www.lambocityrecords.com`, `lambocityrecords.com`, `lambo-city-records.vercel.app`, and the listed Vercel project aliases.
+- GitHub `main` is at `6134353c9d0e45ca3820db031a094abda682c310`; it is divergent from the release/Preview work and is not a safe wholesale merge source.
+- Preserve the older `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` deployment and its commit as historical evidence only; it is not the current public alias target and must not be selected as a rollback point.
+- The recovery branch `recovery/owner-approved-production-baseline-2026-12-20` remains preserved. Do not assume its name alone authorizes rollback or replace it.
+- **No independently verified owner-approved rollback point has been designated. No fully reconciled project candidate has been deployed.**
 - `safety/approved-pre-walk-of-fame-2026-12-04` and `safety/production-baseline-2026-12-04` are preserved snapshots only. Neither is an owner-approved recovery point.
 - **No owner-approved rollback point has been identified. No fully reconciled project candidate has been deployed.**
 - Production must never be used as an experimental workspace. Do not deploy, promote, or change aliases until the capability ledger is complete and the owner approves the exact integrated commit.
@@ -156,8 +157,12 @@ After recovery:
 3. Ask the owner to visually verify the world on device.
 4. Only create a new owner-approved recovery point when the owner explicitly says the result is accepted/saved.
 
+### Owner & technical working agreement (mandatory)
+
+All ChatGPT, AI assistants, ALIVE workers, coding agents, developers, and contributors must follow [`docs/LAMBO_CITY_WORKING_AGREEMENT.md`](docs/LAMBO_CITY_WORKING_AGREEMENT.md). It defines the standing owner/technical-team relationship, preservation-first execution, visual-quality protection, bounded ALIVE autonomy, plain-language communication, task verification, and explicit owner approval gates. This agreement supplements the guardrails and recovery protocol; it does not grant blanket permission to deploy, merge to production, delete work, or make irreversible changes.
+
 ### Mandatory ChatGPT / AI agent startup instruction
 
-Any ChatGPT, coding agent, automated worker, or future contributor working in this repository MUST read `PROJECT_GUARDRAILS.md` and `docs/PROJECT_RECOVERY_AND_RECONCILIATION_PROTOCOL.md` before planning or editing. It must then read the applicable canonical blueprints and inspect the live project and relevant branch history. It must not treat chat memory, a prior assistant summary, a single branch, or a successful deployment as a substitute for repository inspection.
+Any ChatGPT, coding agent, automated worker, or future contributor working in this repository MUST read `PROJECT_GUARDRAILS.md`, `docs/LAMBO_CITY_WORKING_AGREEMENT.md`, and `docs/PROJECT_RECOVERY_AND_RECONCILIATION_PROTOCOL.md` before planning or editing. It must then read the applicable canonical blueprints and inspect the live project and relevant branch history. It must not treat chat memory, a prior assistant summary, a single branch, or a successful deployment as a substitute for repository inspection.
 
 **Default when uncertain: preserve all existing work, make no destructive change, and continue the audit.**

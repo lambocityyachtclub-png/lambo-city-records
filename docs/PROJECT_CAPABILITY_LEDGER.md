@@ -1,7 +1,7 @@
 # LAMBO CITY — Project Capability Ledger
 
 **Audit status:** IN PROGRESS. This is an evidence ledger, not a release approval.  
-**Last updated:** 2026-12-05 UTC (live aliases and deployment provenance rechecked).
+**Last updated:** 2026-12-21 UTC (see the superseding verification addendum at the end of this ledger).
 **Repository:** lambocityyachtclub-png/lambo-city-records.
 
 ## 1. Current production and recovery state
@@ -198,3 +198,57 @@ These changes are not in current main. They were briefly included in the unappro
 - Preview deployments are protected by Vercel SSO. A READY deployment or successful build alone does not prove that the owner can open the world or that it renders correctly.
 - After the deployment quota resets: deploy the exact current candidate to preview only; verify the real deployed build in Chromium and iPad Safari; inspect actual screenshots and player movement; confirm the marina, boardwalk, storefronts, five VIP waterfront estates, eight district villas, Convention Center/runway, Records HQ/Floor 2 Studio, Grand Stage, and full HERO performance.
 - Keep PR #255 draft and unmerged until those checks pass. Do not change production aliases, use the live deployment as a rollback point, or declare the first-open experience complete before owner review.
+
+
+## 12. Superseding verification addendum — 2026-12-21
+
+This addendum supersedes stale deployment/branch references in earlier dated sections above where they conflict with the verified state below. Historical findings remain useful provenance, but must not be mistaken for current deployment facts.
+
+### Current public production assignment
+- Vercel deployment: `dpl_8DDRFekhtjbQLjghA2mJxdU47Nhd`
+- State / target: READY / production.
+- Commit: `fc5f224bc0352568c501e1a4416ba1e8f96d17ab`
+- Branch: `release/interaction-manager-candidate-2026-12-20`
+- Verified public aliases include `www.lambocityrecords.com`, `lambocityrecords.com`, and `lambo-city-records.vercel.app`, plus Vercel project aliases.
+- No production deployment, alias change, or promotion was made during the current event-hall work.
+
+### Current ALIVE Preview and task provenance
+- ALIVE/Companion Preview branch: `alive/finish-accounts-character-preview-2026-12-21`, starting commit `26b99bebb02aa9a7981af9d11c0d7771ec9e8b20`.
+- Draft PR #287 remains open and unmerged; it targets the isolated player-account branch, not production.
+- The ALIVE/Companion Preview deployment is READY as `dpl_5H9gro3sgwAsBzAGXFCRTjHNKFXL`, built from `26b99bebb02aa9a7981af9d11c0d7771ec9e8b20`. Six CI suites passed on that commit. Real owner sign-in, private telemetry session, and device acceptance remain manual verification items.
+- Convention Center event-hall task branch: `preview/convention-center-event-hall-milestone-2026-12-21`, created directly from the ALIVE Preview commit above.
+- The event-hall task branch remains isolated. It has not been merged into the ALIVE Preview branch, main, or production.
+- Draft PR #289 targets the ALIVE Preview branch and remains open/unmerged for review: https://github.com/lambocityyachtclub-png/lambo-city-records/pull/289.
+- Main remains divergent; the task branch is not a mass merge and does not claim the full branch inventory is complete.
+
+### Convention Center event-hall implementation status
+- Existing Convention Center shell, district, stage/exhibition elements, runway-related systems, and monumental exterior were retained.
+- Added `conventionCenterEventHall.js` and `conventionCenterEventHallConfig.js` as an additive runtime module and pure seating-plan source.
+- Added reversible concert and fashion-show seating configurations, instanced seating geometry, touch/keyboard interaction prompt, selectable 3D seats, smooth seat-specific camera transitions, overview return, clear-selection control, and a clearly labeled preview-only confirmation state. Added resource cleanup for the event-hall scene objects and listeners.
+- Added a camera override that is active only during venue preview and leaves the ordinary player camera path in place when the panel closes.
+- Added `scripts/test-convention-center-event-hall.mjs` and registered it in World System Checks.
+- Runtime code commit `e9acf711e03e1a5afc5f2552213e88634d81bce0` passed World System Checks (PR run #50973672673 and push run #50973666711), Floor 2 Studio Checks (#50973672789), and Festival Main Stage Upgrade Checks (#50973672671). World System Checks explicitly passed module syntax, the new seating/camera-plan tests, and staged-startup regression tests. The latest PR head is documentation-only commit `03d864b534719a96a9945ebcc79e9debf86fcd6d`.
+- Premiere/awards and convention/expo configurations remain planned, not implemented in this first prototype.
+- A fresh Vercel Preview deployment for the exact candidate is blocked by the team's `api-deployments-free-per-day` limit (more than 100 deployments in 24 hours); Vercel bot reported the same limit on PR #289. No quota bypass or production deployment was attempted.
+- Browser visual inspection, actual desktop interaction, iPad Safari testing, and owner acceptance remain outstanding. Automated tests do not substitute for those checks.
+
+### ALIVE owner verification boundary
+- The current Preview branch has passing automated checks, but a real owner sign-in, private telemetry session, cross-device Companion persistence, and iPad Safari end-to-end verification have not been established by this addendum.
+- Keep ALIVE owner identity, HERO identity, and ordinary player accounts separate.
+- Production remains untouched pending exact-candidate owner review and explicit release approval.
+
+## 13. Convention Center programming expansion — 2026-12-22
+
+The Convention Center is the LAMBO CITY House of Culture, Innovation & Entertainment: one adaptable destination for fashion/design showcases, music and live entertainment, premieres/awards/screenings, technology and software demonstrations, developer/platform-owner gatherings, AI/product launches, producer/creator/artist collaboration, panels/workshops/networking, and conventions/exhibitions.
+
+Preserve the existing Convention Center shell, district footprint, entrance, stage/runway, Jumbotron, exhibition elements, and working interactions. Do not create disconnected replacement venues.
+
+Current event-hall runtime:
+- Concert layout and 98-seat selectable seating plan: implemented in the isolated event-hall branch.
+- Fashion-show layout and 70-seat runway-side seating plan: implemented in the isolated event-hall branch.
+- Technology & creator summit: added as an additional selectable layout with 72 deterministic seats and six perimeter demo/showcase booths for software, AI, product, creator and producer presentations.
+- Seat-specific camera previews, comparison by selecting another seat, overview return, and exit to the ordinary player camera remain part of the prototype.
+- Seating is sample preview only. No ticket inventory, reservations, payments or sales are represented.
+- Premiere/awards and full convention/exhibition layouts remain future configurations; this addendum does not claim they are implemented.
+- Desktop/iPad Safari visual verification and owner acceptance remain required. Preview deployment status must be checked against the exact latest branch commit, not an older successful deployment.
+- No production merge, deployment, or public alias change is authorized.

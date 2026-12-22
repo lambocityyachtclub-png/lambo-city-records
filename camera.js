@@ -71,6 +71,7 @@ function attachOrbitControls(renderer) {
   canvas.style.cursor = "grab";
 
   const onPointerDown = event => {
+    if (window.__lamboCityVenueCameraOverride?.active) return;
     if (window.__lamboCityFloor2SessionActive &&
         window.__lamboCityFloor2SessionMode === "seated") return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -390,6 +391,14 @@ export default {
     scene = context.scene || scene;
     cinTime += delta;
     attachOrbitControls(context.renderer);
+
+    const venueCamera = window.__lamboCityVenueCameraOverride;
+    if (venueCamera?.active && Array.isArray(venueCamera.position) && Array.isArray(venueCamera.target)) {
+      currentMode = "venue-seat-preview";
+      camera.position.set(...venueCamera.position);
+      camera.lookAt(...venueCamera.target);
+      return;
+    }
 
     const insideHQ = isInsideHQ(player);
     const floor = insideHQ ? getHQFloor(player.position.y) : 0;
