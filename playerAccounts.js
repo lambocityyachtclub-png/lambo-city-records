@@ -1,5 +1,5 @@
 const AUTH_CLIENT_URL = "https://esm.sh/better-auth@1.7.23/client";
-const PASSKEY_CLIENT_URL = "https://esm.sh/@better-auth/passkey@1.7.22/client";
+const PASSKEY_CLIENT_URL = "https://esm.sh/@better-auth/passkey@1.7.23/client";
 const EMAIL_OTP_CLIENT_URL = "https://esm.sh/better-auth@1.7.23/client/plugins";
 
 let authClientPromise;
@@ -104,6 +104,36 @@ async function showSignedIn(user) {
   }, true);
   passportButton.style.marginBottom = "10px";
 
+  const profileButton = makeButton("VIEW MY CHARACTER PROFILE", async () => {
+    try {
+      const { openPlayerProfile } = await import("./playerProfilePhoneExperience.js");
+      openPlayerProfile({
+        username: profile?.username || user.name || "LAMBO CITY PLAYER",
+        bio: profile?.bio || "",
+        avatarImages: Array.isArray(profile?.avatarImages) ? profile.avatarImages : [],
+        isSelf: true
+      });
+    } catch (error) {
+      setStatus(error.message || "Your profile could not be opened.", true);
+    }
+  });
+  profileButton.style.marginBottom = "10px";
+
+  const phoneButton = makeButton("OPEN MY LAMBO CITY PHONE", async () => {
+    try {
+      const { openLamboPhone } = await import("./playerProfilePhoneExperience.js");
+      openLamboPhone({
+        username: profile?.username || user.name || "LAMBO CITY PLAYER",
+        bio: profile?.bio || "",
+        avatarImages: Array.isArray(profile?.avatarImages) ? profile.avatarImages : [],
+        isSelf: true
+      });
+    } catch (error) {
+      setStatus(error.message || "Your city phone could not be opened.", true);
+    }
+  });
+  phoneButton.style.marginBottom = "10px";
+
   const signOut = makeButton("SIGN OUT", async () => {
     try {
       const client = await getAuthClient();
@@ -114,7 +144,7 @@ async function showSignedIn(user) {
       setStatus(error.message, true);
     }
   });
-  panel.append(heading, identity, email, description, passportButton, signOut);
+  panel.append(heading, identity, email, description, passportButton, profileButton, phoneButton, signOut);
   setStatus("ACCOUNT CONNECTED");
 }
 
@@ -127,7 +157,7 @@ function renderSignIn() {
   intro.textContent = "Create your LAMBO CITY identity with your email and a device passkey. No traditional password is needed.";
   intro.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 14px;";
 
-  const username = makeInput("Choose a username (3–20 characters)");
+  const username = makeInput("Choose a username (3–20 characters)", "text", "HERO");
   const email = makeInput("Your email address", "email");
   const code = makeInput("6-digit email code");
   code.inputMode = "numeric";
