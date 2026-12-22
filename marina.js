@@ -193,9 +193,9 @@ export default {
     var stores = [
       {
         x: -20,
-        color: 0x1a1a3e,
-        light: 0x00ccff,
-        label: "CLUB VISTA"
+        color: 0x1b2431,
+        light: 0xb58b52,
+        label: "LAMBO CITY ARCADE"
       },
       {
         x: -32,
@@ -233,9 +233,9 @@ export default {
       var awning = new THREE.Mesh(
         new THREE.BoxGeometry(10, 0.3, 3),
         new THREE.MeshStandardMaterial({
-          color: s.light,
-          emissive: s.light,
-          emissiveIntensity: 0.5
+          color: s.x === -20 ? 0x182230 : s.light,
+          emissive: s.x === -20 ? 0x243e5b : s.light,
+          emissiveIntensity: s.x === -20 ? 0.12 : 0.5
         })
       );
 
@@ -251,9 +251,9 @@ export default {
       var signPlane = new THREE.Mesh(
         new THREE.BoxGeometry(8, 1.3, 0.2),
         new THREE.MeshStandardMaterial({
-          color: s.light,
-          emissive: s.light,
-          emissiveIntensity: 1.6
+          color: s.x === -20 ? 0x101722 : s.light,
+          emissive: s.x === -20 ? 0x1b2b40 : s.light,
+          emissiveIntensity: s.x === -20 ? 0.12 : 1.6
         })
       );
 
