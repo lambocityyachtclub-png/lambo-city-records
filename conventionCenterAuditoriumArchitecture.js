@@ -67,7 +67,9 @@ export default {
       for (let level = 0; level < 2; level += 1) {
         const deckY = level === 0 ? 6.55 : 10.55;
         for (let segment = 0; segment < 8; segment += 1) {
-          const z = 89 + segment * 1.7;
+          // Match the seat banks and keep the complete new gallery in front of the
+          // existing interior gallery slab, whose front edge begins at z = 98.
+          const z = 89 + segment * 1.1;
           const curve = 1.4 * Math.sin((segment / 7) * Math.PI);
           const x = side * (22.5 + curve);
           const rotation = side * (0.22 * Math.cos((segment / 7) * Math.PI));
