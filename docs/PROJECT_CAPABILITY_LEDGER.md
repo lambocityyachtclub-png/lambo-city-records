@@ -252,3 +252,15 @@ Current event-hall runtime:
 - Premiere/awards and full convention/exhibition layouts remain future configurations; this addendum does not claim they are implemented.
 - Desktop/iPad Safari visual verification and owner acceptance remain required. Preview deployment status must be checked against the exact latest branch commit, not an older successful deployment.
 - No production merge, deployment, or public alias change is authorized.
+
+
+## 2026-12-22 — Convention Center visual auditorium milestone (Preview only)
+
+- Added a dedicated, additive Three.js auditorium-architecture module registered after the existing event-hall module.
+- Added two elevated side-gallery levels on both sides of the existing hall, with separate deck structures, glass balustrades, champagne-metal reveals, and framed VIP viewing suites.
+- Added inward-facing side media blades, a monumental proscenium around the existing presentation wall, layered overhead halo rings, and a refined entrance threshold/runner.
+- Extended concert, fashion-show, and technology/creator seating plans with 32 selectable elevated gallery seats per layout (two levels, left and right sides). Existing ground-floor seating and event layouts remain in place.
+- Corrected seat-support placement so the upper-level seats rest at their own gallery elevations; camera previews use each selected seat's actual height and position.
+- Existing Convention Center district shell, footprint, entrance, stage, Jumbotron/presentation wall, exterior architecture, HQ elevator, Floor 2 Studio, city movement, and public production aliases are unchanged by this additive milestone.
+- Validation is pending for this new visual branch. Automated source checks and Preview deployment must complete before any visual milestone is considered verified. Manual desktop and iPad Safari review are still required.
+- This work remains in an isolated Preview branch and draft pull request. It is not production approval.
