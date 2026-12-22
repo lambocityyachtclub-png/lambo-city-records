@@ -303,6 +303,12 @@ async function loadWorldInStages() {
     }
     engine.systems.hud = hudModule.default;
     hudModule.default.init();
+    try {
+      const companionLauncher = await import("./aliveCompanionLauncher.js");
+      companionLauncher.default.init();
+    } catch (companionError) {
+      recordStartupFailure("aliveCompanionLauncher", "init", companionError);
+    }
   } catch (error) {
     recordStartupFailure("hud", "init", error);
   }
