@@ -14,15 +14,17 @@ function appendBalconySeats(seats, prefix) {
   for (let level = 0; level < 2; level += 1) {
     for (const side of [-1, 1]) {
       for (let row = 0; row < 8; row += 1) {
+        const z = 89 + row * 1.7;
+        const x = side * (22.5 + 1.4 * Math.sin((row / 7) * Math.PI));
         seats.push({
           id: prefix + "-VIP-" + (level + 1) + "-" + (side < 0 ? "L" : "R") + "-" + (row + 1),
           row: "VIP-" + (level + 1),
           column: row + 1,
           side: side < 0 ? "left-balcony" : "right-balcony",
-          x: side * 23.9,
+          x,
           y: level === 0 ? 7.05 : 11.05,
-          z: 89 + row * 1.7,
-          yaw: side < 0 ? Math.PI / 2 : -Math.PI / 2
+          z,
+          yaw: Math.atan2(-x, 105 - z)
         });
       }
     }
