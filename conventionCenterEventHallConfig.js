@@ -3,6 +3,7 @@
 export const EVENT_HALL_LAYOUTS = Object.freeze({
   concert: Object.freeze({ id: "concert", label: "Concert", implemented: true, seatCount: 98 }),
   fashion: Object.freeze({ id: "fashion", label: "Fashion show", implemented: true, seatCount: 70 }),
+  innovation: Object.freeze({ id: "innovation", label: "Technology & creator summit", implemented: true, seatCount: 72 }),
   premiere: Object.freeze({ id: "premiere", label: "Premiere / awards", implemented: false }),
   convention: Object.freeze({ id: "convention", label: "Convention / expo", implemented: false })
 });
@@ -50,6 +51,24 @@ export function getEventHallSeats(mode) {
     return seats;
   }
 
+  if (mode === "innovation") {
+    for (let row = 0; row < 6; row += 1) {
+      for (let column = 0; column < 12; column += 1) {
+        seats.push({
+          id: "I-" + ROWS[row] + (column + 1),
+          row: ROWS[row],
+          column: column + 1,
+          side: "center",
+          x: -9.9 + column * 1.8,
+          y: 2.42,
+          z: 90 + row * 1.5,
+          yaw: 0
+        });
+      }
+    }
+    return seats;
+  }
+
   return seats;
 }
 
@@ -59,7 +78,9 @@ export function getEventHallSeatView(seat, mode) {
   const forwardZ = Math.cos(seat.yaw || 0);
   const target = mode === "fashion"
     ? { x: 0, y: 3.25, z: 96.5 }
-    : { x: 0, y: 4.0, z: 105 };
+    : mode === "innovation"
+      ? { x: 0, y: 3.6, z: 105 }
+      : { x: 0, y: 4.0, z: 105 };
   return {
     position: {
       x: seat.x - forwardX * 0.92,
