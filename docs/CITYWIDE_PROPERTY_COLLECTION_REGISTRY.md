@@ -122,6 +122,44 @@ The main-stage inner LED/Jumbotron screen is source-positioned at `(X=0, Y=12, Z
 - Coordinates and dimensions are source-derived. Visual confirmation against the live world and iPad Safari remains separate.
 - The Convention Center/Jumbotron, Records HQ, Floor 2 Studio, boardwalk, and dock geometry were not edited.
 
+## Second property-by-property reconciliation — Records HQ and Yacht Club
+
+This pass reviewed the current source modules and preserved the distinction between a building, its interior destinations, a yacht vessel, and a membership institution.
+
+### Owner-approved property rename: Club Vista → H.E.R.O Arcade
+
+The existing `club-vista` property record is now named **H.E.R.O Arcade**. Its stable record ID, original parcel, waterfront location, and physical storefront identity are retained. The separate `hero-arcade` destination-concept record and its `distinct-from` relationship have been removed. This is one renamed property, not two properties.
+
+The arcade programming remains a proposed experience. No operational arcade, chess/game runtime, interior conversion, facade change, or physical reconstruction is claimed.
+
+### Records HQ
+
+| Asset | Source-defined location | Reconciliation |
+|---|---|---|
+| Records HQ building | Origin (28, 22) | Existing protected three-floor HQ |
+| HQ elevator | (23, 14.15) | Existing functional elevator; Floor 1, Floor 2, Floor 3, Rooftop |
+| Floor 2 Studio | Y=12.28 | Existing professional Studio on existing slab |
+| Floor 3 Executive | Y=20.28 | Existing executive meeting and office destination |
+| Rooftop VIP Lounge | Y=26.30 | Existing rooftop lounge on existing slab |
+
+The current source loads and initializes the HQ, elevator, Studio, executive floor, and rooftop modules. This is source/runtime wiring evidence, not current public visual or iPad acceptance.
+
+### Yacht Club and yacht vessel
+
+The existing yacht vessel is source-positioned at **(38, -2, -28)** and rotated **π/6 (30°)**. Its luxury detailing module uses the matching transform.
+
+The vessel is recorded as its own world asset and associated with the LAMBO CITY Yacht Club. It is **not** treated as proof of a separate Yacht Club tower or clubhouse. The Yacht Club's passport and earned-membership identity rules are documented, but the physical tower/clubhouse parcel, account-connected passport persistence, and membership operations are not established by the source reviewed here.
+
+The identity specification keeps the universal LAMBO CITY passport separate from earned LCYC membership. ALIVE owner identity, HERO artist identity, ordinary player accounts, and LCYC membership remain separate.
+
+### Preservation and verification limits
+
+- No HQ building, floor, elevator, Studio, rooftop, yacht, dock, or property position was changed.
+- No new physical building or tower was created.
+- The H.E.R.O Arcade rename changes only the registry identity; the existing Club Vista storefront asset is retained.
+- No access permissions, membership decisions, account persistence, bookings, payments, or token systems were activated.
+- Visual, interaction, and iPad Safari acceptance remain separate checks.
+
 ## Non-negotiable preservation rules
 
 - No changes to runtime code, world geometry, property positions, roads, sidewalks, marina, dock, boardwalk, Convention Center, stage/Jumbotron, Records HQ, Floor 2 Studio, camera, player movement, collision, or account systems in this milestone.

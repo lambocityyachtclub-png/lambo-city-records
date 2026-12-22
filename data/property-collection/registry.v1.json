@@ -102,11 +102,11 @@
     },
     {
       "id": "club-vista",
-      "name": "Club Vista",
+      "name": "H.E.R.O Arcade",
       "recordType": "property",
       "lifecycle": "source-identified",
       "verification": "source-review-only",
-      "purpose": "Existing private waterfront club; retain its distinct identity unless a separately approved change resolves its future use.",
+      "purpose": "The existing west-side waterfront property formerly named Club Vista, now named H.E.R.O Arcade. Preserve the same physical building, parcel, and source identity; proposed arcade programming remains separate from verified runtime functionality.",
       "location": {
         "x": -20,
         "z": 31,
@@ -114,8 +114,8 @@
         "label": "West-side waterfront storefront position in the 2026-12-06 source inventory; revalidate current source."
       },
       "access": {
-        "status": "private",
-        "notes": "Source inventory identifies Club Vista as a private waterfront club; exact runtime gate behavior needs verification."
+        "status": "unknown",
+        "notes": "The prior source inventory described the property as a private waterfront club. The owner-approved rename changes its identity to H.E.R.O Arcade, but does not by itself change any existing gate or access behavior; preserve current runtime behavior until separately audited."
       },
       "runtime": {
         "status": "source-present",
@@ -133,14 +133,28 @@
           "note": "Source inventory baseline c35358f."
         },
         {
-          "label": "Creative District property/revenue blueprint PR #260",
+          "label": "Original Club Vista storefront/property source inventory",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/feature/lambo-city-creative-district-blueprint-2026-12-06/docs/LAMBO_CITY_CREATIVE_DISTRICT_PROPERTY_INVENTORY.md",
+          "kind": "source-inventory",
+          "note": "Identifies the existing west-side waterfront property formerly named Club Vista at the source-inventory position. The owner-approved rename preserves this property and its location."
+        },
+        {
+          "label": "Existing waterfront storefront facade system",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/waterfrontStorefrontDetails.js",
+          "kind": "source-inventory",
+          "note": "Existing waterfront storefront detailing remains the physical asset to preserve; this registry change does not alter facade or geometry."
+        },
+        {
+          "label": "H.E.R.O Arcade programming blueprint",
           "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/260",
           "kind": "blueprint",
-          "note": "Contains a proposed arcade direction; it does not prove arcade runtime implementation or authorize repurposing Club Vista."
+          "note": "The proposed arcade experience direction; proposal only, not proof of an operational game runtime."
         }
       ],
       "notes": [
-        "Keep private-club identity separate from the proposed arcade concept until an explicit property decision is made."
+        "Owner correction: H.E.R.O Arcade is the renamed identity of the existing Club Vista property, not a separate parcel or additional property.",
+        "Preserve the existing waterfront storefront building, facade, position, and property identity. Do not create a duplicate arcade building.",
+        "The arcade experience concept remains proposed; no operational arcade or chess/game runtime is claimed."
       ]
     },
     {
@@ -393,8 +407,10 @@
       "verification": "source-review-only",
       "purpose": "Protected creative headquarters with existing lobby, floors, elevator, private/team areas, and rooftop.",
       "location": {
-        "coordinateStatus": "not-recorded",
-        "label": "Existing HQ destination; coordinates not recorded in this initial registry."
+        "x": 28,
+        "z": 22,
+        "coordinateStatus": "source-recorded",
+        "label": "HQ group origin at (28, 0, 22), defined by recordsHQ.js; main facade, lobby, and floors are built relative to this origin."
       },
       "access": {
         "status": "restricted",
@@ -402,7 +418,7 @@
       },
       "runtime": {
         "status": "source-present",
-        "notes": "recordsHQ.js and related modules are identified by the source inventory."
+        "notes": "Source confirms recordsHQ.js creates the HQ at (28,22), main.js staged-loads HQ modules, and engine.js initializes HQ/floor/elevator/rooftop modules. This proves source wiring, not current public visual or device acceptance."
       },
       "commerce": {
         "status": "not-applicable",
@@ -414,10 +430,35 @@
           "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/feature/lambo-city-creative-district-blueprint-2026-12-06/docs/LAMBO_CITY_CREATIVE_DISTRICT_PROPERTY_INVENTORY.md",
           "kind": "source-inventory",
           "note": "Source inventory baseline c35358f."
+        },
+        {
+          "label": "Records HQ fixed world origin and building module",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/recordsHQ.js#L24-L30",
+          "kind": "source-inventory",
+          "note": "The existing HQ module locks the building origin at X=28, Z=22."
+        },
+        {
+          "label": "Records HQ functional elevator location and floors",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/recordsHQElevator.js#L10-L26",
+          "kind": "source-inventory",
+          "note": "Existing elevator is at X=23, Z=14.15 and exposes Floor 1, Floor 2, Floor 3, and Rooftop."
+        },
+        {
+          "label": "Records HQ runtime registration and staged imports",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/main.js",
+          "kind": "source-inventory",
+          "note": "Main startup registers and loads the existing HQ modules in stages."
+        },
+        {
+          "label": "Records HQ runtime initialization",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/engine.js#L40-L90",
+          "kind": "source-inventory",
+          "note": "Engine initializes the HQ, elevator, Floor 2 Studio, Floor 3, and rooftop modules."
         }
       ],
       "notes": [
-        "Do not alter the HQ elevator or Floor 2 Studio during unrelated work."
+        "Do not alter the HQ elevator or Floor 2 Studio during unrelated work.",
+        "Source-confirmed HQ group origin: (28,22). Existing elevator remains at (23,14.15). Floors and rooftop remain in their current positions; no changes to the building or elevator are included."
       ]
     },
     {
@@ -428,8 +469,11 @@
       "verification": "source-review-only",
       "purpose": "Existing professional music-production and Studio workflow destination inside Records HQ.",
       "location": {
-        "coordinateStatus": "not-recorded",
-        "label": "Inside Records HQ, Floor 2."
+        "x": 28,
+        "z": 22,
+        "y": 12.28,
+        "coordinateStatus": "source-recorded",
+        "label": "Floor 2 Studio group is inside Records HQ at world Y=12.28, using the existing Floor 2 slab."
       },
       "access": {
         "status": "restricted",
@@ -437,7 +481,7 @@
       },
       "runtime": {
         "status": "source-present",
-        "notes": "recordsHQFloor2Studio.js and shared Studio modules are identified by source inventory."
+        "notes": "recordsHQFloor2Studio.js builds the existing professional Studio on the existing Floor 2 slab at Y=12.28. main.js/engine.js load and initialize the module. Visual/device acceptance is not claimed."
       },
       "commerce": {
         "status": "not-applicable",
@@ -449,10 +493,17 @@
           "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/feature/lambo-city-creative-district-blueprint-2026-12-06/docs/LAMBO_CITY_CREATIVE_DISTRICT_PROPERTY_INVENTORY.md",
           "kind": "source-inventory",
           "note": "Source inventory baseline c35358f."
+        },
+        {
+          "label": "Floor 2 Studio existing slab and position",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/recordsHQFloor2Studio.js#L40-L50",
+          "kind": "source-inventory",
+          "note": "The Studio explicitly uses the existing Floor 2 slab at Y=12.28 and does not create another floor or modify the elevator."
         }
       ],
       "notes": [
-        "Protected system: no duplicate public DAW/Studio is proposed."
+        "Protected system: no duplicate public DAW/Studio is proposed.",
+        "Preserve the existing Studio and its Floor 2 slab. This reconciliation makes no Studio interaction or geometry changes."
       ]
     },
     {
@@ -528,42 +579,6 @@
       ]
     },
     {
-      "id": "hero-arcade",
-      "name": "H.E.R.O Arcade",
-      "recordType": "destination-concept",
-      "lifecycle": "unresolved",
-      "verification": "not-verified",
-      "purpose": "Proposed LAMBO CITY-owned H.E.R.O Arcade destination, initially including chess and other social games, subject to confirming the exact property assignment and preserving existing Club Vista identity.",
-      "location": {
-        "coordinateStatus": "not-recorded",
-        "label": "No physical parcel or interior assigned yet; Club Vista is explicitly not assigned to H.E.R.O Arcade."
-      },
-      "access": {
-        "status": "unknown",
-        "notes": "Concept only; no arcade access behavior verified."
-      },
-      "runtime": {
-        "status": "planned",
-        "notes": "Blueprint concept only; no operational arcade/chess game claimed."
-      },
-      "commerce": {
-        "status": "blueprint-only",
-        "notes": "Basic entry was proposed as free; no payments or commercial system activated."
-      },
-      "evidence": [
-        {
-          "label": "Creative District property and revenue blueprint PR #260",
-          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/260",
-          "kind": "blueprint",
-          "note": "Proposal only; existing Club Vista private-club status remains a preservation constraint."
-        }
-      ],
-      "notes": [
-        "H.E.R.O Arcade is the intended experience name; Club Vista remains a separate source-identified private-club property.",
-        "Do not assume the arcade occupies Club Vista or convert Club Vista without an explicit property decision and asset review."
-      ]
-    },
-    {
       "id": "rooftop-skate-park",
       "name": "Convention Center Rooftop Skate Park and Dedicated Elevator",
       "recordType": "destination-concept",
@@ -606,16 +621,16 @@
       "verification": "source-review-only",
       "purpose": "Separate Yacht Club identity and membership experience; passport/wardrobe/runway foundations exist, while account-connected passport persistence and membership operations remain unverified.",
       "location": {
-        "coordinateStatus": "not-recorded",
-        "label": "Physical destination/tower placement not recorded in this registry."
+        "coordinateStatus": "partially-recorded",
+        "label": "The source-built yacht vessel is at world origin (38,-2,-28), rotated 30 degrees. This is the yacht asset position, not proof of a separate Yacht Club tower/building parcel; the Club destination/tower location remains unassigned."
       },
       "access": {
         "status": "restricted",
         "notes": "Membership is separately earned/approved; ordinary player identity and Yacht Club membership remain distinct."
       },
       "runtime": {
-        "status": "not-verified",
-        "notes": "Visual and identity foundations exist, but no complete runtime-connected membership system is claimed."
+        "status": "source-present",
+        "notes": "The yacht.js module creates a yacht at (38,-2,-28), rotated π/6, and yachtLuxuryDetails.js adds matching details. Separate Yacht Club passport/runway identity foundations exist. No distinct physical Yacht Club tower, connected membership/persistence, or complete member operations have been verified."
       },
       "commerce": {
         "status": "not-authorized",
@@ -633,10 +648,29 @@
           "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/231",
           "kind": "pull-request",
           "note": "Visual runway show foundation."
+        },
+        {
+          "label": "Existing yacht vessel location",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/yacht.js#L1-L34",
+          "kind": "source-inventory",
+          "note": "The yacht is positioned at X=38, Y=-2, Z=-28 and rotated π/6."
+        },
+        {
+          "label": "Matching yacht luxury detail placement",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/yachtLuxuryDetails.js#L45-L58",
+          "kind": "source-inventory",
+          "note": "Luxury detail group matches the yacht.js vessel transform."
+        },
+        {
+          "label": "Yacht Club identity and membership boundaries",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/docs/LAMBO_CITY_YACHT_CLUB_IDENTITY_AND_MEMBERSHIP.md",
+          "kind": "design-specification",
+          "note": "Defines universal passport versus earned LCYC membership and states account runtime, membership adjudication, and passport persistence remain pending."
         }
       ],
       "notes": [
-        "Keep ALIVE owner identity, HERO artist identity, ordinary player accounts, and LCYC membership separate."
+        "Keep ALIVE owner identity, HERO artist identity, ordinary player accounts, and LCYC membership separate.",
+        "Do not equate the yacht vessel at (38,-2,-28) with a separate Yacht Club tower. The physical Club/tower parcel still needs a source-backed location assignment."
       ]
     },
     {
@@ -1287,6 +1321,121 @@
         "Source theme: EXECUTIVE ESTATE.",
         "This is a source-defined location, not proof of current public production appearance or working interior interaction."
       ]
+    },
+    {
+      "id": "records-hq-floor-3",
+      "name": "Records HQ Floor 3 — Executive",
+      "recordType": "experience",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing executive meeting room, conference slots, presentation wall, lounge and office.",
+      "location": {
+        "x": 28,
+        "z": 22,
+        "y": 20.28,
+        "coordinateStatus": "source-recorded",
+        "label": "Inside Records HQ at world Y=20.28; uses existing floor/roof slab."
+      },
+      "access": {
+        "status": "restricted",
+        "notes": "Preserve current HQ access boundaries; do not infer new permissions."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "recordsHQFloor3Executive.js builds this existing destination on the existing slab; engine.js initializes it. No current visual or iPad acceptance is claimed."
+      },
+      "commerce": {
+        "status": "not-applicable",
+        "notes": "Private HQ space, not a public storefront."
+      },
+      "evidence": [
+        {
+          "label": "Existing module source",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/recordsHQFloor3Executive.js",
+          "kind": "source-inventory",
+          "note": "Existing executive meeting room, conference slots, presentation wall, lounge and office."
+        }
+      ],
+      "notes": [
+        "Do not move the slab, alter the HQ elevator, or duplicate this floor/roof destination."
+      ]
+    },
+    {
+      "id": "records-hq-rooftop",
+      "name": "Records HQ Rooftop — VIP Lounge",
+      "recordType": "experience",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing rooftop VIP lounge on the established rooftop slab.",
+      "location": {
+        "x": 28,
+        "z": 22,
+        "y": 26.3,
+        "coordinateStatus": "source-recorded",
+        "label": "Inside Records HQ at world Y=26.3; uses existing floor/roof slab."
+      },
+      "access": {
+        "status": "restricted",
+        "notes": "Preserve current HQ access boundaries; do not infer new permissions."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "recordsHQRooftopVIP.js builds this existing destination on the existing slab; engine.js initializes it. No current visual or iPad acceptance is claimed."
+      },
+      "commerce": {
+        "status": "not-applicable",
+        "notes": "Private HQ space, not a public storefront."
+      },
+      "evidence": [
+        {
+          "label": "Existing module source",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/recordsHQRooftopVIP.js",
+          "kind": "source-inventory",
+          "note": "Existing rooftop VIP lounge on the established rooftop slab."
+        }
+      ],
+      "notes": [
+        "Do not move the slab, alter the HQ elevator, or duplicate this floor/roof destination."
+      ]
+    },
+    {
+      "id": "yacht-vessel",
+      "name": "LAMBO CITY Yacht",
+      "recordType": "vehicle",
+      "lifecycle": "source-identified",
+      "verification": "source-review-only",
+      "purpose": "Existing luxury yacht vessel asset associated with the waterfront world; keep distinct from Yacht Club membership and any future tower building.",
+      "location": {
+        "x": 38,
+        "y": -2,
+        "z": -28,
+        "rotationY": 0.5235987755982988,
+        "coordinateStatus": "source-recorded",
+        "label": "Source-defined vessel origin at (38,-2,-28), rotated π/6."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "Vehicle access/boarding behavior not verified in this reconciliation."
+      },
+      "runtime": {
+        "status": "source-present",
+        "notes": "yacht.js builds the vessel; yachtLuxuryDetails.js adds matching detailing; main.js staged-loads both and engine.js initializes them."
+      },
+      "commerce": {
+        "status": "not-authorized",
+        "notes": "No purchase, charter, ownership, or payment behavior activated."
+      },
+      "evidence": [
+        {
+          "label": "Yacht vessel construction and transform",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/main/yacht.js#L1-L34",
+          "kind": "source-inventory",
+          "note": "Source creates the yacht and places it at (38,-2,-28), rotation π/6."
+        }
+      ],
+      "notes": [
+        "This vessel is not proof of a separate Yacht Club tower or a connected member system."
+      ]
     }
   ],
   "relationships": [
@@ -1295,12 +1444,6 @@
       "type": "located-within",
       "to": "records-headquarters",
       "note": "Floor 2 Studio is a protected internal experience within Records HQ."
-    },
-    {
-      "from": "hero-arcade",
-      "type": "distinct-from",
-      "to": "club-vista",
-      "note": "H.E.R.O Arcade is a separate proposed experience; Club Vista remains its own private-club property. H.E.R.O Arcade's physical location is not yet assigned."
     },
     {
       "from": "pier-side-cinema-concept",
@@ -1403,6 +1546,36 @@
       "type": "candidate-host-for",
       "to": "waterfront-estate-movie",
       "note": "Movie Estate is the nearest source-built waterfront estate to the Jumbotron and is the strongest source-backed candidate for the previously described cinema cabin. No repurposing or cinema implementation is authorized by this record."
+    },
+    {
+      "from": "records-hq-floor-3",
+      "type": "inside",
+      "to": "records-headquarters",
+      "note": "Existing destination inside the Records HQ building."
+    },
+    {
+      "from": "records-hq-rooftop",
+      "type": "inside",
+      "to": "records-headquarters",
+      "note": "Existing destination inside the Records HQ building."
+    },
+    {
+      "from": "records-headquarters",
+      "type": "contains",
+      "to": "records-hq-floor-2-studio",
+      "note": "Floor 2 professional Studio remains part of the existing HQ, not a separate storefront."
+    },
+    {
+      "from": "lambo-city-yacht-club",
+      "type": "associated-with",
+      "to": "yacht-vessel",
+      "note": "The yacht vessel is a source-built world asset; this association does not claim the vessel is the Yacht Club tower or a membership entitlement."
+    },
+    {
+      "from": "yacht-vessel",
+      "type": "associated-with",
+      "to": "lambo-city-yacht-club",
+      "note": "The existing vessel is associated with the Yacht Club identity; physical tower/clubhouse placement remains unresolved."
     }
   ]
 }
