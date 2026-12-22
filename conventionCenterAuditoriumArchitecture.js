@@ -104,8 +104,14 @@ export default {
       media.position.set(side * 30.5, 13.1, 96.5);
       media.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
       root.add(media);
-      addBox(root, "auditoriumSideMediaFrame_" + side,
-        [0.3, 7.3, 5.7], [side * 30.65, 13.1, 96.5], champagne);
+      addBox(root, "auditoriumSideMediaFrameTop_" + side,
+        [0.22, 0.18, 5.7], [side * 30.72, 16.75, 96.5], champagne);
+      addBox(root, "auditoriumSideMediaFrameBottom_" + side,
+        [0.22, 0.18, 5.7], [side * 30.72, 9.45, 96.5], champagne);
+      for (const edge of [-1, 1]) {
+        addBox(root, "auditoriumSideMediaFrameEdge_" + side + "_" + edge,
+          [0.22, 7.3, 0.18], [side * 30.72, 13.1, 96.5 + edge * 2.85], champagne);
+      }
     }
 
     // A monumental proscenium frames the existing presentation wall and stage; it does not replace them.
