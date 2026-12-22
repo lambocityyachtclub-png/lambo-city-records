@@ -5,7 +5,7 @@
     "date": "2026-12-22",
     "repository": "lambocityyachtclub-png/lambo-city-records",
     "sourceCommit": "6134353c9d0e45ca3820db031a094abda682c310",
-    "scopeNote": "Initial evidence-backed registry seed. Several source facts come from the 2026-12-06 source inventory at baseline c35358f; that older inventory is not proof of current main, public production, or visual/iPad state. Unknowns remain explicit."
+    "scopeNote": "Initial evidence-backed registry seed. Several source facts come from the 2026-12-06 source inventory at baseline c35358f; that older inventory is not proof of current main, public production, or visual/iPad state. Unknowns remain explicit. Follow-on owner-approved Yacht Club/landmark direction is recorded as planned inventory only; no runtime geometry, account, access, wallet, or chain state is changed."
   },
   "records": [
     {
@@ -619,18 +619,18 @@
       "recordType": "experience",
       "lifecycle": "source-identified",
       "verification": "source-review-only",
-      "purpose": "Separate Yacht Club identity and membership experience; passport/wardrobe/runway foundations exist, while account-connected passport persistence and membership operations remain unverified.",
+      "purpose": "Exclusive LAMBO CITY Yacht Club institution. The owner has designated an existing right-of-stage building near the roundabout as its tower; passport identity and an NFT boarding-pass credential are planned, with membership/access authorization kept separate from universal player identity.",
       "location": {
-        "coordinateStatus": "partially-recorded",
-        "label": "The source-built yacht vessel is at world origin (38,-2,-28), rotated 30 degrees. This is the yacht asset position, not proof of a separate Yacht Club tower/building parcel; the Club destination/tower location remains unassigned."
+        "coordinateStatus": "not-recorded",
+        "label": "Owner-designated Yacht Club Tower: existing black-and-white building to the user's right of the Main Stage, reached around the stage toward the building nearly meeting the roundabout. This is not the yacht vessel location; exact building coordinates require source survey."
       },
       "access": {
         "status": "restricted",
-        "notes": "Membership is separately earned/approved; ordinary player identity and Yacht Club membership remain distinct."
+        "notes": "A valid Yacht Club Boarding Pass NFT is intended as the entrance credential, together with authoritative LCYC access authorization. A universal passport or first NFT must not automatically confer LCYC membership. Celebrity Country Club rules remain separate and undecided."
       },
       "runtime": {
         "status": "source-present",
-        "notes": "The yacht.js module creates a yacht at (38,-2,-28), rotated π/6, and yachtLuxuryDetails.js adds matching details. Separate Yacht Club passport/runway identity foundations exist. No distinct physical Yacht Club tower, connected membership/persistence, or complete member operations have been verified."
+        "notes": "The yacht.js module creates a yacht at (38,-2,-28), rotated π/6, and yachtLuxuryDetails.js adds matching details. Separate Yacht Club passport/runway identity foundations exist. No distinct physical Yacht Club tower, connected membership/persistence, or complete member operations have been verified. Owner-approved future architecture: gold luxury tower, roundabout-connected red-carpet controlled entrance, green-and-gold passport identity, NFT boarding pass, and bridge to the existing BIG LAMBO Yacht. No implementation or minting is claimed."
       },
       "commerce": {
         "status": "not-authorized",
@@ -670,7 +670,10 @@
       ],
       "notes": [
         "Keep ALIVE owner identity, HERO artist identity, ordinary player accounts, and LCYC membership separate.",
-        "Do not equate the yacht vessel at (38,-2,-28) with a separate Yacht Club tower. The physical Club/tower parcel still needs a source-backed location assignment."
+        "Do not equate the yacht vessel at (38,-2,-28) with a separate Yacht Club tower. The physical Club/tower parcel still needs a source-backed location assignment.",
+        "Owner-designated existing tower is the black-and-white building to the user's right of the stage near the roundabout; reuse it, do not create a duplicate or move it.",
+        "The Yacht Club Passport is the universal player identity; the NFT Boarding Pass is a distinct access credential. Exact first-NFT onboarding versus member-pass issuance rules must be finalized so a welcome NFT cannot bypass exclusivity.",
+        "Visual direction: original deep-green repeating pattern, warm ivory, and gold; inspired by luxury green patterned leather goods without copying third-party marks or trade dress."
       ]
     },
     {
@@ -1434,8 +1437,174 @@
         }
       ],
       "notes": [
-        "This vessel is not proof of a separate Yacht Club tower or a connected member system."
+        "This vessel is not proof of a separate Yacht Club tower or a connected member system.",
+        "Owner-approved future connection: a dedicated bridge from the Yacht Club Tower waterfront approach to this existing vessel. Preserve vessel origin and rotation; bridge coordinates and boarding route require water/clearance/collision survey."
       ]
+    },
+    {
+      "id": "lcyc-yacht-club-tower",
+      "name": "LAMBO CITY Yacht Club Tower",
+      "recordType": "property",
+      "lifecycle": "planned",
+      "verification": "not-verified",
+      "purpose": "Existing black-and-white building to the user's right of the Main Stage, around the stage toward the roundabout, reassigned as the exclusive LAMBO CITY Yacht Club Tower. Future gold luxury architecture, roundabout-connected red-carpet arrival, and controlled boarding-pass entrance. Reuse the existing building and parcel; do not duplicate or move it.",
+      "location": {
+        "coordinateStatus": "not-recorded",
+        "label": "Owner-designated existing building or connection point; exact source object, transform, footprint, and coordinates require a source/visual survey before geometry changes."
+      },
+      "access": {
+        "status": "restricted",
+        "notes": "A valid Yacht Club Boarding Pass NFT plus authoritative LCYC access authorization is intended for entry. No gate behavior is active."
+      },
+      "runtime": {
+        "status": "planned",
+        "notes": "Owner-approved direction only. No geometry, access gate, bridge, ride, or runtime behavior has been implemented or visually accepted."
+      },
+      "commerce": {
+        "status": "not-authorized",
+        "notes": "No token, NFT mint, wallet, payment, sale, or commerce activation is authorized by this registry entry."
+      },
+      "evidence": [
+        {
+          "label": "Owner-approved Yacht Club passport, NFT, tower, and bridge direction",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/preview/yacht-club-passport-nft-tower-architecture-2026-12-22/docs/LAMBO_CITY_YACHT_CLUB_PASSPORT_NFT_AND_TOWER_EXPERIENCE.md",
+          "kind": "working-agreement",
+          "note": "Defines visual direction and intended existing-building assignments; source coordinates and runtime implementation remain unverified."
+        }
+      ],
+      "notes": "Visual inspiration: gold luxury tower language associated with Trump International Hotel Las Vegas, translated into original LAMBO CITY architecture. Exact source object, coordinates, entrance face, and footprint are not yet verified."
+    },
+    {
+      "id": "stage-side-roundabout",
+      "name": "Stage-side Roundabout Connection",
+      "recordType": "location",
+      "lifecycle": "planned",
+      "verification": "not-verified",
+      "purpose": "Existing roundabout connection point identified by the owner as the arrival connection for the Yacht Club Tower. Exact roundabout object and coordinates remain to be surveyed.",
+      "location": {
+        "coordinateStatus": "not-recorded",
+        "label": "Owner-designated existing building or connection point; exact source object, transform, footprint, and coordinates require a source/visual survey before geometry changes."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "The roundabout is a circulation landmark; access policy is not applicable until surveyed."
+      },
+      "runtime": {
+        "status": "planned",
+        "notes": "Owner-approved direction only. No geometry, access gate, bridge, ride, or runtime behavior has been implemented or visually accepted."
+      },
+      "commerce": {
+        "status": "not-authorized",
+        "notes": "No token, NFT mint, wallet, payment, sale, or commerce activation is authorized by this registry entry."
+      },
+      "evidence": [
+        {
+          "label": "Owner-approved Yacht Club passport, NFT, tower, and bridge direction",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/preview/yacht-club-passport-nft-tower-architecture-2026-12-22/docs/LAMBO_CITY_YACHT_CLUB_PASSPORT_NFT_AND_TOWER_EXPERIENCE.md",
+          "kind": "working-agreement",
+          "note": "Defines visual direction and intended existing-building assignments; source coordinates and runtime implementation remain unverified."
+        }
+      ],
+      "notes": "Do not shift the road, roundabout, stage, or tower to force a connection; survey existing geometry first."
+    },
+    {
+      "id": "lcyc-yacht-bridge",
+      "name": "LAMBO CITY Yacht Club Water Bridge",
+      "recordType": "landmark",
+      "lifecycle": "planned",
+      "verification": "not-verified",
+      "purpose": "Planned dedicated pedestrian/architectural bridge connecting the Yacht Club Tower waterfront approach to the existing BIG LAMBO Yacht.",
+      "location": {
+        "coordinateStatus": "not-recorded",
+        "label": "Owner-designated existing building or connection point; exact source object, transform, footprint, and coordinates require a source/visual survey before geometry changes."
+      },
+      "access": {
+        "status": "restricted",
+        "notes": "Intended as a Yacht Club route; actual boarding and access checks remain unimplemented."
+      },
+      "runtime": {
+        "status": "planned",
+        "notes": "Owner-approved direction only. No geometry, access gate, bridge, ride, or runtime behavior has been implemented or visually accepted."
+      },
+      "commerce": {
+        "status": "not-authorized",
+        "notes": "No token, NFT mint, wallet, payment, sale, or commerce activation is authorized by this registry entry."
+      },
+      "evidence": [
+        {
+          "label": "Owner-approved Yacht Club passport, NFT, tower, and bridge direction",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/preview/yacht-club-passport-nft-tower-architecture-2026-12-22/docs/LAMBO_CITY_YACHT_CLUB_PASSPORT_NFT_AND_TOWER_EXPERIENCE.md",
+          "kind": "working-agreement",
+          "note": "Defines visual direction and intended existing-building assignments; source coordinates and runtime implementation remain unverified."
+        }
+      ],
+      "notes": "Preserve the existing yacht at (38,-2,-28), rotation 30 degrees. Survey shoreline, water, hull/deck height, route clearance, collision, and camera sightlines before selecting geometry."
+    },
+    {
+      "id": "celebrity-country-club",
+      "name": "Celebrity Country Club",
+      "recordType": "experience",
+      "lifecycle": "planned",
+      "verification": "not-verified",
+      "purpose": "Separate entertainment and country-club institution in LAMBO CITY, with its own landmark building and future rooftop adventure experiences.",
+      "location": {
+        "coordinateStatus": "not-recorded",
+        "label": "Owner-designated existing building or connection point; exact source object, transform, footprint, and coordinates require a source/visual survey before geometry changes."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "Owner has not decided Celebrity Country Club admission rules. Do not inherit Yacht Club boarding-pass requirements by assumption."
+      },
+      "runtime": {
+        "status": "planned",
+        "notes": "Owner-approved direction only. No geometry, access gate, bridge, ride, or runtime behavior has been implemented or visually accepted."
+      },
+      "commerce": {
+        "status": "not-authorized",
+        "notes": "No token, NFT mint, wallet, payment, sale, or commerce activation is authorized by this registry entry."
+      },
+      "evidence": [
+        {
+          "label": "Owner-approved Yacht Club passport, NFT, tower, and bridge direction",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/preview/yacht-club-passport-nft-tower-architecture-2026-12-22/docs/LAMBO_CITY_YACHT_CLUB_PASSPORT_NFT_AND_TOWER_EXPERIENCE.md",
+          "kind": "working-agreement",
+          "note": "Defines visual direction and intended existing-building assignments; source coordinates and runtime implementation remain unverified."
+        }
+      ],
+      "notes": "Keep separate from LCYC membership, passport seal, and Yacht Club access governance."
+    },
+    {
+      "id": "celebrity-country-club-tower",
+      "name": "Celebrity Country Club Tower",
+      "recordType": "property",
+      "lifecycle": "planned",
+      "verification": "not-verified",
+      "purpose": "Existing separate building to the left of the Main Stage, designated by the owner as the Celebrity Country Club building. Future vertical landmark inspired by The STRAT in Las Vegas, with rooftop roller coaster and bungee-jumping concepts.",
+      "location": {
+        "coordinateStatus": "not-recorded",
+        "label": "Owner-designated existing building or connection point; exact source object, transform, footprint, and coordinates require a source/visual survey before geometry changes."
+      },
+      "access": {
+        "status": "unknown",
+        "notes": "Admission rules are undecided by owner; no public/private or membership rule should be inferred."
+      },
+      "runtime": {
+        "status": "planned",
+        "notes": "Owner-approved direction only. No geometry, access gate, bridge, ride, or runtime behavior has been implemented or visually accepted."
+      },
+      "commerce": {
+        "status": "not-authorized",
+        "notes": "No token, NFT mint, wallet, payment, sale, or commerce activation is authorized by this registry entry."
+      },
+      "evidence": [
+        {
+          "label": "Owner-approved Yacht Club passport, NFT, tower, and bridge direction",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/preview/yacht-club-passport-nft-tower-architecture-2026-12-22/docs/LAMBO_CITY_YACHT_CLUB_PASSPORT_NFT_AND_TOWER_EXPERIENCE.md",
+          "kind": "working-agreement",
+          "note": "Defines visual direction and intended existing-building assignments; source coordinates and runtime implementation remain unverified."
+        }
+      ],
+      "notes": "Reuse the existing building and parcel; do not duplicate or move it. Rooftop ride structure, safety envelope, access, and collision require later survey and Preview work."
     }
   ],
   "relationships": [
@@ -1576,6 +1745,36 @@
       "type": "associated-with",
       "to": "lambo-city-yacht-club",
       "note": "The existing vessel is associated with the Yacht Club identity; physical tower/clubhouse placement remains unresolved."
+    },
+    {
+      "from": "lcyc-yacht-club-tower",
+      "type": "serves-as",
+      "to": "lambo-city-yacht-club",
+      "note": "Owner-designated existing building assigned to the Yacht Club institution; exact source geometry remains to be surveyed."
+    },
+    {
+      "from": "lcyc-yacht-club-tower",
+      "type": "connects-to",
+      "to": "stage-side-roundabout",
+      "note": "Future architectural/arrival connection must meet the existing roundabout without moving protected geometry."
+    },
+    {
+      "from": "lcyc-yacht-bridge",
+      "type": "connects-from",
+      "to": "lcyc-yacht-club-tower",
+      "note": "Planned bridge begins at the Yacht Club Tower waterfront approach."
+    },
+    {
+      "from": "lcyc-yacht-bridge",
+      "type": "connects-to",
+      "to": "yacht-vessel",
+      "note": "Planned bridge reaches the existing BIG LAMBO Yacht; yacht position and rotation remain unchanged."
+    },
+    {
+      "from": "celebrity-country-club-tower",
+      "type": "serves-as",
+      "to": "celebrity-country-club",
+      "note": "Owner-designated existing building assigned to the separate Celebrity Country Club institution."
     }
   ]
 }
