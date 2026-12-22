@@ -1,14 +1,37 @@
 // Pure, testable seating plans for the LAMBO CITY Convention Center event hall.
 // Coordinates are inside the existing Convention Center shell; no district geometry moves.
 export const EVENT_HALL_LAYOUTS = Object.freeze({
-  concert: Object.freeze({ id: "concert", label: "Concert", implemented: true, seatCount: 98 }),
-  fashion: Object.freeze({ id: "fashion", label: "Fashion show", implemented: true, seatCount: 70 }),
-  innovation: Object.freeze({ id: "innovation", label: "Technology & creator summit", implemented: true, seatCount: 72 }),
+  concert: Object.freeze({ id: "concert", label: "Concert", implemented: true, seatCount: 130 }),
+  fashion: Object.freeze({ id: "fashion", label: "Fashion show", implemented: true, seatCount: 102 }),
+  innovation: Object.freeze({ id: "innovation", label: "Technology & creator summit", implemented: true, seatCount: 104 }),
   premiere: Object.freeze({ id: "premiere", label: "Premiere / awards", implemented: false }),
   convention: Object.freeze({ id: "convention", label: "Convention / expo", implemented: false })
 });
 
 const ROWS = "ABCDEFG";
+
+function appendBalconySeats(seats, prefix) {
+  for (let level = 0; level < 2; level += 1) {
+    for (const side of [-1, 1]) {
+      for (let row = 0; row < 8; row += 1) {
+        // Keep every balcony seat in front of the existing upper-gallery slab (z >= 98).
+        // The chair depth and camera offset also remain clear of its front edge.
+        const z = 89 + row * 1.1;
+        const x = side * (22.5 + 1.4 * Math.sin((row / 7) * Math.PI));
+        seats.push({
+          id: prefix + "-VIP-" + (level + 1) + "-" + (side < 0 ? "L" : "R") + "-" + (row + 1),
+          row: "VIP-" + (level + 1),
+          column: row + 1,
+          side: side < 0 ? "left-balcony" : "right-balcony",
+          x,
+          y: level === 0 ? 7.05 : 11.05,
+          z,
+          yaw: Math.atan2(-x, 105 - z)
+        });
+      }
+    }
+  }
+}
 
 export function getEventHallSeats(mode) {
   const seats = [];
@@ -27,6 +50,7 @@ export function getEventHallSeats(mode) {
         });
       }
     }
+    appendBalconySeats(seats, "C");
     return seats;
   }
 
@@ -48,6 +72,7 @@ export function getEventHallSeats(mode) {
         }
       }
     }
+    appendBalconySeats(seats, "F");
     return seats;
   }
 
@@ -66,6 +91,7 @@ export function getEventHallSeats(mode) {
         });
       }
     }
+    appendBalconySeats(seats, "I");
     return seats;
   }
 
