@@ -90,7 +90,7 @@ async function showSignedIn(user) {
   email.textContent = user.email || "";
   email.style.cssText = "font-size:12px;color:#aaa;margin-bottom:16px;";
   const description = document.createElement("p");
-  description.textContent = "Your LAMBO CITY identity is connected. Your account can carry your profile and messages across supported devices.";
+  description.textContent = "Your LAMBO CITY identity is connected. Your first digital collectible is part of your city welcome; the exclusive Yacht Club Boarding Pass is reserved for approved members.";
   description.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 16px;";
   const passportButton = makeButton("VIEW MY PASSPORT & BOARDING PASS", async () => {
     try {
