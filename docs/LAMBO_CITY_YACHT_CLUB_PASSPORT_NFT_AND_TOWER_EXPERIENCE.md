@@ -30,12 +30,14 @@ The boarding pass is a distinct collectible digital credential and is intended t
 - Original LAMBO CITY design, unique credential identifier, issue metadata, provenance, and status.
 - It is the credential presented at the Yacht Club entrance.
 - Entry requires a valid boarding pass **and** the applicable Yacht Club access authorization. Receiving a general first NFT must never silently grant exclusive LCYC membership.
-- The player's first NFT should be introduced as part of the LAMBO CITY onboarding/ownership experience. The exact relationship between the universal first-NFT welcome issuance and the restricted LCYC admission pass must be resolved before issuance logic is coded.
+- Every new player is intended to receive a **universal first LAMBO CITY digital collectible/NFT** as part of onboarding. This welcome collectible is separate from Yacht Club membership and carries no LCYC entry rights.
+- The **Yacht Club Boarding Pass NFT is member-only** and is issued only after a separate, approved LCYC membership decision. Owning the universal first NFT, holding a passport, or connecting a wallet never grants Yacht Club entry.
+- The universal first collectible may be represented in the project as an NFT-ready digital collectible before chain issuance. It must not be described as an on-chain NFT or externally owned until a real mint and ownership verification occur.
 - Players should be introduced to wallets and storage in plain language. Ordinary city play must not require a pre-existing external wallet, crypto purchase, or gas payment.
 - A future embedded/account-managed wallet or claim flow may provide a first ownership experience, with clear disclosure, account recovery, export/transfer options, and user control. Custody, chain, key recovery, fees, and transfer rules require separate security and legal approval.
 - No NFT is represented as minted or externally owned until a real chain transaction and ownership verification exist.
 
-**Important policy boundary:** Universal first-NFT onboarding and exclusive Yacht Club admission are separate decisions. The first must not accidentally make every new player a Yacht Club member.
+**Owner decision (approved):** Option A. Every new player receives a universal first LAMBO CITY collectible/NFT onboarding experience; the distinct Yacht Club Boarding Pass NFT is issued only after approved Yacht Club membership. The two credentials and their authorization states must never be conflated.
 
 ## 3. Visual identity — green passport and boarding pass
 
@@ -105,7 +107,7 @@ The owner has identified the separate existing building to the **left of the Mai
 1. **Source survey and visual shell:** identify the exact two existing building objects, their transforms, the roundabout connection, the yacht approach, and the water route. Preserve all positions and protected systems.
 2. **Preview architecture:** add isolated visual transformations and bridge prototype only after source geometry and collision are surveyed.
 3. **Passport interface:** connect a private/public-safe passport view to existing authenticated player profile data; do not build a second authentication system.
-4. **Credential model:** define NFT metadata, issuance state, access class, authoritative verification, and the distinction between a universal first NFT and LCYC admission.
+4. **Credential model:** implement the universal first-collectible state separately from LCYC membership and the member-only Boarding Pass; define metadata, issuance state, access class, and authoritative verification.
 5. **Wallet and chain decision:** evaluate embedded/account-managed ownership and external wallet export only after security, custody, legal, privacy, and consumer-protection review.
 6. **Entry verification:** connect the boarding-pass check to a server-authoritative gate only after credential and membership rules are approved.
 7. **Device acceptance:** test desktop and iPad/mobile Safari, including touch, camera, collision, bridge traversal, accessibility, and recovery flows.
@@ -123,7 +125,9 @@ This architecture does not authorize or claim:
 ## 10. Acceptance criteria
 
 - The passport and boarding pass are visually distinct but coordinated.
-- The passport is universal and does not imply LCYC membership.
+- The passport is the player's city identity and does not imply LCYC membership.
+- Every new player is eligible for the universal first collectible; it does not grant Yacht Club access.
+- The separate Yacht Club Boarding Pass is issued only after approved membership.
 - The boarding pass is designed as an NFT credential; no on-chain ownership is claimed before minting and verification.
 - First-NFT onboarding cannot bypass Yacht Club admission.
 - The Yacht Club uses the existing right-of-stage building and connects to the roundabout.
