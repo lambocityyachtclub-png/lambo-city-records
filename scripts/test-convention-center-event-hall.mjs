@@ -15,7 +15,8 @@ test("concert plan has floor seating plus two selectable elevated balcony levels
   const leftGallery = balconies.filter(seat => seat.side === "left-balcony");
   assert.notEqual(leftGallery[0].x, leftGallery[3].x, "gallery seats should follow a curved bank");
   assert.ok(leftGallery.every(seat => seat.yaw > 0), "left gallery seats should face toward the stage");
-  assert.ok(seats.every(seat => Math.abs(seat.x) <= 24 && seat.z >= 89 && seat.z <= 97));
+  assert.ok(seats.every(seat => Math.abs(seat.x) <= 24 && seat.z >= 89 && seat.z <= 101));
+  assert.ok(balconies.every(seat => seat.z <= 97), "balcony seats must remain in front of the existing upper-gallery slab");
 });
 
 test("fashion plan keeps runway-side floor seating and adds elevated side galleries", () => {
