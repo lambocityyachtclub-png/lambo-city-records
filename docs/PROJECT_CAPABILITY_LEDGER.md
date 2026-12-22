@@ -236,3 +236,19 @@ This addendum supersedes stale deployment/branch references in earlier dated sec
 - The current Preview branch has passing automated checks, but a real owner sign-in, private telemetry session, cross-device Companion persistence, and iPad Safari end-to-end verification have not been established by this addendum.
 - Keep ALIVE owner identity, HERO identity, and ordinary player accounts separate.
 - Production remains untouched pending exact-candidate owner review and explicit release approval.
+
+## 13. Convention Center programming expansion — 2026-12-22
+
+The Convention Center is the LAMBO CITY House of Culture, Innovation & Entertainment: one adaptable destination for fashion/design showcases, music and live entertainment, premieres/awards/screenings, technology and software demonstrations, developer/platform-owner gatherings, AI/product launches, producer/creator/artist collaboration, panels/workshops/networking, and conventions/exhibitions.
+
+Preserve the existing Convention Center shell, district footprint, entrance, stage/runway, Jumbotron, exhibition elements, and working interactions. Do not create disconnected replacement venues.
+
+Current event-hall runtime:
+- Concert layout and 98-seat selectable seating plan: implemented in the isolated event-hall branch.
+- Fashion-show layout and 70-seat runway-side seating plan: implemented in the isolated event-hall branch.
+- Technology & creator summit: added as an additional selectable layout with 72 deterministic seats and six perimeter demo/showcase booths for software, AI, product, creator and producer presentations.
+- Seat-specific camera previews, comparison by selecting another seat, overview return, and exit to the ordinary player camera remain part of the prototype.
+- Seating is sample preview only. No ticket inventory, reservations, payments or sales are represented.
+- Premiere/awards and full convention/exhibition layouts remain future configurations; this addendum does not claim they are implemented.
+- Desktop/iPad Safari visual verification and owner acceptance remain required. Preview deployment status must be checked against the exact latest branch commit, not an older successful deployment.
+- No production merge, deployment, or public alias change is authorized.
