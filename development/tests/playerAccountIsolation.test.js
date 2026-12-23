@@ -89,13 +89,17 @@ test("social providers are exposed only when Preview credentials are configured"
 });
 
 test("guest-first player identity is created automatically and can be claimed without losing its profile", async () => {
-  const [auth, client, profileApi, player, hud, migration] = await Promise.all([
+  const [auth, client, profileApi, player, hud, migration, passport, phone, companion, companionApi] = await Promise.all([
     readFile(new URL("../../server/auth.js", import.meta.url), "utf8"),
     readFile(new URL("../../playerAccounts.js", import.meta.url), "utf8"),
     readFile(new URL("../../api/player/profile.js", import.meta.url), "utf8"),
     readFile(new URL("../../player.js", import.meta.url), "utf8"),
     readFile(new URL("../../hud.js", import.meta.url), "utf8"),
-    readFile(new URL("../../migrations/002_anonymous_player_accounts.sql", import.meta.url), "utf8")
+    readFile(new URL("../../migrations/002_anonymous_player_accounts.sql", import.meta.url), "utf8"),
+    readFile(new URL("../../yachtClubPassportExperience.js", import.meta.url), "utf8"),
+    readFile(new URL("../../playerProfilePhoneExperience.js", import.meta.url), "utf8"),
+    readFile(new URL("../../aliveWorldCompanion.js", import.meta.url), "utf8"),
+    readFile(new URL("../../server/aliveIdentityApi.js", import.meta.url), "utf8")
   ]);
   assert.match(auth, /anonymous\(\{/);
   assert.match(auth, /onLinkAccount/);
@@ -116,4 +120,14 @@ test("guest-first player identity is created automatically and can be claimed wi
   assert.match(client, /const isSecured = !user\.isAnonymous \|\| hasPasskey \|\| hasSocialProvider/);
   assert.match(hud, /identity\.isSecured \? "PLAYER ACCOUNT  ·  SECURED" : "PLAYER ACCOUNT  ·  GUEST"/);
   assert.match(migration, /ADD COLUMN IF NOT EXISTS "isAnonymous" boolean/);
+  assert.match(client, /openYachtClubPassport\(\{ displayName:[^}]*avatarImage:[^}]*isSecured \}\)/);
+  assert.match(passport, /"PLAYER PASSPORT"/);
+  assert.match(passport, /"ISSUED ONLY AFTER APPROVED YACHT CLUB ADMISSION"/);
+  assert.match(passport, /"PLAYER ACCOUNT • SECURED"/);
+  assert.doesNotMatch(passport, /makeElement\("div", "YACHT CLUB",/);
+  assert.match(phone, /\["MY PASSPORT","Your universal LAMBO CITY player identity"\]/);
+  assert.match(phone, /openYachtClubPassport\(\{/);
+  assert.match(companion, /fetch\("\/api\/alive\/identity"/);
+  assert.match(companionApi, /const ownerId = session\?\.user\?\.id/);
+  assert.match(companionApi, /WHERE owner_id = \$1/);
 });
