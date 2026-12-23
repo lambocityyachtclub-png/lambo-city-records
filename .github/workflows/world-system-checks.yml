@@ -106,6 +106,7 @@ on:
       - "index.html"
       - "docs/LAMBO_CITY_PREMIUM_RUNWAY_CHARACTERS_V1.md"
       - "scripts/test-premium-fashion-characters.mjs"
+      - "scripts/test-yacht-club-collection-001.mjs"
       - "scripts/test-hero-fashion-experience.mjs"
       - "dock.js"
       - "dockPath.js"
