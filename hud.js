@@ -210,7 +210,7 @@ export default {
       const identity = event?.detail || window.__lamboCityPlayerIdentity;
       if (!identity) return;
       if (playerName) playerName.textContent = identity.username || "LAMBO CITY PLAYER";
-      accountButton.textContent = identity.isAnonymous ? "PLAYER ACCOUNT  ·  GUEST" : "PLAYER ACCOUNT  ·  SECURED";
+      accountButton.textContent = identity.isSecured ? "PLAYER ACCOUNT  ·  SECURED" : "PLAYER ACCOUNT  ·  GUEST";
     };
     window.addEventListener("lc-player-identity-ready", updatePlayerIdentity);
     updatePlayerIdentity();
