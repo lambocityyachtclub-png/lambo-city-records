@@ -260,7 +260,7 @@ async function showSignedIn(user) {
     claimCode.style.display = "none";
     const sendClaimCode = makeButton("SEND SECURE CODE", async () => {
       const cleanEmail = claimEmail.value.trim().toLowerCase();
-      if (!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(cleanEmail)) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
         setStatus("Enter a valid email address.", true);
         return;
       }
