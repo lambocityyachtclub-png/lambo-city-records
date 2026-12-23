@@ -296,10 +296,26 @@ async function showSignedIn(user) {
     verifyClaim.style.display = "none";
     panel.append(divider, claimEmail, sendClaimCode, claimCode, verifyClaim);
   } else if (user.isAnonymous) {
+    const recoverDivider = document.createElement("div");
+    recoverDivider.textContent = "ALREADY HAVE A PLAYER ACCOUNT?";
+    recoverDivider.style.cssText = "text-align:center;color:#d8c28e;font-size:9px;letter-spacing:1.5px;margin:18px 0 10px;";
+    const recoverPlayer = makeButton("RECOVER MY EXISTING PLAYER WITH A PASSKEY", async () => {
+      try {
+        setStatus("FOLLOW THE PASSKEY PROMPT TO RECOVER YOUR EXISTING PLAYER...");
+        const result = await client.signIn.passkey();
+        if (result.error) throw new Error(result.error.message || "Your existing player could not be recovered.");
+        const session = await client.getSession();
+        if (!session.data?.user) throw new Error("Your passkey was accepted, but your player session could not be loaded.");
+        await showSignedIn(session.data.user);
+        setStatus("WELCOME BACK. YOUR EXISTING PLAYER PROFILE HAS BEEN RESTORED.");
+      } catch (error) {
+        setStatus(error.message || "Passkey recovery could not be completed. Your current guest player is still available.", true);
+      }
+    }, true);
     const claimNote = document.createElement("div");
-    claimNote.textContent = "Your guest player account is already active. Email claiming will appear here when email delivery is connected. You can save this device with a passkey now.";
+    claimNote.textContent = "Your guest player remains available on this device. If you already secured a player on another device, use the passkey option above to return to that existing identity.";
     claimNote.style.cssText = "padding:12px;border:1px solid rgba(218,190,130,.25);border-radius:10px;color:#d8c28e;font-size:11px;line-height:1.6;margin-top:12px;";
-    panel.append(claimNote);
+    panel.append(recoverDivider, recoverPlayer, claimNote);
   }
 
   if (!profile) {
