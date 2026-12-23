@@ -18,6 +18,14 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: "Sign in to access your LAMBO CITY profile." });
     }
     if (req.method === "GET") {
+      const suffix = String(session.user.id).replace(/[^a-z0-9]/gi, "").slice(-8).toUpperCase() || "GUEST";
+      const defaultUsername = "PLAYER_" + suffix;
+      await pool.query(
+        `INSERT INTO player_profiles (user_id, username)
+         VALUES ($1, $2)
+         ON CONFLICT (user_id) DO NOTHING`,
+        [session.user.id, defaultUsername]
+      );
       const result = await pool.query(
         "SELECT username, avatar_images, bio, created_at, updated_at FROM player_profiles WHERE user_id = $1 LIMIT 1",
         [session.user.id]
@@ -27,7 +35,8 @@ export default async function handler(req, res) {
           id: session.user.id,
           name: session.user.name,
           email: session.user.email,
-          emailVerified: session.user.emailVerified
+          emailVerified: session.user.emailVerified,
+          isAnonymous: session.user.isAnonymous === true
         },
         profile: result.rows[0] || null
       });
