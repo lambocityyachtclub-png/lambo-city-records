@@ -125,6 +125,8 @@ test("guest-first player identity is created automatically and can be claimed wi
   assert.match(passport, /"ISSUED ONLY AFTER APPROVED YACHT CLUB ADMISSION"/);
   assert.match(passport, /"PLAYER ACCOUNT • SECURED"/);
   assert.doesNotMatch(passport, /makeElement\("div", "YACHT CLUB",/);
+  assert.match(passport, /makeElement\("div", "LC",/);
+  assert.doesNotMatch(passport, /makeElement\("div", "LCYC",/);
   assert.match(phone, /\["MY PASSPORT","Your universal LAMBO CITY player identity"\]/);
   assert.match(phone, /openYachtClubPassport\(\{/);
   assert.match(companion, /fetch\("\/api\/alive\/identity"/);
