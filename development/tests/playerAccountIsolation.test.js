@@ -107,6 +107,8 @@ test("guest-first player identity is created automatically and can be claimed wi
   assert.match(client, /anonymousClient\(\)/);
   assert.match(client, /client\.signIn\.anonymous\(\)/);
   assert.match(client, /function ensurePlayerSession/);
+  assert.match(client, /CONTINUE AS GUEST/);
+  assert.match(client, /STARTING YOUR PLAYER IDENTITY/);
   assert.match(client, /client\.signIn\.emailOtp/);
   assert.match(profileApi, /INSERT INTO player_profiles/);
   assert.match(profileApi, /isAnonymous: session\.user\.isAnonymous === true/);
