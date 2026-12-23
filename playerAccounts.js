@@ -359,6 +359,19 @@ function renderSignIn() {
   intro.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 16px;";
   panel.append(intro);
 
+  const guestEntry = makeButton("CONTINUE AS GUEST", async () => {
+    try {
+      setStatus("STARTING YOUR PLAYER IDENTITY...");
+      const guest = await ensurePlayerSession();
+      await showSignedIn(guest.user);
+      setStatus("YOUR PLAYER IS READY. YOU CAN PLAY WITHOUT CREATING AN ACCOUNT.");
+    } catch (error) {
+      setStatus(error.message || "Guest entry could not start. Please try again.", true);
+    }
+  }, true);
+  guestEntry.style.marginBottom = "12px";
+  panel.append(guestEntry);
+
   const providerButton = (provider, label) => makeButton(label, async () => {
     try {
       setStatus("CONNECTING SECURELY...");
