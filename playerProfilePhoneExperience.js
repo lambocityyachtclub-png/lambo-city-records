@@ -87,16 +87,9 @@ function phone(profile = {}) {
 }
 export function openPlayerProfile(profile = {}) { currentProfile=profile; profileCard(currentProfile); }
 export function openLamboPhone(profile = {}) {
-  const identity = window.__lamboCityPlayerIdentity || {};
-  currentProfile = {
-    username: identity.username || profile.username || profile.displayName || "LAMBO CITY PLAYER",
-    bio: profile.bio || identity.profile?.bio || "",
-    avatarImages: profile.avatarImages || identity.profile?.avatarImages || [],
-    isSecured: identity.isSecured === true,
-    isSelf: true,
-    ...profile
-  };
-  phone(currentProfile);
+  currentProfile = profile;
+  // The HUD must open the existing in-world Citizen Phone, not a second phone.
+  window.__lamboCityInput?._togglePhone?.();
 }
 export default { init() {
   window.addEventListener("lc-open-character-profile",event=>openPlayerProfile(event.detail||{}));
