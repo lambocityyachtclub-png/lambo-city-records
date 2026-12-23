@@ -101,10 +101,10 @@ export default {
         font-size:20px;flex-shrink:0;
       ">🎤</div>
       <div style="flex:1;">
-        <div style="
+        <div data-player-name style="
           color:white;font-size:13px;font-weight:bold;
           letter-spacing:1px;
-        data-player-name>HERO</div>
+        ">HERO</div>
         <div style="
           color:#aaa;font-size:9px;letter-spacing:1px;
           margin-bottom:4px;
