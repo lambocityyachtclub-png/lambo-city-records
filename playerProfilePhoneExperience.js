@@ -67,7 +67,8 @@ function phone(profile = {}) {
   const time=node("div","YOUR CITY IN YOUR POCKET",{color:GOLD,font:"9px Arial,sans-serif",letterSpacing:"1.5px",marginBottom:"18px"});
   const apps=node("div",undefined,{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"9px"});
   const info=[
-    ["MY PROFILE","Character identity and bio"],
+    ["ALIVE","Your character · 360° view · wardrobe studio"],
+    ["MY PROFILE","Player identity and bio"],
     ["MY PASSPORT","Your universal LAMBO CITY player identity"],
     ["CITY CONTACTS","Friends and followed players"],
     ["MESSAGES","Player-to-player conversations"],
@@ -77,7 +78,7 @@ function phone(profile = {}) {
   for(const [label,desc] of info){
     const tile=node("button",undefined,{textAlign:"left",minHeight:"83px",padding:"11px",borderRadius:"11px",border:"1px solid rgba(217,189,122,.3)",background:"rgba(0,0,0,.2)",color:IVORY,cursor:"pointer"});
     tile.type="button";tile.append(node("div",label,{font:"700 9px Arial,sans-serif",letterSpacing:"1px",color:GOLD}),node("div",desc,{font:"10px/1.4 Arial,sans-serif",marginTop:"8px",color:"#d1d5ca"}));
-    tile.addEventListener("click",async()=>{if(label==="MY PROFILE")profileCard(profile);else if(label==="MY PASSPORT"){close();try{const module=await import("./yachtClubPassportExperience.js");module.openYachtClubPassport({displayName:profile.username||profile.displayName||"LAMBO CITY PLAYER",avatarImage:profile.avatarImages?.[0]||"",isSecured:profile.isSecured===true});}catch(error){const p=shell("PLAYER PASSPORT");p.append(previewNote(error.message||"Your player passport could not be opened."));}}else{const p=shell(label);p.append(node("div",desc,{color:IVORY,font:"14px Arial,sans-serif"}),previewNote("This phone app is a creative Preview foundation. Contacts, messages, map data, and learning content are not connected yet."));}});
+    tile.addEventListener("click",async()=>{if(label==="ALIVE"){close();try{const studio=await import("./aliveCharacterStudio.js");studio.openAliveCharacterStudio();}catch(error){const p=shell("ALIVE CHARACTER STUDIO");p.append(previewNote(error.message||"The ALIVE character studio could not be opened."));}}else if(label==="MY PROFILE")profileCard(profile);else if(label==="MY PASSPORT"){close();try{const module=await import("./yachtClubPassportExperience.js");module.openYachtClubPassport({displayName:profile.username||profile.displayName||"LAMBO CITY PLAYER",avatarImage:profile.avatarImages?.[0]||"",isSecured:profile.isSecured===true});}catch(error){const p=shell("PLAYER PASSPORT");p.append(previewNote(error.message||"Your player passport could not be opened."));}}else{const p=shell(label);p.append(node("div",desc,{color:IVORY,font:"14px Arial,sans-serif"}),previewNote("This phone app is a creative Preview foundation. Contacts, messages, map data, and learning content are not connected yet."));}});
     apps.append(tile);
   }
   screen.append(welcome,time,apps);
