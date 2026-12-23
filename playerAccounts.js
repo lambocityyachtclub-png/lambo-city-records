@@ -151,7 +151,7 @@ async function showSignedIn(user) {
   const passportButton = makeButton("VIEW MY PLAYER PASSPORT", async () => {
     try {
       const { openYachtClubPassport } = await import("./yachtClubPassportExperience.js");
-      openYachtClubPassport({ displayName: profile?.username || user.name || "LAMBO CITY PLAYER" });
+      openYachtClubPassport({ displayName: profile?.username || user.name || "LAMBO CITY PLAYER", avatarImage: (profile?.avatarImages || profile?.avatar_images || [])[0] || "", isSecured });
     } catch (error) {
       setStatus(error.message || "The passport preview could not be opened.", true);
     }
