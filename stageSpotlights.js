@@ -3,10 +3,10 @@
 import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
 
 const RIGS = [
-  { x: -17, z: -83, color: 0x9900ff },
-  { x: 17, z: -83, color: 0xff00aa },
-  { x: -8, z: -83, color: 0x00ffff },
-  { x: 8, z: -83, color: 0xffd700 },
+  { x: -17, z: -83, color: 0x176bff },
+  { x: 17, z: -83, color: 0xff6b5a },
+  { x: -8, z: -83, color: 0x00d9d1 },
+  { x: 8, z: -83, color: 0xffd84d },
 ];
 let beams = [], idleTime = 0;
 

@@ -24,15 +24,16 @@ export default {
     scene.add(wc);
     // VILLA POOL LIGHTS — REMOVED (redundant): world.js already gives the pool and
     // windows their own emissive materials, so the glow persists without these lights.
-    // STAGE — powerful purple wash (kept: main gameplay focal point)
-    const sp = new THREE.PointLight(0x9900ff, 12, 160);
-    sp.position.set(0, 24, -62);
+    // STAGE — reuse the existing three-light budget as a readable coastal-fashion key/fill rig.
+    // The beams in stageSpotlights.js remain visual effects; these PointLights illuminate HERO.
+    const sp = new THREE.PointLight(0xffead2, 9, 105);
+    sp.position.set(0, 12, -74);
     scene.add(sp);
-    const sl = new THREE.PointLight(0xff00aa, 5, 90);
-    sl.position.set(-22, 12, -68);
+    const sl = new THREE.PointLight(0x00d9d1, 5.5, 82);
+    sl.position.set(-18, 9, -76);
     scene.add(sl);
-    const sr = new THREE.PointLight(0x0055ff, 5, 90);
-    sr.position.set(22, 12, -68);
+    const sr = new THREE.PointLight(0xff6b5a, 5.5, 82);
+    sr.position.set(18, 9, -76);
     scene.add(sr);
     // YACHT CYAN GLOW — REMOVED (duplicate): yacht.js already builds its own cyan
     // PointLight directly on the yacht group, at essentially this same position.
