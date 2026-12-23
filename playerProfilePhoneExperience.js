@@ -45,7 +45,7 @@ function profileCard(profile = {}) {
   top.append(avatar,meta);
   const bioBox=node("p",bio,{color:"#d4d0c6",font:"12px/1.65 Arial,sans-serif",margin:"15px 2px"});
   const passport=node("div",undefined,{padding:"13px",borderRadius:"12px",background:"repeating-linear-gradient(135deg,#153b2b,#153b2b 8px,#1b4734 8px,#1b4734 10px)",border:"1px solid rgba(217,189,122,.55)"});
-  passport.append(node("div","LAMBO CITY YACHT CLUB",{color:GOLD,font:"700 9px Arial,sans-serif",letterSpacing:"2px"}),node("div","PLAYER PASSPORT",{color:IVORY,font:"600 19px Georgia,serif",marginTop:"7px"}),node("div","PLAYER PROFILE  •  PASSPORT IDENTITY",{color:"#e4d8bd",font:"9px Arial,sans-serif",letterSpacing:"1px",marginTop:"6px"}),node("div","Passport identity is displayed with this player profile. Membership and boarding-pass status are shown only when verified.",{color:"#d8d1c3",font:"10px/1.5 Arial,sans-serif",marginTop:"10px"}));
+  passport.append(node("div","LAMBO CITY",{color:GOLD,font:"700 9px Arial,sans-serif",letterSpacing:"2px"}),node("div","PLAYER PASSPORT",{color:IVORY,font:"600 19px Georgia,serif",marginTop:"7px"}),node("div","PLAYER PROFILE  •  PASSPORT IDENTITY",{color:"#e4d8bd",font:"9px Arial,sans-serif",letterSpacing:"1px",marginTop:"6px"}),node("div","Passport identity is displayed with this player profile. Membership and boarding-pass status are shown only when verified.",{color:"#d8d1c3",font:"10px/1.5 Arial,sans-serif",marginTop:"10px"}));
   const actions=node("div",undefined,{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"9px",marginTop:"14px"});
   let following=false, friend=false;
   const follow=button("FOLLOW",()=>{following=!following;follow.textContent=following?"FOLLOWING (PREVIEW)":"FOLLOW";note.textContent="Preview only — this action is not saved or sent to another player.";});
@@ -68,7 +68,7 @@ function phone(profile = {}) {
   const apps=node("div",undefined,{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"9px"});
   const info=[
     ["MY PROFILE","Character identity and bio"],
-    ["YACHT CLUB ID","Passport and membership identity"],
+    ["MY PASSPORT","Your universal LAMBO CITY player identity"],
     ["CITY CONTACTS","Friends and followed players"],
     ["MESSAGES","Player-to-player conversations"],
     ["CITY MAP","Places and experiences"],
@@ -77,7 +77,7 @@ function phone(profile = {}) {
   for(const [label,desc] of info){
     const tile=node("button",undefined,{textAlign:"left",minHeight:"83px",padding:"11px",borderRadius:"11px",border:"1px solid rgba(217,189,122,.3)",background:"rgba(0,0,0,.2)",color:IVORY,cursor:"pointer"});
     tile.type="button";tile.append(node("div",label,{font:"700 9px Arial,sans-serif",letterSpacing:"1px",color:GOLD}),node("div",desc,{font:"10px/1.4 Arial,sans-serif",marginTop:"8px",color:"#d1d5ca"}));
-    tile.addEventListener("click",()=>{if(label==="MY PROFILE")profileCard(profile);else if(label==="YACHT CLUB ID"){const p=shell("LAMBO CITY YACHT CLUB ID");p.append(node("div","PLAYER PASSPORT",{color:IVORY,font:"600 22px Georgia,serif"}),previewNote("Your Yacht Club ID is intended to be linked to this player profile. Verified membership and NFT boarding-pass status will appear here when account-backed services are connected."));}else{const p=shell(label);p.append(node("div",desc,{color:IVORY,font:"14px Arial,sans-serif"}),previewNote("This phone app is a creative Preview foundation. Contacts, messages, map data, and learning content are not connected yet."));}});
+    tile.addEventListener("click",async()=>{if(label==="MY PROFILE")profileCard(profile);else if(label==="MY PASSPORT"){close();try{const module=await import("./yachtClubPassportExperience.js");module.openYachtClubPassport({displayName:profile.username||profile.displayName||"LAMBO CITY PLAYER",avatarImage:profile.avatarImages?.[0]||"",isSecured:profile.isSecured===true});}catch(error){const p=shell("PLAYER PASSPORT");p.append(previewNote(error.message||"Your player passport could not be opened."));}}else{const p=shell(label);p.append(node("div",desc,{color:IVORY,font:"14px Arial,sans-serif"}),previewNote("This phone app is a creative Preview foundation. Contacts, messages, map data, and learning content are not connected yet."));}});
     apps.append(tile);
   }
   screen.append(welcome,time,apps);
