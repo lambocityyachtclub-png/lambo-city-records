@@ -86,7 +86,18 @@ function phone(profile = {}) {
   card.append(device,previewNote("Phone concept preview. No messages, contacts, location, or player data are transmitted."));
 }
 export function openPlayerProfile(profile = {}) { currentProfile=profile; profileCard(currentProfile); }
-export function openLamboPhone(profile = {}) { currentProfile=profile; phone(currentProfile); }
+export function openLamboPhone(profile = {}) {
+  const identity = window.__lamboCityPlayerIdentity || {};
+  currentProfile = {
+    username: identity.username || profile.username || profile.displayName || "LAMBO CITY PLAYER",
+    bio: profile.bio || identity.profile?.bio || "",
+    avatarImages: profile.avatarImages || identity.profile?.avatarImages || [],
+    isSecured: identity.isSecured === true,
+    isSelf: true,
+    ...profile
+  };
+  phone(currentProfile);
+}
 export default { init() {
   window.addEventListener("lc-open-character-profile",event=>openPlayerProfile(event.detail||{}));
   window.addEventListener("lc-open-lambo-phone",event=>openLamboPhone(event.detail||{}));
