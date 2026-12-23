@@ -136,7 +136,7 @@ export const auth = betterAuth({
           if (error?.code !== "23505") throw error;
           await pool.query(
             `INSERT INTO player_profiles (user_id, username, avatar_images, bio)
-             SELECT $2, "PLAYER_" || upper(substr(md5($2), 1, 8)), avatar_images, bio
+             SELECT $2, 'PLAYER_' || upper(substr(md5($2), 1, 8)), avatar_images, bio
              FROM player_profiles WHERE user_id = $1
              ON CONFLICT (user_id) DO NOTHING`,
             [sourceId, targetId]
