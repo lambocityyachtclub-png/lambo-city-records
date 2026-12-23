@@ -13,8 +13,13 @@ export function createHeroModel(THREE) {
 
   const skin = mat("#7A4B2F", 0.72);
   const hair = mat("#1A1210", 0.88);
-  const capMat = mat("#14307A", 0.72);
-  const orange = mat("#E4452A", 0.92);
+  const bandanaMat = mat("#111114", 0.82);
+  const bandanaWhite = mat("#E8E2D8", 0.72);
+  const blonde = mat("#C99A45", 0.72);
+  const jacket = mat("#101114", 0.42, 0.08);
+  const leatherHighlight = mat("#292A2E", 0.34, 0.12);
+  const red = mat("#D71920", 0.34, 0.08);
+  const lime = mat("#B8E52D", 0.42, 0.04);
   const shirt = mat("#F2F2F2", 0.82);
   const denim = mat("#1B3A6B", 0.88);
   const white = mat("#F4F4F4", 0.48);
@@ -131,18 +136,18 @@ export function createHeroModel(THREE) {
   sphere(torso, shirt, [0, 0.48, 0], [0.49, 0.64, 0.245], "white_tee");
   sphere(torso, skin, [0, 0.99, 0], [0.18, 0.18, 0.17], "neck");
   // Open jacket sides, shoulders and back panel.
-  sphere(torso, orange, [0, 0.51, -0.13], [0.57, 0.62, 0.27], "hoodie_back");
+  sphere(torso, jacket, [0, 0.51, -0.13], [0.57, 0.62, 0.27], "hoodie_back");
   for (const side of [-1, 1]) {
-    const panel = sphere(torso, orange, [side * 0.34, 0.48, 0.11],
+    const panel = sphere(torso, jacket, [side * 0.34, 0.48, 0.11],
       [0.19, 0.58, 0.18], "open_hoodie_front");
     panel.rotation.z = side * -0.08;
     box(torso, gold, [side * 0.29, 0.48, 0.275], [0.018, 0.91, 0.018], "zipper_edge");
     // Drawstring and gold tip.
-    rodBetween(torso, orange, [side * 0.09, 0.91, 0.24],
+    rodBetween(torso, jacket, [side * 0.09, 0.91, 0.24],
       [side * 0.12, 0.55, 0.25], 0.012, "hoodie_drawstring");
     sphere(torso, gold, [side * 0.12, 0.54, 0.25], [0.018, 0.035, 0.018], "drawstring_tip", 8);
     // Angled kangaroo pocket detail on each open front panel.
-    const pocket = box(torso, orange, [side * 0.31, 0.16, 0.27],
+    const pocket = box(torso, jacket, [side * 0.31, 0.16, 0.27],
       [0.22, 0.14, 0.035], "hoodie_pocket");
     pocket.rotation.z = side * 0.12;
     // Sleeve pivot, upper arm and forearm.
@@ -154,19 +159,19 @@ export function createHeroModel(THREE) {
     arm.position.set(side * 0.52, 0.88, 0);
     torso.add(arm);
     const upper = addMesh(arm, new THREE.CylinderGeometry(0.125, 0.14, 0.64, 9),
-      orange, [side * 0.035, -0.32, 0], "hoodie_upper_sleeve");
+      jacket, [side * 0.035, -0.32, 0], "hoodie_upper_sleeve");
     upper.rotation.z = side * -0.16;
-    sphere(arm, orange, [side * 0.08, -0.62, 0], [0.13, 0.14, 0.13], "elbow_fold");
+    sphere(arm, jacket, [side * 0.08, -0.62, 0], [0.13, 0.14, 0.13], "elbow_fold");
     const fore = new THREE.Group();
     fore.name = foreName;
     fore.position.set(side * 0.08, -0.62, 0);
     arm.add(fore);
     const lower = addMesh(fore, new THREE.CylinderGeometry(0.105, 0.12, 0.57, 9),
-      orange, [side * 0.025, -0.285, 0], "hoodie_forearm");
+      jacket, [side * 0.025, -0.285, 0], "hoodie_forearm");
     lower.rotation.z = side * -0.08;
     // Ribbed cuff.
     const cuff = addMesh(fore, new THREE.CylinderGeometry(0.11, 0.11, 0.12, 9),
-      orange, [side * 0.035, -0.59, 0], "ribbed_cuff");
+      jacket, [side * 0.035, -0.59, 0], "ribbed_cuff");
     cuff.rotation.z = side * -0.08;
     for (let rib = 0; rib < 3; rib++) {
       rodBetween(fore, seam, [side * -0.065, -0.55 - rib * 0.025, 0.055],
@@ -202,32 +207,22 @@ export function createHeroModel(THREE) {
     }
   }
 
-  // Hood down, bunched behind the neck.
-  const hood = sphere(torso, orange, [0, 0.96, -0.24], [0.43, 0.19, 0.16], "hood_down");
-  hood.rotation.x = -0.12;
-  sphere(torso, orange, [0, 0.81, -0.29], [0.34, 0.12, 0.13], "hood_fold");
+  // Tailored leather lapels replace the superseded hoodie hood.
+  for (const side of [-1, 1]) {
+    const lapel = box(torso, leatherHighlight, [side * 0.17, 0.82, 0.255], [0.16, 0.34, 0.055], "leather_lapel");
+    lapel.rotation.z = side * -0.28;
+  }
 
   // HERO's non-performance business look: a formal black-and-white bowtie.
   // It is attached to the torso so it follows his existing movement rig.
   const businessBowtie = new THREE.Group();
   businessBowtie.name = "heroBusinessBowtie";
-  businessBowtie.position.set(0, 0.98, 0.285);
-  const bowtieWhite = mat("#F7F5EF", 0.32, 0.04);
-  const bowtieBlack = mat("#08090B", 0.24, 0.08);
-  for (const side of [-1, 1]) {
-    const satinWing = sphere(businessBowtie, bowtieWhite, [side * 0.105, 0, 0], [0.125, 0.082, 0.045], "bowtie_white_satin_edge", 12);
-    satinWing.rotation.z = side * -0.12;
-    const blackWing = sphere(businessBowtie, bowtieBlack, [side * 0.105, 0, 0.035], [0.102, 0.061, 0.025], "bowtie_black_silk_face", 12);
-    blackWing.rotation.z = side * -0.12;
-  }
-  box(businessBowtie, bowtieWhite, [0, 0, 0.055], [0.075, 0.092, 0.035], "bowtie_white_center");
-  box(businessBowtie, bowtieBlack, [0, 0, 0.078], [0.038, 0.062, 0.018], "bowtie_black_knot");
+  businessBowtie.visible = false;
   torso.add(businessBowtie);
 
-  // Hoodie ribbed hem at the hip line.
-  box(torso, orange, [0, -0.19, 0], [0.98, 0.13, 0.49], "hoodie_waistband");
-  // Small gold zipper pull.
-  sphere(torso, gold, [0, -0.22, 0.29], [0.025, 0.045, 0.012], "zipper_pull", 8);
+  // Tailored leather hem and zipper detail.
+  box(torso, jacket, [0, -0.19, 0], [0.98, 0.13, 0.49], "leather_jacket_hem");
+  sphere(torso, gold, [0, -0.22, 0.29], [0.025, 0.045, 0.012], "jacket_zipper_pull", 8);
 
   // Head pivot at the requested head height.
   const head = new THREE.Group();
@@ -257,54 +252,34 @@ export function createHeroModel(THREE) {
       [x, 0.43, z],
       [x + outward, 0.43 - length, z + (z > 0 ? 0.035 : -0.025)],
       0.026, "dreadlock", 6);
-    sphere(head, hair,
+    sphere(head, blonde,
       [x + outward, 0.43 - length, z + (z > 0 ? 0.035 : -0.025)],
-      [0.026, 0.032, 0.026], "loc_tip", 6);
+      [0.027, 0.034, 0.027], "blonde_loc_tip", 7);
     loc.rotation.z += outward * 0.2;
   }
 
-  // Blue fitted cap and forward visor.
-  const crown = sphere(head, capMat, [0, 0.49, -0.005], [0.235, 0.145, 0.22], "blue_cap_crown", 14);
-  box(head, capMat, [0, 0.405, 0.015], [0.46, 0.055, 0.43], "cap_band");
-  const brim = addMesh(head, new THREE.SphereGeometry(1, 14, 8), capMat,
-    [0, 0.405, 0.255], "cap_brim");
-  brim.scale.set(0.245, 0.025, 0.18);
-  // Front gold hexagon outline and HERO H mark.
-  const hex = new THREE.Shape();
-  hex.moveTo(0, 0.055); hex.lineTo(0.05, 0.028); hex.lineTo(0.05, -0.028);
-  hex.lineTo(0, -0.055); hex.lineTo(-0.05, -0.028); hex.lineTo(-0.05, 0.028);
-  hex.closePath();
-  const hexLine = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(
-    hex.getPoints(6).map(p => new THREE.Vector3(p.x, p.y, 0))
-  ), gold);
-  hexLine.position.set(0, 0.49, 0.218);
-  head.add(hexLine);
-  const hTexture = makeTextTexture(["H"], { width: 128, height: 128, font: "900 90px Arial" });
-  const hMark = addMesh(head, new THREE.PlaneGeometry(0.065, 0.075),
-    new THREE.MeshBasicMaterial({ map: hTexture, transparent: true, side: THREE.DoubleSide }),
-    [0, 0.49, 0.221], "cap_H_logo");
-  // Small white patch on rear cap.
-  box(head, frameWhite, [0, 0.405, -0.218], [0.065, 0.035, 0.012], "rear_cap_patch");
-
-  // Chunky white wayfarer sunglasses, black lenses and printed lens lettering.
-  for (const side of [-1, 1]) {
-    box(head, frameWhite, [side * 0.105, 0.23, 0.205], [0.205, 0.105, 0.045], "white_wayfarer_frame");
-    box(head, black, [side * 0.105, 0.23, 0.231], [0.15, 0.065, 0.012], "black_sunglass_lens");
-    rodBetween(head, frameWhite, [side * 0.19, 0.25, 0.20],
-      [side * 0.28, 0.21, -0.10], 0.012, "sunglass_temple", 6);
+  // Black paisley bandana across the forehead, from the locked cover.
+  const band = sphere(head, bandanaMat, [0, 0.405, 0.035], [0.238, 0.105, 0.214], "black_bandana", 16);
+  band.scale.y = 0.48;
+  box(head, bandanaMat, [0, 0.365, 0.205], [0.43, 0.105, 0.035], "bandana_forehead_wrap");
+  for (let i = 0; i < 7; i++) {
+    const x = (i - 3) * 0.055;
+    rodBetween(head, bandanaWhite, [x, 0.39, 0.226], [x + 0.018, 0.34, 0.226], 0.0045, "bandana_paisley_mark", 5);
   }
-  const lamboTexture = makeTextTexture(["LAMBO"], {
-    width: 512, height: 128, font: "900 72px Arial"
-  });
-  const heroTexture = makeTextTexture(["HERO"], {
-    width: 512, height: 128, font: "900 82px Arial"
-  });
-  addMesh(head, new THREE.PlaneGeometry(0.14, 0.035),
-    new THREE.MeshBasicMaterial({ map: lamboTexture, transparent: true, side: THREE.DoubleSide }),
-    [-0.105, 0.23, 0.24], "LAMBO_lens_text");
-  addMesh(head, new THREE.PlaneGeometry(0.14, 0.035),
-    new THREE.MeshBasicMaterial({ map: heroTexture, transparent: true, side: THREE.DoubleSide }),
-    [0.105, 0.23, 0.24], "HERO_lens_text");
+  sphere(head, bandanaMat, [0.19, 0.34, -0.03], [0.075, 0.065, 0.07], "bandana_knot", 9);
+  rodBetween(head, bandanaMat, [0.20, 0.34, -0.04], [0.29, 0.18, -0.08], 0.025, "bandana_tail", 7);
+
+  // Facial landmarks and the open, tooth-showing smile from the reference.
+  const eyeWhite = mat("#F4EEE5", 0.42);
+  const eyeDark = mat("#241B18", 0.36);
+  const teeth = mat("#FFF9E9", 0.3);
+  for (const side of [-1, 1]) {
+    sphere(head, eyeWhite, [side * 0.082, 0.245, 0.176], [0.043, 0.027, 0.022], "eye_white", 10);
+    sphere(head, eyeDark, [side * 0.082, 0.245, 0.196], [0.018, 0.021, 0.012], "eye_pupil", 8);
+    rodBetween(head, hair, [side * 0.13, 0.30, 0.178], [side * 0.045, 0.315, 0.19], 0.012, "eyebrow", 6);
+  }
+  sphere(head, hair, [0, 0.115, 0.188], [0.095, 0.038, 0.022], "smile_shadow", 12);
+  sphere(head, teeth, [0, 0.124, 0.207], [0.071, 0.018, 0.009], "visible_smile_teeth", 12);
 
   // Cuban-link chain: curved gold strand around the neck and down in a V.
   const chainPoints = [
@@ -328,31 +303,57 @@ export function createHeroModel(THREE) {
     link.rotation.z = (i % 2) * 0.45;
   }
 
-  // Shield pendant, gold beveled edge, bail and readable two-line engraving.
-  const shield = new THREE.Shape();
-  shield.moveTo(-0.16, 0.15);
-  shield.quadraticCurveTo(-0.18, 0.19, -0.13, 0.19);
-  shield.lineTo(0.13, 0.19);
-  shield.quadraticCurveTo(0.18, 0.19, 0.16, 0.15);
-  shield.lineTo(0.14, -0.045);
-  shield.quadraticCurveTo(0.12, -0.13, 0, -0.20);
-  shield.quadraticCurveTo(-0.12, -0.13, -0.14, -0.045);
-  shield.closePath();
-  const pendantGeometry = new THREE.ExtrudeGeometry(shield, {
-    depth: 0.035, bevelEnabled: true, bevelSegments: 2,
-    steps: 1, bevelSize: 0.012, bevelThickness: 0.012, curveSegments: 5
-  });
-  const pendant = addMesh(hero, pendantGeometry, gold, [0, 2.76, 0.34], "LAMBO_CITY_shield_pendant");
-  pendant.rotation.x = 0;
-  const pendantTexture = makeTextTexture(["LAMBO", "CITY", "RECORDS"], {
-    width: 512, height: 384, font: "900 66px Arial", lineGap: 105, color: "#8A6412"
-  });
-  addMesh(hero, new THREE.PlaneGeometry(0.27, 0.17),
-    new THREE.MeshBasicMaterial({ map: pendantTexture, transparent: true, side: THREE.DoubleSide }),
-    [0, 2.87, 0.39], "pendant_LAMBO_CITY_RECORDS_text");
+  // Large round gold medallion from the locked cover.
+  const pendant = addMesh(hero, new THREE.CylinderGeometry(0.145, 0.145, 0.045, 40), gold,
+    [0, 2.78, 0.36], "LAMBO_CITY_round_pendant");
+  pendant.rotation.x = Math.PI / 2;
+  addMesh(hero, new THREE.CircleGeometry(0.119, 40), mat("#E2B943", 0.3, 0.55),
+    [0, 2.78, 0.386], "round_pendant_face");
+  addMesh(hero, new THREE.TorusGeometry(0.145, 0.012, 8, 40), gold,
+    [0, 2.78, 0.39], "round_pendant_bezel");
   const bail = addMesh(hero, new THREE.TorusGeometry(0.045, 0.012, 6, 12),
-    gold, [0, 3.14, 0.36], "pendant_bail");
+    gold, [0, 2.96, 0.36], "pendant_bail");
   bail.rotation.x = Math.PI / 2;
+
+  // Props are separate named scene groups; they are not part of the body mesh.
+  const microphoneProp = new THREE.Group();
+  microphoneProp.name = "HERO_prop_microphone";
+  const micBody = addMesh(microphoneProp, new THREE.CylinderGeometry(0.035, 0.045, 0.28, 12),
+    black, [0, 0, 0], "microphone_body");
+  micBody.rotation.z = Math.PI / 2;
+  addMesh(microphoneProp, new THREE.SphereGeometry(0.052, 12, 10),
+    mat("#777A80", 0.28, 0.72), [0.15, 0, 0], "microphone_grille");
+  microphoneProp.position.set(-0.54, 3.03, 0.34);
+  hero.add(microphoneProp);
+
+  const guitarProp = new THREE.Group();
+  guitarProp.name = "HERO_prop_red_guitar";
+  const guitarBody = addMesh(guitarProp, new THREE.SphereGeometry(1, 20, 16), red,
+    [0, 0, 0], "red_guitar_body");
+  guitarBody.scale.set(0.29, 0.39, 0.085);
+  addMesh(guitarProp, new THREE.BoxGeometry(0.09, 0.72, 0.07),
+    mat("#7A4B2F", 0.48), [0, 0.52, 0], "guitar_neck");
+  addMesh(guitarProp, new THREE.BoxGeometry(0.07, 0.72, 0.018),
+    black, [0, 0.52, 0.047], "guitar_fretboard");
+  for (let i = 0; i < 8; i++) box(guitarProp, gold, [0, 0.22 + i * 0.085, 0.06], [0.08, 0.009, 0.008], "guitar_fret");
+  guitarProp.position.set(0.48, 2.53, 0.31);
+  guitarProp.rotation.z = -0.32;
+  hero.add(guitarProp);
+
+  const skateboardProp = new THREE.Group();
+  skateboardProp.name = "HERO_prop_red_skateboard";
+  addMesh(skateboardProp, new THREE.BoxGeometry(0.42, 0.07, 1.05),
+    red, [0, 0, 0], "red_skateboard_deck");
+  for (const side of [-1, 1]) {
+    for (const end of [-1, 1]) {
+      const wheel = addMesh(skateboardProp, new THREE.CylinderGeometry(0.075, 0.075, 0.055, 12),
+        lime, [side * 0.235, -0.075, end * 0.34], "lime_skateboard_wheel");
+      wheel.rotation.z = Math.PI / 2;
+    }
+  }
+  skateboardProp.position.set(0.38, 0.22, 0.1);
+  skateboardProp.rotation.x = 0.08;
+  hero.add(skateboardProp);
 
   // Left wrist watch and signet ring are attached above to HERO's own left (+X).
   // A few subtle tan denim seams reinforce the tailored jeans.
