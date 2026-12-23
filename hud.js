@@ -516,6 +516,18 @@ export default {
 
     actions.forEach(a => {
       const btn = document.createElement('div');
+      btn.setAttribute('role', 'button');
+      btn.setAttribute('tabindex', '0');
+      btn.setAttribute('aria-label', a.label === 'PHONE' ? 'Open LAMBO CITY Phone' : a.label);
+      btn.addEventListener('click', () => {
+        if (a.label === 'PHONE') window.dispatchEvent(new Event('lc-open-lambo-phone'));
+      });
+      btn.addEventListener('keydown', event => {
+        if ((event.key === 'Enter' || event.key === ' ') && a.label === 'PHONE') {
+          event.preventDefault();
+          window.dispatchEvent(new Event('lc-open-lambo-phone'));
+        }
+      });
       btn.style.cssText = `
         background:rgba(0,0,0,0.72);
         border:1px solid rgba(255,255,255,0.12);
