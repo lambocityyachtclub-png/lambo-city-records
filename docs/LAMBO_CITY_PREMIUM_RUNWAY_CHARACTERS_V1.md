@@ -12,10 +12,10 @@ The library builds characters in a worker on the visitor's device, returns norma
 ## Collection 001
 
 Four original LAMBO CITY Yacht Club looks are configured:
-- THE MARINA ICON — tailored navy and pearl resort tailoring
-- THE PEARL CLUB — pearl/satin tailoring and evening styling
-- THE EMERALD DECK — emerald geometric street-luxury and denim
-- THE AFTER HOURS — deep plum satin evening look
+- THE BREAKER — electric-cobalt resort tailoring with pearl contrast
+- THE SUNSET CLUB — coral statement styling with sea-glass accents
+- THE TIDELINE — turquoise coastal street-luxury with pearl contrast
+- THE GOLDEN HOUR — golden statement styling with deep-cobalt contrast
 
 The designs use original palettes and generic geometric/resort patterns. They do not use third-party fashion-house logos, monograms, protected artwork, or implied brand affiliation.
 

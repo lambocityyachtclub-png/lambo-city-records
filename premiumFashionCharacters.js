@@ -10,60 +10,60 @@ const CHARACTER_OPTIONS = Object.freeze({ detail: "medium", animations: ["idle",
 
 const COLLECTION = Object.freeze([
   {
-    name: "THE MARINA ICON",
+    name: "THE BREAKER",
     params: {
-      name: "The Marina Icon", gender: 1, ageYears: 29, muscle: 0.58, weight: 0.44, height: 0.58, proportions: 0.82,
+      name: "The Breaker", gender: 1, ageYears: 29, muscle: 0.58, weight: 0.44, height: 0.58, proportions: 0.82,
       african: 0.86, asian: 0.08, caucasian: 0.06, hair: "cornrows", hairColor: "#17120f", facialHair: "short_beard",
       top: "camp_shirt", jacket: "suit_jacket", bottom: "suit_trousers", shoes: "loafers",
       accessories: ["gold_chains", "watch_gold", "sunglasses_sleek"],
       garmentStyles: {
-        camp_shirt: { pattern: "resort_geo", color: "#eee8d9", color2: "#172b43" },
-        suit_jacket: { pattern: "suiting", color: "#172b43" },
-        suit_trousers: { pattern: "pinstripe", color: "#171a20" }
+        camp_shirt: { pattern: "resort_geo", color: "#f4ebdd", color2: "#176bff" },
+        suit_jacket: { pattern: "suiting", color: "#176bff" },
+        suit_trousers: { pattern: "pinstripe", color: "#f4ebdd" }
       },
       rig: "game", faceBones: true, faceShapes: true, speechShapes: true,
       restPose: "A", expression: "neutral", teeth: "teeth_base", tongue: true
     }
   },
   {
-    name: "THE PEARL CLUB",
+    name: "THE SUNSET CLUB",
     params: {
-      name: "The Pearl Club", gender: 0, ageYears: 27, muscle: 0.36, weight: 0.43, height: 0.56, proportions: 0.84,
+      name: "The Sunset Club", gender: 0, ageYears: 27, muscle: 0.36, weight: 0.43, height: 0.56, proportions: 0.84,
       african: 0.12, asian: 0.72, caucasian: 0.16, hair: "long01", hairColor: "#241b18", earrings: "pearl_drops",
       top: "silk_blouse", jacket: "suit_jacket", bottom: "pencil_skirt_midi", shoes: "heels",
       accessories: ["pearl_necklace", "watch_gold", "sunglasses"],
       garmentStyles: {
-        silk_blouse: { pattern: "satin", color: "#f2eadb" },
-        suit_jacket: { pattern: "suiting", color: "#e6dece" },
-        pencil_skirt_midi: { pattern: "pinstripe", color: "#252b33" }
+        silk_blouse: { pattern: "satin", color: "#ff6b5a" },
+        suit_jacket: { pattern: "suiting", color: "#ffe36e" },
+        pencil_skirt_midi: { pattern: "pinstripe", color: "#72d6c6" }
       },
       rig: "game", faceBones: true, faceShapes: true, speechShapes: true,
       restPose: "A", expression: "neutral", teeth: "teeth_base", tongue: true
     }
   },
   {
-    name: "THE EMERALD DECK",
+    name: "THE TIDELINE",
     params: {
-      name: "The Emerald Deck", gender: 1, ageYears: 28, muscle: 0.62, weight: 0.48, height: 0.62, proportions: 0.80,
+      name: "The Tideline", gender: 1, ageYears: 28, muscle: 0.62, weight: 0.48, height: 0.62, proportions: 0.80,
       african: 0.66, asian: 0.19, caucasian: 0.15, hair: "short03", hairColor: "#171616", facialHair: "stubble",
       top: "oversized_tee", jacket: "racing_jacket", bottom: "baggy_jeans", shoes: "sneakers",
       accessories: ["cuban_chain", "watch_silver", "aviators"],
       garmentStyles: {
-        oversized_tee: { pattern: "resort_geo", color: "#17483e", color2: "#e9e1cf" },
-        racing_jacket: { pattern: "suiting", color: "#152a25" },
-        baggy_jeans: { pattern: "denim", color: "#202c36" }
+        oversized_tee: { pattern: "resort_geo", color: "#00b8c8", color2: "#f2e9d7" },
+        racing_jacket: { pattern: "suiting", color: "#117a83" },
+        baggy_jeans: { pattern: "denim", color: "#1d3e59" }
       },
       rig: "game", faceBones: true, faceShapes: true, speechShapes: true,
       restPose: "A", expression: "neutral", teeth: "teeth_base", tongue: true
     }
   },
   {
-    name: "THE AFTER HOURS",
+    name: "THE GOLDEN HOUR",
     params: {
-      name: "The After Hours", gender: 0, ageYears: 26, muscle: 0.34, weight: 0.42, height: 0.55, proportions: 0.86,
+      name: "The Golden Hour", gender: 0, ageYears: 26, muscle: 0.34, weight: 0.42, height: 0.55, proportions: 0.86,
       african: 0.42, asian: 0.18, caucasian: 0.40, hair: "afro01", hairColor: "#241812", earrings: "small_hoops",
       top: "cocktail_dress", shoes: "heels", accessories: ["gold_chains", "watch_gold"],
-      garmentStyles: { cocktail_dress: { pattern: "satin", color: "#34233f" } },
+      garmentStyles: { cocktail_dress: { pattern: "satin", color: "#f2b632" } },
       rig: "game", faceBones: true, faceShapes: true, speechShapes: true,
       restPose: "A", expression: "neutral", teeth: "teeth_base", tongue: true
     }

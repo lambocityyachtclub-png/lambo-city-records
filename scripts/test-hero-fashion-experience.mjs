@@ -28,7 +28,7 @@ assert.match(fashion, /new THREE\.InstancedMesh/);
 assert.doesNotMatch(fashion, /PointLight|SpotLight|DirectionalLight/);
 assert.doesNotMatch(fashion, /registerBox|addCollider|addEventListener|player\.position|camera\.position/);
 
-for (const look of ["THE MARINA POLO", "THE PEARL CLUB", "THE EMERALD DECK", "THE AFTER HOURS"]) {
+for (const look of ["THE BREAKER", "THE SUNSET CLUB", "THE TIDELINE", "THE GOLDEN HOUR"]) {
   assert.ok(runwayShow.includes(look), "Missing collection look: " + look);
 }
 assert.match(runwayShow, /heroFashionModel_/);
