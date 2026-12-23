@@ -22,7 +22,7 @@ function makePatternSurface() {
   ].join(",");
 }
 
-export function openYachtClubPassport({ displayName = "LAMBO CITY PLAYER" } = {}) {
+export function openYachtClubPassport({ displayName = "LAMBO CITY PLAYER", avatarImage = "", isSecured = false } = {}) {
   document.getElementById("lc-yacht-club-passport-preview")?.remove();
 
   const overlay = makeElement("div");
@@ -51,7 +51,7 @@ export function openYachtClubPassport({ displayName = "LAMBO CITY PLAYER" } = {}
   const heading = makeElement("div");
   heading.append(
     makeElement("div", "LAMBO CITY", { color: GOLD, font: "700 10px Arial,sans-serif", letterSpacing: "3px" }),
-    makeElement("div", "YACHT CLUB IDENTITY", { color: IVORY, font: "600 19px Arial,sans-serif", letterSpacing: "1.2px", marginTop: "5px" })
+    makeElement("div", "PLAYER PASSPORT", { color: IVORY, font: "600 19px Arial,sans-serif", letterSpacing: "1.2px", marginTop: "5px" })
   );
   const close = makeElement("button", "CLOSE", {
     minHeight: "42px", padding: "0 14px", borderRadius: "8px",
@@ -64,7 +64,7 @@ export function openYachtClubPassport({ displayName = "LAMBO CITY PLAYER" } = {}
   header.append(heading, close);
 
   const intro = makeElement("p",
-    "Your LAMBO CITY Passport is your personal city identity. Yacht Club membership is a separate status.",
+    "Your LAMBO CITY Player Passport belongs to this player identity. Yacht Club membership and its Boarding Pass are separate and require approval.",
     { color: "#c9c2ae", font: "12px/1.6 Arial,sans-serif", margin: "0 0 18px" }
   );
 
@@ -82,8 +82,8 @@ export function openYachtClubPassport({ displayName = "LAMBO CITY PLAYER" } = {}
   const passportTop = makeElement("div");
   passportTop.append(
     makeElement("div", "LAMBO CITY", { color: GOLD, font: "700 11px Arial,sans-serif", letterSpacing: "3px", textAlign: "center" }),
-    makeElement("div", "YACHT CLUB", { color: IVORY, font: "600 25px Georgia,serif", letterSpacing: "2px", textAlign: "center", marginTop: "7px" }),
-    makeElement("div", "PASSPORT", { color: GOLD, font: "700 10px Arial,sans-serif", letterSpacing: "5px", textAlign: "center", marginTop: "5px" })
+    makeElement("div", "PLAYER PASSPORT", { color: IVORY, font: "600 25px Georgia,serif", letterSpacing: "2px", textAlign: "center", marginTop: "7px" }),
+    makeElement("div", "LAMBO CITY IDENTITY", { color: GOLD, font: "700 10px Arial,sans-serif", letterSpacing: "3px", textAlign: "center", marginTop: "5px" })
   );
   const crest = makeElement("div", "LCYC", {
     width: "92px", height: "92px", margin: "28px auto",
@@ -94,9 +94,14 @@ export function openYachtClubPassport({ displayName = "LAMBO CITY PLAYER" } = {}
   });
   const passportBottom = makeElement("div");
   passportBottom.append(
-    makeElement("div", "PERSONAL CITY IDENTITY", { textAlign: "center", color: GOLD, font: "700 9px Arial,sans-serif", letterSpacing: "2px" }),
-    makeElement("div", "LAMBO CITY • EST. YOUR JOURNEY", { textAlign: "center", color: "#e8dfc7", font: "10px Arial,sans-serif", marginTop: "8px" })
+    makeElement("div", displayName, { textAlign: "center", color: IVORY, font: "600 18px Georgia,serif", overflowWrap: "anywhere" }),
+    makeElement("div", isSecured ? "PLAYER ACCOUNT • SECURED" : "PLAYER ACCOUNT • GUEST", { textAlign: "center", color: GOLD, font: "700 9px Arial,sans-serif", letterSpacing: "1.4px", marginTop: "8px" }),
+    makeElement("div", "PERSONAL CITY IDENTITY", { textAlign: "center", color: "#e8dfc7", font: "9px Arial,sans-serif", marginTop: "8px" })
   );
+  if (typeof avatarImage === "string" && /^https:\/\//i.test(avatarImage)) {
+    const portrait = makeElement("div", undefined, { width: "64px", height: "64px", margin: "0 auto 14px", borderRadius: "50%", border: "1px solid rgba(215,189,120,.9)", backgroundImage: "url(" + avatarImage.replace(/[\\\"()]/g, "") + ")", backgroundSize: "cover", backgroundPosition: "center" });
+    passportBottom.insertBefore(portrait, passportBottom.firstChild);
+  }
   passport.append(passportTop, crest, passportBottom);
 
   const boarding = makeElement("article", undefined, {
@@ -106,7 +111,7 @@ export function openYachtClubPassport({ displayName = "LAMBO CITY PLAYER" } = {}
     boxShadow: "inset 0 0 0 5px rgba(215,189,120,.08)"
   });
   boarding.append(
-    makeElement("div", "LAMBO CITY YACHT CLUB", { color: GOLD, font: "700 10px Arial,sans-serif", letterSpacing: "2px" }),
+    makeElement("div", "LAMBO CITY", { color: GOLD, font: "700 10px Arial,sans-serif", letterSpacing: "2px" }),
     makeElement("div", "FIRST DIGITAL COLLECTIBLE", { color: IVORY, font: "600 20px Georgia,serif", marginTop: "12px", letterSpacing: "1px" }),
     makeElement("div", "LAMBO CITY  •  YOUR FIRST COLLECTIBLE", { color: "#e7dcbf", font: "10px Arial,sans-serif", letterSpacing: "1px", marginTop: "8px" })
   );
