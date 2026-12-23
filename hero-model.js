@@ -16,8 +16,8 @@ export function createHeroModel(THREE) {
   const bandanaMat = mat("#111114", 0.82);
   const bandanaWhite = mat("#E8E2D8", 0.72);
   const blonde = mat("#C99A45", 0.72);
-  const jacket = mat("#101114", 0.42, 0.08);
-  const leatherHighlight = mat("#292A2E", 0.34, 0.12);
+  const jacket = mat("#1C2026", 0.30, 0.14);
+  const leatherHighlight = mat("#3D424A", 0.26, 0.18);
   const red = mat("#D71920", 0.34, 0.08);
   const lime = mat("#B8E52D", 0.42, 0.04);
   const shirt = mat("#F2F2F2", 0.82);
