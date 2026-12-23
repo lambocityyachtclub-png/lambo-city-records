@@ -311,8 +311,7 @@ async function loadWorldInStages() {
     engine.systems.hud = hudModule.default;
     hudModule.default.init();
     try {
-      const companionLauncher = await import("./aliveCompanionLauncher.js");
-      companionLauncher.default.init();
+      // Companion access now lives inside the City Phone's ALIVE app.
     } catch (companionError) {
       recordStartupFailure("aliveCompanionLauncher", "init", companionError);
     }
