@@ -17,7 +17,7 @@ async function getAuthClient() {
       import(EMAIL_OTP_CLIENT_URL)
     ]).then(([core, passkey, email]) => core.createAuthClient({
       baseURL: window.location.origin,
-      plugins: [passkey.passkeyClient(), email.emailOTPClient()]
+      plugins: [passkey.passkeyClient(), email.emailOTPClient(), email.anonymousClient()]
     }));
   }
   return authClientPromise;
@@ -41,6 +41,35 @@ async function api(path, options = {}) {
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(payload.error || "Something went wrong. Please try again.");
   return payload;
+}
+
+function publishPlayerIdentity(user, profile) {
+  if (!user?.id) return null;
+  const identity = {
+    id: user.id,
+    username: profile?.username || user.name || "LAMBO CITY PLAYER",
+    isAnonymous: user.isAnonymous === true,
+    email: user.isAnonymous === true ? null : (user.email || null),
+    profile: profile || null
+  };
+  window.__lamboCityPlayerIdentity = identity;
+  window.dispatchEvent(new CustomEvent("lc-player-identity-ready", { detail: identity }));
+  return identity;
+}
+
+async function ensurePlayerSession() {
+  const client = await getAuthClient();
+  let session = await client.getSession();
+  if (!session.data?.user) {
+    const guest = await client.signIn.anonymous();
+    if (guest?.error) throw new Error(guest.error.message || "Your player identity could not be started.");
+    session = await client.getSession();
+  }
+  const user = session.data?.user;
+  if (!user?.id) throw new Error("Your player identity could not be loaded.");
+  const profileData = await api("/api/player/profile");
+  publishPlayerIdentity(user, profileData.profile);
+  return { user, profile: profileData.profile };
 }
 
 function makeButton(label, action, primary = false) {
@@ -80,6 +109,7 @@ async function showSignedIn(user) {
   window.dispatchEvent(new Event("lc-player-account-connected"));
   const profileData = await api("/api/player/profile").catch(() => null);
   const profile = profileData?.profile;
+  publishPlayerIdentity(user, profile);
   const panel = modal?.querySelector("[data-account-content]");
   if (!panel) return;
 
@@ -95,7 +125,9 @@ async function showSignedIn(user) {
   email.style.cssText = "font-size:12px;color:#aaa;margin-bottom:16px;";
   const description = document.createElement("p");
   description.textContent = "Your LAMBO CITY identity is connected. Your account can carry your profile and messages across supported devices.";
-  description.textContent = "Your LAMBO CITY identity is connected. Your universal player passport is separate from verified Yacht Club membership and its member-only Boarding Pass.";
+  description.textContent = user.isAnonymous
+    ? "Your player already exists in LAMBO CITY. Your character and profile are saved as a guest account on this device. Secure it with a passkey now, or connect email when email delivery is available."
+    : "Your LAMBO CITY identity is connected. Your universal player passport is separate from verified Yacht Club membership and its member-only Boarding Pass.";
   description.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 16px;";
   const passportButton = makeButton("VIEW MY PLAYER PASSPORT", async () => {
     try {
@@ -134,6 +166,37 @@ async function showSignedIn(user) {
     }
   });
   phoneButton.style.marginBottom = "10px";
+
+  const editProfile = makeButton("EDIT MY PLAYER PROFILE", () => {
+    panel.replaceChildren();
+    const editTitle = document.createElement("div");
+    editTitle.textContent = "YOUR PLAYER PROFILE";
+    editTitle.style.cssText = "color:#e4c47f;font-size:11px;letter-spacing:2px;margin-bottom:12px;";
+    const username = makeInput("Your city username", "text", profile?.username || "PLAYER");
+    const bioInput = document.createElement("textarea");
+    bioInput.value = profile?.bio || "";
+    bioInput.maxLength = 280;
+    bioInput.placeholder = "A little about you (optional)";
+    bioInput.style.cssText = "width:100%;min-height:86px;box-sizing:border-box;background:#100d18;border:1px solid rgba(218,190,130,.3);border-radius:9px;color:#fff;padding:13px 12px;font:13px/1.5 Arial,sans-serif;resize:vertical;margin-top:10px;";
+    const save = makeButton("SAVE MY PLAYER PROFILE", async () => {
+      try {
+        setStatus("SAVING YOUR PLAYER PROFILE...");
+        const images = profile?.avatar_images || profile?.avatarImages || [];
+        await api("/api/player/profile", {
+          method: "PUT",
+          body: JSON.stringify({ username: username.value.trim(), bio: bioInput.value, avatarImages: images })
+        });
+        const current = await client.getSession();
+        await showSignedIn(current.data?.user || user);
+      } catch (error) {
+        setStatus(error.message || "Your profile could not be saved.", true);
+      }
+    }, true);
+    const back = makeButton("BACK TO MY ACCOUNT", () => showSignedIn(user));
+    panel.append(editTitle, username, bioInput, save, back);
+    setStatus("YOUR PROFILE BELONGS TO THIS PLAYER CHARACTER.");
+  });
+  editProfile.style.marginBottom = "10px";
   const signOut = makeButton("SIGN OUT", async () => {
     try {
       const client = await getAuthClient();
@@ -177,6 +240,50 @@ async function showSignedIn(user) {
       }));
     }
   }
+  if (user.isAnonymous && availableProviders.email) {
+    const divider = document.createElement("div");
+    divider.textContent = "SECURE THIS PLAYER WITH EMAIL";
+    divider.style.cssText = "text-align:center;color:#d8c28e;font-size:9px;letter-spacing:1.5px;margin:18px 0 10px;";
+    const claimEmail = makeInput("Your email address", "email");
+    const claimCode = makeInput("6-digit email code");
+    claimCode.inputMode = "numeric";
+    claimCode.maxLength = 6;
+    claimCode.style.display = "none";
+    const sendClaimCode = makeButton("SEND SECURE CODE", async () => {
+      const cleanEmail = claimEmail.value.trim().toLowerCase();
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(cleanEmail)) {
+        setStatus("Enter a valid email address.", true);
+        return;
+      }
+      try {
+        setStatus("SENDING YOUR SECURE CODE...");
+        const result = await client.emailOtp.sendVerificationOtp({ email: cleanEmail, type: "sign-in" });
+        if (result.error) throw new Error(result.error.message || "The email code could not be sent.");
+        claimCode.style.display = "block";
+        verifyClaim.style.display = "block";
+        setStatus("Check your email. Your existing player will be linked after verification.");
+      } catch (error) { setStatus(error.message, true); }
+    });
+    const verifyClaim = makeButton("VERIFY & SECURE MY PLAYER", async () => {
+      const otp = claimCode.value.trim();
+      if (!/^\\d{6}$/.test(otp)) { setStatus("Enter the 6-digit code.", true); return; }
+      try {
+        setStatus("LINKING YOUR EXISTING PLAYER TO YOUR EMAIL...");
+        const result = await client.signIn.emailOtp({ email: claimEmail.value.trim().toLowerCase(), otp, name: profile?.username || user.name });
+        if (result.error) throw new Error(result.error.message || "Your player could not be secured.");
+        const current = await client.getSession();
+        await showSignedIn(current.data?.user || result.data?.user);
+      } catch (error) { setStatus(error.message, true); }
+    }, true);
+    verifyClaim.style.display = "none";
+    panel.append(divider, claimEmail, sendClaimCode, claimCode, verifyClaim);
+  } else if (user.isAnonymous) {
+    const claimNote = document.createElement("div");
+    claimNote.textContent = "Your guest player account is already active. Email claiming will appear here when email delivery is connected. You can save this device with a passkey now.";
+    claimNote.style.cssText = "padding:12px;border:1px solid rgba(218,190,130,.25);border-radius:10px;color:#d8c28e;font-size:11px;line-height:1.6;margin-top:12px;";
+    panel.append(claimNote);
+  }
+
   if (!profile) {
     const setupLabel = document.createElement("div");
     setupLabel.textContent = "CHOOSE YOUR CITY USERNAME";
@@ -201,7 +308,8 @@ async function showSignedIn(user) {
     }, true);
     panel.append(heading, identity, email, description, setupLabel, username, saveProfile, addPasskey, ...linkButtons, signOut);
   } else {
-    panel.append(heading, identity, email, description, passportButton, profileButton, phoneButton, addPasskey, ...linkButtons, signOut);
+    panel.append(heading, identity, email, description, passportButton, profileButton, phoneButton, editProfile, addPasskey, ...linkButtons);
+    if (!user.isAnonymous) panel.append(signOut);
   }
   setStatus("ACCOUNT CONNECTED");
 }
@@ -353,6 +461,9 @@ export default {
     window.addEventListener("lc-open-player-account", openModal);
     window.addEventListener("keydown", event => {
       if (event.key === "Escape") closeModal();
+    });
+    ensurePlayerSession().catch(error => {
+      console.warn("[LAMBO CITY] Guest player identity could not be initialized yet:", error?.message || "unknown error");
     });
   }
 };
