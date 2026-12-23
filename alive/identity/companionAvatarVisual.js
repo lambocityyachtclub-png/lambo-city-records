@@ -22,6 +22,10 @@ export function resolveCompanionAvatarDesign(companion) {
   });
 }
 
+export function getCompanionIdentityKey(companion) {
+  const design = resolveCompanionAvatarDesign(companion);
+  return [design.form, design.skin, design.hair, design.eyes, design.hairStyle].join("|");
+}
 function disposeTree(root) {
   root.traverse(item => {
     item.geometry?.dispose?.();
@@ -221,6 +225,7 @@ export function createCompanionAvatar(THREE, playerRoot, originalParts, initialC
   hoodie.visible = false;
   let hoodieActive = false;
   let currentDesign = resolveCompanionAvatarDesign(initialCompanion);
+  let currentIdentityKey = getCompanionIdentityKey(initialCompanion);
 
   const originals = Object.values(originalParts).flat().filter(Boolean);
   const originalVisibility = originals.map(part => part.visible);
@@ -238,16 +243,23 @@ export function createCompanionAvatar(THREE, playerRoot, originalParts, initialC
         if (child.material === bodyMat) child.material = bodyMat;
       });
     }
-    disposeTree(head);
-    head.clear();
-    const nextHead = createHead(THREE, group, design);
-    nextHead.position.copy(head.position);
-    group.remove(head);
-    // Keep the head node stable for pose syncing.
-    head.add(...nextHead.children.slice());
-    group.add(head);
-    group.remove(nextHead);
-    head.scale.setScalar(design.form === "stylized" ? 1.04 : 1);
+
+    // Outfit/accent changes update only the wardrobe layer. The face, skin,
+    // hair and eye identity are rebuilt only when one of those identity traits
+    // actually changes, so changing clothes never creates a different person.
+    const nextIdentityKey = getCompanionIdentityKey(companion);
+    if (nextIdentityKey !== currentIdentityKey) {
+      disposeTree(head);
+      head.clear();
+      const nextHead = createHead(THREE, group, design);
+      nextHead.position.copy(head.position);
+      group.remove(head);
+      head.add(...nextHead.children.slice());
+      group.add(head);
+      group.remove(nextHead);
+      head.scale.setScalar(design.form === "stylized" ? 1.04 : 1);
+      currentIdentityKey = nextIdentityKey;
+    }
     return design;
   };
 

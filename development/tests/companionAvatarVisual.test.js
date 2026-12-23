@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { resolveCompanionAvatarDesign } from "../../alive/identity/companionAvatarVisual.js";
+import { resolveCompanionAvatarDesign, getCompanionIdentityKey } from "../../alive/identity/companionAvatarVisual.js";
 
 test("avatar design resolves all saved visual choices", () => {
   const design = resolveCompanionAvatarDesign({
@@ -24,6 +24,23 @@ test("avatar design resolves all saved visual choices", () => {
     outfitStyle: "creative",
     accent: 0x9565c9
   });
+});
+
+test("wardrobe changes do not alter the stable face identity key", () => {
+  const base = {
+    characterForm: "digital-human",
+    appearanceProfile: { skinTone: "medium", hairStyle: "curly", hairColor: "black", eyeColor: "brown", outfit: "streetwear", accentColor: "gold" }
+  };
+  const outfitChange = {
+    ...base,
+    appearanceProfile: { ...base.appearanceProfile, outfit: "classic", accentColor: "violet" }
+  };
+  const faceChange = {
+    ...base,
+    appearanceProfile: { ...base.appearanceProfile, hairStyle: "braids" }
+  };
+  assert.equal(getCompanionIdentityKey(base), getCompanionIdentityKey(outfitChange));
+  assert.notEqual(getCompanionIdentityKey(base), getCompanionIdentityKey(faceChange));
 });
 
 test("unknown or missing visual choices resolve to stable defaults", () => {
@@ -150,6 +167,31 @@ test("avatar layer hides placeholders, follows player limb poses, and restores f
   assert.ok(disposedGeometryCount > disposedBeforeRestore, "removed avatar geometry is disposed");
   assert.doesNotThrow(() => avatar.sync(), "sync after disposal is harmless");
   assert.throws(() => avatar.apply(null), /already been disposed/);
+});
+
+test("changing only the outfit preserves the existing face node and facial geometry", async () => {
+  const { createCompanionAvatar } = await import("../../alive/identity/companionAvatarVisual.js");
+  const root = new FakeObject3D();
+  const original = {
+    body: originalPart(0, 1.8, 0), head: originalPart(0, 3.15, 0),
+    arms: [originalPart(-0.8, 1.8, 0), originalPart(0.8, 1.8, 0)],
+    legs: [originalPart(-0.35, 0.6, 0), originalPart(0.35, 0.6, 0)]
+  };
+  const initial = {
+    characterForm: "digital-human",
+    appearanceProfile: { skinTone: "medium", hairStyle: "curly", hairColor: "black", eyeColor: "brown", outfit: "streetwear", accentColor: "gold" }
+  };
+  const avatar = createCompanionAvatar(fakeTHREE, root, original, initial);
+  const head = avatar.group.children.find(child => child.position.y === 3.15);
+  const faceGeometry = [];
+  head.traverse(item => { if (item.geometry) faceGeometry.push(item.geometry); });
+  avatar.apply({ ...initial, appearanceProfile: { ...initial.appearanceProfile, outfit: "classic", accentColor: "violet" } });
+  const headAfter = avatar.group.children.find(child => child.position.y === 3.15);
+  const faceGeometryAfter = [];
+  headAfter.traverse(item => { if (item.geometry) faceGeometryAfter.push(item.geometry); });
+  assert.equal(headAfter, head, "the same face group remains in place");
+  assert.deepEqual(faceGeometryAfter, faceGeometry, "face geometry is not disposed or rebuilt for an outfit change");
+  avatar.restoreOriginals();
 });
 
 test("Companion wardrobe styles build distinct garment details", async () => {

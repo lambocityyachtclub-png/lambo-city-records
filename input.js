@@ -721,7 +721,8 @@ export default {
       "🎥 TIKTOK",
       "▶ YOUTUBE",
       "📸 INSTAGRAM",
-      "🎓 COURSES"
+      "🎓 COURSES",
+      "🟢 ALIVE"
     ];
 
 
@@ -801,9 +802,9 @@ export default {
         gap:10px;
       ">
         ${apps.map(a => `
-          <div style="
+          <div ${a.includes("ALIVE") ? 'id="lambo-phone-alive" role="button" tabindex="0" aria-label="Open ALIVE character studio"' : ""} style="
             background:rgba(255,255,255,0.04);
-            border:1px solid rgba(255,255,255,0.08);
+            border:1px solid ${a.includes("ALIVE") ? "rgba(217,189,122,.7)" : "rgba(255,255,255,0.08)"};
             border-radius:14px;
             padding:14px 8px;
             text-align:center;
@@ -852,6 +853,25 @@ export default {
     document.body.appendChild(
       phone
     );
+
+    const aliveTile = phone.querySelector("#lambo-phone-alive");
+    const openAlive = async () => {
+      phone.remove();
+      this._phoneOpen = false;
+      try {
+        const studio = await import("./aliveCharacterStudio.js");
+        studio.openAliveCharacterStudio();
+      } catch (error) {
+        console.error("LAMBO CITY ALIVE Character Studio could not open:", error);
+      }
+    };
+    aliveTile?.addEventListener("click", openAlive);
+    aliveTile?.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openAlive();
+      }
+    });
 
     const navigateFromPhone = floor => {
       const navigate = window.__lamboCityNavigateToFloor;

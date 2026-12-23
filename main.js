@@ -96,7 +96,8 @@ engine.registerSystems({
   // Runs immediately after spatial planning; only drains approved preparation jobs.
   aliveExecutionScheduler: executionScheduler,
   hud: undefined,
-  performanceMonitor: PerformanceMonitor
+  performanceMonitor: PerformanceMonitor,
+  playerProfilePhoneExperience: undefined
 });
 
 // Core startup completes synchronously: keyboard listeners, collision, HERO,
@@ -208,7 +209,9 @@ const startupStages = [
     ["floor2CitySynth", () => import("./floor2CitySynth.js"), "sceneContext"],
     ["boardwalkOverlooks", () => import("./boardwalkOverlooks.js")]
   ],
-  []
+  [
+    ["playerProfilePhoneExperience", () => import("./playerProfilePhoneExperience.js"), "none"]
+  ]
 ].filter(stage => stage.length > 0);
 
 const yieldToRender = () =>
@@ -307,12 +310,7 @@ async function loadWorldInStages() {
     }
     engine.systems.hud = hudModule.default;
     hudModule.default.init();
-    try {
-      const companionLauncher = await import("./aliveCompanionLauncher.js");
-      companionLauncher.default.init();
-    } catch (companionError) {
-      recordStartupFailure("aliveCompanionLauncher", "init", companionError);
-    }
+    // Companion access now lives inside the City Phone's ALIVE app.
   } catch (error) {
     recordStartupFailure("hud", "init", error);
   }

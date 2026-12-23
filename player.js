@@ -11,6 +11,15 @@ export default {
   init(scene) {
 
     player = new THREE.Group();
+    player.userData.lamboCityIdentity = null;
+    window.addEventListener("lc-player-identity-ready", event => {
+      if (player && event.detail && typeof event.detail.id === "string") {
+        player.userData.lamboCityIdentity = { ...event.detail };
+      }
+    });
+    if (window.__lamboCityPlayerIdentity) {
+      player.userData.lamboCityIdentity = { ...window.__lamboCityPlayerIdentity };
+    }
 
     const bm =
       new THREE.MeshStandardMaterial({

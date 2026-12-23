@@ -14,6 +14,12 @@ export default {
   init() {
     this._buildHUD();
     this._startRadio();
+    import("./playerAccounts.js").then(module => {
+      module.default.init();
+      this._playerAccountModuleInitialized = true;
+    }).catch(error => {
+      console.warn("[LAMBO CITY] Player identity startup is waiting:", error?.message || "unknown error");
+    });
   },
 
   _buildHUD() {
@@ -95,7 +101,7 @@ export default {
         font-size:20px;flex-shrink:0;
       ">🎤</div>
       <div style="flex:1;">
-        <div style="
+        <div data-player-name style="
           color:white;font-size:13px;font-weight:bold;
           letter-spacing:1px;
         ">HERO</div>
@@ -199,6 +205,15 @@ export default {
       font:700 9px Arial,sans-serif;letter-spacing:1.2px;
       cursor:pointer;pointer-events:all;touch-action:manipulation;
     `;
+    const playerName = card.querySelector("[data-player-name]");
+    const updatePlayerIdentity = event => {
+      const identity = event?.detail || window.__lamboCityPlayerIdentity;
+      if (!identity) return;
+      if (playerName) playerName.textContent = identity.username || "LAMBO CITY PLAYER";
+      accountButton.textContent = identity.isSecured ? "PLAYER ACCOUNT  ·  SECURED" : "PLAYER ACCOUNT  ·  GUEST";
+    };
+    window.addEventListener("lc-player-identity-ready", updatePlayerIdentity);
+    updatePlayerIdentity();
     accountButton.addEventListener('click', async () => {
       accountButton.disabled = true;
       try {
@@ -501,6 +516,18 @@ export default {
 
     actions.forEach(a => {
       const btn = document.createElement('div');
+      btn.setAttribute('role', 'button');
+      btn.setAttribute('tabindex', '0');
+      btn.setAttribute('aria-label', a.label === 'PHONE' ? 'Open LAMBO CITY Phone' : a.label);
+      btn.addEventListener('click', () => {
+        if (a.label === 'PHONE') window.dispatchEvent(new Event('lc-open-lambo-phone'));
+      });
+      btn.addEventListener('keydown', event => {
+        if ((event.key === 'Enter' || event.key === ' ') && a.label === 'PHONE') {
+          event.preventDefault();
+          window.dispatchEvent(new Event('lc-open-lambo-phone'));
+        }
+      });
       btn.style.cssText = `
         background:rgba(0,0,0,0.72);
         border:1px solid rgba(255,255,255,0.12);

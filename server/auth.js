@@ -1,5 +1,5 @@
 import { betterAuth } from "better-auth";
-import { emailOTP } from "better-auth/plugins";
+import { anonymous, emailOTP } from "better-auth/plugins";
 import { passkey } from "@better-auth/passkey";
 import { Pool } from "pg";
 import { sign as cryptoSign } from "node:crypto";
@@ -118,6 +118,32 @@ export const auth = betterAuth({
     } : {})
   },
   plugins: [
+    anonymous({
+      generateName: () => "PLAYER_" + Math.random().toString(36).slice(2, 8).toUpperCase(),
+      onLinkAccount: async ({ anonymousUser, newUser }) => {
+        const sourceId = anonymousUser?.user?.id;
+        const targetId = newUser?.user?.id;
+        if (!sourceId || !targetId || sourceId === targetId) return;
+        try {
+          await pool.query(
+            `INSERT INTO player_profiles (user_id, username, avatar_images, bio, created_at, updated_at)
+             SELECT $2, username, avatar_images, bio, created_at, now()
+             FROM player_profiles WHERE user_id = $1
+             ON CONFLICT (user_id) DO NOTHING`,
+            [sourceId, targetId]
+          );
+        } catch (error) {
+          if (error?.code !== "23505") throw error;
+          await pool.query(
+            `INSERT INTO player_profiles (user_id, username, avatar_images, bio)
+             SELECT $2, 'PLAYER_' || upper(substr(md5($2), 1, 8)), avatar_images, bio
+             FROM player_profiles WHERE user_id = $1
+             ON CONFLICT (user_id) DO NOTHING`,
+            [sourceId, targetId]
+          );
+        }
+      }
+    }),
     emailOTP({
       otpLength: 6,
       expiresIn: 300,

@@ -87,3 +87,51 @@ test("social providers are exposed only when Preview credentials are configured"
   assert.match(client, /client\.passkey\.addPasskey/);
   assert.match(client, /api\/player\/providers/);
 });
+
+test("guest-first player identity is created automatically and can be claimed without losing its profile", async () => {
+  const [auth, client, profileApi, player, hud, migration, passport, phone, companion, companionApi] = await Promise.all([
+    readFile(new URL("../../server/auth.js", import.meta.url), "utf8"),
+    readFile(new URL("../../playerAccounts.js", import.meta.url), "utf8"),
+    readFile(new URL("../../api/player/profile.js", import.meta.url), "utf8"),
+    readFile(new URL("../../player.js", import.meta.url), "utf8"),
+    readFile(new URL("../../hud.js", import.meta.url), "utf8"),
+    readFile(new URL("../../migrations/002_anonymous_player_accounts.sql", import.meta.url), "utf8"),
+    readFile(new URL("../../yachtClubPassportExperience.js", import.meta.url), "utf8"),
+    readFile(new URL("../../playerProfilePhoneExperience.js", import.meta.url), "utf8"),
+    readFile(new URL("../../aliveWorldCompanion.js", import.meta.url), "utf8"),
+    readFile(new URL("../../server/aliveIdentityApi.js", import.meta.url), "utf8")
+  ]);
+  assert.match(auth, /anonymous\(\{/);
+  assert.match(auth, /onLinkAccount/);
+  assert.match(auth, /INSERT INTO player_profiles/);
+  assert.match(client, /anonymousClient\(\)/);
+  assert.match(client, /client\.signIn\.anonymous\(\)/);
+  assert.match(client, /function ensurePlayerSession/);
+  assert.match(client, /CONTINUE AS GUEST/);
+  assert.match(client, /STARTING YOUR PLAYER IDENTITY/);
+  assert.match(client, /client\.signIn\.emailOtp/);
+  assert.match(profileApi, /INSERT INTO player_profiles/);
+  assert.match(profileApi, /isAnonymous: session\.user\.isAnonymous === true/);
+  assert.match(player, /player\.userData\.lamboCityIdentity/);
+  assert.match(hud, /module\.default\.init\(\)/);
+  assert.match(client, /client\.passkey\.listUserPasskeys\(\)/);
+  assert.match(client, /RECOVER MY EXISTING PLAYER WITH A PASSKEY/);
+  assert.match(client, /WELCOME BACK\. YOUR EXISTING PLAYER PROFILE HAS BEEN RESTORED\./);
+  assert.match(client, /if \(user\.isAnonymous && availableProviders\.email\)[\s\S]*?\n  }\s*\n\s*if \(user\.isAnonymous\) \{\s*const recoverDivider/);
+  assert.match(client, /RECOVER MY EXISTING PLAYER WITH A PASSKEY/);
+  assert.match(client, /const isSecured = !user\.isAnonymous \|\| hasPasskey \|\| hasSocialProvider/);
+  assert.match(hud, /identity\.isSecured \? "PLAYER ACCOUNT  ·  SECURED" : "PLAYER ACCOUNT  ·  GUEST"/);
+  assert.match(migration, /ADD COLUMN IF NOT EXISTS "isAnonymous" boolean/);
+  assert.match(client, /openYachtClubPassport\(\{ displayName:[^}]*avatarImage:[^}]*isSecured \}\)/);
+  assert.match(passport, /"PLAYER PASSPORT"/);
+  assert.match(passport, /"ISSUED ONLY AFTER APPROVED YACHT CLUB ADMISSION"/);
+  assert.match(passport, /"PLAYER ACCOUNT • SECURED"/);
+  assert.doesNotMatch(passport, /makeElement\("div", "YACHT CLUB",/);
+  assert.match(passport, /makeElement\("div", "LC",/);
+  assert.doesNotMatch(passport, /makeElement\("div", "LCYC",/);
+  assert.match(phone, /\["MY PASSPORT","Your universal LAMBO CITY player identity"\]/);
+  assert.match(phone, /openYachtClubPassport\(\{/);
+  assert.match(companion, /fetch\("\/api\/alive\/identity"/);
+  assert.match(companionApi, /const ownerId = session\?\.user\?\.id/);
+  assert.match(companionApi, /WHERE owner_id = \$1/);
+});
