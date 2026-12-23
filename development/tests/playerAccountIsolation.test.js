@@ -111,6 +111,8 @@ test("guest-first player identity is created automatically and can be claimed wi
   assert.match(client, /client\.passkey\.listUserPasskeys\(\)/);
   assert.match(client, /RECOVER MY EXISTING PLAYER WITH A PASSKEY/);
   assert.match(client, /WELCOME BACK\. YOUR EXISTING PLAYER PROFILE HAS BEEN RESTORED\./);
+  assert.match(client, /if \(user\.isAnonymous && availableProviders\.email\)[\s\S]*?\n  }\s*\n\s*if \(user\.isAnonymous\) \{\s*const recoverDivider/);
+  assert.match(client, /RECOVER MY EXISTING PLAYER WITH A PASSKEY/);
   assert.match(client, /const isSecured = !user\.isAnonymous \|\| hasPasskey \|\| hasSocialProvider/);
   assert.match(hud, /identity\.isSecured \? "PLAYER ACCOUNT  ·  SECURED" : "PLAYER ACCOUNT  ·  GUEST"/);
   assert.match(migration, /ADD COLUMN IF NOT EXISTS "isAnonymous" boolean/);
