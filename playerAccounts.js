@@ -44,12 +44,13 @@ async function api(path, options = {}) {
   return payload;
 }
 
-function publishPlayerIdentity(user, profile) {
+function publishPlayerIdentity(user, profile, isSecured = false) {
   if (!user?.id) return null;
   const identity = {
     id: user.id,
     username: profile?.username || user.name || "LAMBO CITY PLAYER",
     isAnonymous: user.isAnonymous === true,
+    isSecured: isSecured === true || user.isAnonymous !== true,
     email: user.isAnonymous === true ? null : (user.email || null),
     profile: profile || null
   };
@@ -118,7 +119,16 @@ async function showSignedIn(user) {
   window.dispatchEvent(new Event("lc-player-account-connected"));
   const profileData = await api("/api/player/profile").catch(() => null);
   const profile = profileData?.profile;
-  publishPlayerIdentity(user, profile);
+  const client = await getAuthClient();
+  const [accountsResult, passkeysResult] = await Promise.all([
+    client.listAccounts().catch(() => ({ data: [] })),
+    client.passkey.listUserPasskeys().catch(() => ({ data: [] }))
+  ]);
+  const linked = new Set((accountsResult.data || []).map(account => account.providerId));
+  const hasPasskey = Array.isArray(passkeysResult.data) && passkeysResult.data.length > 0;
+  const hasSocialProvider = linked.has("google") || linked.has("apple");
+  const isSecured = !user.isAnonymous || hasPasskey || hasSocialProvider;
+  publishPlayerIdentity(user, profile, isSecured);
   const panel = modal?.querySelector("[data-account-content]");
   if (!panel) return;
 
@@ -134,9 +144,9 @@ async function showSignedIn(user) {
   email.style.cssText = "font-size:12px;color:#aaa;margin-bottom:16px;";
   const description = document.createElement("p");
   description.textContent = "Your LAMBO CITY identity is connected. Your account can carry your profile and messages across supported devices.";
-  description.textContent = user.isAnonymous
-    ? "Your player already exists in LAMBO CITY. Your character and profile are saved as a guest account on this device. Secure it with a passkey now, or connect email when email delivery is available."
-    : "Your LAMBO CITY identity is connected. Your universal player passport is separate from verified Yacht Club membership and its member-only Boarding Pass.";
+  description.textContent = user.isAnonymous && !isSecured
+    ? "Your player already exists in LAMBO CITY. Your character and profile are saved as a guest account on this device. Add a passkey or connect a sign-in provider to protect this same player identity."
+    : "Your LAMBO CITY identity has a secure sign-in method. Your universal player passport is separate from verified Yacht Club membership and its member-only Boarding Pass.";
   description.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 16px;";
   const passportButton = makeButton("VIEW MY PLAYER PASSPORT", async () => {
     try {
@@ -218,11 +228,8 @@ async function showSignedIn(user) {
       setStatus(error.message, true);
     }
   });
-  const client = await getAuthClient();
-  const accountsResult = await client.listAccounts().catch(() => ({ data: [] }));
-  const linked = new Set((accountsResult.data || []).map(account => account.providerId));
   const linkButtons = [];
-  const addPasskey = makeButton("SAVE THIS DEVICE WITH A PASSKEY", async () => {
+  const addPasskey = makeButton(hasPasskey ? "ADD ANOTHER PASSKEY" : "SAVE THIS DEVICE WITH A PASSKEY", async () => {
     try {
       setStatus("FOLLOW THE SECURE PASSKEY PROMPT ON YOUR DEVICE...");
       const result = await client.passkey.addPasskey({
@@ -230,7 +237,9 @@ async function showSignedIn(user) {
         authenticatorAttachment: "platform"
       });
       if (result.error) throw new Error(result.error.message || "A passkey could not be saved.");
-      setStatus("PASSKEY SAVED. YOU CAN USE IT NEXT TIME YOU SIGN IN.");
+      const current = await client.getSession();
+      await showSignedIn(current.data?.user || user);
+      setStatus("PASSKEY SAVED. YOUR EXISTING PLAYER IS NOW PROTECTED BY THIS SIGN-IN METHOD.");
     } catch (error) {
       setStatus(error.message, true);
     }
