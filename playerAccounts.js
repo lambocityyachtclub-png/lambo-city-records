@@ -295,8 +295,9 @@ async function showSignedIn(user) {
     }, true);
     verifyClaim.style.display = "none";
     panel.append(divider, claimEmail, sendClaimCode, claimCode, verifyClaim);
-  } else if (user.isAnonymous) {
-    const recoverDivider = document.createElement("div");
+
+
+  if (user.isAnonymous) {    const recoverDivider = document.createElement("div");
     recoverDivider.textContent = "ALREADY HAVE A PLAYER ACCOUNT?";
     recoverDivider.style.cssText = "text-align:center;color:#d8c28e;font-size:9px;letter-spacing:1.5px;margin:18px 0 10px;";
     const recoverPlayer = makeButton("RECOVER MY EXISTING PLAYER WITH A PASSKEY", async () => {
@@ -317,7 +318,6 @@ async function showSignedIn(user) {
     claimNote.style.cssText = "padding:12px;border:1px solid rgba(218,190,130,.25);border-radius:10px;color:#d8c28e;font-size:11px;line-height:1.6;margin-top:12px;";
     panel.append(recoverDivider, recoverPlayer, claimNote);
   }
-
   if (!profile) {
     const setupLabel = document.createElement("div");
     setupLabel.textContent = "CHOOSE YOUR CITY USERNAME";
