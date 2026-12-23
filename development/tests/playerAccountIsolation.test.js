@@ -108,5 +108,8 @@ test("guest-first player identity is created automatically and can be claimed wi
   assert.match(profileApi, /isAnonymous: session\.user\.isAnonymous === true/);
   assert.match(player, /player\.userData\.lamboCityIdentity/);
   assert.match(hud, /module\.default\.init\(\)/);
+  assert.match(client, /client\.passkey\.listUserPasskeys\(\)/);
+  assert.match(client, /const isSecured = !user\.isAnonymous \|\| hasPasskey \|\| hasSocialProvider/);
+  assert.match(hud, /identity\.isSecured \? "PLAYER ACCOUNT  ·  SECURED" : "PLAYER ACCOUNT  ·  GUEST"/);
   assert.match(migration, /ADD COLUMN IF NOT EXISTS "isAnonymous" boolean/);
 });
