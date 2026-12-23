@@ -87,3 +87,26 @@ test("social providers are exposed only when Preview credentials are configured"
   assert.match(client, /client\.passkey\.addPasskey/);
   assert.match(client, /api\/player\/providers/);
 });
+
+test("guest-first player identity is created automatically and can be claimed without losing its profile", async () => {
+  const [auth, client, profileApi, player, hud, migration] = await Promise.all([
+    readFile(new URL("../../server/auth.js", import.meta.url), "utf8"),
+    readFile(new URL("../../playerAccounts.js", import.meta.url), "utf8"),
+    readFile(new URL("../../api/player/profile.js", import.meta.url), "utf8"),
+    readFile(new URL("../../player.js", import.meta.url), "utf8"),
+    readFile(new URL("../../hud.js", import.meta.url), "utf8"),
+    readFile(new URL("../../migrations/002_anonymous_player_accounts.sql", import.meta.url), "utf8")
+  ]);
+  assert.match(auth, /anonymous\(\{/);
+  assert.match(auth, /onLinkAccount/);
+  assert.match(auth, /INSERT INTO player_profiles/);
+  assert.match(client, /anonymousClient\(\)/);
+  assert.match(client, /client\.signIn\.anonymous\(\)/);
+  assert.match(client, /function ensurePlayerSession/);
+  assert.match(client, /client\.signIn\.emailOtp/);
+  assert.match(profileApi, /INSERT INTO player_profiles/);
+  assert.match(profileApi, /isAnonymous: session\.user\.isAnonymous === true/);
+  assert.match(player, /player\.userData\.lamboCityIdentity/);
+  assert.match(hud, /module\.default\.init\(\)/);
+  assert.match(migration, /ADD COLUMN IF NOT EXISTS "isAnonymous" boolean/);
+});
