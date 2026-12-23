@@ -85,7 +85,7 @@ export function openYachtClubPassport({ displayName = "LAMBO CITY PLAYER", avata
     makeElement("div", "PLAYER PASSPORT", { color: IVORY, font: "600 25px Georgia,serif", letterSpacing: "2px", textAlign: "center", marginTop: "7px" }),
     makeElement("div", "LAMBO CITY IDENTITY", { color: GOLD, font: "700 10px Arial,sans-serif", letterSpacing: "3px", textAlign: "center", marginTop: "5px" })
   );
-  const crest = makeElement("div", "LCYC", {
+  const crest = makeElement("div", "LC", {
     width: "92px", height: "92px", margin: "28px auto",
     border: "1px solid rgba(215,189,120,.9)", borderRadius: "50%",
     display: "grid", placeItems: "center", color: GOLD,
