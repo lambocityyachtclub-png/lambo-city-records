@@ -269,7 +269,7 @@ async function showSignedIn(user) {
     claimCode.style.display = "none";
     const sendClaimCode = makeButton("SEND SECURE CODE", async () => {
       const cleanEmail = claimEmail.value.trim().toLowerCase();
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(cleanEmail)) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
         setStatus("Enter a valid email address.", true);
         return;
       }
@@ -284,7 +284,7 @@ async function showSignedIn(user) {
     });
     const verifyClaim = makeButton("VERIFY & SECURE MY PLAYER", async () => {
       const otp = claimCode.value.trim();
-      if (!/^\\d{6}$/.test(otp)) { setStatus("Enter the 6-digit code.", true); return; }
+      if (!/^\d{6}$/.test(otp)) { setStatus("Enter the 6-digit code.", true); return; }
       try {
         setStatus("LINKING YOUR EXISTING PLAYER TO YOUR EMAIL...");
         const result = await client.signIn.emailOtp({ email: claimEmail.value.trim().toLowerCase(), otp, name: profile?.username || user.name });
