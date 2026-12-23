@@ -14,6 +14,12 @@ export default {
   init() {
     this._buildHUD();
     this._startRadio();
+    import("./playerAccounts.js").then(module => {
+      module.default.init();
+      this._playerAccountModuleInitialized = true;
+    }).catch(error => {
+      console.warn("[LAMBO CITY] Player identity startup is waiting:", error?.message || "unknown error");
+    });
   },
 
   _buildHUD() {
@@ -98,7 +104,7 @@ export default {
         <div style="
           color:white;font-size:13px;font-weight:bold;
           letter-spacing:1px;
-        ">HERO</div>
+        data-player-name>HERO</div>
         <div style="
           color:#aaa;font-size:9px;letter-spacing:1px;
           margin-bottom:4px;
@@ -199,6 +205,15 @@ export default {
       font:700 9px Arial,sans-serif;letter-spacing:1.2px;
       cursor:pointer;pointer-events:all;touch-action:manipulation;
     `;
+    const playerName = card.querySelector("[data-player-name]");
+    const updatePlayerIdentity = event => {
+      const identity = event?.detail || window.__lamboCityPlayerIdentity;
+      if (!identity) return;
+      if (playerName) playerName.textContent = identity.username || "LAMBO CITY PLAYER";
+      accountButton.textContent = identity.isAnonymous ? "PLAYER ACCOUNT  ·  GUEST" : "PLAYER ACCOUNT  ·  SECURED";
+    };
+    window.addEventListener("lc-player-identity-ready", updatePlayerIdentity);
+    updatePlayerIdentity();
     accountButton.addEventListener('click', async () => {
       accountButton.disabled = true;
       try {
