@@ -49,6 +49,7 @@ on:
       - "index.html"
       - "docs/LAMBO_CITY_PREMIUM_RUNWAY_CHARACTERS_V1.md"
       - "scripts/test-premium-fashion-characters.mjs"
+      - "scripts/test-yacht-club-collection-001.mjs"
       - "conventionCenterMonumentalLuxury.js"
       - "scripts/test-hero-fashion-experience.mjs"
       - "dock.js"
@@ -164,6 +165,8 @@ jobs:
         run: node --experimental-default-type=module scripts/test-hero-fashion-experience.mjs
       - name: Test premium rigged runway character integration
         run: node --experimental-default-type=module scripts/test-premium-fashion-characters.mjs
+      - name: Test Yacht Club Coastal Collection 001
+        run: node --experimental-default-type=module scripts/test-yacht-club-collection-001.mjs
       - name: Test ALIVE local performance advisor
         run: node --experimental-default-type=module development/tests/test-performance-advisor.mjs
       - name: Test additive waterfront storefront integration
