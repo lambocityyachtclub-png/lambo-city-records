@@ -15,35 +15,46 @@ const WALK_SPEED = 1.12;
 const MUSIC_URL = "https://res.cloudinary.com/z99sdnqv/video/upload/v1788849538/Bounce_To_The_Oz_3_dyjluf.mp3";
 
 const COLLECTION = [
-  { name: "THE MARINA POLO", color: 0x172b43, pants: 0x15191f, skin: 0x9a6344, hair: 0x17120f, accent: 0xc6a45b, check: true, glasses: true, cap: false },
-  { name: "THE PEARL CLUB", color: 0xe8e0cf, pants: 0x252a31, skin: 0xc68655, hair: 0x2a1b16, accent: 0x9a7b4b, check: false, glasses: false, cap: true },
-  { name: "THE EMERALD DECK", color: 0x17483e, pants: 0xe2d8c5, skin: 0x75472f, hair: 0x171616, accent: 0xd3b36e, check: true, glasses: true, cap: false },
-  { name: "THE AFTER HOURS", color: 0x34233f, pants: 0x17191e, skin: 0xe0ac79, hair: 0x5a3425, accent: 0xd8c18d, check: false, glasses: false, cap: true }
+  { name: "THE BREAKER", color: 0x176bff, pants: 0xf4ebdd, skin: 0x9a6344, hair: 0x17120f, accent: 0xffd84d, check: true, glasses: true, cap: false },
+  { name: "THE SUNSET CLUB", color: 0xff6b5a, pants: 0x72d6c6, skin: 0xc68655, hair: 0x2a1b16, accent: 0xffe36e, check: false, glasses: false, cap: true },
+  { name: "THE TIDELINE", color: 0x00b8c8, pants: 0xf2e9d7, skin: 0x75472f, hair: 0x171616, accent: 0xff725e, check: true, glasses: true, cap: false },
+  { name: "THE GOLDEN HOUR", color: 0xf2b632, pants: 0x1c3d8f, skin: 0xe0ac79, hair: 0x5a3425, accent: 0xff5e9b, check: false, glasses: false, cap: true }
 ];
 
-function makeCheckerTexture() {
+function makeCoastalWeaveTexture() {
   const canvas = document.createElement("canvas");
   canvas.width = 128;
   canvas.height = 128;
   const ctx = canvas.getContext("2d");
-  const tile = 16;
-  for (let y = 0; y < 8; y++) {
-    for (let x = 0; x < 8; x++) {
-      ctx.fillStyle = (x + y) % 2 === 0 ? "#f1eee7" : "#b9b4aa";
-      ctx.fillRect(x * tile, y * tile, tile, tile);
-    }
-  }
-  // A thin, original grid line gives the fabric a tailored woven finish.
-  ctx.strokeStyle = "rgba(25,31,38,0.16)";
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= 8; i++) {
+  ctx.fillStyle = "#f4efe4";
+  ctx.fillRect(0, 0, 128, 128);
+  // Original tide-line weave: fine woven grain crossed by repeating coastal curves.
+  for (let i = 0; i < 128; i += 4) {
+    ctx.strokeStyle = i % 8 === 0 ? "rgba(25,68,84,0.12)" : "rgba(255,255,255,0.38)";
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(i * tile, 0);
-    ctx.lineTo(i * tile, 128);
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i, 128);
+    ctx.stroke();
+  }
+  for (let row = -16; row < 160; row += 20) {
+    ctx.beginPath();
+    for (let x = 0; x <= 128; x += 2) {
+      const y = row + Math.sin((x / 128) * Math.PI * 2) * 5;
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = "rgba(23,107,255,0.24)";
+    ctx.lineWidth = 2;
     ctx.stroke();
     ctx.beginPath();
-    ctx.moveTo(0, i * tile);
-    ctx.lineTo(128, i * tile);
+    for (let x = 0; x <= 128; x += 2) {
+      const y = row + 5 + Math.sin((x / 128) * Math.PI * 2 + 0.8) * 4;
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = "rgba(255,107,90,0.16)";
+    ctx.lineWidth = 1;
     ctx.stroke();
   }
   const texture = new THREE.CanvasTexture(canvas);
@@ -88,9 +99,9 @@ function makeTextTexture() {
   canvas.width = 1024;
   canvas.height = 192;
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#101317";
+  ctx.fillStyle = "#123f50";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#c6a45b";
+  ctx.fillStyle = "#ff725e";
   ctx.fillRect(0, 0, canvas.width, 5);
   ctx.fillRect(0, canvas.height - 5, canvas.width, 5);
   ctx.textAlign = "center";
@@ -98,7 +109,7 @@ function makeTextTexture() {
   ctx.font = "700 58px Arial, sans-serif";
   ctx.letterSpacing = "8px";
   ctx.fillText("LAMBO CITY  /  YACHT CLUB", 512, 88);
-  ctx.fillStyle = "#c6a45b";
+  ctx.fillStyle = "#ffd84d";
   ctx.font = "500 23px Arial, sans-serif";
   ctx.letterSpacing = "5px";
   ctx.fillText("HOUSE OF CULTURE  •  COLLECTION 001", 512, 139);
@@ -422,7 +433,7 @@ export default {
     showRoot.name = SHOW_NAME;
     root.add(showRoot);
 
-    const checkerTexture = makeCheckerTexture();
+    const checkerTexture = makeCoastalWeaveTexture();
     const shared = {
       dark: makeMaterial(0x111419, { roughness: 0.28, metalness: 0.22 }),
       pearl: makeMaterial(0xf1eadb, { roughness: 0.34, metalness: 0.18 }),
