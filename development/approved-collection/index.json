@@ -1,0 +1,19 @@
+{
+  "schema": "alive-approved-collection",
+  "schemaVersion": 1,
+  "collectionId": "lambo-city-approved",
+  "title": "LAMBO CITY Approved Collection",
+  "status": "initialized-empty",
+  "entries": [],
+  "policy": {
+    "includeOnlyExplicitlyOwnerApprovedProductionReleases": true,
+    "successfulDeploymentAloneIsNotApproval": true,
+    "immutableReleaseReferences": true,
+    "preferContentAddressedDeduplicatedStorage": true,
+    "duplicateFullProjectCopies": false,
+    "secretsIncluded": false,
+    "sourceOnlyIsNotFullRecovery": true,
+    "requireIsolatedRestoreTestForRecoveryVerified": true,
+    "productionRollbackRequiresSeparateExplicitApproval": true
+  }
+}
