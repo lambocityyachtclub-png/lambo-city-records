@@ -287,6 +287,10 @@ export default {
     return player;
   },
 
+  getPosition() {
+    return player ? player.position.clone() : null;
+  },
+
   setFacing(angle = 0) {
     this._facing = angle;
     if (player) {
