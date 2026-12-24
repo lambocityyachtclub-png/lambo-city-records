@@ -20,13 +20,13 @@ A player should feel that they have entered a luxury fashion campaign that is co
 
 ## Preview implementation 001
 
-This milestone updates the existing 16-person city crowd wardrobe system with four everyday silhouettes:
+This milestone updates the existing 16-person crowd wardrobe system and the six people already walking the central villa dock promenade. The dock visitors receive individual coastal style cues, while the broader crowd receives four everyday silhouettes:
 1. Resort — open-collar coastal shirts and lighter sleeves.
 2. Skate — relaxed graphic-free skate-inspired tees and original trim.
 3. Street — relaxed hooded layers and casual details.
 4. Tailored — the existing elevated Yacht Club tailoring.
 
-The palette expands the existing marina, pearl, emerald, and after-hours tones with tide, boardwalk, sunset, sea-glass, and golden-hour colors. Identity details remain independent of clothing. Existing character count, home positions, movement controller, collision behavior, player controls, camera, venue geometry, and HERO choreography are not intentionally changed.
+The palette expands the existing marina, pearl, emerald, and after-hours tones with tide, boardwalk, sunset, sea-glass, and golden-hour colors. The six dock visitors now visibly carry resort, skate, street, and tailored details while keeping their existing positions, dialogue, and bounded walking behavior. Identity details remain independent of clothing. Existing character count, home positions, movement controller, collision behavior, player controls, camera, venue geometry, and HERO choreography are not intentionally changed.
 
 ## Next integration gates
 
