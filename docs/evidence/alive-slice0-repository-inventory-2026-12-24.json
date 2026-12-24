@@ -20,8 +20,8 @@
     "deploymentPaginationComplete": true,
     "queuedDeployments": 4,
     "buildingDeployments": 1,
-    "prChangedFileListsCompleted": 84,
-    "prChangedFileListsPending": 58
+    "prChangedFileListsCompleted": 96,
+    "prChangedFileListsPending": 46
   },
   "branchHeads": [
     {
@@ -13218,7 +13218,16 @@
         "ALIVE-F30",
         "ALIVE-F32"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "docs/ALIVE_PUBLIC_COMPANION_STUDIO_BLUEPRINT.md"
+      ],
+      "changedFileCount": 1,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/131/files",
+      "pathAreas": [
+        "docs"
+      ]
     },
     {
       "number": 130,
@@ -13262,7 +13271,33 @@
         "ALIVE-F29",
         "ALIVE-F30"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "alive/index.html",
+        "alive/runtime/lamboCityHeroHostAdapter.js",
+        "alive/server/originPolicy.js",
+        "alive/server/ownerAuth.js",
+        "api/alive/personal/[action].js",
+        "development/runtime/ALIVE_OWNER_ACTIVATION_CHECKLIST.md",
+        "development/runtime/ALIVE_OWNER_AUTH.md",
+        "development/runtime/aliveApi.js",
+        "development/tests/aliveCompanionMemoryReviewWiring.test.js",
+        "development/tests/aliveLamboCityHeroHostAdapter.test.js",
+        "development/tests/aliveLamboCityHeroHostWiring.test.js",
+        "development/tests/aliveOwnerOriginPolicy.test.js",
+        "docs/ALIVE_EXISTING_CHARACTER_RUNTIME_BINDING.md",
+        "main.js"
+      ],
+      "changedFileCount": 14,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/130/files",
+      "pathAreas": [
+        "alive",
+        "api",
+        "development",
+        "docs",
+        "main.js"
+      ]
     },
     {
       "number": 129,
@@ -13303,7 +13338,24 @@
         "ALIVE-F29",
         "ALIVE-F30"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "alive/index.html",
+        "alive/owner.js",
+        "alive/server/personalServices.js",
+        "api/alive/personal/[action].js",
+        "development/tests/aliveCompanionMemoryReviewWiring.test.js",
+        "docs/ALIVE_COMPANION_MEMORY_OWNER_REVIEW.md"
+      ],
+      "changedFileCount": 6,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/129/files",
+      "pathAreas": [
+        "alive",
+        "api",
+        "development",
+        "docs"
+      ]
     },
     {
       "number": 128,
@@ -13344,7 +13396,22 @@
         "ALIVE-F29",
         "ALIVE-F30"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "alive/companion/memoryApprovalService.js",
+        "alive/companion/postgresCompanionMemoryReviewRepository.js",
+        "development/tests/aliveCompanionMemoryReview.test.js",
+        "development/tests/postgresCompanionMemoryReviewRepository.test.js",
+        "docs/ALIVE_COMPANION_MEMORY_OWNER_REVIEW.md"
+      ],
+      "changedFileCount": 5,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/128/files",
+      "pathAreas": [
+        "alive",
+        "development",
+        "docs"
+      ]
     },
     {
       "number": 127,
@@ -13376,7 +13443,25 @@
         "ALIVE-F25",
         "ALIVE-F28"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "alive/companion/companionVault.js",
+        "alive/companion/postgresCompanionVaultRepository.js",
+        "alive/identity/postgresIdentityRepository.js",
+        "development/storage/migrations/003_alive_identity_companion.sql",
+        "development/tests/aliveCompanionVault.test.js",
+        "development/tests/postgresCompanionVaultRepository.test.js",
+        "development/tests/postgresIdentityRepository.test.js",
+        "docs/ALIVE_COMPANION_PRIVATE_VAULT.md"
+      ],
+      "changedFileCount": 8,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/127/files",
+      "pathAreas": [
+        "alive",
+        "development",
+        "docs"
+      ]
     },
     {
       "number": 126,
@@ -13408,7 +13493,26 @@
         "ALIVE-F25",
         "ALIVE-F28"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "alive/companion/companionVault.js",
+        "alive/companion/postgresCompanionVaultRepository.js",
+        "alive/identity/postgresIdentityRepository.js",
+        "alive/index.html",
+        "alive/owner.js",
+        "development/runtime/aliveApi.js",
+        "development/storage/migrations/003_alive_identity_companion.sql",
+        "development/tests/aliveCompanionVault.test.js",
+        "development/tests/postgresCompanionVaultRepository.test.js",
+        "development/tests/postgresIdentityRepository.test.js"
+      ],
+      "changedFileCount": 10,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/126/files",
+      "pathAreas": [
+        "alive",
+        "development"
+      ]
     },
     {
       "number": 125,
@@ -13441,7 +13545,23 @@
         "ALIVE-F32",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "alive/memory/memoryContract.js",
+        "alive/memory/ownerAccess.js",
+        "development/tests/aliveMemoryContract.test.js",
+        "development/tests/aliveOwnerAccess.test.js",
+        "docs/ALIVE_MASTER_PRODUCT_BLUEPRINT.md",
+        "docs/ALIVE_MEMORY_CONTRACT.md"
+      ],
+      "changedFileCount": 6,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/125/files",
+      "pathAreas": [
+        "alive",
+        "development",
+        "docs"
+      ]
     },
     {
       "number": 124,
@@ -13480,7 +13600,88 @@
         "ALIVE-F32",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/alive-offsite-backup.yml",
+        ".github/workflows/development-engine-tests.yml",
+        "alive/companion/companionVault.js",
+        "alive/companion/postgresCompanionVaultRepository.js",
+        "alive/identity/identityService.js",
+        "alive/identity/postgresIdentityRepository.js",
+        "alive/index.html",
+        "alive/owner.css",
+        "alive/owner.js",
+        "alive/runtime/identityRuntimeAdapter.js",
+        "alive/server/ownerAuth.js",
+        "alive/server/personalServices.js",
+        "api/alive/[action].js",
+        "api/alive/auth/[...all].js",
+        "api/alive/personal/[action].js",
+        "api/alive/worker.js",
+        "development/backup/ALIVE_OFFSITE_BACKUP.md",
+        "development/backup/age-key-generation.md",
+        "development/blueprints/projectContext.mjs",
+        "development/engine/developmentDirector.js",
+        "development/engine/developmentSystem.js",
+        "development/engine/ownerReviewFeedback.js",
+        "development/execution/controlledDevelopmentExecutor.js",
+        "development/execution/isolatedProposalWorkspaceAdapter.js",
+        "development/execution/vercelSandboxTestRunner.js",
+        "development/providers/OPENAI_PROVIDER.md",
+        "development/providers/developmentProposalProvider.js",
+        "development/providers/openAIProposalProvider.js",
+        "development/runners/world/worldDevelopmentRunner.js",
+        "development/runtime/ALIVE_OWNER_ACTIVATION_CHECKLIST.md",
+        "development/runtime/ALIVE_OWNER_AUTH.md",
+        "development/runtime/ALIVE_PERSONAL_STORAGE_API.md",
+        "development/runtime/ALIVE_SCHEDULED_WORKER.md",
+        "development/runtime/HOSTED_CONTROL_PLANE.md",
+        "development/runtime/aliveApi.js",
+        "development/runtime/aliveScheduledWorker.js",
+        "development/runtime/hostedAliveControlPlane.js",
+        "development/storage/developmentReviewStorage.js",
+        "development/storage/migrations/001_alive_hosted_control_plane.sql",
+        "development/storage/migrations/002_alive_owner_auth.sql",
+        "development/storage/migrations/003_alive_identity_companion.sql",
+        "development/storage/postgresDevelopmentStorage.js",
+        "development/tests/aliveCompanionVault.test.js",
+        "development/tests/aliveIdentityRuntimeAdapter.test.js",
+        "development/tests/aliveIdentityService.test.js",
+        "development/tests/aliveOwnerConsole.test.js",
+        "development/tests/aliveScheduledWorker.test.js",
+        "development/tests/aliveWorldSystemIntegration.test.js",
+        "development/tests/developmentProposalProvider.test.js",
+        "development/tests/developmentSystem.test.js",
+        "development/tests/hostedAliveApi.test.js",
+        "development/tests/hostedAliveControlPlane.test.js",
+        "development/tests/isolatedProposalWorkspaceAdapter.test.js",
+        "development/tests/openAIProposalProvider.test.js",
+        "development/tests/personalDevelopmentContext.test.js",
+        "development/tests/postgresCompanionVaultRepository.test.js",
+        "development/tests/postgresDevelopmentStorage.test.js",
+        "development/tests/postgresIdentityRepository.test.js",
+        "development/tests/projectContext.test.mjs",
+        "development/tests/projectDiscovery.integration.test.mjs",
+        "development/tests/sourceSyntax.test.js",
+        "development/tests/vercelSandboxTestRunner.test.js",
+        "docs/ALIVE_COMPANION_PRIVATE_VAULT.md",
+        "docs/ALIVE_EXISTING_CHARACTER_RUNTIME_BINDING.md",
+        "docs/ALIVE_OWNER_SCOPED_IDENTITY_SERVICE.md",
+        "package.json",
+        "vercel.json"
+      ],
+      "changedFileCount": 67,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/124/files",
+      "pathAreas": [
+        ".github",
+        "alive",
+        "api",
+        "development",
+        "docs",
+        "package.json",
+        "vercel.json"
+      ]
     },
     {
       "number": 120,
@@ -13521,7 +13722,20 @@
         "ALIVE-F29",
         "ALIVE-F30"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "alive/companion/companionVault.js",
+        "development/tests/aliveCompanionVault.test.js",
+        "docs/ALIVE_COMPANION_PRIVATE_VAULT.md"
+      ],
+      "changedFileCount": 3,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/120/files",
+      "pathAreas": [
+        "alive",
+        "development",
+        "docs"
+      ]
     },
     {
       "number": 119,
@@ -13561,7 +13775,20 @@
         "ALIVE-F31",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "alive/runtime/identityRuntimeAdapter.js",
+        "development/tests/aliveIdentityRuntimeAdapter.test.js",
+        "docs/ALIVE_EXISTING_CHARACTER_RUNTIME_BINDING.md"
+      ],
+      "changedFileCount": 3,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/119/files",
+      "pathAreas": [
+        "alive",
+        "development",
+        "docs"
+      ]
     },
     {
       "number": 117,
@@ -13602,7 +13829,62 @@
         "ALIVE-F29",
         "ALIVE-F30"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/alive-offsite-backup.yml",
+        "alive/companion/companionVault.js",
+        "alive/companion/postgresCompanionVaultRepository.js",
+        "alive/identity/identityContract.js",
+        "alive/identity/identityService.js",
+        "alive/identity/postgresIdentityRepository.js",
+        "alive/index.html",
+        "alive/owner.js",
+        "alive/runtime/identityRuntimeAdapter.js",
+        "alive/server/ownerAuth.js",
+        "alive/server/personalServices.js",
+        "api/alive/[action].js",
+        "api/alive/auth/[...all].js",
+        "api/alive/personal/[action].js",
+        "api/alive/worker.js",
+        "development/backup/ALIVE_OFFSITE_BACKUP.md",
+        "development/backup/age-key-generation.md",
+        "development/runtime/ALIVE_OWNER_AUTH.md",
+        "development/runtime/ALIVE_PERSONAL_STORAGE_API.md",
+        "development/runtime/ALIVE_SCHEDULED_WORKER.md",
+        "development/runtime/HOSTED_CONTROL_PLANE.md",
+        "development/runtime/aliveApi.js",
+        "development/runtime/aliveScheduledWorker.js",
+        "development/storage/migrations/002_alive_owner_auth.sql",
+        "development/storage/migrations/003_alive_identity_companion.sql",
+        "development/tests/aliveCompanionVault.test.js",
+        "development/tests/aliveIdentityContract.test.js",
+        "development/tests/aliveIdentityRuntimeAdapter.test.js",
+        "development/tests/aliveIdentityService.test.js",
+        "development/tests/aliveOwnerConsole.test.js",
+        "development/tests/aliveScheduledWorker.test.js",
+        "development/tests/hostedAliveApi.test.js",
+        "development/tests/postgresCompanionVaultRepository.test.js",
+        "development/tests/postgresIdentityRepository.test.js",
+        "docs/ALIVE_COMPANION_PRIVATE_VAULT.md",
+        "docs/ALIVE_EXISTING_CHARACTER_RUNTIME_BINDING.md",
+        "docs/ALIVE_OWNER_SCOPED_IDENTITY_SERVICE.md",
+        "docs/ALIVE_PERSONAL_IDENTITY_CONTRACT.md",
+        "docs/ALIVE_POSTGRES_IDENTITY_STORAGE.md",
+        "package.json",
+        "vercel.json"
+      ],
+      "changedFileCount": 41,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/117/files",
+      "pathAreas": [
+        ".github",
+        "alive",
+        "api",
+        "development",
+        "docs",
+        "package.json",
+        "vercel.json"
+      ]
     },
     {
       "number": 116,
@@ -13643,7 +13925,20 @@
         "ALIVE-F29",
         "ALIVE-F30"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "alive/index.html",
+        "alive/owner.css",
+        "alive/owner.js",
+        "development/tests/aliveOwnerConsole.test.js"
+      ],
+      "changedFileCount": 4,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/116/files",
+      "pathAreas": [
+        "alive",
+        "development"
+      ]
     },
     {
       "number": 115,
