@@ -98,8 +98,12 @@ window.__lamboCityCoreReadyAt = performance.now();
 window.__lamboCityStartupMetrics = { initBySystem: {}, stages: [] };
 
 const startupStages = [
+  // Give the player the essential city floor and recognizable world first.
+  // Do not make the base world wait for optional stage enhancement imports.
   [
-    ["world", () => import("./world.js")],
+    ["world", () => import("./world.js")]
+  ],
+  [
     ["festivalStageUpgrade", () => import("./festivalStageUpgrade.js"), "sceneContext"],
     ["festivalStageArchitecture", () => import("./festivalStageArchitecture.js"), "sceneContext"],
     ["festivalStageFinishing", () => import("./festivalStageFinishing.js"), "sceneContext"]
@@ -268,6 +272,10 @@ async function loadWorldInStages() {
           if (initMode === "sceneContext") system.init(engine.scene, engine.context);
           else if (initMode === "none") system.init();
           else if (initMode !== null) system.init(engine.scene);
+          if (name === "world") {
+            window.__lamboCityBaseWorldReady = true;
+            window.__lamboCityBaseWorldReadyAt = performance.now();
+          }
         } catch (error) {
           recordStartupFailure(name, "init", error);
         } finally {
