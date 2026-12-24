@@ -37,7 +37,12 @@
     "capabilitiesWithDisposition": 33,
     "capabilitiesTotal": 33,
     "prDispositionsComplete": 142,
-    "prDispositionsPending": 0
+    "prDispositionsPending": 0,
+    "deploymentAncestryBranchesProcessed": 132,
+    "deploymentAncestryBranchesPending": 91,
+    "deploymentAncestryBranchesNeedingMoreHistory": 4,
+    "matchedDeploymentCommitShas": 975,
+    "unmatchedDeploymentCommitShas": 359
   },
   "limitations": [
     "All 142 open PRs have exact changed-file lists, base/head provenance, PR/diff/files/check links, conservative dispositions and next actions. Semantic runtime/owner acceptance remains separate.",
@@ -160,5 +165,6 @@
     "total": 33,
     "withDisposition": 33,
     "artifactUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/alive/slice-0-owner-decision-followup-2026-12-24/docs/evidence/alive-slice0-capability-dispositions-2026-12-24.json"
-  }
+  },
+  "deploymentAncestryArtifactUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/alive/slice-0-owner-decision-followup-2026-12-24/docs/evidence/alive-slice0-deployment-ancestry-2026-12-24.json"
 }
