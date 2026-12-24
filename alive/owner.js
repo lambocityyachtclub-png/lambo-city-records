@@ -252,6 +252,36 @@ function renderBlueprintDiscovery(payload) {
 }
 
 
+function renderRepositoryInventory(summary, artifactUrl) {
+  const root = $("repository-inventory-results");
+  const counts = summary?.counts || {};
+  const review = summary?.review || {};
+  const cells = [
+    ["BRANCH REFS", counts.branchRefs ?? "—"],
+    ["UNIQUE HEAD SHAS", counts.uniqueBranchHeadShas ?? "—"],
+    ["OPEN PULL REQUESTS", counts.openPullRequests ?? "—"],
+    ["VERCEL DEPLOYMENTS", counts.vercelDeployments ?? "—"],
+    ["PRODUCTION", counts.productionDeployments ?? "—"],
+    ["PREVIEW", counts.previewDeployments ?? "—"],
+    ["READY DEPLOYMENTS", counts.readyDeployments ?? "—"],
+    ["CANCELED DEPLOYMENTS", counts.canceledDeployments ?? "—"]
+  ];
+  root.innerHTML = '<div class="meta">INVENTORY CAPTURED: ' + escapeHTML(summary?.capturedAt || "unknown") +
+    ' · MAIN SHA: ' + escapeHTML(summary?.mainSha || "unknown") + ' · F01: PARTIAL / REVIEW REQUIRED</div>' +
+    '<div class="status-grid">' + cells.map(([label, value]) =>
+      '<div class="status-cell"><span>' + escapeHTML(label) + '</span><strong>' + escapeHTML(value) + '</strong></div>'
+    ).join("") + '</div>' +
+    '<article class="item"><h3>Remaining evidence review</h3><p>PRs pending exact-diff review: ' +
+    escapeHTML(review.openPRsPendingSemanticReview ?? "—") + ' · Unique branch heads pending review: ' +
+    escapeHTML(review.uniqueBranchHeadsPendingReview ?? "—") + ' · Deployments pending lineage review: ' +
+    escapeHTML(review.deploymentsPendingLineageReview ?? "—") + '</p>' +
+    '<p>These counts are not approval or release readiness. Every item remains subject to exact source, CI, Preview, dependency, and owner-authority review.</p></article>' +
+    (Array.isArray(summary?.limitations) ? summary.limitations.map(note =>
+      '<p class="meta">' + escapeHTML(note) + '</p>').join("") : "") +
+    (artifactUrl ? '<p><a href="' + escapeHTML(artifactUrl) +
+      '" target="_blank" rel="noopener noreferrer">Open complete repository inventory evidence</a></p>' : "");
+}
+
 function renderConflictRegister(register) {
   const root = $("conflict-register-results");
   const conflicts = Array.isArray(register?.conflicts) ? register.conflicts : [];
@@ -349,8 +379,9 @@ $("blueprint-discovery-button").addEventListener("click", async () => {
   try {
     const response = await request("blueprint");
     renderBlueprintDiscovery(response);
+    renderRepositoryInventory(response.inventorySummary, response.inventoryArtifactUrl);
     renderConflictRegister(response.conflictRegister);
-    notify("ALIVE completed its read-only blueprint scan and loaded the conflict register.");
+    notify("ALIVE completed its read-only blueprint scan and loaded the inventory and conflict register.");
   } catch (error) {
     notify(error.message);
   } finally {
