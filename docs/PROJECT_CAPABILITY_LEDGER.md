@@ -164,3 +164,55 @@ These changes are not in current main. They were briefly included in the unappro
 10. Obtain owner approval of the exact integrated commit before production deployment. The current live alias and old safety branches are not approved rollback points.
 
 **This ledger is intentionally incomplete where evidence is incomplete. Do not mark the project fully restored until every known unique contribution has an explicit disposition and the owner approves the exact release.**
+
+
+## 12. ALIVE Slice 0 reconciliation — 2026-12-24
+
+**Reconciliation branch:** `alive/slice-0-functional-reconciliation-2026-12-24`  
+**Functional-standard source branch:** `alive/functional-standard-blueprint-2026-12-23`  
+**Functional-standard source commit:** `84e1e2ec0d23f4014afbf527d3f1cde6505f22a2`  
+**PR #309 source head:** `9201136cbc9a174a7d6e116e2e0bde3a9f2b022d`  
+**Scope:** documentation and evidence reconciliation only. No PR was merged or deployed.
+
+### Capability-by-capability PR disposition
+
+| PR | Capability / ALIVE-F## | Evidence state | Slice 0 disposition |
+|---|---|---|---|
+| #299 | Guest-first player identity, optional account claim/sync, Companion appearance and City Phone — F08–F13 | **experimental**. Candidate code and static tests exist on a separate Preview branch; PR description reports automated checks, but that does not establish production runtime integration, cross-device restore, account security, or owner visual acceptance. | **Preserve; reconcile in Slice 2, not merge wholesale.** Separate local guest Companion from server account claims; verify database/auth isolation and runtime wiring; prove candidate approval and Guide/real-Hero boundaries. |
+| #300 | HERO visual identity, stage readability and performance integration — F13, F19, F25, F31, F33 | **experimental**. Procedural HERO visual, three-light stage adjustment, spotlight palette, and regression tests; no sculpted GLB claim. Manual desktop/iPad performance acceptance is still required. | **Preserve as independent visual candidate.** Review exact reference fidelity and stage performance in a full-world Preview; do not combine with other branches before visual approval. |
+| #301 | Yacht Club Coastal Collection 001 runway/fashion direction — F19, F20, F26, F31 | **experimental**. Original palette, woven texture, four runway looks, premium character styling, design brief, and static tests. No manufacturing or sales evidence. | **Preserve as creative candidate.** Keep original LAMBO CITY design language; treat it as presentation/wardrobe work, not a live commerce or property capability. |
+| #302 | Living Fashion World / everyday crowd wardrobe — F18, F19, F20, F31 | **experimental**. Adds varied crowd wardrobe and dock-life styling while retaining documented crowd positions; PR is stacked on #301. | **Preserve stacked dependency; do not merge alone.** Reconcile against #301 and the exact world base; verify crowd count, identity, movement, and full-world appearance before acceptance. |
+| #303 | Creator Studio and recording-software product boundaries — F20, F26, F32 | **planned**. Founder-approved product-contract documentation; no runtime room, license enforcement, checkout, payment, or sale is activated. | **Keep as policy/specification input.** Preserve Floor 2 as the one official Records Studio; dock cabin may be a separate Creator Studio; shared DAW core and separate entitlements remain required. |
+| #304 | Creator Studio source/location and capability audit — F01, F20, F26, F30, F31 | **code-only**. Documentation audit identifies Music Estate (X=-16, Z=-20) as a candidate, Creator Estate as separate Fashion Atelier work, and existing shared DAW; no runtime acceptance. | **Retain as evidence, not a property decision.** Music Estate is only a candidate pending full-world visual review; preserve Creator Estate/Fashion Atelier and existing Floor 2. |
+| #305 | Music Estate Creator Studio room, walkway access, collision, shared DAW entry — F20, F21, F26, F31, F33 | **experimental**. Preview source/tests and endpoint checks are reported; no manual desktop/iPad review, and no account/license gate. | **Preserve for later isolated test.** Do not treat room or location as approved permanently; verify all five estate paths, collision, access, shared DAW, and no Floor 2 changes. |
+| #306 | First-playable startup/frame diagnostics — F31, F33 | **experimental**. Opt-in instrumentation is present on its branch; no target-device measurement report is included in the PR description. | **Preserve as diagnostic candidate.** Require actual before/after iPad and desktop measurements before using it to justify optimization. |
+| #307 | Load base world before optional stage enhancements — F33, F31 | **experimental**. Changes staged startup order and adds base-world-ready metric; no measured device result is claimed. | **Do not accept as a standalone optimization.** Validate complete world parity, stage timing, and all module initialization/error paths against #306's base. |
+| #308 | Render recognizable arrival scene before full world completes — F19, F20, F31, F33 | **experimental**. Changes initial synchronous imports/initialization for world, water, dock, path, sky, and lighting; test additions are source assertions, not a visual proof. | **Hold for full-world regression.** This is the highest-risk startup candidate in the chain because it moves more systems into initial synchronous startup. Verify no duplicate initialization, blank/partial scene, degraded frame time, or missing later systems. |
+| #309 | Living Blueprint, discovery integration, baseline/recovery and Approved Collection foundation — F01–F07, F29–F32 | **partial**. Versioned blueprint and read-only discovery/development wiring exist on branch; Preview guard checks ancestry/file presence, not complete runtime or unchanged file contents. Owner-console scan exposure, complete branch/PR ledger, conflict report, tag immutability, external asset/runtime data recovery, and restore test remain incomplete. | **Use as foundation, not finished ALIVE.** Reconcile into this master standard; keep PR draft/unmerged; strengthen evidence before claiming full recovery or approval capture. |
+
+### PR dependency and stacking notes
+
+- #299 is a separate branch rooted in a Convention Center Preview chain; it is not a clean additive extension of the current #309 baseline.
+- #300 and #301 are separate visual candidates. #302 is explicitly stacked on #301.
+- #303 and #304 are documentation-only candidates on a separate release branch.
+- #305 is a separate Creator Studio implementation branch; #306 is stacked on #305; #307 is stacked on #306; #308 is stacked on #307.
+- #309 targets `main` directly and is not stacked on the #299–#308 Preview chain.
+- These are distinct histories and cannot be safely treated as one merge queue. Any later integration must be file-level and requirement-level, from a named, verified base.
+
+### Conflicts and unresolved evidence
+
+1. **Baseline provenance conflict:** PR #303/#304 refer to production commit `fc5f224bc0352568c501e1a4416ba1e8f96d17ab`, while PR #309 records deployment `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` at `08c463335de6ea4d12cbffb625714c2b47bc8f23`. These are different snapshots. Do not silently equate them or call either an owner-approved rollback point.
+2. **Recovery naming conflict:** PR #300/#305 refer to branch `recovery/owner-approved-production-baseline-2026-12-20`. The branch name is not proof of Hero's approval or full recovery readiness. Verify approval provenance before relying on it.
+3. **Preview evidence gap:** READY status, HTTP 200 for selected files, and source-level assertions do not prove the full city rendered or remained interactive. #305–#308 need actual full-world and device evidence.
+4. **Creator Studio location conflict:** #304 recommends Music Estate; #305 implements it as a Preview candidate. This is not a permanent owner-approved reassignment. Creator Estate/Fashion Atelier work remains separate.
+5. **Identity status conflict:** #299 describes account/profile flows, while the functional standard and existing ledger say identity/authentication must be runtime-proven and owner-scoped. Treat it as experimental until guest entry, account claim, cross-device restore, and denial tests are demonstrated.
+6. **Capability-count gap:** the functional standard's 355 branches / 141 open PRs is a dated source statement, not a live exhaustive inventory. Slice 0 must reconcile actual current GitHub pagination/head SHAs before F01 can be marked complete.
+
+### Slice 0 exit status
+
+- Reconciled functional requirements: **drafted**; Hero review required.
+- PR #299–#309 mapping: **initial capability disposition complete from PR metadata and patches**; exact branch-wide dependency/file comparison and all evidence links still need completion.
+- Capability ledger update: **candidate update prepared**; full repository-wide branch/PR inventory is not yet complete.
+- F02 owner-console discovery proof: **not complete**.
+- F03 conflict register: **documented conflicts present; automated conflict surfacing not implemented**.
+- No PR merged, no production deployment, no paid AI, no autonomous action.
