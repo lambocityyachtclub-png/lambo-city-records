@@ -96,12 +96,11 @@ function isOutsideSafeWaterfrontSurface(x, z, radius) {
   // Existing estate shells occupy roughly 9 x 7 world units at x=-16.
   // This walkable allowance makes the side doorway/room reachable without
   // opening the surrounding water or changing any estate positions.
-  const insideEstateEntryFootprint = ESTATE_Z_CENTERS.some(centerZ =>
+  const insideCreatorStudioInterior =
     x - radius >= -20.0 &&
     x + radius <= -12.0 &&
-    z - radius >= centerZ - 3.0 &&
-    z + radius <= centerZ + 3.0
-  );
+    z - radius >= -23.0 &&
+    z + radius <= -17.0;
 
   const onConnectedSurface =
     onLeftShore ||
@@ -113,7 +112,7 @@ function isOutsideSafeWaterfrontSurface(x, z, radius) {
     atHQElevatorThreshold ||
     onStreetWalkway ||
     onEstateApproach ||
-    insideEstateEntryFootprint;
+    insideCreatorStudioInterior;
 
   // Only enforce this boundary in the existing stage/marina zone.
   const withinWaterfrontZone =
@@ -870,21 +869,41 @@ export default {
     // WATERFRONT ESTATES
     // ========================================================
 
-    [-50, -35, -20, -5].forEach(
+    [-50, -35, -5].forEach(
       z => {
-
-        this.registerBox(
-          `estate_${z}`,
-          {
-            x: -16,
-            z,
-            width: 9,
-            depth: 7
-          }
-        );
-
+        this.registerBox(`estate_${z}`, {
+          x: -16,
+          z,
+          width: 9,
+          depth: 7
+        });
       }
     );
+
+    // Music Estate is the Preview candidate for the public Creator Studio.
+    // Its existing east-side timber walkway reaches a real 2.2-unit doorway.
+    // Register only the architectural wall segments so the character can
+    // enter through that opening while remaining inside the cabin.
+    this.registerBox("creatorStudioWestWall", {
+      x: -20.25, z: -20, width: 0.5, depth: 7,
+      minY: 0, maxY: 4.5, level: "creator-studio"
+    });
+    this.registerBox("creatorStudioNorthWall", {
+      x: -16, z: -23.25, width: 9, depth: 0.5,
+      minY: 0, maxY: 4.5, level: "creator-studio"
+    });
+    this.registerBox("creatorStudioSouthWall", {
+      x: -16, z: -16.75, width: 9, depth: 0.5,
+      minY: 0, maxY: 4.5, level: "creator-studio"
+    });
+    this.registerBox("creatorStudioEastWallFront", {
+      x: -11.75, z: -22.2, width: 0.5, depth: 2.6,
+      minY: 0, maxY: 4.5, level: "creator-studio"
+    });
+    this.registerBox("creatorStudioEastWallRear", {
+      x: -11.75, z: -17.8, width: 0.5, depth: 2.6,
+      minY: 0, maxY: 4.5, level: "creator-studio"
+    });
 
 
     // ========================================================
