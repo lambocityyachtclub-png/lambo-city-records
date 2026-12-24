@@ -87,23 +87,12 @@ export function createAliveActionHandler(options = {}) {
       if (!projectDiscovery) {
         projectDiscovery = discoveryFactory({ rootDir });
       }
-      const [report, conflictText, inventoryText] = await Promise.all([
+      const [report, conflictText, inventorySummaryText] = await Promise.all([
         projectDiscovery.scan(),
         fs.readFile(path.join(rootDir, "docs/evidence/alive-slice0-conflict-register-2026-12-24.json"), "utf8"),
-        fs.readFile(path.join(rootDir, "docs/evidence/alive-slice0-repository-inventory-2026-12-24.json"), "utf8")
+        fs.readFile(path.join(rootDir, "docs/evidence/alive-slice0-inventory-summary-2026-12-24.json"), "utf8")
       ]);
-      const inventory = JSON.parse(inventoryText);
-      const inventorySummary = {
-        capturedAt: inventory.capturedAt,
-        mainSha: inventory.mainSha,
-        counts: { ...(inventory.counts || {}) },
-        review: {
-          openPRsPendingSemanticReview: (inventory.openPullRequests || []).filter(item => item.disposition === "unverified" || /semantic-review-pending/.test(item.reviewStatus || "")).length,
-          uniqueBranchHeadsPendingReview: (inventory.branchHeads || []).filter(item => item.disposition === "unverified" || /semantic-review-pending/.test(item.reviewStatus || "")).length,
-          deploymentsPendingLineageReview: (inventory.deployments || []).filter(item => item.disposition === "unverified" || /lineage-review-pending/.test(item.reviewStatus || "")).length
-        },
-        limitations: (inventory.limitations || []).slice(0, 4)
-      };
+      const inventorySummary = JSON.parse(inventorySummaryText);
       return send(res, 200, {
         snapshot: projectDiscovery.getSnapshot(),
         report,
