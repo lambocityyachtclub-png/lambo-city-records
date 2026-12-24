@@ -62,6 +62,18 @@ test("ALIVE blueprint endpoint serves bounded read-only discovery after owner au
   assert.equal(res.body.report.safety.privateQueueAndEnvironmentPathsExcluded, true);
   assert.equal(res.body.conflictRegister.conflicts.length, 6);
   assert.equal(res.body.conflictRegister.noAutonomousClearance, true);
+  assert.equal(res.body.inventorySummary.counts.branchRefs, 358);
+  assert.equal(res.body.inventorySummary.counts.uniqueBranchHeadShas, 348);
+  assert.equal(res.body.inventorySummary.counts.openPullRequests, 142);
+  assert.equal(res.body.inventorySummary.counts.vercelDeployments, 1375);
+  assert.equal(res.body.inventorySummary.counts.productionDeployments, 67);
+  assert.equal(res.body.inventorySummary.counts.previewDeployments, 1308);
+  assert.equal(res.body.inventorySummary.review.openPRsPendingSemanticReview, 142);
+  assert.equal(res.body.inventorySummary.review.uniqueBranchHeadsPendingReview, 348);
+  assert.equal(res.body.inventorySummary.review.deploymentsPendingLineageReview, 1375);
+  assert.equal(Object.hasOwn(res.body, "openPullRequests"), false);
+  assert.equal(Object.hasOwn(res.body, "deployments"), false);
+  assert.match(res.body.inventoryArtifactUrl, /alive-slice0-repository-inventory-2026-12-24\.json$/);
   assert.equal(res.headers["Cache-Control"], "no-store");
 });
 
