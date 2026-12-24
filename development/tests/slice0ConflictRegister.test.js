@@ -22,7 +22,7 @@ test("Slice 0 conflict register contains six sourced items and never silently cl
   assert.ok(register.conflicts
     .filter(item => item.status === "unresolved")
     .every(item => item.scopeGate === "blocked" && item.ownerDecision));
-  assert.ok(register.enforcementLimitations.some(note => /enforces only explicit blocked intent triggers/.test(note)));
+  assert.ok(register.enforcementLimitations.some(note => /planner enforces only the explicit blocked intent triggers/.test(note)));
 });
 
 test("the inventory-count discrepancy is resolved only for its dated snapshot", () => {
