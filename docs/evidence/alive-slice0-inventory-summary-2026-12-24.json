@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-24T20:18:19.343Z",
+  "mainSha": "6134353c9d0e45ca3820db031a094abda682c310",
+  "counts": {
+    "branchRefs": 358,
+    "uniqueBranchHeadShas": 348,
+    "duplicateHeadRefs": 10,
+    "openPullRequests": 142,
+    "vercelDeployments": 1375,
+    "productionDeployments": 67,
+    "previewTargetUnverified": 1308,
+    "readyDeployments": 1039,
+    "canceledDeployments": 331,
+    "deploymentBranchRefs": 223,
+    "deploymentCommitShas": 1331,
+    "previewDeployments": 1308,
+    "unclassifiedDeployments": 0,
+    "deploymentPaginationComplete": true,
+    "queuedDeployments": 4,
+    "buildingDeployments": 1,
+    "prChangedFileListsCompleted": 108,
+    "prChangedFileListsPending": 34
+  },
+  "review": {
+    "openPRsPendingSemanticReview": 142,
+    "uniqueBranchHeadsPendingReview": 348,
+    "deploymentsPendingLineageReview": 1375
+  },
+  "limitations": [
+    "All branch refs, unique head SHAs, 142 open PR metadata records and 1,375 Vercel deployment records are paginated and captured. Each PR, branch-head SHA, and deployment has a conservative allowed disposition (unverified), provenance links/fields, candidate capability labels where supported, and an explicit next action.",
+    "Candidate capability labels are derived from PR title, branch prefix and the existing ledger area. They are not confirmed semantic mappings until the exact PR diff and unique head content are reviewed.",
+    "F01 is still partial: per-item semantic review of all 142 PR diffs, 348 unique head histories, CI/Preview evidence and deployment-to-PR/current-alias lineage has not been completed. Metadata completeness is not capability acceptance.",
+    "Deployment targets are captured from Vercel's explicit target-filtered queries: 67 production and 1,308 Preview. Null target values are not guessed. A production-target record does not by itself prove that it currently serves the public alias."
+  ],
+  "currentPublicAliasEvidence": {
+    "verifiedAt": "2026-12-24",
+    "deploymentId": "dpl_8DDRFekhtjbQLjghA2mJxdU47Nhd",
+    "state": "READY",
+    "target": "production",
+    "branch": "release/interaction-manager-candidate-2026-12-20",
+    "commitSha": "fc5f224bc0352568c501e1a4416ba1e8f96d17ab",
+    "customAliases": [
+      "www.lambocityrecords.com",
+      "lambocityrecords.com"
+    ],
+    "additionalVercelAliases": [
+      "lambo-city-records.vercel.app",
+      "lambo-city-records-lambocityyachtclub-2911s-projects.vercel.app",
+      "lambo-city-records-git-3d578b-lambocityyachtclub-2911s-projects.vercel.app"
+    ],
+    "pr309HistoricalDeployment": {
+      "id": "dpl_6eMo3AiXjk9KzpbMRhPdst841PR2",
+      "commitSha": "08c463335de6ea4d12cbffb625714c2b47bc8f23",
+      "customAliases": [],
+      "state": "READY",
+      "target": "production"
+    },
+    "currentMainProductionRecord": {
+      "id": "dpl_FK9KyWgWEbT4spsSyE31Cibx5xF7",
+      "commitSha": "6134353c9d0e45ca3820db031a094abda682c310",
+      "state": "CANCELED",
+      "target": "production"
+    },
+    "source": "Read-only Vercel get_deployment for all three exact IDs; no aliases or deployment settings were changed.",
+    "limitation": "This confirms the current public alias-bearing deployment and separates it from historical PR #309 and canceled main records. It does not select an owner-approved recovery baseline or authorize rollback."
+  }
+}
