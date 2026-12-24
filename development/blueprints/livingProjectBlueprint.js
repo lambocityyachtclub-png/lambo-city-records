@@ -3,6 +3,7 @@
  *
  * The canonical blueprint is a reviewed, version-controlled source of truth.
  * Discovery may read and summarize it; generated analysis cannot write it.
+ * Runtime consumers receive a frozen copy and have no blueprint mutation API.
  */
 import fs from "node:fs/promises";
 import path from "node:path";
