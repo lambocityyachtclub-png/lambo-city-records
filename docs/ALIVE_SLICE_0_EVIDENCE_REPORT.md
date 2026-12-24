@@ -44,3 +44,52 @@ GitHub pagination was completed on 2026-12-24: **357 branch refs**, **347 unique
 ## Safety
 
 No merge, production deployment, alias change, rollback, paid AI, autonomous execution, payment, token, or wallet action was performed. This branch is a documentation candidate only. Hero must approve the exact candidate before it is merged or used to authorize Slice 1.
+
+
+## Owner decision follow-up — 2026-12-24
+
+**Controlling owner decision:** Issue #43 comment [8027983391](https://github.com/lambocityyachtclub-png/lambo-city-records/issues/43#issuecomment-8027983391). Slice 0 remains an interim draft; no Slice 1, merge, production deployment, paid AI, or autonomous action is authorized.
+
+**Current main:** `6134353c9d0e45ca3820db031a094abda682c310` (rechecked during this run). The original Slice 0 branch head was `a573738f2a25ec4c1fbda30aeabdb1e7822f9d28`. Follow-up branch: `alive/slice-0-owner-decision-followup-2026-12-24`, current head `cb2bd1d3ffdaada8803a4de27a8d7da7cc37c2ee`; comparison to current main: 36 commits ahead, 0 behind, 27 changed files. This includes the earlier #309 and #310 foundation changes plus follow-up work; it is not yet a clean final approval package.
+
+### F01 — inventory truth
+
+The December 24 snapshot contains 357 branch refs, 347 unique head SHAs, and 142 open PR metadata entries. The snapshot's own scope note says it is not a full capability-by-capability disposition. Deployment enumeration and lineage are not freshly complete. F01 remains **PARTIAL / BLOCKING**. The ledger's stale top sections have been refreshed inline and explicitly distinguish historical deployment notes from freshly verified deployment state.
+
+### F02 — owner-only discovery candidate
+
+Added an authenticated `GET /api/alive/blueprint` action in `api/alive/[action].js`. The route reuses `authenticateAliveOwner` and reaches the discovery action only after the existing owner-session check; the existing handler returns 401 when no verified owner is present. The discovery service loads the canonical Living Blueprint and emits bounded department/dependency/static-reachability/missing-reference data with read-only safety flags. The existing `/alive/` owner console has a manual scan panel and renders the report with HTML escaping.
+
+**Not yet proven:** no authenticated Preview request or unauthenticated HTTP 401 request has been executed against this candidate. The owner console has not been manually tested. Static source order is not runtime proof. The API action reads the conflict register as a static evidence file; it does not authorize or create tasks.
+
+### F03 — sourced conflict register
+
+Added `docs/evidence/alive-slice0-conflict-register-2026-12-24.json` with six sourced items, affected scopes, cited PR/blueprint evidence, owner decision questions, and options. The refreshed branch/PR count discrepancy is resolved for the dated metadata snapshot only. Five substantive scopes remain blocked pending Hero's decisions or the listed evidence.
+
+**Important enforcement limit:** the register explicitly states that its block entries are not yet wired into the task planner's authorization layer. They are visible owner-review blocks, not machine-enforced denials. Do not claim F03 is fully enforced.
+
+### PR #309 scope and failed-check explanation
+
+GitHub's exact changed-file list confirms PR #309 is 18 files. Its description has been corrected to the exact 18-file allowlist; Slice 0 docs are explicitly excluded. The Change Scope Guard failures were caused by description formatting, not source/test failures:
+- Run 51503844203 failed because the founder authorization section did not contain a standalone `APPROVED` marker.
+- Run 51529581413 then failed because the guard requires that exact standalone marker; the prose said approval was limited rather than providing the marker on its own line.
+- Run 51555499428 failed because the heading had been changed from the guard's exact `## Authorized change scope` heading to a custom heading, so the guard found no file allowlist.
+- The description now uses the exact required headings and a standalone `APPROVED` line. Failed job rerun was requested; its result is pending.
+
+Other exact-head evidence for PR #309: Development Engine Tests passed (run [51503785547](https://github.com/lambocityyachtclub-png/lambo-city-records/actions/runs/51503785547)); ALIVE Preview Baseline Guard passed (run [51503785554](https://github.com/lambocityyachtclub-png/lambo-city-records/actions/runs/51503785554)). PR #310 is documentation-only (one file); its Preview Baseline Guard passed (run [51506982422](https://github.com/lambocityyachtclub-png/lambo-city-records/actions/runs/51506982422)); no application test run is claimed for #310.
+
+### Follow-up branch validation
+
+- ALIVE Preview Baseline Guard passed on follow-up head `cb2bd1d3ffdaada8803a4de27a8d7da7cc37c2ee` (run [51555936261](https://github.com/lambocityyachtclub-png/lambo-city-records/actions/runs/51555936261)).
+- Development Engine Tests are still running on that exact head (run [51555936279](https://github.com/lambocityyachtclub-png/lambo-city-records/actions/runs/51555936279)); no passing result is claimed yet.
+- No preview, owner-authenticated scan, unauthenticated 401 proof, iPad review, or planner-enforcement test is claimed.
+
+### Remaining owner gates before final Slice 0 package
+
+1. Complete per-item disposition/provenance/next action for all 142 open PRs and 347 unique branch heads, with per-PR evidence links.
+2. Complete Vercel deployment inventory and deployment-to-commit/PR lineage; refresh the inventory snapshot.
+3. Verify F02 in a fresh Preview: owner session succeeds; unauthenticated request returns 401; UI is readable and bounded; no task/source mutation occurs.
+4. Connect F03 blocks to the planner/authorization path and add negative tests, or explicitly decide that the register is a human approval gate only.
+5. Reconcile all stale ledger rows and attach per-PR CI/preview/source evidence, including intermediate failure causes where relevant.
+6. Re-run Change Scope Guard after the PR #309 description correction and wait for follow-up Development Engine Tests to finish.
+7. Create one final draft Slice 0 PR with the exact changed-file list and evidence pack only after these gates are closed or explicitly marked owner-deferred.
