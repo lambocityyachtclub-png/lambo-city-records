@@ -1440,8 +1440,8 @@
       "missingCommitShas": [
         "a2fe8d7096c10e36ffc2f2f3f9ae90720609f37f"
       ],
-      "pagesRead": 3,
-      "nextPage": 4,
+      "pagesRead": 4,
+      "nextPage": 5,
       "status": "needs-more-history",
       "nextAction": "Fetch the next commit-history page."
     },
