@@ -80,6 +80,29 @@ function isOutsideSafeWaterfrontSurface(x, z, radius) {
     z - radius >= 37 &&
     z + radius <= 55;
 
+  // The five existing waterfront estate approaches are physical timber
+  // walkways built by dockLuxuryOverhaul.js. Their centers are aligned to
+  // the five estate fronts; each walkway runs from the central dock toward
+  // the east side of its building. Keep the player capsule on that visible
+  // surface and allow entry into the existing estate footprint.
+  const ESTATE_Z_CENTERS = [-50, -35, -20, -5, 10];
+  const onEstateApproach = ESTATE_Z_CENTERS.some(centerZ =>
+    x - radius >= -12.0 &&
+    x + radius <= -5.0 &&
+    z - radius >= centerZ - 1.0 &&
+    z + radius <= centerZ + 1.0
+  );
+
+  // Existing estate shells occupy roughly 9 x 7 world units at x=-16.
+  // This walkable allowance makes the side doorway/room reachable without
+  // opening the surrounding water or changing any estate positions.
+  const insideEstateEntryFootprint = ESTATE_Z_CENTERS.some(centerZ =>
+    x - radius >= -20.0 &&
+    x + radius <= -12.0 &&
+    z - radius >= centerZ - 3.0 &&
+    z + radius <= centerZ + 3.0
+  );
+
   const onConnectedSurface =
     onLeftShore ||
     onRightShore ||
@@ -88,7 +111,9 @@ function isOutsideSafeWaterfrontSurface(x, z, radius) {
     onDockBoardwalkConnector ||
     onHQDockSpur ||
     atHQElevatorThreshold ||
-    onStreetWalkway;
+    onStreetWalkway ||
+    onEstateApproach ||
+    insideEstateEntryFootprint;
 
   // Only enforce this boundary in the existing stage/marina zone.
   const withinWaterfrontZone =
