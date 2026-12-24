@@ -93,3 +93,12 @@ Other exact-head evidence for PR #309: Development Engine Tests passed (run [515
 5. Reconcile all stale ledger rows and attach per-PR CI/preview/source evidence, including intermediate failure causes where relevant.
 6. Re-run Change Scope Guard after the PR #309 description correction and wait for follow-up Development Engine Tests to finish.
 7. Create one final draft Slice 0 PR with the exact changed-file list and evidence pack only after these gates are closed or explicitly marked owner-deferred.
+
+
+## Latest reconciliation checkpoint — 2026-12-24
+
+- Current `main` remains `6134353c9d0e45ca3820db031a094abda682c310` at the time of this check.
+- Follow-up branch current head: `304868070b8dcb4e2061a0299fed8950d037e86d`; compare: 40 commits ahead, 0 behind, 28 changed files. The branch includes the #309 and #310 foundation history plus Slice 0 follow-up; it is isolated and unmerged.
+- PR #309 remains open and draft. Its exact 18-file scope is corrected, and the Change Scope Guard now passes (run [51556058159](https://github.com/lambocityyachtclub-png/lambo-city-records/actions/runs/51556058159)). Its Development Engine Tests and Preview Baseline Guard passed on the exact #309 head as recorded above.
+- The follow-up branch Development Engine Tests passed on the prior head `cb2bd1d3ffdaada8803a4de27a8d7da7cc37c2ee` (run [51555936279](https://github.com/lambocityyachtclub-png/lambo-city-records/actions/runs/51555936279)); the Preview Baseline Guard also passed on that head (run [51555936261](https://github.com/lambocityyachtclub-png/lambo-city-records/actions/runs/51555936261)). A further conflict-register test was added afterward at `304868070b8dcb4e2061a0299fed8950d037e86d`; no test result is yet available for that latest head.
+- No final Slice 0 PR was opened because F01 is still incomplete, F02's live 401/owner-session proof is outstanding, and F03 blocks are not yet enforced by the planner. The current branch is a working candidate, not an approval-ready package.
