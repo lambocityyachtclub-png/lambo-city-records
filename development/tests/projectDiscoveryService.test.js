@@ -33,9 +33,12 @@ test("the canonical Living Blueprint is valid and enforces the owner-governed fo
   unsafe.autonomyPolicy.forbidden = unsafe.autonomyPolicy.forbidden.filter(item =>
     item !== "Self-authorizing new permissions."
   );
+  unsafe.architecture.blockchain.notAuthorizedByThisBlueprint = [];
+
   const errors = validateLivingProjectBlueprint(unsafe);
   assert.ok(errors.some(error => /observer mode/.test(error)));
   assert.ok(errors.some(error => /Self-authorization/.test(error)));
+  assert.ok(errors.some(error => /Token issuance/.test(error)));
 });
 
 test("Living Blueprint loader rejects paths outside the project root and freezes the loaded record", async () => {
@@ -65,7 +68,7 @@ test("Project Discovery returns the persistent Living Blueprint with a bounded r
     assert.equal(report.master.discoveredSourceFiles.includes("LAMBO_CITY_NORTHSTAR.md"), true);
     assert.equal(report.livingBlueprint.blueprintId, "lambo-city");
     assert.equal(report.livingBlueprint.blueprintVersion, "1.0.0");
-    assert.match(report.livingBlueprint.mission.statement, /evolve safely/);
+    assert.match(report.livingBlueprint.mission.statement, /evolving safely/);
     assert.equal(report.livingBlueprint.platformBoundary.technologyBrand, "ALIVE");
     assert.equal(report.livingBlueprint.platformBoundary.firstProject, "lambo-city");
     assert.equal(report.livingBlueprint.architecture.characterIntegration.status, "planned-adapter-integration");
