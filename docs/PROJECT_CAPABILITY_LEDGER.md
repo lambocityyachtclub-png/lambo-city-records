@@ -1,35 +1,33 @@
 # LAMBO CITY — Project Capability Ledger
 
-**Audit status:** IN PROGRESS. This is an evidence ledger, not a release approval.  
-**Last updated:** 2026-12-04 (repository activity may display 2026-12-05 UTC).  
-**Repository:** lambocityyachtclub-png/lambo-city-records.
+**Audit status:** IN PROGRESS — Slice 0 interim draft; not an approval or release record.  
+**Last reconciled:** 2026-12-24 (owner decision comment `8027983391`).  
+**Repository:** `lambocityyachtclub-png/lambo-city-records`.  
+**Current main SHA verified in this run:** `6134353c9d0e45ca3820db031a094abda682c310`.
 
 ## 1. Current production and recovery state
 
-**There is currently no owner-approved rollback point identified. Do not treat the live site or commit 08c4633 as the correct recovery point.**
+**No owner-approved rollback point is established by the evidence reviewed here.** The baseline reference in PR #309 is not an owner-approved rollback point and is not a full recovery copy.
 
-- The three public aliases currently resolve to deployment dpl_6eMo3AiXjk9KzpbMRhPdst841PR2, built from commit 08c463335de6ea4d12cbffb625714c2b47bc8f23:
-  - www.lambocityrecords.com
-  - lambocityrecords.com
-  - lambo-city-records.vercel.app
-- The owner explicitly rejected this deployment as the correct rollback point. It is a preserved live snapshot only, not an approved recovery target.
-- Current GitHub main is c35358f0788be4c22d70c4d518018d40ebda2ced. Its application runtime source is unchanged from 08c4633; the intervening main commit is documentation-only.
-- Vercel deployment dpl_B8fh8iGBpvm3NY5EvKpqWoHKqcGZ is a READY production-target build of that documentation-only main commit. It was not assigned to the public aliases and contains no new application runtime.
-- **Production incident:** deployment dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC was created with target=production from integration/complete-project-reconciliation-2026-12-04 at commit 582b1390114ba54b5183cb3f4e7489c0403abc33. The three public aliases were briefly assigned to it even though this was an assistant-generated, unapproved integration branch. That assignment was reversed; all three aliases were verified back on dpl_6eMo3AiXjk9KzpbMRhPdst841PR2. Preserve dpl_Da4q and its branch for investigation, but never treat it as an approved release.
-- safety/approved-pre-walk-of-fame-2026-12-04 points to 08c4633. safety/production-baseline-2026-12-04 points to ccaf7ba. Both are preserved snapshots only; neither is an owner-approved rollback point.
-- The earlier Walk-of-Fame deployment dpl_34WFv77bu6MQFqLVEq3uZaGzan4P is not assigned to the public aliases. Do not reintroduce the stars.
-- No complete, reconciled project candidate has been deployed to the public aliases.
+- The previously recorded public-alias mapping to deployment `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` / source commit `08c463335de6ea4d12cbffb625714c2b47bc8f23` is a historical observation from the earlier ledger. This run did not independently query Vercel's current alias/deployment state; do not present that mapping as freshly verified.
+- The previously recorded production-target build `dpl_B8fh8iGBpvm3NY5EvKpqWoHKqcGZ` and the prior alias-reassignment incident involving `dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC` remain historical investigation records, not release or rollback authorization.
+- The bootstrap reference in PR #309 (`dpl_6eMo3AiXjk9KzpbMRhPdst841PR2`, source `08c4633...`) is explicitly reference-only.
+- Do not reset, promote, reassign aliases, deploy, or roll back based on this ledger. Production state must be freshly reconciled from Vercel before any release decision.
 
-**Release rule:** do not reset, promote, reassign aliases, or deploy a proposed recovery until the capability ledger is complete, the exact candidate has passed its checks, and the owner approves that exact commit.
+## 2. Repository inventory — refreshed metadata snapshot
 
-## 2. Repository inventory
+The inventory artifact `docs/evidence/alive-slice0-repository-inventory-2026-12-24.json` was read from the Slice 0 branch and its internal counts were checked:
 
-- All Git branch-list pages were enumerated: 274 unique branch refs (100 + 100 + 74 + 0).
-- GitHub reports 94 open pull requests.
-- Targeted comparisons have been performed for the major World System, Visual Engine, Studio, ALIVE identity/Companion, dock, stage, and creator branches.
-- The branch-name inventory is exhaustive for the observed repository state. The head-SHA/unique-commit comparison is not yet exhaustive for every branch; relevant branches remain under review.
-- A tag inventory has not been verified. The available GitHub connector does not expose a tag-list operation in this workflow; do not claim tag enumeration is complete.
-- Do not use the earlier 265-branch count or claim the full branch-head audit is complete.
+- **357 branch refs** recorded.
+- **347 unique branch head SHAs** computed from those 357 records.
+- **142 open pull requests** recorded.
+- The JSON contains 357 branch entries and 142 PR metadata entries. Its scope note explicitly says this is inventory evidence, **not** a complete capability-by-capability disposition of every open PR.
+- The branch and PR metadata snapshot is dated 2026-12-24. It is not a guarantee that refs or PR states remain unchanged after capture; refresh it immediately before final Slice 0 approval.
+- The owner-required F01 disposition of every one of the 142 PRs and 347 unique branch heads is **NOT COMPLETE**. The prior inspection of PRs #299–#308 is targeted evidence only. Unique capabilities, changed paths, dependencies, duplicate work, abandoned work, and next actions still need per-item review and evidence links.
+- Deployment inventory is also **NOT COMPLETE**: this run did not enumerate all Vercel deployments, aliases, preview/prod targets, commit ancestry, or their relationship to the 142 PRs. Do not mark F01 complete.
+- A repository tag inventory has not been verified; no tag-list operation was available in the connector workflow used for this audit.
+
+**F01 status: PARTIAL / BLOCKING.** Counts and metadata snapshot are present; exhaustive per-PR/per-head disposition and deployment provenance are not.
 
 ## 3. Current main: runtime-connected work to preserve
 
