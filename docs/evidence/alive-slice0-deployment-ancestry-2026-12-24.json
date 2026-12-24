@@ -8,10 +8,10 @@
     "deploymentRecords": 1375,
     "distinctBranchRefs": 223,
     "branchesWithHeadSha": 223,
-    "branchesPending": 16,
-    "matchedDeploymentCommitShas": 1178,
-    "unmatchedDeploymentCommitShas": 156,
-    "branchesProcessed": 207,
+    "branchesPending": 4,
+    "matchedDeploymentCommitShas": 1190,
+    "unmatchedDeploymentCommitShas": 144,
+    "branchesProcessed": 215,
     "branchesNeedingMoreHistory": 4,
     "historicalOrDivergedBranches": 0
   },
@@ -7129,14 +7129,14 @@
       "deploymentCommitShas": [
         "79dd6385f4d21f208f1b009ad072f32f47bb4d1f"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "79dd6385f4d21f208f1b009ad072f32f47bb4d1f"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history."
     },
     {
       "branch": "feat/alive-local-first-core",
@@ -7147,14 +7147,14 @@
       "deploymentCommitShas": [
         "874126cca58d42b8186e54a154284e04008d4ecf"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "874126cca58d42b8186e54a154284e04008d4ecf"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history."
     },
     {
       "branch": "feat/alive-implementation-readiness-map",
@@ -7165,14 +7165,14 @@
       "deploymentCommitShas": [
         "d0960b64a8e59fd4b7c09668363a11b4eefd14dd"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "d0960b64a8e59fd4b7c09668363a11b4eefd14dd"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history."
     },
     {
       "branch": "feat/alive-department-source-verification",
@@ -7183,14 +7183,14 @@
       "deploymentCommitShas": [
         "4c24f00c71885cb2ede4e8525cf057edda72898d"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "4c24f00c71885cb2ede4e8525cf057edda72898d"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history."
     },
     {
       "branch": "feat/alive-department-blueprints",
@@ -7201,14 +7201,14 @@
       "deploymentCommitShas": [
         "1c159a0cdc6cf573c6dd0fa1c36b3ac9b2053ec1"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "1c159a0cdc6cf573c6dd0fa1c36b3ac9b2053ec1"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history."
     },
     {
       "branch": "feat/alive-blueprint-reconciliation",
@@ -7219,14 +7219,14 @@
       "deploymentCommitShas": [
         "d728b7d6e402545f9038f498f3111b44509af4c4"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "d728b7d6e402545f9038f498f3111b44509af4c4"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history."
     },
     {
       "branch": "feat/alive-development-worker-foundation",
@@ -7237,14 +7237,14 @@
       "deploymentCommitShas": [
         "9dbefb3ceb4b38e7bba39f3ab4629e831f03a97d"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "9dbefb3ceb4b38e7bba39f3ab4629e831f03a97d"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history."
     },
     {
       "branch": "integration/lc-alive-agentic-worker-2026-11-10",
@@ -7255,14 +7255,14 @@
       "deploymentCommitShas": [
         "fd0af9e3fab7fd9b28b7c6da4dd7f13703333684"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "fd0af9e3fab7fd9b28b7c6da4dd7f13703333684"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history."
     },
     {
       "branch": "integration/lc-alive-release-candidate-2026-11-10",
@@ -7273,14 +7273,14 @@
       "deploymentCommitShas": [
         "33ebbd2d736e2748d2d61460e3009d7c80dd222b"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "33ebbd2d736e2748d2d61460e3009d7c80dd222b"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history."
     },
     {
       "branch": "feature/hero-career-evidence-workflow",
@@ -7291,14 +7291,14 @@
       "deploymentCommitShas": [
         "2a3b202b3b3c6b97a728b804636f7ae6ba7785ae"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "2a3b202b3b3c6b97a728b804636f7ae6ba7785ae"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history."
     },
     {
       "branch": "integration/lc-alive-complete-validation-2026-11-10",
@@ -7309,14 +7309,14 @@
       "deploymentCommitShas": [
         "e4b03b6aea3dfed1dbb173467890710141a63e31"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "e4b03b6aea3dfed1dbb173467890710141a63e31"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history."
     },
     {
       "branch": "planning/lambo-city-alive-blueprint",
@@ -7327,14 +7327,14 @@
       "deploymentCommitShas": [
         "978137a2593a72218e144d2508b37e9a6e218fec"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "978137a2593a72218e144d2508b37e9a6e218fec"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history."
     },
     {
       "branch": "feature/lambo-city-completion",
