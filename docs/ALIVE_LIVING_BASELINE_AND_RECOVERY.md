@@ -66,3 +66,12 @@ ALIVE may inspect, capture, compare, and prepare isolated development branches w
 - Run automated tests and the preview guard in CI.
 - Inspect the first preview in the actual LAMBO CITY experience on desktop and iPad.
 - Complete external asset, configuration-reference, and runtime-data inventory before marking a baseline recovery-ready.
+
+
+## Owner-approved release archive: LAMBO CITY Approved Collection
+
+The separate `development/approved-collection/` catalog is the permanent index of milestones the owner explicitly approved for production and that successfully went live. It is not a dump of every preview or experiment. A successful production deployment event alone is not enough to establish owner approval; uncertain approval identity must fail closed.
+
+Each entry points to the exact deployment, commit, tree, approved summary, changed files, and recovery evidence. Git's content-addressed object model naturally reuses identical file blobs across commits, so the archive should preserve immutable version references and compact manifests rather than making a full duplicate folder for every release. External media/assets that are not in Git require a separate checksummed archive and inventory.
+
+The collection starts empty. The current production reference is not retroactively approved. Future entries remain source-only until external assets, safe configuration references, and required runtime data have been inventoried and an isolated restore test succeeds. Never store secret values. Production rollback remains a separate action requiring explicit owner approval.
