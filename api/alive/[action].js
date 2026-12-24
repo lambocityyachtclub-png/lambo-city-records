@@ -8,7 +8,6 @@ import { createProjectDiscoveryService } from "../../development/blueprints/proj
 
 let pool;
 let controlPlane;
-let projectDiscovery;
 
 function send(res, status, payload) {
   res.statusCode = status;
@@ -57,7 +56,13 @@ function validationStatus(error) {
 
 export const config = { maxDuration: 30 };
 
-export default async function aliveAction(req, res) {
+export function createAliveActionHandler(options = {}) {
+  const authenticateOwner = options.authenticateOwner || authenticateAliveOwner;
+  const discoveryFactory = options.discoveryFactory || createProjectDiscoveryService;
+  const rootDir = options.rootDir || process.cwd();
+  let projectDiscovery;
+
+  return async function aliveAction(req, res) {
   const method = String(req.method || "GET").toUpperCase();
   if (method !== "GET" && method !== "POST") {
     res.setHeader("Allow", "GET, POST");
@@ -66,7 +71,7 @@ export default async function aliveAction(req, res) {
 
   let owner;
   try {
-    owner = await authenticateAliveOwner(req);
+    owner = await authenticateOwner(req);
   } catch {
     return send(res, 503, { error: "ALIVE owner authentication is unavailable." });
   }
@@ -80,11 +85,11 @@ export default async function aliveAction(req, res) {
   if (action === "blueprint" && method === "GET") {
     try {
       if (!projectDiscovery) {
-        projectDiscovery = createProjectDiscoveryService({ rootDir: process.cwd() });
+        projectDiscovery = discoveryFactory({ rootDir });
       }
       const [report, conflictText] = await Promise.all([
         projectDiscovery.scan(),
-        fs.readFile(path.join(process.cwd(), "docs/evidence/alive-slice0-conflict-register-2026-12-24.json"), "utf8")
+        fs.readFile(path.join(rootDir, "docs/evidence/alive-slice0-conflict-register-2026-12-24.json"), "utf8")
       ]);
       return send(res, 200, {
         snapshot: projectDiscovery.getSnapshot(),
@@ -218,4 +223,7 @@ export default async function aliveAction(req, res) {
   }
 
   return send(res, 404, { error: "Unknown ALIVE action." });
+  };
 }
+
+export default createAliveActionHandler();
