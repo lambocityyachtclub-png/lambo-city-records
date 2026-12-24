@@ -20,8 +20,8 @@
     "deploymentPaginationComplete": true,
     "queuedDeployments": 4,
     "buildingDeployments": 1,
-    "prChangedFileListsCompleted": 108,
-    "prChangedFileListsPending": 34
+    "prChangedFileListsCompleted": 120,
+    "prChangedFileListsPending": 22
   },
   "branchHeads": [
     {
@@ -14559,7 +14559,22 @@
         "ALIVE-F25",
         "ALIVE-F28"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "alive/identity/postgresIdentityRepository.js",
+        "development/tests/postgresIdentityRepository.test.js",
+        "docs/ALIVE_POSTGRES_IDENTITY_STORAGE.md",
+        "migrations/002_alive_personal_identities.sql"
+      ],
+      "changedFileCount": 4,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/102/files",
+      "pathAreas": [
+        "alive",
+        "development",
+        "docs",
+        "migrations"
+      ]
     },
     {
       "number": 101,
@@ -14600,7 +14615,23 @@
         "ALIVE-F29",
         "ALIVE-F30"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "alive/identity/identityContract.js",
+        "alive/identity/identityService.js",
+        "development/tests/aliveIdentityContract.test.js",
+        "development/tests/aliveIdentityService.test.js",
+        "docs/ALIVE_OWNER_SCOPED_IDENTITY_SERVICE.md",
+        "docs/ALIVE_PERSONAL_IDENTITY_CONTRACT.md"
+      ],
+      "changedFileCount": 6,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/101/files",
+      "pathAreas": [
+        "alive",
+        "development",
+        "docs"
+      ]
     },
     {
       "number": 99,
@@ -14632,7 +14663,41 @@
         "ALIVE-F25",
         "ALIVE-F28"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/player-account-checks.yml",
+        "api/auth/[...all].js",
+        "api/player/messages.js",
+        "api/player/profile.js",
+        "api/player/recover.js",
+        "api/player/recovery-codes.js",
+        "development/tests/playerAuthOrigin.test.js",
+        "docs/PLAYER_ACCOUNT_FOUNDATION.md",
+        "input.js",
+        "main.js",
+        "migrations/001_player_accounts.sql",
+        "package.json",
+        "playerAccounts.js",
+        "server/auth.js",
+        "server/http.js",
+        "server/origin.js",
+        "server/recovery.js"
+      ],
+      "changedFileCount": 17,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/99/files",
+      "pathAreas": [
+        ".github",
+        "api",
+        "development",
+        "docs",
+        "input.js",
+        "main.js",
+        "migrations",
+        "package.json",
+        "playerAccounts.js",
+        "server"
+      ]
     },
     {
       "number": 96,
@@ -14657,7 +14722,50 @@
         "ALIVE-F26",
         "ALIVE-F32"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/floor2-studio-checks.yml",
+        "STUDIO_WORKFLOW_BLUEPRINT.md",
+        "floor2CitySynth.js",
+        "floor2LiveDrummer.js",
+        "floor2StudioApp.js",
+        "floor2VocalBooth3D.js",
+        "scripts/test-studio-interface-workflow.mjs",
+        "scripts/test-studio-spacebar-transport.mjs",
+        "scripts/test-studio-vocal-piano-integration.mjs",
+        "studioAudioEngine.js",
+        "studioDAWApp.js",
+        "studioDAWArrangementPlayback.js",
+        "studioDAWEditScreen.js",
+        "studioDAWExport.js",
+        "studioDAWWorkspace.js",
+        "studioMultitrackWorkspace.js",
+        "studioProjectPackage.js",
+        "studioRecordingEngine.js",
+        "studioSoundKit.js"
+      ],
+      "changedFileCount": 19,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/96/files",
+      "pathAreas": [
+        ".github",
+        "STUDIO_WORKFLOW_BLUEPRINT.md",
+        "floor2CitySynth.js",
+        "floor2LiveDrummer.js",
+        "floor2StudioApp.js",
+        "floor2VocalBooth3D.js",
+        "scripts",
+        "studioAudioEngine.js",
+        "studioDAWApp.js",
+        "studioDAWArrangementPlayback.js",
+        "studioDAWEditScreen.js",
+        "studioDAWExport.js",
+        "studioDAWWorkspace.js",
+        "studioMultitrackWorkspace.js",
+        "studioProjectPackage.js",
+        "studioRecordingEngine.js",
+        "studioSoundKit.js"
+      ]
     },
     {
       "number": 86,
@@ -14691,7 +14799,54 @@
         "ALIVE-F31",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/visual-engine-syntax.yml",
+        ".github/workflows/world-system-checks.yml",
+        "APARTMENT_SYSTEM_ARCHITECTURE.md",
+        "LAMBO_CITY_MASTER_BLUEPRINT.md",
+        "VISUAL_ENGINE_2_0.md",
+        "cityMap.js",
+        "collision.js",
+        "engine.js",
+        "lighting.js",
+        "main.js",
+        "scripts/test-first-world-district-guardrails.mjs",
+        "scripts/test-waterfront-walkway-continuity.mjs",
+        "sky.js",
+        "visualEngine.js",
+        "visualEngineAtmosphere.js",
+        "visualEngineColor.js",
+        "visualEngineDiagnostics.js",
+        "visualEngineMaterials.js",
+        "visualEnginePostProcessing.js",
+        "visualEngineShadows.js",
+        "water.js"
+      ],
+      "changedFileCount": 21,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/86/files",
+      "pathAreas": [
+        ".github",
+        "APARTMENT_SYSTEM_ARCHITECTURE.md",
+        "LAMBO_CITY_MASTER_BLUEPRINT.md",
+        "VISUAL_ENGINE_2_0.md",
+        "cityMap.js",
+        "collision.js",
+        "engine.js",
+        "lighting.js",
+        "main.js",
+        "scripts",
+        "sky.js",
+        "visualEngine.js",
+        "visualEngineAtmosphere.js",
+        "visualEngineColor.js",
+        "visualEngineDiagnostics.js",
+        "visualEngineMaterials.js",
+        "visualEnginePostProcessing.js",
+        "visualEngineShadows.js",
+        "water.js"
+      ]
     },
     {
       "number": 85,
@@ -14734,7 +14889,26 @@
         "ALIVE-F31",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/world-system-checks.yml",
+        "engine.js",
+        "festivalPaparazzi.js",
+        "heroSecurityDetail.js",
+        "main.js",
+        "scripts/test-hero-security-and-paparazzi.mjs"
+      ],
+      "changedFileCount": 6,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/85/files",
+      "pathAreas": [
+        ".github",
+        "engine.js",
+        "festivalPaparazzi.js",
+        "heroSecurityDetail.js",
+        "main.js",
+        "scripts"
+      ]
     },
     {
       "number": 80,
@@ -14755,7 +14929,16 @@
       "nextAction": "Review PR #80 exact diff, exact-head CI and Preview evidence; verify candidate capabilities not yet mapped; inspect base dependency and owner authorization; then record a specific keep/revise/close/defer disposition.",
       "reviewStatus": "metadata-and-title-classified; exact-diff-semantic-review-pending",
       "candidateCapabilityIds": [],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "docs/LAMBO_CITY_ALIVE_ACCELERATION_STRATEGY.md"
+      ],
+      "changedFileCount": 1,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/80/files",
+      "pathAreas": [
+        "docs"
+      ]
     },
     {
       "number": 76,
@@ -14789,7 +14972,23 @@
         "ALIVE-F31",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/hero-performance-song-sync.yml",
+        ".github/workflows/hero-stage-side-stairs.yml",
+        "heroPerformance.js",
+        "stageMusic.js",
+        "world.js"
+      ],
+      "changedFileCount": 5,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/76/files",
+      "pathAreas": [
+        ".github",
+        "heroPerformance.js",
+        "stageMusic.js",
+        "world.js"
+      ]
     },
     {
       "number": 74,
@@ -14817,7 +15016,28 @@
         "ALIVE-F26",
         "ALIVE-F32"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/creator-safe-hero-studio-access.yml",
+        "api/alive/session.js",
+        "heroInvitation.js",
+        "heroPostPerformance.js",
+        "input.js",
+        "server/alive/security.js",
+        "studioAccess.js"
+      ],
+      "changedFileCount": 7,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/74/files",
+      "pathAreas": [
+        ".github",
+        "api",
+        "heroInvitation.js",
+        "heroPostPerformance.js",
+        "input.js",
+        "server",
+        "studioAccess.js"
+      ]
     },
     {
       "number": 73,
@@ -14852,7 +15072,42 @@
         "ALIVE-F25",
         "ALIVE-F28"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/player-account-checks.yml",
+        "api/auth/[...all].js",
+        "api/player/messages.js",
+        "api/player/profile.js",
+        "api/player/recover.js",
+        "api/player/recovery-codes.js",
+        "docs/PLAYER_ACCOUNT_FOUNDATION.md",
+        "heroInvitation.js",
+        "heroPostPerformance.js",
+        "input.js",
+        "main.js",
+        "migrations/001_player_accounts.sql",
+        "package.json",
+        "playerAccounts.js",
+        "server/auth.js",
+        "server/http.js",
+        "server/recovery.js"
+      ],
+      "changedFileCount": 17,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/73/files",
+      "pathAreas": [
+        ".github",
+        "api",
+        "docs",
+        "heroInvitation.js",
+        "heroPostPerformance.js",
+        "input.js",
+        "main.js",
+        "migrations",
+        "package.json",
+        "playerAccounts.js",
+        "server"
+      ]
     },
     {
       "number": 68,
@@ -14886,7 +15141,66 @@
         "ALIVE-F31",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/world-system-checks.yml",
+        "CONFERENCE_CENTER_COMPLETION_BLUEPRINT.md",
+        "WORLD_SYSTEM_GUIDE.md",
+        "cityMap.js",
+        "player.js",
+        "tests/world-system-node-tests.mjs",
+        "vehicleRoadController.js",
+        "world-district-composer.html",
+        "world-system-preview.html",
+        "worldAccessGate.js",
+        "worldBuilder.js",
+        "worldConnectionBuilder.js",
+        "worldDistrictFactory.js",
+        "worldDistrictProxyBuilder.js",
+        "worldDistrictSchema.js",
+        "worldDistrictStreaming.js",
+        "worldDistricts/conferenceCenter.js",
+        "worldNavigation.js",
+        "worldParcelBuilder.js",
+        "worldStreaming.js",
+        "worldSystem.js",
+        "worldSystemHost.js",
+        "worldSystemRuntime.js",
+        "worldTerrainBuilder.js",
+        "worldTerrainMath.js",
+        "worldVehicleRoadRules.js"
+      ],
+      "changedFileCount": 26,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/68/files",
+      "pathAreas": [
+        ".github",
+        "CONFERENCE_CENTER_COMPLETION_BLUEPRINT.md",
+        "WORLD_SYSTEM_GUIDE.md",
+        "cityMap.js",
+        "player.js",
+        "tests",
+        "vehicleRoadController.js",
+        "world-district-composer.html",
+        "world-system-preview.html",
+        "worldAccessGate.js",
+        "worldBuilder.js",
+        "worldConnectionBuilder.js",
+        "worldDistrictFactory.js",
+        "worldDistrictProxyBuilder.js",
+        "worldDistrictSchema.js",
+        "worldDistrictStreaming.js",
+        "worldDistricts",
+        "worldNavigation.js",
+        "worldParcelBuilder.js",
+        "worldStreaming.js",
+        "worldSystem.js",
+        "worldSystemHost.js",
+        "worldSystemRuntime.js",
+        "worldTerrainBuilder.js",
+        "worldTerrainMath.js",
+        "worldVehicleRoadRules.js"
+      ]
     },
     {
       "number": 64,
@@ -14927,7 +15241,27 @@
         "ALIVE-F29",
         "ALIVE-F30"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/alive-local-owner-workspace-browser.yml",
+        "alive.css",
+        "alive.html",
+        "alive.js",
+        "development/runtime/README.md",
+        "development/runtime/createLocalAliveControlPlane.js",
+        "development/storage/indexedDbDevelopmentStorage.js",
+        "development/tests/browser/localAliveWorkspace.browser.mjs"
+      ],
+      "changedFileCount": 8,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/64/files",
+      "pathAreas": [
+        ".github",
+        "alive.css",
+        "alive.html",
+        "alive.js",
+        "development"
+      ]
     },
     {
       "number": 55,
