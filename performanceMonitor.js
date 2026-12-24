@@ -165,6 +165,7 @@ export default {
         "CORE READY   " + elapsedFromNavigation(window.__lamboCityCoreReadyAt),
         "FIRST RENDER " + elapsedFromNavigation(window.__lamboCityFirstRenderAt),
         "FIRST MOVE   " + elapsedFromNavigation(window.__lamboCityFirstMovementAt),
+        "BASE WORLD   " + elapsedFromNavigation(window.__lamboCityBaseWorldReadyAt),
         "WORLD READY  " + (snapshot.worldReadyMs === null ? "pending" : snapshot.worldReadyMs + " ms"),
         "SLOW STARTUP " + slowStartup,
         "HOT UPDATES  " + hotUpdateText,
