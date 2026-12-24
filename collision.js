@@ -80,6 +80,28 @@ function isOutsideSafeWaterfrontSurface(x, z, radius) {
     z - radius >= 37 &&
     z + radius <= 55;
 
+  // The five existing waterfront estate approaches are physical timber
+  // walkways built by dockLuxuryOverhaul.js. Their centers are aligned to
+  // the five estate fronts; each walkway runs from the central dock toward
+  // the east side of its building. Keep the player capsule on that visible
+  // surface and allow entry into the existing estate footprint.
+  const ESTATE_Z_CENTERS = [-50, -35, -20, -5, 10];
+  const onEstateApproach = ESTATE_Z_CENTERS.some(centerZ =>
+    x - radius >= -12.0 &&
+    x + radius <= -5.0 &&
+    z - radius >= centerZ - 1.0 &&
+    z + radius <= centerZ + 1.0
+  );
+
+  // Existing estate shells occupy roughly 9 x 7 world units at x=-16.
+  // This walkable allowance makes the side doorway/room reachable without
+  // opening the surrounding water or changing any estate positions.
+  const insideCreatorStudioInterior =
+    x - radius >= -20.0 &&
+    x + radius <= -11.2 &&
+    z - radius >= -23.0 &&
+    z + radius <= -17.0;
+
   const onConnectedSurface =
     onLeftShore ||
     onRightShore ||
@@ -88,7 +110,9 @@ function isOutsideSafeWaterfrontSurface(x, z, radius) {
     onDockBoardwalkConnector ||
     onHQDockSpur ||
     atHQElevatorThreshold ||
-    onStreetWalkway;
+    onStreetWalkway ||
+    onEstateApproach ||
+    insideCreatorStudioInterior;
 
   // Only enforce this boundary in the existing stage/marina zone.
   const withinWaterfrontZone =
@@ -845,21 +869,41 @@ export default {
     // WATERFRONT ESTATES
     // ========================================================
 
-    [-50, -35, -20, -5].forEach(
+    [-50, -35, -5].forEach(
       z => {
-
-        this.registerBox(
-          `estate_${z}`,
-          {
-            x: -16,
-            z,
-            width: 9,
-            depth: 7
-          }
-        );
-
+        this.registerBox(`estate_${z}`, {
+          x: -16,
+          z,
+          width: 9,
+          depth: 7
+        });
       }
     );
+
+    // Music Estate is the Preview candidate for the public Creator Studio.
+    // Its existing east-side timber walkway reaches a real 2.2-unit doorway.
+    // Register only the architectural wall segments so the character can
+    // enter through that opening while remaining inside the cabin.
+    this.registerBox("creatorStudioWestWall", {
+      x: -20.25, z: -20, width: 0.5, depth: 7,
+      minY: 0, maxY: 4.5, level: "creator-studio"
+    });
+    this.registerBox("creatorStudioNorthWall", {
+      x: -16, z: -23.25, width: 9, depth: 0.5,
+      minY: 0, maxY: 4.5, level: "creator-studio"
+    });
+    this.registerBox("creatorStudioSouthWall", {
+      x: -16, z: -16.75, width: 9, depth: 0.5,
+      minY: 0, maxY: 4.5, level: "creator-studio"
+    });
+    this.registerBox("creatorStudioEastWallFront", {
+      x: -11.75, z: -22.3, width: 0.5, depth: 2.4,
+      minY: 0, maxY: 4.5, level: "creator-studio"
+    });
+    this.registerBox("creatorStudioEastWallRear", {
+      x: -11.75, z: -17.7, width: 0.5, depth: 2.4,
+      minY: 0, maxY: 4.5, level: "creator-studio"
+    });
 
 
     // ========================================================

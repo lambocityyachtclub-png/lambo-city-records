@@ -67,6 +67,7 @@ engine.registerSystems({
   recordsHQFloor1: undefined,
   recordsHQFloor2Studio: undefined,
   floor2StudioApp: undefined,
+  creatorStudio: undefined,
   floor2InstrumentApp: undefined,
   floor2DrumStation: undefined,
   floor2StudioNavigation: undefined,
@@ -167,6 +168,7 @@ const startupStages = [
   [
     ["recordsHQFloor2Studio", () => import("./recordsHQFloor2Studio.js")],
     ["floor2StudioApp", () => import("./floor2StudioApp.js"), "sceneContext"],
+    ["creatorStudio", () => import("./creatorStudio.js"), "sceneContext"],
     ["floor2InstrumentApp", () => import("./floor2InstrumentApp.js"), "sceneContext"],
     ["floor2DrumStation", () => import("./floor2DrumStation.js"), "sceneContext"]
   ],
