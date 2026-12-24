@@ -218,9 +218,9 @@ function renderBlueprintDiscovery(payload) {
   const safety = report.safety || {};
   const totals = [
     ["DEPARTMENTS", summary.departmentCount ?? departments.length],
-    ["SOURCE FILES", summary.sourceFileCount ?? "—"],
-    ["RUNTIME REACHABLE", summary.runtimeConnectedSourceFileCount ?? "—"],
-    ["UNRESOLVED REFERENCES", graph.summary?.unresolvedLocalReferences ?? unresolved.length]
+    ["SOURCE FILES", summary.sourceFiles ?? "—"],
+    ["RUNTIME REACHABLE", departments.reduce((total, item) => total + (item.runtimeConnectedSourceFiles || []).length, 0)],
+    ["UNRESOLVED REFERENCES", graph.summary?.unresolvedLocalEdges ?? unresolved.length]
   ];
   root.innerHTML =
     '<div class="meta">STATUS: ' + escapeHTML(report.status || "unknown") +
@@ -239,7 +239,7 @@ function renderBlueprintDiscovery(payload) {
       '</span></div><p>SOURCE: ' + escapeHTML((department.sourceFiles || []).length) +
       ' · TESTS: ' + escapeHTML((department.testFiles || []).length) +
       ' · RUNTIME CONNECTED: ' + escapeHTML((department.runtimeConnectedSourceFiles || []).length) +
-      ' · NOT STATICALY REACHABLE: ' + escapeHTML((department.notStaticallyReachableSourceFiles || []).length) +
+      ' · NOT STATically REACHABLE: ' + escapeHTML((department.notStaticallyReachableSourceFiles || []).length) +
       '</p><p>' + escapeHTML((department.notes || []).join(" ")) + '</p></article>'
     ).join("") +
     (unresolved.length ? '<article class="item"><h3>Unresolved local references</h3>' +
