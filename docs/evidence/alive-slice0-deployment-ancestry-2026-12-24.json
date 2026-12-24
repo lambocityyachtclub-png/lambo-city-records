@@ -9,10 +9,10 @@
     "distinctBranchRefs": 223,
     "branchesWithHeadSha": 223,
     "branchesPending": 0,
-    "matchedDeploymentCommitShas": 1194,
-    "unmatchedDeploymentCommitShas": 140,
-    "branchesProcessed": 223,
-    "branchesNeedingMoreHistory": 4,
+    "matchedDeploymentCommitShas": 1333,
+    "unmatchedDeploymentCommitShas": 1,
+    "branchesProcessed": 222,
+    "branchesNeedingMoreHistory": 1,
     "historicalOrDivergedBranches": 0
   },
   "branchHistories": [
@@ -68,9 +68,7 @@
         "66a2a2c6269cd603e0d20d0f3e69ef8c0c751e5b",
         "59544a0f630f7f02deb358ad44037033817a79ef",
         "dad45f3484ea1c4426e79cd300b2391f9496c894",
-        "20dbaaf5256bf23a0bf0fb1835aa9c6b60d7dc36"
-      ],
-      "missingCommitShas": [
+        "20dbaaf5256bf23a0bf0fb1835aa9c6b60d7dc36",
         "0cee09621d513cd5e03d75c423ebe84acd9e4335",
         "304868070b8dcb4e2061a0299fed8950d037e86d",
         "2c9639fe64c52d304954a58023af80b5e9558807",
@@ -87,10 +85,11 @@
         "15713231a04963b0a25584d3ff7384bdd4557411",
         "fe8168f4224b938062096a65de25a0881209589f"
       ],
-      "pagesRead": 1,
-      "nextPage": 2,
-      "status": "needs-more-history",
-      "nextAction": "Fetch next commit-history page until every deployment SHA is found or history ends."
+      "missingCommitShas": [],
+      "pagesRead": 2,
+      "nextPage": 3,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history."
     },
     {
       "branch": "alive/slice-0-functional-reconciliation-2026-12-24",
@@ -1421,10 +1420,7 @@
         "f10d1e7d66f030b835e2d6df4b3248a4aec1cbb1",
         "de1811f206b4d23faf6cbac6fe761b440b61dcd7",
         "29aac56ec3f640bd495b57a8696147ac68d22383",
-        "a6b85ad69a11bbac1913e8f23b7cf3d7cf099168"
-      ],
-      "missingCommitShas": [
-        "a2fe8d7096c10e36ffc2f2f3f9ae90720609f37f",
+        "a6b85ad69a11bbac1913e8f23b7cf3d7cf099168",
         "86d37f643f57d5ce61318e36b88c018b83980807",
         "50d7cb479b613ba110b17dae7972598912bbc648",
         "28b90ff5475a7034cf8bbee96d07dfa8fea60cc6",
@@ -1441,10 +1437,13 @@
         "53f997268f05897abef42e6c9fe5ef63298d7101",
         "cf8f75f4aa54fd3ecb38858f6605dc4b945335e0"
       ],
-      "pagesRead": 1,
-      "nextPage": 2,
+      "missingCommitShas": [
+        "a2fe8d7096c10e36ffc2f2f3f9ae90720609f37f"
+      ],
+      "pagesRead": 2,
+      "nextPage": 3,
       "status": "needs-more-history",
-      "nextAction": "Fetch next commit-history page until every deployment SHA is found or history ends."
+      "nextAction": "Fetch the next commit-history page and continue until all deployment SHAs are found or history ends."
     },
     {
       "branch": "docs/lambo-city-working-agreement-2026-12-20",
@@ -2193,9 +2192,7 @@
         "1cb8f594902aa9dc839aee022ae1369b73e3ccc1",
         "03dc4ac67ecdbf1d3c076ae85f4c88b5147719ae",
         "01c01307bfd03e898c980b2dc878ed6cf1baa6f2",
-        "c68931a1a2bd7e3c629526fc2901755564de9a7b"
-      ],
-      "missingCommitShas": [
+        "c68931a1a2bd7e3c629526fc2901755564de9a7b",
         "b48372d43dbebf9dd378d7e9da5bc9fa9c702176",
         "80d63c8787cb6395cdc9b96a0f6305724915a65a",
         "21019d7f5855d53a04250b84562b4a463bb22188",
@@ -2274,10 +2271,11 @@
         "6606ba3e0e80b716cbae3db1b0612001e527567a",
         "f687f37ab90271bda8e081c222b434bda1025953"
       ],
-      "pagesRead": 1,
-      "nextPage": 2,
-      "status": "needs-more-history",
-      "nextAction": "Fetch next commit-history page until every deployment SHA is found or history ends."
+      "missingCommitShas": [],
+      "pagesRead": 2,
+      "nextPage": 3,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history."
     },
     {
       "branch": "feature/grand-promenade-luxury-materials-2026-12-16",
@@ -4691,9 +4689,7 @@
         "869d0021cd4c73a141885dd7c47231eb11c48a87",
         "4d1f683412059417a55ffa75dddcb006f2c2400e",
         "7268012aea3c39567e5211e967c9493a38daa37f",
-        "dc0047d89831e87568d1aa975567cb0a82d69bec"
-      ],
-      "missingCommitShas": [
+        "dc0047d89831e87568d1aa975567cb0a82d69bec",
         "4368e80d4fa8e56529da683cc86c269255055127",
         "ccd79a332ed704017124e31ca4683c7fda431898",
         "de798c4e4ca35b549d2e4c89902f9dd21fe4afb8",
@@ -4727,10 +4723,11 @@
         "ed80b826b4a1253aa93cef9e2be54333fec42a61",
         "83465f91409812aab19bed44d54ca8b39d885bd1"
       ],
-      "pagesRead": 1,
-      "nextPage": 2,
-      "status": "needs-more-history",
-      "nextAction": "Fetch next commit-history page until every deployment SHA is found or history ends."
+      "missingCommitShas": [],
+      "pagesRead": 2,
+      "nextPage": 3,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history."
     },
     {
       "branch": "alive/identity-runtime-adapter-mainline-2026-11-28",
