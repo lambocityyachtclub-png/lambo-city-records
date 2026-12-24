@@ -216,3 +216,10 @@ These changes are not in current main. They were briefly included in the unappro
 - F02 owner-console discovery proof: **not complete**.
 - F03 conflict register: **documented conflicts present; automated conflict surfacing not implemented**.
 - No PR merged, no production deployment, no paid AI, no autonomous action.
+
+
+### Live repository inventory snapshot
+
+A fresh paginated GitHub API read on 2026-12-24 returned **357 branch refs**, **347 unique branch head SHAs**, and **142 open pull requests**. The earlier functional-standard counts (355 branches / 141 open PRs) are therefore dated and no longer current. The exact branch names/head SHAs and open-PR metadata are preserved in `docs/evidence/alive-slice0-repository-inventory-2026-12-24.json`.
+
+This completes the paginated inventory count and metadata capture, but not the required capability-by-capability review of all 142 open PRs or file-level comparison of every unique branch head. F01 remains **partial** until those dispositions are complete.
