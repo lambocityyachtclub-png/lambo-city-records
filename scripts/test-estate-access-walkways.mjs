@@ -64,5 +64,7 @@ assert.ok(main.includes('["creatorStudio", () => import("./creatorStudio.js"), "
   "The Creator Studio module must be registered in staged world startup.");
 assert.ok(dock.includes('group.name = "lamboCityMusicEstate"'),
   "The Creator Studio candidate must attach to the existing Music Estate.");
+assert.ok(dock.includes('createPlaqueTexture("CREATOR STUDIO"'),
+  "The exterior doorway must be clearly labeled Creator Studio.");
 
 console.log("Estate paths, Creator Studio doorway, and shared-DAW wiring checks passed.");
