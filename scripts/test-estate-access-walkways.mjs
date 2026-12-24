@@ -16,7 +16,7 @@ for (const z of estateZCenters) {
   );
 
   assert.equal(
-    z === -20 ? Collision.isBlocked(-16, z, 0.4, 1.3) : true,
+    Collision.isBlocked(-16, z, 0.4, 1.3),
     z === -20 ? false : true,
     z === -20
       ? "The Creator Studio interior must be walkable."
