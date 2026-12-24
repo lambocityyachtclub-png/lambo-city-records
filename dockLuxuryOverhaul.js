@@ -754,6 +754,63 @@ function buildEstateLandscaping(
 // ESTATE
 // ============================================================
 
+function buildMusicEstateShell(materials) {
+  const shell = new THREE.Group();
+  shell.name = "lamboCityMusicEstateShell";
+
+  const floor = new THREE.Mesh(
+    new THREE.BoxGeometry(8.7, 0.22, 6.7),
+    materials.estateBody
+  );
+  floor.position.y = 0.11;
+  floor.receiveShadow = true;
+  shell.add(floor);
+
+  const wall = (name, width, height, depth, x, y, z) => {
+    const mesh = new THREE.Mesh(
+      new THREE.BoxGeometry(width, height, depth),
+      materials.estateBody
+    );
+    mesh.name = name;
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    shell.add(mesh);
+  };
+
+  // Three closed sides plus the west wall. The east side is split around
+  // a clear pedestrian doorway that aligns with the existing timber spur.
+  wall("creatorStudioWestWall", 0.35, 4.5, 7, -4.325, 2.25, 0);
+  wall("creatorStudioNorthWall", 8.7, 4.5, 0.35, 0, 2.25, -3.325);
+  wall("creatorStudioSouthWall", 8.7, 4.5, 0.35, 0, 2.25, 3.325);
+  wall("creatorStudioEastWallFront", 0.35, 4.5, 2.6, 4.325, 2.25, -2.2);
+  wall("creatorStudioEastWallRear", 0.35, 4.5, 2.6, 4.325, 2.25, 2.2);
+  wall("creatorStudioDoorHeader", 0.35, 1.6, 2.2, 4.325, 3.7, 0);
+
+  const trim = new THREE.MeshStandardMaterial({
+    color: 0xb78a42,
+    metalness: 0.8,
+    roughness: 0.28
+  });
+  [-1.12, 1.12].forEach(z => {
+    const post = new THREE.Mesh(
+      new THREE.BoxGeometry(0.16, 2.9, 0.16),
+      trim
+    );
+    post.position.set(4.48, 1.45, z);
+    shell.add(post);
+  });
+
+  const threshold = new THREE.Mesh(
+    new THREE.BoxGeometry(0.75, 0.08, 2.2),
+    trim
+  );
+  threshold.position.set(4.55, 0.17, 0);
+  shell.add(threshold);
+
+  return shell;
+}
+
 function buildEstate(
   x,
   z,
@@ -764,18 +821,24 @@ function buildEstate(
   const group =
     new THREE.Group();
 
+  if (theme.name === "MUSIC ESTATE") {
+    group.name = "lamboCityMusicEstate";
+  }
+
   // ----------------------------------------------------------
   // MAIN STRUCTURE
   // ----------------------------------------------------------
 
-  const floor1 = new THREE.Mesh(
-    geometries.estateBase,
-    materials.estateBody
-  );
-
-  floor1.position.y = 2.25;
-
-  group.add(floor1);
+  if (theme.name === "MUSIC ESTATE") {
+    group.add(buildMusicEstateShell(materials));
+  } else {
+    const floor1 = new THREE.Mesh(
+      geometries.estateBase,
+      materials.estateBody
+    );
+    floor1.position.y = 2.25;
+    group.add(floor1);
+  }
 
   // ----------------------------------------------------------
   // LOWER GLASS
