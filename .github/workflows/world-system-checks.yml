@@ -129,6 +129,8 @@ on:
       - "dock.js"
       - "dockPath.js"
       - "dockLuxuryOverhaul.js"
+      - "collision.js"
+      - "scripts/test-estate-access-walkways.mjs"
       - "grandStagePier.js"
       - "dockMaterialPalette.js"
       - "sidewalkSurface.js"
