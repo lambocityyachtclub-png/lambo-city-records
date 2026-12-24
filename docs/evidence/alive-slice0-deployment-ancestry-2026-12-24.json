@@ -1440,10 +1440,10 @@
       "missingCommitShas": [
         "a2fe8d7096c10e36ffc2f2f3f9ae90720609f37f"
       ],
-      "pagesRead": 2,
-      "nextPage": 3,
+      "pagesRead": 3,
+      "nextPage": 4,
       "status": "needs-more-history",
-      "nextAction": "Fetch the next commit-history page and continue until all deployment SHAs are found or history ends."
+      "nextAction": "Fetch the next commit-history page."
     },
     {
       "branch": "docs/lambo-city-working-agreement-2026-12-20",
