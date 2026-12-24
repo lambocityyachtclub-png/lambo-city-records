@@ -253,6 +253,8 @@ test("Development System initializes all modules", async () => {
   assert.equal(snapshot.registry.modules.some(module => module.id === "alive-local-performance-advisor"), true);
   assert.equal(snapshot.projectDiscovery.configured, true);
   assert.equal(snapshot.projectDiscovery.enabled, true);
+  const discoveryModule = snapshot.registry.modules.find(module => module.id === "alive-project-discovery");
+  assert.ok(discoveryModule.capabilities.includes("living-project-blueprint-context"));
   assert.equal(snapshot.livingContractEngine.enabled, true);
   assert.equal(snapshot.livingContractEngine.executionEnabled, false);
   assert.equal(snapshot.contracts.length, 7);
@@ -328,6 +330,8 @@ test("Development System exposes read-only project discovery", async () => {
   const report = await system.discoverProject();
   assert.equal(report.status, "discovery-only");
   assert.equal(report.summary.departmentCount, 10);
+  assert.equal(report.livingBlueprint.blueprintId, "lambo-city");
+  assert.equal(report.livingBlueprint.platformBoundary.technologyBrand, "ALIVE");
   assert.equal(report.safety.readOnly, true);
   assert.equal(report.safety.tasksCreated, false);
   assert.equal(Object.hasOwn(report, "inventory"), false);
