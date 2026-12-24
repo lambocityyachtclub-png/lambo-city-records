@@ -83,3 +83,16 @@ test("current public alias provenance is distinct from PR 309 and canceled main 
   assert.equal(alias.currentMainProductionRecord.state, "CANCELED");
   assert.equal(alias.limitation.includes("does not select an owner-approved recovery baseline"), true);
 });
+
+test("small owner inventory summary is consistent with the full evidence artifact", async () => {
+  const inventoryPath = fileURLToPath(new URL("../../docs/evidence/alive-slice0-repository-inventory-2026-12-24.json", import.meta.url));
+  const summaryPath = fileURLToPath(new URL("../../docs/evidence/alive-slice0-inventory-summary-2026-12-24.json", import.meta.url));
+  const inventory = JSON.parse(await fs.readFile(inventoryPath, "utf8"));
+  const summary = JSON.parse(await fs.readFile(summaryPath, "utf8"));
+  assert.deepEqual(summary.counts, inventory.counts);
+  assert.equal(summary.mainSha, inventory.mainSha);
+  assert.deepEqual(summary.currentPublicAliasEvidence, inventory.currentPublicAliasEvidence);
+  assert.equal(summary.review.openPRsPendingSemanticReview, 142);
+  assert.equal(summary.review.uniqueBranchHeadsPendingReview, 348);
+  assert.equal(summary.review.deploymentsPendingLineageReview, 1375);
+});
