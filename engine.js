@@ -4,6 +4,10 @@ export default class Engine {
     this.lastTime = 0;
     this.context = { startupPending: new Set(), systemFailures: [] };
     this.failedSystems = new Set();
+    this.performanceProfiling = typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("perf") === "1";
+    this._systemFrameSamples = new Map();
+    this._lastSystemSampleAt = typeof performance !== "undefined" ? performance.now() : 0;
   }
   registerSystems(systems) {
     this.systems = systems;
@@ -118,10 +122,45 @@ export default class Engine {
     for (const name in this.systems) {
       if (!Object.prototype.hasOwnProperty.call(this.systems, name)) continue;
       if (this.context.startupPending?.has(name) || this.failedSystems.has(name)) continue;
+      const system = this.systems[name];
+      if (typeof system?.update !== "function") continue;
+      const startedAt = this.performanceProfiling ? performance.now() : 0;
       try {
-        this.systems[name]?.update?.(delta, this.context);
+        system.update(delta, this.context);
       } catch (error) {
         this.disableSystem(name, "update", error);
+      } finally {
+        if (this.performanceProfiling) {
+          const elapsed = performance.now() - startedAt;
+          const sample = this._systemFrameSamples.get(name) || { totalMs: 0, calls: 0, maxMs: 0 };
+          sample.totalMs += elapsed;
+          sample.calls += 1;
+          sample.maxMs = Math.max(sample.maxMs, elapsed);
+          this._systemFrameSamples.set(name, sample);
+        }
+      }
+    }
+
+    if (this.performanceProfiling) {
+      const now = performance.now();
+      if (now - this._lastSystemSampleAt >= 1000) {
+        const systems = {};
+        for (const [name, sample] of this._systemFrameSamples) {
+          systems[name] = {
+            averageMs: Number((sample.totalMs / Math.max(1, sample.calls)).toFixed(3)),
+            maxMs: Number(sample.maxMs.toFixed(3))
+          };
+        }
+        const hottest = Object.entries(systems)
+          .sort((a, b) => b[1].averageMs - a[1].averageMs)
+          .slice(0, 8);
+        window.__lamboCitySystemPerformance = {
+          sampledAt: Math.round(now),
+          hottest: Object.fromEntries(hottest),
+          measuredSystems: this._systemFrameSamples.size
+        };
+        this._systemFrameSamples.clear();
+        this._lastSystemSampleAt = now;
       }
     }
   }
@@ -129,6 +168,9 @@ export default class Engine {
     if (!this.scene || !this.camera || !this.renderer || this.failedSystems.has("renderer")) return;
     try {
       this.renderer.render(this.scene, this.camera);
+      if (typeof window !== "undefined" && window.__lamboCityFirstRenderAt == null) {
+        window.__lamboCityFirstRenderAt = performance.now();
+      }
     } catch (error) {
       this.disableSystem("renderer", "render", error);
     }
