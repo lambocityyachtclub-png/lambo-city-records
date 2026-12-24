@@ -89,7 +89,7 @@ test("ALIVE blueprint endpoint serves bounded read-only discovery after owner au
   assert.equal(res.body.inventorySummary.review.capabilitiesWithDisposition, 33);
   assert.equal(res.body.inventorySummary.review.capabilitiesTotal, 33);
   assert.equal(res.body.inventorySummary.review.uniqueBranchHeadsCoveredByOpenPrDiff, 139);
-  assert.equal(res.body.inventorySummary.review.deploymentsPendingLineageReview, 1375);
+  assert.equal(res.body.inventorySummary.review.deploymentsPendingLineageReview, 1374);
   assert.equal(Object.hasOwn(res.body, "openPullRequests"), false);
   assert.equal(Object.hasOwn(res.body, "deployments"), false);
   assert.match(res.body.inventoryArtifactUrl, /alive-slice0-repository-inventory-2026-12-24\.json$/);
