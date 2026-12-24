@@ -9,18 +9,13 @@
     "openPullRequests": 142,
     "vercelDeployments": 1375,
     "productionDeployments": 67,
-    "previewTargetUnverified": 1308,
+    "previewDeployments": 1308,
     "readyDeployments": 1039,
     "canceledDeployments": 331,
-    "deploymentBranchRefs": 223,
-    "deploymentCommitShas": 1331,
-    "previewDeployments": 1308,
-    "unclassifiedDeployments": 0,
-    "deploymentPaginationComplete": true,
     "queuedDeployments": 4,
     "buildingDeployments": 1,
-    "prChangedFileListsCompleted": 108,
-    "prChangedFileListsPending": 34
+    "unclassifiedDeployments": 0,
+    "deploymentPaginationComplete": true
   },
   "review": {
     "openPRsPendingSemanticReview": 142,
