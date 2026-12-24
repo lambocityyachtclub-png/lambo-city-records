@@ -38,6 +38,11 @@ Branch-head records distinguish 139 unique heads linked to open PRs, 208 unlinke
 
 **F01 status: PARTIAL / BLOCKING.** Counts and per-item metadata labels are complete for this dated snapshot; semantic dispositions remain outstanding.
 
+
+### Read-only current public alias reconciliation
+
+Vercel deployment details were checked directly for three exact deployment IDs. The current custom public aliases `www.lambocityrecords.com` and `lambocityrecords.com` are on READY Production deployment `dpl_8DDRFekhtjbQLjghA2mJxdU47Nhd`, branch `release/interaction-manager-candidate-2026-12-20`, commit `fc5f224bc0352568c501e1a4416ba1e8f96d17ab`. PR #309's historical deployment `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` is READY on `08c463335de6ea4d12cbffb625714c2b47bc8f23` but has only a generated Git alias, not the custom public aliases. The latest `main` production-target record `dpl_FK9KyWgWEbT4spsSyE31Cibx5xF7` is CANCELED on `6134353c9d0e45ca3820db031a094abda682c310`. These records are distinct. No deployment, alias, or project setting was changed, and none is designated an owner-approved rollback point.
+
 ## 2. F02 — owner-only blueprint discovery
 
 The isolated branch adds:
