@@ -266,11 +266,17 @@ function renderRepositoryInventory(summary, artifactUrl) {
     ["READY DEPLOYMENTS", counts.readyDeployments ?? "—"],
     ["CANCELED DEPLOYMENTS", counts.canceledDeployments ?? "—"]
   ];
+  const alias = summary?.currentPublicAliasEvidence;
   root.innerHTML = '<div class="meta">INVENTORY CAPTURED: ' + escapeHTML(summary?.capturedAt || "unknown") +
     ' · MAIN SHA: ' + escapeHTML(summary?.mainSha || "unknown") + ' · F01: PARTIAL / REVIEW REQUIRED</div>' +
     '<div class="status-grid">' + cells.map(([label, value]) =>
       '<div class="status-cell"><span>' + escapeHTML(label) + '</span><strong>' + escapeHTML(value) + '</strong></div>'
     ).join("") + '</div>' +
+    '<article class="item"><h3>Current public alias provenance</h3><p>Verified public domains: ' +
+    escapeHTML((alias?.customAliases || []).join(" · ") || "unverified") + '</p><p>Deployment: ' +
+    escapeHTML(alias?.deploymentId || "unverified") + ' · Commit: ' + escapeHTML(alias?.commitSha || "unverified") +
+    '</p><p>Source branch: ' + escapeHTML(alias?.branch || "unverified") +
+    ' · This is provenance, not approval to roll back or change production.</p></article>' +
     '<article class="item"><h3>Remaining evidence review</h3><p>PRs pending exact-diff review: ' +
     escapeHTML(review.openPRsPendingSemanticReview ?? "—") + ' · Unique branch heads pending review: ' +
     escapeHTML(review.uniqueBranchHeadsPendingReview ?? "—") + ' · Deployments pending lineage review: ' +
