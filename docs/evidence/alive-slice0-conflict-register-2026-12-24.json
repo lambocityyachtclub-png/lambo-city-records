@@ -217,7 +217,7 @@
           "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/alive/slice-0-functional-reconciliation-2026-12-24/docs/evidence/alive-slice0-repository-inventory-2026-12-24.json"
         }
       ],
-      "evidence": "The functional standard's 355 branch refs / 141 open PRs was a dated source statement. A fresh paginated GitHub snapshot on 2026-12-24 records 358 branch refs, 348 unique head SHAs, and 142 open PRs. The count discrepancy is reconciled for that snapshot only; exhaustive per-PR/per-head disposition and deployment inventory remain incomplete.",
+      "evidence": "The functional standard's 355 branch refs / 141 open PRs was a dated source statement. A fresh paginated GitHub snapshot on 2026-12-24 records 358 branch refs, 348 unique head SHAs, and 142 open PRs. The count discrepancy is reconciled for that snapshot only; exhaustive per-PR/per-head disposition and deployment inventory remain incomplete. F01 remains partial until the individual PR, branch-head and deployment review is complete.",
       "ownerDecision": "No owner decision is required to use the refreshed counts for the dated snapshot. F01 remains partial until every PR/head and deployment has a disposition.",
       "options": [
         "Use the December 24 counts with their capture date and refresh before approval."
