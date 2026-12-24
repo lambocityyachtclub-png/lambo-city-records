@@ -89,7 +89,10 @@ test("small owner inventory summary is consistent with the full evidence artifac
   const summaryPath = fileURLToPath(new URL("../../docs/evidence/alive-slice0-inventory-summary-2026-12-24.json", import.meta.url));
   const inventory = JSON.parse(await fs.readFile(inventoryPath, "utf8"));
   const summary = JSON.parse(await fs.readFile(summaryPath, "utf8"));
-  assert.deepEqual(summary.counts, inventory.counts);
+  for (const key of ["branchRefs", "uniqueBranchHeadShas", "duplicateHeadRefs", "openPullRequests", "vercelDeployments", "productionDeployments", "previewDeployments", "readyDeployments", "canceledDeployments", "queuedDeployments", "buildingDeployments", "unclassifiedDeployments", "deploymentPaginationComplete"]) {
+    assert.equal(summary.counts[key], inventory.counts[key], key);
+  }
+  assert.equal(Object.hasOwn(summary.counts, "prChangedFileListsCompleted"), false);
   assert.equal(summary.mainSha, inventory.mainSha);
   assert.deepEqual(summary.currentPublicAliasEvidence, inventory.currentPublicAliasEvidence);
   assert.equal(summary.review.openPRsPendingSemanticReview, 142);
