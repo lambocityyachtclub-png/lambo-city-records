@@ -22,7 +22,7 @@ test("Slice 0 conflict register contains six sourced items and never silently cl
   assert.ok(register.conflicts
     .filter(item => item.status === "unresolved")
     .every(item => item.scopeGate === "blocked" && item.ownerDecision));
-  assert.ok(register.enforcementLimitations.some(note => /not yet wired into the task planner/.test(note)));
+  assert.ok(register.enforcementLimitations.some(note => /enforces only explicit blocked intent triggers/.test(note)));
 });
 
 test("the inventory-count discrepancy is resolved only for its dated snapshot", () => {
@@ -30,8 +30,8 @@ test("the inventory-count discrepancy is resolved only for its dated snapshot", 
   assert.ok(item);
   assert.equal(item.status, "resolved-metadata-only");
   assert.equal(item.scopeGate, "open-for-count-reporting-only");
-  assert.match(item.evidence, /357 branch refs, 347 unique head SHAs, and 142 open PRs/);
-  assert.match(item.evidence, /F01 must remain partial/);
+  assert.match(item.evidence, /358 branch refs, 348 unique head SHAs, and 142 open PRs/);
+  assert.match(item.evidence, /F01 remains partial/);
 });
 
 test("the owner blueprint endpoint is structurally behind the existing owner-session 401 gate", async () => {
