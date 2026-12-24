@@ -8,10 +8,10 @@
     "deploymentRecords": 1375,
     "distinctBranchRefs": 223,
     "branchesWithHeadSha": 223,
-    "branchesPending": 163,
-    "matchedDeploymentCommitShas": 522,
-    "unmatchedDeploymentCommitShas": 812,
-    "branchesProcessed": 60,
+    "branchesPending": 151,
+    "matchedDeploymentCommitShas": 602,
+    "unmatchedDeploymentCommitShas": 732,
+    "branchesProcessed": 69,
     "branchesNeedingMoreHistory": 3,
     "historicalOrDivergedBranches": 0
   },
@@ -2854,15 +2854,15 @@
         "3e9bdbfeb8a02396d4dc6de2513e9533b871e06c",
         "2b7693ad70306b309505a9f4398e62ec59464e2e"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "3e9bdbfeb8a02396d4dc6de2513e9533b871e06c",
         "2b7693ad70306b309505a9f4398e62ec59464e2e"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history; map each deployment to its exact commit and retain CI/runtime state."
     },
     {
       "branch": "feature/visual-realism-crowd-characters-2026-12-06",
@@ -2885,8 +2885,7 @@
         "59107847c2437235dfa67a5dd9ba34e8ce3aec35",
         "7df9ce0d993d4b72d453b3030be4ec5bb025142e"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "d4f3a085b5dcd6e47c064d72fc3fd33f136a569b",
         "600c8942bb1a33e81061d92d30541a64d733d284",
         "e36b57f591ae5a2b99ccdc0d8bb35b79f89050ce",
@@ -2895,10 +2894,11 @@
         "59107847c2437235dfa67a5dd9ba34e8ce3aec35",
         "7df9ce0d993d4b72d453b3030be4ec5bb025142e"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history; map each deployment to its exact commit and retain CI/runtime state."
     },
     {
       "branch": "fix/hq-rooftop-always-present",
@@ -2913,16 +2913,16 @@
         "77496cf30fc5c037a50f141365605e8eec7c598c",
         "5acf56a6a08dbaf3b820a0c4296b1e36851e3455"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "d9c8511cfabc9f5104b094d98eacc2baddf28481",
         "77496cf30fc5c037a50f141365605e8eec7c598c",
         "5acf56a6a08dbaf3b820a0c4296b1e36851e3455"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history; map each deployment to its exact commit and retain CI/runtime state."
     },
     {
       "branch": "feature/yacht-club-passport-identity-2026-12-06",
@@ -2937,16 +2937,16 @@
         "e24773ec64442c5a31f9a594b9810e3afb13ec99",
         "c2c9a8584a4e6e8daa97fd5a4e1c850f7d2eda6f"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "ff5641c8e1e7de6607785325649c6eec903e9cd2",
         "e24773ec64442c5a31f9a594b9810e3afb13ec99",
         "c2c9a8584a4e6e8daa97fd5a4e1c850f7d2eda6f"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history; map each deployment to its exact commit and retain CI/runtime state."
     },
     {
       "branch": "integration/runtime-repair-candidate-2026-12-05",
@@ -2964,17 +2964,17 @@
         "b1cd46b62e94774a623f37e671c3f5912411c6ce",
         "e9407b7d74a207a4633d7c75a3003fede3c55fb5"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "6ff83d52a3881f83f2c40a4837ce4569eb3f9608",
         "fe91a0eed3f04d335aa75707f12880e6673c2bf4",
         "b1cd46b62e94774a623f37e671c3f5912411c6ce",
         "e9407b7d74a207a4633d7c75a3003fede3c55fb5"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history; map each deployment to its exact commit and retain CI/runtime state."
     },
     {
       "branch": "integration/complete-game-finish-2026-12-05",
@@ -2987,15 +2987,15 @@
         "3067bbab90d318bd5d8fc651ed7160c15884f6c2",
         "b50c83c6bc0517b60248bd77b37d519d08a1513e"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "3067bbab90d318bd5d8fc651ed7160c15884f6c2",
         "b50c83c6bc0517b60248bd77b37d519d08a1513e"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history; map each deployment to its exact commit and retain CI/runtime state."
     },
     {
       "branch": "integration/complete-game-reconciliation-2026-12-05",
@@ -3006,14 +3006,14 @@
       "deploymentCommitShas": [
         "9f82c9947d7f6701c661992358cb35656a38255e"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "9f82c9947d7f6701c661992358cb35656a38255e"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history; map each deployment to its exact commit and retain CI/runtime state."
     },
     {
       "branch": "integration/complete-project-reconciliation-2026-12-04",
@@ -3107,8 +3107,7 @@
         "738a1ef28c9764104519dd530aabaf2d1c190301",
         "4b0832bfd20a50c042a9359873ca7be63100a3d4"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "582b1390114ba54b5183cb3f4e7489c0403abc33",
         "96633610e44f4e991cd8142dbd1d1ef1dd6638ed",
         "bb27f8df0922234e5b7d1c7d5643ec58d087a522",
@@ -3152,10 +3151,11 @@
         "738a1ef28c9764104519dd530aabaf2d1c190301",
         "4b0832bfd20a50c042a9359873ca7be63100a3d4"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history; map each deployment to its exact commit and retain CI/runtime state."
     },
     {
       "branch": "integration/automated-project-preservation-guard-2026-12-04",
@@ -3166,14 +3166,14 @@
       "deploymentCommitShas": [
         "3a6c403ca95149b4ce74abbfa253591fcac7d878"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "3a6c403ca95149b4ce74abbfa253591fcac7d878"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history; map each deployment to its exact commit and retain CI/runtime state."
     },
     {
       "branch": "integration/hero-glb-review-pipeline-2026-12-04",
@@ -3202,8 +3202,7 @@
         "fb37bbcf82f4e9f005ddfc26415aa79ac2531ac1",
         "776f2040462e8e7d66fe7aea27dc49810297e3e2"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "016fc3322860bba60f98c838ef18f28f14160d4f",
         "30a4bfe6f5ef478d23fde203b0d6bcf23fdd3071",
         "f086776f5ec569e51fa60aa63dab9b6bc2cee0f2",
@@ -3215,10 +3214,11 @@
         "fb37bbcf82f4e9f005ddfc26415aa79ac2531ac1",
         "776f2040462e8e7d66fe7aea27dc49810297e3e2"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history; map each deployment to its exact commit and retain CI/runtime state."
     },
     {
       "branch": "integration/restore-stage-stair-openings-2026-12-04",
@@ -3231,15 +3231,15 @@
         "ffce7ea5e2e8cf99711958a6934c4a03e818b7de",
         "361f47e22e4b17863281cc04bbcdad7f182366f8"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "ffce7ea5e2e8cf99711958a6934c4a03e818b7de",
         "361f47e22e4b17863281cc04bbcdad7f182366f8"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history; map each deployment to its exact commit and retain CI/runtime state."
     },
     {
       "branch": "integration/restore-aligned-grand-stage-stairs-2026-12-04",
@@ -3254,16 +3254,16 @@
         "516225ec848c9306dd6ecdc88f28f8d9dec3dd40",
         "b8fff699ebe9b2f401e1180f81c7fa4b3a2ceee7"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "90110692e83a61e08988362f10b037e79b1797e4",
         "516225ec848c9306dd6ecdc88f28f8d9dec3dd40",
         "b8fff699ebe9b2f401e1180f81c7fa4b3a2ceee7"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": 2,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs for this branch appear in its GitHub commit history; map each deployment to its exact commit and retain CI/runtime state."
     },
     {
       "branch": "integration/creator-safe-studio-access-prototype-2026-12-04",
