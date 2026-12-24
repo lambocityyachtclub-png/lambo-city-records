@@ -8,10 +8,10 @@
     "deploymentRecords": 1375,
     "distinctBranchRefs": 223,
     "branchesWithHeadSha": 223,
-    "branchesPending": 178,
-    "matchedDeploymentCommitShas": 410,
-    "unmatchedDeploymentCommitShas": 924,
-    "branchesProcessed": 45,
+    "branchesPending": 163,
+    "matchedDeploymentCommitShas": 522,
+    "unmatchedDeploymentCommitShas": 812,
+    "branchesProcessed": 60,
     "branchesNeedingMoreHistory": 3,
     "historicalOrDivergedBranches": 0
   },
@@ -2395,8 +2395,7 @@
         "25fb3255df5f458dcd93fc9d0abfcce4ef943ac8",
         "1ad5831ad7ddd9d3b778e757b37a5498761b1b21"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "a65e554d5650f91e2a9f342b1d1a2e1e1d7ff11b",
         "9807ad15899f43c6f1cf941053d35544b3d3017d",
         "589557472f971530e9cba20e83e80c6e2e8f0ff0",
@@ -2451,10 +2450,11 @@
         "25fb3255df5f458dcd93fc9d0abfcce4ef943ac8",
         "1ad5831ad7ddd9d3b778e757b37a5498761b1b21"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "integration/alive-private-queue-owner-workspace-live-2026-12-18",
@@ -2487,8 +2487,7 @@
         "61c54f1e02e5df839a3f5e86263ea2800f5d3da6",
         "595be829c3a2994005f6dce47b627321bd158593"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "8e837e1a3b9db813b99970b647d4384b790cf88b",
         "9f4f23dde3ee91e0a2fe45b270e9aa90c6e5019c",
         "aeaecb64d9ff456700245a0a2c6ce54445800402",
@@ -2502,10 +2501,11 @@
         "61c54f1e02e5df839a3f5e86263ea2800f5d3da6",
         "595be829c3a2994005f6dce47b627321bd158593"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "alive/private-queue-core-mainline-2026-12-12",
@@ -2536,8 +2536,7 @@
         "a563db2291f04d183693269b843c2775a1927d5d",
         "4c7bbc817a2db325af4901435d43173c59caec96"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "0aaea041946e864f7a565fb019d9327101d805c8",
         "d7fe92bd87f7c52fbad97816d097c633d5fdf07b",
         "726fea8768eb3b10d62b65cf7c06f350d7ab3c74",
@@ -2550,10 +2549,11 @@
         "a563db2291f04d183693269b843c2775a1927d5d",
         "4c7bbc817a2db325af4901435d43173c59caec96"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "fix/floor2-mpc-touch-access-live-2026-12-18",
@@ -2564,14 +2564,14 @@
       "deploymentCommitShas": [
         "1366ee8fac8ffc160fc01301a9aad6bfb8d1c421"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "1366ee8fac8ffc160fc01301a9aad6bfb8d1c421"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "planning/project-master-task-board-2026-12-16",
@@ -2588,17 +2588,17 @@
         "9aeb087bd5274f0bc2078864b32f91709f189f3c",
         "1b57082afea0e75cadd706b0ff1a5552451d02cb"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "a8e5ae5d7277c0767d4492a608b73314147432d7",
         "ea477eece39cce16595f6a55947712674c622c7c",
         "9aeb087bd5274f0bc2078864b32f91709f189f3c",
         "1b57082afea0e75cadd706b0ff1a5552451d02cb"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/creator-estate-fashion-atelier-2026-12-16",
@@ -2627,8 +2627,7 @@
         "699138f6918c01d5091ed604d2446dd14abff268",
         "9c3b9bf6f106857d7e98a6a4592e2f47bf7f68e3"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "55c7a26036922859b396a3aba755cff4795b48d0",
         "74f114e868073383aff51d54e343915878f26ca4",
         "0246b5e0100223bf154fe3e1f06f5c390fef6c90",
@@ -2640,10 +2639,11 @@
         "699138f6918c01d5091ed604d2446dd14abff268",
         "9c3b9bf6f106857d7e98a6a4592e2f47bf7f68e3"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "docs/lambo-city-university-creator-coop-2026-12-14",
@@ -2654,14 +2654,14 @@
       "deploymentCommitShas": [
         "8d7678e6a9b1e5d42dc4828103991d47988db367"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "8d7678e6a9b1e5d42dc4828103991d47988db367"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "fix/floor2-mpc-touch-access-mainline-2026-12-09",
@@ -2672,14 +2672,14 @@
       "deploymentCommitShas": [
         "2f59dbb818fc785a74ca5ff310b48c7c5ebe5512"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "2f59dbb818fc785a74ca5ff310b48c7c5ebe5512"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "fix/floor2-mpc-touch-access-2026-12-09",
@@ -2690,14 +2690,14 @@
       "deploymentCommitShas": [
         "12d0dcfb6db0417b956b73bed9d6031e1ddb260f"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "12d0dcfb6db0417b956b73bed9d6031e1ddb260f"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/lambo-beach-southwest-villa-poc-2026-12-08",
@@ -2708,14 +2708,14 @@
       "deploymentCommitShas": [
         "8ab4318abb1d718fd9d52ce419cc68de22ef941f"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "8ab4318abb1d718fd9d52ce419cc68de22ef941f"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "alive/identity-runtime-adapter-mainline-2026-12-08",
@@ -2730,16 +2730,16 @@
         "8c1de51f9c30fabe8269596e483fbd5babcc56a1",
         "4b61342acead0425e7a6602143d715ec3402cb0d"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "ff36142033f66983ef46348d02f4901fe7533802",
         "8c1de51f9c30fabe8269596e483fbd5babcc56a1",
         "4b61342acead0425e7a6602143d715ec3402cb0d"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/alive-water-beach-experience-design-2026-12-08",
@@ -2760,8 +2760,7 @@
         "04862e76ac77d59d7d0bb6db3e6895c648d01a3c",
         "94a4e42e7237d93ecf205b84bbacf409a29e36cd"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "d2b03ad226043fadda7f74de4c808384b1f617ee",
         "396dff500612e93bf95dd18ccec221c98f7057b4",
         "5d820c4d0c08d0de63fe2587ece750ca5c5209c2",
@@ -2769,10 +2768,11 @@
         "04862e76ac77d59d7d0bb6db3e6895c648d01a3c",
         "94a4e42e7237d93ecf205b84bbacf409a29e36cd"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/creative-district-arcade-cinema-visual-implementation-2026-12-07",
@@ -2793,8 +2793,7 @@
         "d7ef88a6d805a797aaa7827c658bc7f2c43516c4",
         "16627624f5133fa91d3282309ddf1a78dfb96d16"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "f20e9a0cd47eb939457ba61cf404f13832056758",
         "45cefa1ce49e188604b81d9127e80ab711f53769",
         "8d96f989e237b5bdb3a804678a22c34ade32840d",
@@ -2802,10 +2801,11 @@
         "d7ef88a6d805a797aaa7827c658bc7f2c43516c4",
         "16627624f5133fa91d3282309ddf1a78dfb96d16"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/arcade-cinema-visual-design-spec-2026-12-07",
@@ -2816,14 +2816,14 @@
       "deploymentCommitShas": [
         "870abf06a010d85b2f0093fa2ede448b92e4e26f"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "870abf06a010d85b2f0093fa2ede448b92e4e26f"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/creative-district-property-revenue-blueprint-2026-12-07",
@@ -2834,14 +2834,14 @@
       "deploymentCommitShas": [
         "5cc7c9e0d6ec087e9fc4c1a8c0c7e71dd5f85718"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "5cc7c9e0d6ec087e9fc4c1a8c0c7e71dd5f85718"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/lambo-city-creative-district-blueprint-2026-12-06",
