@@ -191,10 +191,6 @@ export default {
 
     canvas.addEventListener("click", this.handleClick);
     window.__lamboCityCreatorStudioReady = true;
-    window.__lamboCityCreatorStudio = {
-      location: "Music Estate Preview candidate",
-      open: () => StudioDAWApp.open("edit")
-    };
   },
 
   destroy() {
