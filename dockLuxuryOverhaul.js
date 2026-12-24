@@ -808,6 +808,27 @@ function buildMusicEstateShell(materials) {
   threshold.position.set(4.55, 0.17, 0);
   shell.add(threshold);
 
+  const creatorPlaqueTexture = new THREE.CanvasTexture(
+    createPlaqueTexture("CREATOR STUDIO", 0x00ffff)
+  );
+  creatorPlaqueTexture.anisotropy = 4;
+  const creatorPlaque = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.8, 0.62),
+    new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      map: creatorPlaqueTexture,
+      emissive: 0xffffff,
+      emissiveMap: creatorPlaqueTexture,
+      emissiveIntensity: 0.9,
+      roughness: 0.42,
+      metalness: 0.45
+    })
+  );
+  creatorPlaque.name = "lamboCityCreatorStudioExteriorPlaque";
+  creatorPlaque.position.set(4.56, 3.48, 0);
+  creatorPlaque.rotation.y = Math.PI / 2;
+  shell.add(creatorPlaque);
+
   return shell;
 }
 
