@@ -278,9 +278,12 @@ function renderRepositoryInventory(summary, artifactUrl) {
     '</p><p>Source branch: ' + escapeHTML(alias?.branch || "unverified") +
     ' · This is provenance, not approval to roll back or change production.</p></article>' +
     '<article class="item"><h3>Remaining evidence review</h3><p>PR exact file lists captured: ' + escapeHTML(review.openPRDiffListsCompleted ?? "—") + '/' + escapeHTML((review.openPRDiffListsCompleted ?? 0) + (review.openPRDiffListsPending ?? 0)) + ' · PRs pending semantic review: ' +
-    escapeHTML(review.openPRsPendingSemanticReview ?? "—") + ' · Unique branch heads pending review: '
+    escapeHTML(review.openPRsPendingSemanticReview ?? "—") + ' · Unique branch heads pending review: ' +
     escapeHTML(review.uniqueBranchHeadsPendingReview ?? "—") + ' · Deployments pending lineage review: ' +
     escapeHTML(review.deploymentsPendingLineageReview ?? "—") + '</p>' +
+    '<p>Unlinked branch heads compared to main: ' + escapeHTML(review.unlinkedHeadComparisonsCompleted ?? "—") + '/' + escapeHTML((review.unlinkedHeadComparisonsCompleted ?? 0) + (review.unlinkedHeadComparisonsPending ?? 0)) +
+    ' · Deployment branch refs mapped: ' + escapeHTML(review.deploymentBranchRefsMapped ?? "—") + '/' + escapeHTML(counts.vercelDeployments ?? "—") +
+    ' · Deployment commits needing ancestry review: ' + escapeHTML(review.deploymentsPendingCommitAncestryReview ?? "—") + '</p>' +
     '<p>PR diff profile: ' + escapeHTML(summary?.diffAnalysis?.documentationOnlyPullRequests ?? "—") + ' documentation-only · ' + escapeHTML(summary?.diffAnalysis?.codeTouchPullRequests ?? "—") + ' code-touching · ' + escapeHTML(summary?.diffAnalysis?.codeTouchPullRequestsWithoutTestFiles ?? "—") + ' code-touching PRs have no test file in their changed-file list.</p>' +
     '<p>Highest file-overlap risks: ' + escapeHTML((summary?.diffAnalysis?.highestOverlapFiles || []).slice(0, 5).map(item => item.path + " (" + item.openPullRequests + ")").join(" · ")) + '</p>' +
     '<p>These counts are not approval or release readiness. Every item remains subject to exact source, CI, Preview, dependency, and owner-authority review.</p></article>' +
