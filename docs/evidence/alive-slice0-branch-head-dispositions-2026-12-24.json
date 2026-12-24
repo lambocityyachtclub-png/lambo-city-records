@@ -15,8 +15,9 @@
       "code-only": 275,
       "planned": 34,
       "superseded": 16,
-      "experimental": 22,
-      "partial": 1
+      "experimental": 21,
+      "partial": 1,
+      "runtime-connected": 1
     }
   },
   "branchHeads": [
@@ -4296,7 +4297,7 @@
       "filesTruncated": false,
       "aheadBy": 20,
       "behindBy": 2,
-      "disposition": "experimental",
+      "disposition": "runtime-connected",
       "capabilityIds": [
         "ALIVE-F01",
         "ALIVE-F07",
@@ -4310,7 +4311,8 @@
         "ALIVE-F33"
       ],
       "provenanceUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/commit/fc5f224bc0352568c501e1a4416ba1e8f96d17ab",
-      "nextAction": "Keep isolated; require exact-head tests and desktop/iPad Preview acceptance before any integration."
+      "nextAction": "This exact branch head is the verified source of the current public custom domains. Preserve it as live runtime provenance; do not equate it with an owner-approved recovery baseline or change its aliases.",
+      "reviewStatus": "confirmed-current-custom-public-aliases; divergent from main (20 ahead / 2 behind)"
     },
     {
       "headSha": "6ff83d52a3881f83f2c40a4837ce4569eb3f9608",
