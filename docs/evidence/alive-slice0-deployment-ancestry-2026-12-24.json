@@ -8,10 +8,10 @@
     "deploymentRecords": 1375,
     "distinctBranchRefs": 223,
     "branchesWithHeadSha": 223,
-    "branchesPending": 76,
-    "matchedDeploymentCommitShas": 1045,
-    "unmatchedDeploymentCommitShas": 289,
-    "branchesProcessed": 147,
+    "branchesPending": 61,
+    "matchedDeploymentCommitShas": 1121,
+    "unmatchedDeploymentCommitShas": 213,
+    "branchesProcessed": 162,
     "branchesNeedingMoreHistory": 4,
     "historicalOrDivergedBranches": 0
   },
@@ -5844,8 +5844,7 @@
         "50de898464b1fffad6f1a1200896ca733f5eeb6b",
         "a27ad4fa143b9937125746100a7615cdf1a12ba2"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "564b7acfc4a3c5a142d0544456a8891ab79a0305",
         "9d210918633392b4d8a016bf4a795ddafa58e700",
         "464d588c60d85161834938f5f3261ff788602cc2",
@@ -5855,10 +5854,11 @@
         "50de898464b1fffad6f1a1200896ca733f5eeb6b",
         "a27ad4fa143b9937125746100a7615cdf1a12ba2"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "fix/convention-security-music-2026-11-24",
@@ -5891,8 +5891,7 @@
         "484207d3a97db28364662c346c755497a10e63df",
         "0d3be1d29e955eed2b586e2ad17cf76ea5b6dc72"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "193d35958215d2a29b0d46101cdf1ddd1fcb3458",
         "5b66b20b1b03af6ea85b059d175996dcf3734530",
         "7421334ea12ccebd389da2325a1d2bd5dc88e8d1",
@@ -5906,10 +5905,11 @@
         "484207d3a97db28364662c346c755497a10e63df",
         "0d3be1d29e955eed2b586e2ad17cf76ea5b6dc72"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "release/world-polish-integrated-2026-11-24",
@@ -5924,16 +5924,16 @@
         "29c091a2565c15635ae6d5975384055792baf91c",
         "f6b0cb5ff4748aaa9b39d3750e52d1e74dfaea27"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "ef16862736812d2b3254a417899dfd3aeb62d814",
         "29c091a2565c15635ae6d5975384055792baf91c",
         "f6b0cb5ff4748aaa9b39d3750e52d1e74dfaea27"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "fix/hero-performance-ended-exit-2026-11-24",
@@ -5954,8 +5954,7 @@
         "46c0b83220b9e69027d25a08627156d2d2ecff05",
         "2ef9719e5eb9ddcec8f8bad21d7322dd07e41e80"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "4c3f7606923b38c8a6777d55adae107d466e52a0",
         "3fca682cb5543b1481fbaea56663bc2302bd7824",
         "0ca5ed1d7bb6f6fee2fafe672b1f48628548c8e1",
@@ -5963,10 +5962,11 @@
         "46c0b83220b9e69027d25a08627156d2d2ecff05",
         "2ef9719e5eb9ddcec8f8bad21d7322dd07e41e80"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "perf/dock-light-budget-2026-11-24",
@@ -5983,17 +5983,17 @@
         "6f3b80b5eb4288e353fb4f00ff701c3e550d40e4",
         "e77325c33b3c871bb3e0c2e532d59d2cfe305ea1"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "694e907a634ed82ea1dc314bb392ed5a7420076d",
         "24a7fac6b076270e13e095b8e71345e70a84c75f",
         "6f3b80b5eb4288e353fb4f00ff701c3e550d40e4",
         "e77325c33b3c871bb3e0c2e532d59d2cfe305ea1"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "polish/crowd-character-realism-2026-11-24",
@@ -6010,17 +6010,17 @@
         "856e6a8f09fedb649451fc4acc0e0b8452d225a9",
         "7f8a2d4f3b5818dfb21744029f46f73135d32740"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "43e0e1e46d53df48ffef62afe7089a437347231a",
         "f420e868b671172163727be20e255d83102b9c82",
         "856e6a8f09fedb649451fc4acc0e0b8452d225a9",
         "7f8a2d4f3b5818dfb21744029f46f73135d32740"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "polish/palm-canopy-miami-2026-11-24",
@@ -6037,17 +6037,17 @@
         "af9ce87d5346c3917aa85ca9ad43537a4cdfe4d0",
         "c99987df7eb2ce8c7bebfb23cf0fe796dbe180b3"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "270f758626b66bd194e7381213f76bb3e1792afb",
         "ab33718c32c67aca3071c38346f36b53cafd7884",
         "af9ce87d5346c3917aa85ca9ad43537a4cdfe4d0",
         "c99987df7eb2ce8c7bebfb23cf0fe796dbe180b3"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "polish/cohesive-waterfront-materials-sidewalks-2026-11-24",
@@ -6086,8 +6086,7 @@
         "de7d2b9080365ba7fac4d8e67efc7a82433b5c9e",
         "b70ca823cd0bdd700ada4ae63bf1c64e33bc55a6"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "0652f2dda9fdff45bdd3f122721f3e4c80b9f297",
         "41cab2386ebe5dc5efdc40ca2c3bbcd0c92ef0ae",
         "53b83fffe7c6cf68ce5f33bfa47355c11d218c9e",
@@ -6104,10 +6103,11 @@
         "de7d2b9080365ba7fac4d8e67efc7a82433b5c9e",
         "b70ca823cd0bdd700ada4ae63bf1c64e33bc55a6"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "fix/unified-boardwalk-convention-loop",
@@ -6126,18 +6126,18 @@
         "767883f81d0cea9c05c613a53bae25529a17fdcd",
         "dba0580690589abb033d7071bd533b704b051768"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "fbd9ae1c8429bd0b8cd0e7df132d5a6ab01b24f7",
         "bcb5c19807f98cbb013e698fdf7fd10160678bf7",
         "f37dd28c9d54bbfe8d1bb4503c088ad2b406d989",
         "767883f81d0cea9c05c613a53bae25529a17fdcd",
         "dba0580690589abb033d7071bd533b704b051768"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "fix/hero-stage-audio-exit-sequence",
@@ -6150,15 +6150,15 @@
         "dba76053b2b6968d702844577f739e989c7e66da",
         "526af7c26d4ab8734188057c3472151831821726"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "dba76053b2b6968d702844577f739e989c7e66da",
         "526af7c26d4ab8734188057c3472151831821726"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/hero-security-paparazzi",
@@ -6175,17 +6175,17 @@
         "84856c8a14f982be867e9d47da1a625852382e14",
         "496d648f29c39fb02fcfba041858ee60ae397e52"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "0096ce323e2889c0b0c93de4e17710a7bbe7edc4",
         "764cf4e884006321b6c8822ba8375565b90b41f3",
         "84856c8a14f982be867e9d47da1a625852382e14",
         "496d648f29c39fb02fcfba041858ee60ae397e52"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/hero-mentor-interaction",
@@ -6198,15 +6198,15 @@
         "8363501d873d485862d83ceec7970db92ad44515",
         "abfa90b1cb95c1fa13e22f0bd1162272ad88404f"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "8363501d873d485862d83ceec7970db92ad44515",
         "abfa90b1cb95c1fa13e22f0bd1162272ad88404f"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/hero-offstage-presence",
@@ -6221,16 +6221,16 @@
         "2dff72b146df6d68cf2ad18a4b6cfa2b3144c46b",
         "1d9b3fa9fd787fabb0ed7233edafb5cde7d93fa4"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "9454ce08151056a06baf9b99b8ea81af4d31b1df",
         "2dff72b146df6d68cf2ad18a4b6cfa2b3144c46b",
         "1d9b3fa9fd787fabb0ed7233edafb5cde7d93fa4"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/branded-billboard-placeholder-art",
@@ -6243,15 +6243,15 @@
         "8738288b288cf8d2cf43e6d56c514039cd62f092",
         "d04ac504e55f91c6b439803de7aeb868b7eb17fa"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "8738288b288cf8d2cf43e6d56c514039cd62f092",
         "d04ac504e55f91c6b439803de7aeb868b7eb17fa"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/hero-business-bowtie-v2",
@@ -6264,15 +6264,15 @@
         "b37a49836c8c3edffa66f534d773c20178860cc8",
         "8ed341ba5bce9f8b60cb325542f65bc7dab13027"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "b37a49836c8c3edffa66f534d773c20178860cc8",
         "8ed341ba5bce9f8b60cb325542f65bc7dab13027"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/arena-district-full-upgrade",
