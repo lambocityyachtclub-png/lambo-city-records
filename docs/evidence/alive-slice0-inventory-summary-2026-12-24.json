@@ -62,5 +62,57 @@
     },
     "source": "Read-only Vercel get_deployment for all three exact IDs; no aliases or deployment settings were changed.",
     "limitation": "This confirms the current public alias-bearing deployment and separates it from historical PR #309 and canceled main records. It does not select an owner-approved recovery baseline or authorize rollback."
+  },
+  "diffAnalysis": {
+    "docsOnlyPullRequests": 22,
+    "codeTouchPullRequests": 117,
+    "codeTouchPullRequestsWithTestFiles": 92,
+    "codeTouchPullRequestsWithoutTestFiles": 25,
+    "distinctBaseBranches": 55,
+    "pullRequestsTargetingMain": 61,
+    "pullRequestsTargetingOtherBranches": 81,
+    "highestOverlapFiles": [
+      {
+        "path": "main.js",
+        "openPullRequests": 25
+      },
+      {
+        "path": "development/engine/developmentSystem.js",
+        "openPullRequests": 19
+      },
+      {
+        "path": ".github/workflows/world-system-checks.yml",
+        "openPullRequests": 17
+      },
+      {
+        "path": "development/tests/developmentSystem.test.js",
+        "openPullRequests": 15
+      },
+      {
+        "path": "engine.js",
+        "openPullRequests": 13
+      },
+      {
+        "path": "performanceMonitor.js",
+        "openPullRequests": 12
+      },
+      {
+        "path": ".github/workflows/development-engine-tests.yml",
+        "openPullRequests": 12
+      },
+      {
+        "path": "alive/index.html",
+        "openPullRequests": 11
+      },
+      {
+        "path": "alive/owner.js",
+        "openPullRequests": 11
+      },
+      {
+        "path": "player.js",
+        "openPullRequests": 10
+      }
+    ],
+    "interpretation": "Path overlap is a review-risk indicator, not proof of conflicting edits. These stacks require exact-head/dependency review; do not merge by PR order."
   }
 }
