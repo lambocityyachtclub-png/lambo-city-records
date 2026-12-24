@@ -5,7 +5,7 @@ export default class Engine {
     this.context = { startupPending: new Set(), systemFailures: [] };
     this.failedSystems = new Set();
     this.performanceProfiling = typeof window !== "undefined" &&
-      new URLSearchParams(window.location.search).get("perf") === "1";
+      new URLSearchParams(window.location?.search || "").get("perf") === "1";
     this._systemFrameSamples = new Map();
     this._lastSystemSampleAt = typeof performance !== "undefined" ? performance.now() : 0;
   }
