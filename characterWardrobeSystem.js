@@ -24,29 +24,34 @@ export const CHARACTER_IDENTITY_PROFILES = Object.freeze([
 ]);
 
 export const CHARACTER_WARDROBE_PROFILES = Object.freeze([
-  { id: "look-marina-01", palette: "marina", eyewear: true, jewelry: "chain" },
-  { id: "look-pearl-01", palette: "pearl", eyewear: false, jewelry: "studs" },
-  { id: "look-emerald-01", palette: "emerald", eyewear: true, jewelry: "chain" },
-  { id: "look-afterhours-01", palette: "afterhours", eyewear: false, jewelry: "studs" },
-  { id: "look-marina-02", palette: "marina", eyewear: false, jewelry: "studs" },
-  { id: "look-pearl-02", palette: "pearl", eyewear: true, jewelry: "chain" },
-  { id: "look-emerald-02", palette: "emerald", eyewear: false, jewelry: "chain" },
-  { id: "look-afterhours-02", palette: "afterhours", eyewear: true, jewelry: "studs" },
-  { id: "look-marina-03", palette: "marina", eyewear: true, jewelry: "studs" },
-  { id: "look-pearl-03", palette: "pearl", eyewear: false, jewelry: "chain" },
-  { id: "look-emerald-03", palette: "emerald", eyewear: true, jewelry: "studs" },
-  { id: "look-afterhours-03", palette: "afterhours", eyewear: false, jewelry: "chain" },
-  { id: "look-marina-04", palette: "marina", eyewear: false, jewelry: "chain" },
-  { id: "look-pearl-04", palette: "pearl", eyewear: true, jewelry: "studs" },
-  { id: "look-emerald-04", palette: "emerald", eyewear: false, jewelry: "chain" },
-  { id: "look-afterhours-04", palette: "afterhours", eyewear: true, jewelry: "studs" }
+  { id: "look-tide-resort-01", palette: "tide", style: "resort", eyewear: true, jewelry: "chain" },
+  { id: "look-boardwalk-skate-01", palette: "boardwalk", style: "skate", eyewear: false, jewelry: "chain" },
+  { id: "look-marina-street-01", palette: "marina", style: "street", eyewear: true, jewelry: "studs" },
+  { id: "look-pearl-tailored-01", palette: "pearl", style: "tailored", eyewear: false, jewelry: "studs" },
+  { id: "look-sunset-resort-02", palette: "sunset", style: "resort", eyewear: false, jewelry: "studs" },
+  { id: "look-emerald-skate-02", palette: "emerald", style: "skate", eyewear: true, jewelry: "chain" },
+  { id: "look-seaglass-street-02", palette: "seaGlass", style: "street", eyewear: false, jewelry: "chain" },
+  { id: "look-afterhours-tailored-02", palette: "afterhours", style: "tailored", eyewear: true, jewelry: "studs" },
+  { id: "look-marina-resort-03", palette: "marina", style: "resort", eyewear: true, jewelry: "studs" },
+  { id: "look-tide-skate-03", palette: "tide", style: "skate", eyewear: false, jewelry: "chain" },
+  { id: "look-boardwalk-street-03", palette: "boardwalk", style: "street", eyewear: true, jewelry: "studs" },
+  { id: "look-pearl-tailored-03", palette: "pearl", style: "tailored", eyewear: false, jewelry: "chain" },
+  { id: "look-seaglass-resort-04", palette: "seaGlass", style: "resort", eyewear: false, jewelry: "chain" },
+  { id: "look-sunset-skate-04", palette: "sunset", style: "skate", eyewear: true, jewelry: "studs" },
+  { id: "look-emerald-street-04", palette: "emerald", style: "street", eyewear: false, jewelry: "chain" },
+  { id: "look-golden-tailored-04", palette: "golden", style: "tailored", eyewear: true, jewelry: "studs" }
 ]);
 
 const PALETTES = Object.freeze({
   marina: { jacket: 0x172b43, shirt: 0xe8e2d4, accent: 0xc6a45b, metal: 0xc6a45b },
   pearl: { jacket: 0xe8e0cf, shirt: 0x26313b, accent: 0x9a7b4b, metal: 0xc8b78f },
   emerald: { jacket: 0x17483e, shirt: 0xf0e9da, accent: 0xd3b36e, metal: 0xd3b36e },
-  afterhours: { jacket: 0x34233f, shirt: 0x17191e, accent: 0xd8c18d, metal: 0xd8c18d }
+  afterhours: { jacket: 0x34233f, shirt: 0x17191e, accent: 0xd8c18d, metal: 0xd8c18d },
+  tide: { jacket: 0x0d9eaa, shirt: 0xf2eadb, accent: 0xff7869, metal: 0xd8c18d },
+  boardwalk: { jacket: 0xe3b84f, shirt: 0x20374b, accent: 0xf5ead8, metal: 0xc6a45b },
+  sunset: { jacket: 0xe96f61, shirt: 0xf5ead8, accent: 0x72d6c6, metal: 0xd8c18d },
+  seaGlass: { jacket: 0x6db9a9, shirt: 0xf4eee2, accent: 0x176bff, metal: 0xc8b78f },
+  golden: { jacket: 0xf2b632, shirt: 0x1c3d8f, accent: 0xff5e9b, metal: 0xc6a45b }
 });
 
 let shared = null;
@@ -149,6 +154,7 @@ export function applyCharacterWardrobe(THREE, character, profile) {
   const previous = root.getObjectByName("lamboCityWardrobe");
   if (previous) root.remove(previous);
   const palette = PALETTES[profile.palette] || PALETTES.marina;
+  const style = profile.style || "tailored";
   const wardrobe = new THREE.Group();
   wardrobe.name = "lamboCityWardrobe";
   const jacket = material(THREE, palette.jacket, 0.48, 0.08);
@@ -156,21 +162,67 @@ export function applyCharacterWardrobe(THREE, character, profile) {
   const accent = material(THREE, palette.accent, 0.34, 0.28);
   const metal = material(THREE, palette.metal, 0.26, 0.78);
 
-  for (const side of [-1, 1]) {
-    mesh(THREE, wardrobe, geometry.jacketPanel, jacket, "tailored-jacket-panel",
-      [side * 0.145, 1.55, 0.345], [0, 0, side * -0.035]);
-    mesh(THREE, wardrobe, geometry.lapel, shirt, "contrasting-lapel",
-      [side * 0.075, 1.76, 0.378], [0, 0, side * -0.19]);
-    mesh(THREE, wardrobe, geometry.seam, accent, "jacket-piping", [side * 0.245, 1.55, 0.371]);
-    mesh(THREE, wardrobe, geometry.sleeve, jacket, "tailored-sleeve",
-      [side * 0.52, 1.70, 0], [0, 0, side * -0.025]);
+  // The city is the runway: residents wear distinct, believable everyday
+  // expressions of the same coastal collection rather than matching uniforms.
+  if (character.body?.material?.color) character.body.material.color.setHex(palette.jacket);
+
+  const addSleeves = (length = 1) => {
+    for (const side of [-1, 1]) {
+      const sleeve = mesh(THREE, wardrobe, geometry.sleeve, jacket, "everyday-sleeve",
+        [side * 0.50, 1.76, 0], [0, 0, side * -0.025]);
+      sleeve.scale.y = length;
+    }
+  };
+  const addShirtFront = () =>
+    mesh(THREE, wardrobe, geometry.shirtPanel, shirt, "layered-shirt", [0, 1.55, 0.373]);
+
+  if (style === "resort") {
+    addShirtFront();
+    addSleeves(0.66);
+    for (const side of [-1, 1]) {
+      mesh(THREE, wardrobe, geometry.lapel, shirt, "open-resort-collar",
+        [side * 0.085, 1.79, 0.377], [0, 0, side * -0.20]);
+    }
+    mesh(THREE, wardrobe, geometry.seam, accent, "resort-pocket-detail", [0.235, 1.60, 0.38]);
+    mesh(THREE, wardrobe, geometry.button, metal, "resort-shirt-button", [0, 1.73, 0.405]);
+  } else if (style === "skate") {
+    addShirtFront();
+    addSleeves(0.64);
+    mesh(THREE, wardrobe, geometry.seam, accent, "original-skatewear-chest-stripe",
+      [0, 1.72, 0.397]);
+    mesh(THREE, wardrobe, geometry.buckle, metal, "original-skatewear-patch",
+      [0.22, 1.57, 0.382]);
+    mesh(THREE, wardrobe, geometry.seam, shirt, "skatewear-hem-detail",
+      [0, 1.18, 0.365]);
+  } else if (style === "street") {
+    addShirtFront();
+    addSleeves(1);
+    const hood = mesh(THREE, wardrobe, geometry.bun, jacket, "relaxed-hood",
+      [0, 2.02, -0.20]);
+    hood.scale.set(0.25, 0.24, 0.13);
+    mesh(THREE, wardrobe, geometry.belt, jacket, "hoodie-front-pocket",
+      [0, 1.34, 0.37]);
+    for (const side of [-1, 1]) {
+      mesh(THREE, wardrobe, geometry.seam, accent, "hood-drawstring",
+        [side * 0.075, 1.80, 0.39]);
+    }
+  } else {
+    for (const side of [-1, 1]) {
+      mesh(THREE, wardrobe, geometry.jacketPanel, jacket, "tailored-jacket-panel",
+        [side * 0.145, 1.55, 0.345], [0, 0, side * -0.035]);
+      mesh(THREE, wardrobe, geometry.lapel, shirt, "contrasting-lapel",
+        [side * 0.075, 1.76, 0.378], [0, 0, side * -0.19]);
+      mesh(THREE, wardrobe, geometry.seam, accent, "jacket-piping", [side * 0.245, 1.55, 0.371]);
+      mesh(THREE, wardrobe, geometry.sleeve, jacket, "tailored-sleeve",
+        [side * 0.52, 1.70, 0], [0, 0, side * -0.025]);
+    }
+    addShirtFront();
+    for (let i = 0; i < 3; i++) {
+      mesh(THREE, wardrobe, geometry.button, metal, "tailoring-button", [0, 1.76 - i * 0.17, 0.405]);
+    }
+    mesh(THREE, wardrobe, geometry.belt, jacket, "tailored-waistband", [0, 1.12, 0.015]);
+    mesh(THREE, wardrobe, geometry.buckle, metal, "signature-buckle", [0, 1.12, 0.045]);
   }
-  mesh(THREE, wardrobe, geometry.shirtPanel, shirt, "layered-shirt", [0, 1.55, 0.373]);
-  for (let i = 0; i < 3; i++) {
-    mesh(THREE, wardrobe, geometry.button, metal, "tailoring-button", [0, 1.76 - i * 0.17, 0.405]);
-  }
-  mesh(THREE, wardrobe, geometry.belt, jacket, "tailored-waistband", [0, 1.12, 0.015]);
-  mesh(THREE, wardrobe, geometry.buckle, metal, "signature-buckle", [0, 1.12, 0.045]);
 
   if (profile.eyewear) {
     for (const side of [-1, 1]) {
@@ -191,7 +243,8 @@ export function applyCharacterWardrobe(THREE, character, profile) {
   }
   root.add(wardrobe);
   character.mesh.userData.lamboCityWardrobe = {
-    id: profile.id, palette: profile.palette, eyewear: !!profile.eyewear, jewelry: profile.jewelry
+    id: profile.id, palette: profile.palette, style, eyewear: !!profile.eyewear, jewelry: profile.jewelry,
+    collection: "LAMBO CITY — THE CITY IS THE RUNWAY"
   };
   return true;
 }
