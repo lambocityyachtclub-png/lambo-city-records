@@ -207,6 +207,50 @@ function renderReviews(reviews) {
   }).join("");
 }
 
+
+function renderBlueprintDiscovery(payload) {
+  const root = $("blueprint-discovery-results");
+  const report = payload?.report || {};
+  const summary = report.summary || {};
+  const graph = report.dependencyGraph || {};
+  const departments = Array.isArray(report.departments) ? report.departments : [];
+  const unresolved = Array.isArray(graph.unresolvedLocalReferences) ? graph.unresolvedLocalReferences : [];
+  const safety = report.safety || {};
+  const totals = [
+    ["DEPARTMENTS", summary.departmentCount ?? departments.length],
+    ["SOURCE FILES", summary.sourceFileCount ?? "—"],
+    ["RUNTIME REACHABLE", summary.runtimeConnectedSourceFileCount ?? "—"],
+    ["UNRESOLVED REFERENCES", graph.summary?.unresolvedLocalReferences ?? unresolved.length]
+  ];
+  root.innerHTML =
+    '<div class="meta">STATUS: ' + escapeHTML(report.status || "unknown") +
+    ' · GENERATED: ' + escapeHTML(report.generatedAt || "unknown") +
+    ' · OWNER AUTHENTICATED: ' + (payload?.ownerAuthenticated === true ? "YES" : "NO") +
+    ' · READ ONLY: ' + (safety.readOnly === true && payload?.readOnly === true ? "YES" : "UNVERIFIED") +
+    '</div><div class="status-grid">' + totals.map(([label, value]) =>
+      '<div class="status-cell"><span>' + escapeHTML(label) + '</span><strong>' + escapeHTML(value) + '</strong></div>'
+    ).join("") + '</div>' +
+    '<article class="item"><h3>' + escapeHTML(report.master?.title || "Master blueprint") +
+    '</h3><p>STATUS: ' + escapeHTML(report.master?.status || "unknown") +
+    ' · SOURCE FILES: ' + escapeHTML((report.master?.discoveredSourceFiles || []).length) + '</p></article>' +
+    departments.map(department =>
+      '<article class="item"><div class="item-head"><h3>' + escapeHTML(department.title || department.id) +
+      '</h3><span class="pill">' + escapeHTML(department.status || "unknown") +
+      '</span></div><p>SOURCE: ' + escapeHTML((department.sourceFiles || []).length) +
+      ' · TESTS: ' + escapeHTML((department.testFiles || []).length) +
+      ' · RUNTIME CONNECTED: ' + escapeHTML((department.runtimeConnectedSourceFiles || []).length) +
+      ' · NOT STATICALY REACHABLE: ' + escapeHTML((department.notStaticallyReachableSourceFiles || []).length) +
+      '</p><p>' + escapeHTML((department.notes || []).join(" ")) + '</p></article>'
+    ).join("") +
+    (unresolved.length ? '<article class="item"><h3>Unresolved local references</h3>' +
+      unresolved.map(item => '<p>' + escapeHTML(item.from) + ' → ' + escapeHTML(item.specifier) + '</p>').join("") +
+      '</article>' : '<p class="muted">No unresolved references were included in this bounded report.</p>') +
+    '<p class="meta">SOURCE FILES MODIFIED: ' + (safety.sourceFilesModified === false ? "NO" : "UNVERIFIED") +
+    ' · TASKS CREATED: ' + (safety.tasksCreated === false ? "NO" : "UNVERIFIED") +
+    ' · PRIVATE QUEUE / ENVIRONMENT PATHS EXCLUDED: ' +
+    (safety.privateQueueAndEnvironmentPathsExcluded === true ? "YES" : "UNVERIFIED") + '</p>';
+}
+
 async function refreshAll() {
   const [status, tasks, reviews] = await Promise.all([
     request("status"),
@@ -270,6 +314,21 @@ $("performance-audit-button").addEventListener("click", async () => {
     const response = await request("performance");
     renderPerformanceAudit(response.audit);
     notify("ALIVE completed its local read-only performance audit.");
+  } catch (error) {
+    notify(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+
+$("blueprint-discovery-button").addEventListener("click", async () => {
+  const button = $("blueprint-discovery-button");
+  button.disabled = true;
+  try {
+    const response = await request("blueprint");
+    renderBlueprintDiscovery(response);
+    notify("ALIVE completed its read-only blueprint scan.");
   } catch (error) {
     notify(error.message);
   } finally {
