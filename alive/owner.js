@@ -277,8 +277,8 @@ function renderRepositoryInventory(summary, artifactUrl) {
     escapeHTML(alias?.deploymentId || "unverified") + ' · Commit: ' + escapeHTML(alias?.commitSha || "unverified") +
     '</p><p>Source branch: ' + escapeHTML(alias?.branch || "unverified") +
     ' · This is provenance, not approval to roll back or change production.</p></article>' +
-    '<article class="item"><h3>Remaining evidence review</h3><p>PRs pending exact-diff review: ' +
-    escapeHTML(review.openPRsPendingSemanticReview ?? "—") + ' · Unique branch heads pending review: ' +
+    '<article class="item"><h3>Remaining evidence review</h3><p>PR exact file lists captured: ' + escapeHTML(review.openPRDiffListsCompleted ?? "—") + '/' + escapeHTML((review.openPRDiffListsCompleted ?? 0) + (review.openPRDiffListsPending ?? 0)) + ' · PRs pending semantic review: ' +
+    escapeHTML(review.openPRsPendingSemanticReview ?? "—") + ' · Unique branch heads pending review: '
     escapeHTML(review.uniqueBranchHeadsPendingReview ?? "—") + ' · Deployments pending lineage review: ' +
     escapeHTML(review.deploymentsPendingLineageReview ?? "—") + '</p>' +
     '<p>These counts are not approval or release readiness. Every item remains subject to exact source, CI, Preview, dependency, and owner-authority review.</p></article>' +
