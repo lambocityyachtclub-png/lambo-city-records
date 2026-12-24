@@ -1,4 +1,6 @@
 import { Pool } from "pg";
+import fs from "node:fs/promises";
+import path from "node:path";
 import { authenticateAliveOwner } from "../../alive/server/ownerAuth.js";
 import { isSameOriginRequest } from "../../alive/server/originPolicy.js";
 import { createHostedAliveControlPlane } from "../../development/runtime/hostedAliveControlPlane.js";
@@ -80,10 +82,14 @@ export default async function aliveAction(req, res) {
       if (!projectDiscovery) {
         projectDiscovery = createProjectDiscoveryService({ rootDir: process.cwd() });
       }
-      const report = await projectDiscovery.scan();
+      const [report, conflictText] = await Promise.all([
+        projectDiscovery.scan(),
+        fs.readFile(path.join(process.cwd(), "docs/evidence/alive-slice0-conflict-register-2026-12-24.json"), "utf8")
+      ]);
       return send(res, 200, {
         snapshot: projectDiscovery.getSnapshot(),
         report,
+        conflictRegister: JSON.parse(conflictText),
         ownerAuthenticated: true,
         readOnly: true
       });
