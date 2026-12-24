@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import Collision from "../collision.js";
+import { readFile } from "node:fs/promises";
 
 Collision.init();
 
@@ -49,4 +50,19 @@ assert.equal(
   "The character must not walk between estate approaches over open water."
 );
 
-console.log("Estate approach access checks passed.");
+const [creatorStudio, main, dock] = await Promise.all([
+  readFile(new URL("../creatorStudio.js", import.meta.url), "utf8"),
+  readFile(new URL("../main.js", import.meta.url), "utf8"),
+  readFile(new URL("../dockLuxuryOverhaul.js", import.meta.url), "utf8")
+]);
+
+assert.ok(creatorStudio.includes('import StudioDAWApp from "./studioDAWApp.js"'),
+  "Creator Studio must reuse the existing DAW application.");
+assert.ok(creatorStudio.includes('StudioDAWApp.open("edit")'),
+  "The Creator Studio workstation must open the shared DAW.");
+assert.ok(main.includes('["creatorStudio", () => import("./creatorStudio.js"), "sceneContext"]'),
+  "The Creator Studio module must be registered in staged world startup.");
+assert.ok(dock.includes('group.name = "lamboCityMusicEstate"'),
+  "The Creator Studio candidate must attach to the existing Music Estate.");
+
+console.log("Estate paths, Creator Studio doorway, and shared-DAW wiring checks passed.");
