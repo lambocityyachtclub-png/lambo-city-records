@@ -6447,10 +6447,10 @@
         "main"
       ],
       "openPrNumbers": [],
-      "disposition": "unverified",
+      "disposition": "code-only",
       "commitUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/commit/6134353c9d0e45ca3820db031a094abda682c310",
-      "nextAction": "Compare this unique commit's tree with main and related heads; identify unique file contribution, reachability, stale/superseded work, and any current runtime use.",
-      "reviewStatus": "unlinked-branch-head; unique-file-and-ancestry-review-pending",
+      "nextAction": "Preserve as the current source baseline; reconcile its exact file tree with the current alias-bearing production commit and retain the canceled production deployment as historical evidence.",
+      "reviewStatus": "current-main-source; current-public-alias-is-a-different-commit",
       "candidateCapabilityIds": [],
       "changedFilesStatus": "unverified-no-open-pr-diff"
     },
