@@ -5,6 +5,8 @@
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
   <link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" crossorigin />
   <title>LAMBO CITY</title>
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+  <link rel="modulepreload" href="./main.js" />
   <style>
     * { margin: 0; padding: 0; }
     body {
@@ -14,8 +16,6 @@
   </style>
 </head>
 <body>
-  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
-  <link rel="modulepreload" href="./main.js" />
   <script type="module" src="./main.js"></script>
 </body>
 </html>
