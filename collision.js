@@ -897,11 +897,11 @@ export default {
       minY: 0, maxY: 4.5, level: "creator-studio"
     });
     this.registerBox("creatorStudioEastWallFront", {
-      x: -11.75, z: -22.2, width: 0.5, depth: 2.6,
+      x: -11.75, z: -22.3, width: 0.5, depth: 2.4,
       minY: 0, maxY: 4.5, level: "creator-studio"
     });
     this.registerBox("creatorStudioEastWallRear", {
-      x: -11.75, z: -17.8, width: 0.5, depth: 2.6,
+      x: -11.75, z: -17.7, width: 0.5, depth: 2.4,
       minY: 0, maxY: 4.5, level: "creator-studio"
     });
 
