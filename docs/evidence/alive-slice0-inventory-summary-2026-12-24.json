@@ -19,7 +19,7 @@
   },
   "review": {
     "openPRsPendingSemanticReview": 142,
-    "uniqueBranchHeadsPendingReview": 346,
+    "uniqueBranchHeadsPendingReview": 348,
     "deploymentsPendingLineageReview": 1374,
     "openPRDiffListsCompleted": 142,
     "openPRDiffListsPending": 0,
@@ -35,7 +35,8 @@
     "All branch refs, unique head SHAs, 142 open PR metadata records and 1,375 Vercel deployment records are paginated and captured. Each PR, branch-head SHA, and deployment has a conservative allowed disposition (unverified), provenance links/fields, candidate capability labels where supported, and an explicit next action.",
     "Candidate capability labels are derived from PR title, branch prefix and the existing ledger area. They are not confirmed semantic mappings until the exact PR diff and unique head content are reviewed.",
     "F01 is still partial: per-item semantic review of all 142 PR diffs, 348 unique head histories, CI/Preview evidence and deployment-to-PR/current-alias lineage has not been completed. Metadata completeness is not capability acceptance.",
-    "Deployment targets are captured from Vercel's explicit target-filtered queries: 67 production and 1,308 Preview. Null target values are not guessed. A production-target record does not by itself prove that it currently serves the public alias."
+    "Deployment targets are captured from Vercel's explicit target-filtered queries: 67 production and 1,308 Preview. Null target values are not guessed. A production-target record does not by itself prove that it currently serves the public alias.",
+    "Conservative dispositions are available in the linked PR, unique branch-head and 33-capability disposition artifacts. They are scope/provenance classifications, not runtime acceptance or merge authorization."
   ],
   "currentPublicAliasEvidence": {
     "verifiedAt": "2026-12-24",
@@ -121,5 +122,33 @@
     "interpretation": "Path overlap is a review-risk indicator, not proof of conflicting edits. These stacks require exact-head/dependency review; do not merge by PR order.",
     "documentationOnlyPullRequests": 25,
     "documentationFilesOutsideDocsDirectory": 3
+  },
+  "prDispositions": {
+    "counts": {
+      "planned": 25,
+      "partial": 1,
+      "experimental": 17,
+      "code-only": 99
+    },
+    "exactChangedFileLists": 142,
+    "total": 142,
+    "artifactUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/alive/slice-0-owner-decision-followup-2026-12-24/docs/evidence/alive-slice0-pr-dispositions-2026-12-24.json"
+  },
+  "branchHeadDispositions": {
+    "counts": {
+      "code-only": 275,
+      "planned": 34,
+      "superseded": 16,
+      "experimental": 22,
+      "partial": 1
+    },
+    "uniqueHeads": 348,
+    "diffScopesCaptured": 348,
+    "artifactUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/alive/slice-0-owner-decision-followup-2026-12-24/docs/evidence/alive-slice0-branch-head-dispositions-2026-12-24.json"
+  },
+  "capabilityDispositions": {
+    "total": 33,
+    "withDisposition": 33,
+    "artifactUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/alive/slice-0-owner-decision-followup-2026-12-24/docs/evidence/alive-slice0-capability-dispositions-2026-12-24.json"
   }
 }
