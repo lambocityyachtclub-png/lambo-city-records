@@ -271,7 +271,7 @@ function renderRepositoryInventory(summary, artifactUrl) {
   const branchDispositions = summary?.branchHeadDispositions || {};
   const capabilityDispositions = summary?.capabilityDispositions || {};
   root.innerHTML = '<div class="meta">INVENTORY CAPTURED: ' + escapeHTML(summary?.capturedAt || "unknown") +
-    ' · MAIN SHA: ' + escapeHTML(summary?.mainSha || "unknown") + ' · F01: PARTIAL / REVIEW REQUIRED</div>' +
+    ' · MAIN SHA: ' + escapeHTML(summary?.mainSha || "unknown") + ' · F01: INVENTORY/DISPOSITION COMPLETE · SEMANTIC ACCEPTANCE PENDING</div>' +
     '<div class="status-grid">' + cells.map(([label, value]) =>
       '<div class="status-cell"><span>' + escapeHTML(label) + '</span><strong>' + escapeHTML(value) + '</strong></div>'
     ).join("") + '</div>' +
