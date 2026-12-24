@@ -98,6 +98,18 @@ export function validateLivingProjectBlueprint(blueprint) {
     if (architecture.livingBlueprint?.sourceOfTruth !== DEFAULT_LIVING_PROJECT_BLUEPRINT_PATH) {
       errors.push("The Living Blueprint source-of-truth path is invalid.");
     }
+    requireString(architecture.characterIntegration?.principle, "Character integration principle", errors);
+    requireString(architecture.characterIntegration?.preservationRule, "Character integration preservation rule", errors);
+    requireStringList(architecture.characterIntegration?.targetBehavior, "Character integration target behavior", errors);
+    requireString(architecture.blockchain?.status, "Blockchain policy status", errors);
+    requireString(architecture.blockchain?.principle, "Blockchain policy principle", errors);
+    requireStringList(architecture.blockchain?.notAuthorizedByThisBlueprint, "Blockchain actions not authorized by this blueprint", errors);
+    if (!architecture.blockchain?.notAuthorizedByThisBlueprint?.includes("Creating or issuing a token.")) {
+      errors.push("Token issuance must remain outside this blueprint's authority.");
+    }
+    if (!architecture.blockchain?.notAuthorizedByThisBlueprint?.includes("Launching a public sale or liquidity pool.")) {
+      errors.push("Public token sales and liquidity pools must remain outside this blueprint's authority.");
+    }
   }
 
   requireStringList(blueprint.operatingPrinciples, "Operating principles", errors);
