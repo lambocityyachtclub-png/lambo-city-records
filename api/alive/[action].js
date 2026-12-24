@@ -2,9 +2,11 @@ import { Pool } from "pg";
 import { authenticateAliveOwner } from "../../alive/server/ownerAuth.js";
 import { isSameOriginRequest } from "../../alive/server/originPolicy.js";
 import { createHostedAliveControlPlane } from "../../development/runtime/hostedAliveControlPlane.js";
+import { createProjectDiscoveryService } from "../../development/blueprints/projectDiscoveryService.js";
 
 let pool;
 let controlPlane;
+let projectDiscovery;
 
 function send(res, status, payload) {
   res.statusCode = status;
@@ -73,6 +75,22 @@ export default async function aliveAction(req, res) {
   }
 
   const action = getAction(req);
+  if (action === "blueprint" && method === "GET") {
+    try {
+      if (!projectDiscovery) {
+        projectDiscovery = createProjectDiscoveryService({ rootDir: process.cwd() });
+      }
+      const report = await projectDiscovery.scan();
+      return send(res, 200, {
+        snapshot: projectDiscovery.getSnapshot(),
+        report,
+        ownerAuthenticated: true,
+        readOnly: true
+      });
+    } catch {
+      return send(res, 503, { error: "ALIVE blueprint discovery is unavailable." });
+    }
+  }
   if (action === "status" && method === "GET") {
     try {
       const control = getControlPlane();
