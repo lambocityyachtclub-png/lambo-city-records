@@ -80,6 +80,7 @@ test("Project Discovery returns the persistent Living Blueprint with a bounded r
     assert.equal(JSON.stringify(report).includes("PRIVATE_TOKEN"), false);
     assert.equal(JSON.stringify(report).includes("never-return-this"), false);
     assert.equal(service.getSnapshot().lastScanStatus, "discovery-only");
+    assert.equal(service.getSnapshot().blueprintLoaded, true);
     assert.equal(service.getSnapshot().blueprintId, "lambo-city");
     assert.equal(service.getSnapshot().blueprintVersion, "1.0.0");
   } finally {
