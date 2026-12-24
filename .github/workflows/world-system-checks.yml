@@ -64,6 +64,7 @@ on:
       - "dockPath.js"
       - "dockLuxuryOverhaul.js"
       - "collision.js"
+      - "creatorStudio.js"
       - "scripts/test-estate-access-walkways.mjs"
       - "grandStagePier.js"
       - "dockMaterialPalette.js"
@@ -184,7 +185,7 @@ jobs:
         run: node scripts/test-interaction-manager.browser.mjs
       - name: Check world module syntax
         run: |
-          for file in main.js palms.js engine.js camera.js collision.js npc.js characterSystem.js characterWardrobeSystem.js dockLife.js stageMusic.js ambientMusic.js stageCrowdPulse.js stageSpotlights.js stageLasers.js stageLiveDrummer.js stageFireworks.js heroPerformance.js heroSecurityExperience.js input.js player.js marina.js waterfrontStorefrontDetails.js world.js cityMap.js conferenceCenterDistrict.js conventionCenterMonumentalLuxury.js heroFashionExperience.js heroFashionRunwayShow.js premiumFashionCharacters.js dock.js dockPath.js dockLuxuryOverhaul.js grandStagePier.js dockMaterialPalette.js sidewalkSurface.js water.js
+          for file in main.js palms.js engine.js camera.js collision.js npc.js characterSystem.js characterWardrobeSystem.js dockLife.js stageMusic.js ambientMusic.js stageCrowdPulse.js stageSpotlights.js stageLasers.js stageLiveDrummer.js stageFireworks.js heroPerformance.js heroSecurityExperience.js input.js player.js marina.js waterfrontStorefrontDetails.js world.js cityMap.js conferenceCenterDistrict.js conventionCenterMonumentalLuxury.js heroFashionExperience.js heroFashionRunwayShow.js premiumFashionCharacters.js dock.js dockPath.js dockLuxuryOverhaul.js creatorStudio.js grandStagePier.js dockMaterialPalette.js sidewalkSurface.js water.js
           do
             node --experimental-default-type=module --check "$file"
           done
