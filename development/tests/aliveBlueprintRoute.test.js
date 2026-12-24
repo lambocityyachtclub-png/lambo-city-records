@@ -68,6 +68,8 @@ test("ALIVE blueprint endpoint serves bounded read-only discovery after owner au
   assert.equal(res.body.inventorySummary.counts.vercelDeployments, 1375);
   assert.equal(res.body.inventorySummary.counts.productionDeployments, 67);
   assert.equal(res.body.inventorySummary.counts.previewDeployments, 1308);
+  assert.deepEqual(res.body.inventorySummary.currentPublicAliasEvidence.customAliases, ["www.lambocityrecords.com", "lambocityrecords.com"]);
+  assert.equal(res.body.inventorySummary.currentPublicAliasEvidence.deploymentId, "dpl_8DDRFekhtjbQLjghA2mJxdU47Nhd");
   assert.equal(res.body.inventorySummary.review.openPRsPendingSemanticReview, 142);
   assert.equal(res.body.inventorySummary.review.uniqueBranchHeadsPendingReview, 348);
   assert.equal(res.body.inventorySummary.review.deploymentsPendingLineageReview, 1375);
