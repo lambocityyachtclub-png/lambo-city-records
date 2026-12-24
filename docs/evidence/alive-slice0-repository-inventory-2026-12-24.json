@@ -20,8 +20,8 @@
     "deploymentPaginationComplete": true,
     "queuedDeployments": 4,
     "buildingDeployments": 1,
-    "prChangedFileListsCompleted": 120,
-    "prChangedFileListsPending": 22
+    "prChangedFileListsCompleted": 132,
+    "prChangedFileListsPending": 10
   },
   "branchHeads": [
     {
@@ -15304,7 +15304,20 @@
         "ALIVE-F31",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/startup-safety.yml",
+        "engine.js",
+        "tests/startup-isolation.test.mjs"
+      ],
+      "changedFileCount": 3,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/55/files",
+      "pathAreas": [
+        ".github",
+        "engine.js",
+        "tests"
+      ]
     },
     {
       "number": 53,
@@ -15329,7 +15342,18 @@
         "ALIVE-F26",
         "ALIVE-F32"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "floor2VocalBooth3D.js",
+        "studioInterfaceVisuals.js"
+      ],
+      "changedFileCount": 2,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/53/files",
+      "pathAreas": [
+        "floor2VocalBooth3D.js",
+        "studioInterfaceVisuals.js"
+      ]
     },
     {
       "number": 52,
@@ -15362,7 +15386,35 @@
         "ALIVE-F32",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/alive-browser-content-cache.yml",
+        "alive.css",
+        "alive.html",
+        "alive.js",
+        "development/blueprints/ALIVE_IMPLEMENTATION_CONVERGENCE_DRAFT.md",
+        "development/blueprints/LAMBO_CITY_MASTER_BLUEPRINT_DRAFT.md",
+        "development/blueprints/README.md",
+        "development/blueprints/blueprintSet.json",
+        "development/blueprints/departments/security-release.md",
+        "development/blueprints/verifyDepartmentSources.mjs",
+        "development/runtime/README.md",
+        "development/runtime/createLocalAliveControlPlane.js",
+        "development/storage/indexedDbDevelopmentStorage.js",
+        "development/tests/blueprintAuthoring.test.js",
+        "development/tests/browser/indexedDbContentCache.browser.mjs",
+        "development/tests/departmentSourceVerification.test.js"
+      ],
+      "changedFileCount": 16,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/52/files",
+      "pathAreas": [
+        ".github",
+        "alive.css",
+        "alive.html",
+        "alive.js",
+        "development"
+      ]
     },
     {
       "number": 51,
@@ -15387,7 +15439,24 @@
         "ALIVE-F26",
         "ALIVE-F32"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "floor2LiveDrummer.js",
+        "scripts/test-studio-interface-workflow.mjs",
+        "studioDAWApp.js",
+        "studioDAWBeatLabPanel.js",
+        "studioDAWWorkspace.js"
+      ],
+      "changedFileCount": 5,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/51/files",
+      "pathAreas": [
+        "floor2LiveDrummer.js",
+        "scripts",
+        "studioDAWApp.js",
+        "studioDAWBeatLabPanel.js",
+        "studioDAWWorkspace.js"
+      ]
     },
     {
       "number": 50,
@@ -15408,7 +15477,17 @@
       "nextAction": "Review PR #50 exact diff, exact-head CI and Preview evidence; verify candidate capabilities not yet mapped; inspect base dependency and owner authorization; then record a specific keep/revise/close/defer disposition.",
       "reviewStatus": "metadata-and-title-classified; exact-diff-semantic-review-pending",
       "candidateCapabilityIds": [],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "development/blueprints/IMPLEMENTATION_READINESS_MAP_DRAFT.md",
+        "development/tests/implementationReadinessMap.test.js"
+      ],
+      "changedFileCount": 2,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/50/files",
+      "pathAreas": [
+        "development"
+      ]
     },
     {
       "number": 49,
@@ -15429,7 +15508,24 @@
       "nextAction": "Review PR #49 exact diff, exact-head CI and Preview evidence; verify candidate capabilities not yet mapped; inspect base dependency and owner authorization; then record a specific keep/revise/close/defer disposition.",
       "reviewStatus": "metadata-and-title-classified; exact-diff-semantic-review-pending",
       "candidateCapabilityIds": [],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/development-engine-tests.yml",
+        "development/blueprints/ALIVE_IMPLEMENTATION_CONVERGENCE_DRAFT.md",
+        "development/blueprints/README.md",
+        "development/blueprints/blueprintSet.json",
+        "development/blueprints/departments/security-release.md",
+        "development/blueprints/verifyDepartmentSources.mjs",
+        "development/tests/blueprintAuthoring.test.js",
+        "development/tests/departmentSourceVerification.test.js"
+      ],
+      "changedFileCount": 8,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/49/files",
+      "pathAreas": [
+        ".github",
+        "development"
+      ]
     },
     {
       "number": 48,
@@ -15470,7 +15566,29 @@
         "ALIVE-F29",
         "ALIVE-F30"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "development/blueprints/LAMBO_CITY_MASTER_BLUEPRINT_DRAFT.md",
+        "development/blueprints/README.md",
+        "development/blueprints/blueprintSet.json",
+        "development/blueprints/departments/convention-center.md",
+        "development/blueprints/departments/jumbotron-events.md",
+        "development/blueprints/departments/lambo-city-radio.md",
+        "development/blueprints/departments/people-experiences.md",
+        "development/blueprints/departments/performance-quality.md",
+        "development/blueprints/departments/security-release.md",
+        "development/blueprints/departments/studio-music.md",
+        "development/blueprints/departments/vehicles-yachts.md",
+        "development/blueprints/departments/water-environment.md",
+        "development/blueprints/departments/world-districts.md",
+        "development/tests/blueprintAuthoring.test.js"
+      ],
+      "changedFileCount": 14,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/48/files",
+      "pathAreas": [
+        "development"
+      ]
     },
     {
       "number": 47,
@@ -15503,7 +15621,23 @@
         "ALIVE-F32",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/development-engine-tests.yml",
+        "development/blueprints/reconcileBlueprints.mjs",
+        "development/blueprints/reconciliation.schema.json",
+        "development/blueprints/reconciliationRegister.json",
+        "development/tests/blueprintReconciliation.test.js",
+        "docs/LAMBO_CITY_ALIVE_BLUEPRINT_RECONCILIATION.md"
+      ],
+      "changedFileCount": 6,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/47/files",
+      "pathAreas": [
+        ".github",
+        "development",
+        "docs"
+      ]
     },
     {
       "number": 46,
@@ -15536,7 +15670,22 @@
         "ALIVE-F32",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/development-engine-tests.yml",
+        "development/blueprints/departmentCatalog.json",
+        "development/blueprints/discoverBlueprints.mjs",
+        "development/tests/blueprintDiscovery.test.js",
+        "docs/LAMBO_CITY_ALIVE_BLUEPRINT_DISCOVERY.md"
+      ],
+      "changedFileCount": 5,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/46/files",
+      "pathAreas": [
+        ".github",
+        "development",
+        "docs"
+      ]
     },
     {
       "number": 44,
@@ -15569,7 +15718,52 @@
         "ALIVE-F32",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/alive-database-connectivity.yml",
+        ".github/workflows/alive-scheduled-worker.yml",
+        ".github/workflows/alive-tests.yml",
+        ".github/workflows/development-engine-tests.yml",
+        "alive-review.css",
+        "alive-review.html",
+        "alive-review.js",
+        "api/alive/reviews.js",
+        "development/engine/developmentDirector.js",
+        "development/engine/developmentSystem.js",
+        "development/engine/developmentWorker.js",
+        "development/execution/controlledDevelopmentExecutor.js",
+        "development/execution/isolatedWorkspaceAdapter.js",
+        "development/execution/vercelAIGatewayProposalProvider.js",
+        "development/execution/vercelSandboxTestRunner.js",
+        "development/runtime/README.md",
+        "development/runtime/aliveReviewApi.js",
+        "development/runtime/createAliveDevelopmentSystem.js",
+        "development/runtime/package.json",
+        "development/runtime/runAliveWorker.js",
+        "development/storage/postgresDevelopmentStorage.js",
+        "development/tests/aliveReviewApi.test.js",
+        "development/tests/controlledDevelopmentExecutor.test.js",
+        "development/tests/developmentDirectorLease.test.js",
+        "development/tests/developmentSystem.test.js",
+        "development/tests/developmentWorker.test.js",
+        "development/tests/isolatedWorkspaceAdapter.test.js",
+        "development/tests/postgresDevelopmentStorage.test.js",
+        "development/tests/vercelAIGatewayProposalProvider.test.js",
+        "development/tests/vercelSandboxTestRunner.test.js",
+        "package.json"
+      ],
+      "changedFileCount": 31,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/44/files",
+      "pathAreas": [
+        ".github",
+        "alive-review.css",
+        "alive-review.html",
+        "alive-review.js",
+        "api",
+        "development",
+        "package.json"
+      ]
     },
     {
       "number": 32,
@@ -15603,7 +15797,17 @@
         "ALIVE-F31",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "prototypes/hero-artist-campaign/README.md",
+        "prototypes/hero-artist-campaign/index.html"
+      ],
+      "changedFileCount": 2,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/32/files",
+      "pathAreas": [
+        "prototypes"
+      ]
     },
     {
       "number": 31,
@@ -15644,7 +15848,162 @@
         "ALIVE-F32",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        ".github/workflows/alive-ai-review.yml",
+        ".github/workflows/alive-browser-content-cache.yml",
+        ".github/workflows/development-engine-tests.yml",
+        ".github/workflows/floor2-studio-checks.yml",
+        ".github/workflows/world-system-checks.yml",
+        "CONFERENCE_CENTER_COMPLETION_BLUEPRINT.md",
+        "WORLD_SYSTEM_GUIDE.md",
+        "alive.css",
+        "alive.html",
+        "alive.js",
+        "api/alive/private-task.js",
+        "api/alive/session.js",
+        "api/alive/status.js",
+        "api/alive/vision.js",
+        "cityMap.js",
+        "conferenceCenterDistrict.js",
+        "development/automation/specialistWorkerPolicy.js",
+        "development/content/contentPackCatalog.js",
+        "development/content/contentPackHostAdapters.js",
+        "development/content/contentPackRuntime.js",
+        "development/content/indexedDbContentCache.js",
+        "development/content/verifiedRemoteContentLoader.js",
+        "development/engine/developmentSystem.js",
+        "development/engine/moduleLifecycleRegistry.js",
+        "development/engine/specialistWorkerRoster.js",
+        "development/engine/visionIntakePlanner.js",
+        "development/execution/developmentWorkspacePipeline.js",
+        "development/execution/githubTaskQueueClient.js",
+        "development/execution/hostedSpecialistQueueAdapter.js",
+        "development/execution/specialistWorkerExecution.js",
+        "development/queue/incoming/alive-operator-guide-v2.json",
+        "development/queue/incoming/vision-intake-review-v1.json",
+        "development/tests/aliveOwnerWorkspace.test.js",
+        "development/tests/browser/indexedDbContentCache.browser.mjs",
+        "development/tests/contentPackCatalog.test.js",
+        "development/tests/contentPackHostAdapters.test.js",
+        "development/tests/contentPackRuntime.test.js",
+        "development/tests/developmentSystem.test.js",
+        "development/tests/developmentWorkspacePipeline.test.js",
+        "development/tests/hostedSpecialistQueueAdapter.test.js",
+        "development/tests/indexedDbContentCache.test.js",
+        "development/tests/moduleLifecycleRegistry.test.js",
+        "development/tests/privateQueueOidc.test.js",
+        "development/tests/specialistWorkerExecution.test.js",
+        "development/tests/specialistWorkerPolicy.test.js",
+        "development/tests/specialistWorkerRoster.test.js",
+        "development/tests/verifiedRemoteContentLoader.test.js",
+        "development/tests/visionIntakePlanner.test.js",
+        "deviceGraphics.js",
+        "docs/ALIVE_PRIVATE_QUEUE_SETUP.md",
+        "docs/LAMBO_CITY_ALIVE_AUTONOMOUS_WORKFORCE.md",
+        "docs/LAMBO_CITY_ALIVE_CONTENT_PACKS.md",
+        "engine.js",
+        "floor2StudioApp.js",
+        "floor2VocalBooth3D.js",
+        "main.js",
+        "marina.js",
+        "performanceMonitor.js",
+        "player.js",
+        "renderer.js",
+        "scripts/prepare-alive-worker-task.mjs",
+        "scripts/resolve-alive-private-task.mjs",
+        "scripts/test-alive-worker-diff-gate.mjs",
+        "scripts/test-floor2-studio-navigation.mjs",
+        "scripts/test-studio-interface-workflow.mjs",
+        "scripts/test-studio-lazy-loading.mjs",
+        "scripts/test-studio-recording-cancellation.mjs",
+        "scripts/test-studio-recording-start-coordinator.mjs",
+        "scripts/validate-alive-worker-diff.mjs",
+        "server/alive/githubActionsOidc.js",
+        "server/alive/privateQueue.js",
+        "server/alive/security.js",
+        "server/alive/visionTask.js",
+        "studioDAWApp.js",
+        "studioRecordingEngine.js",
+        "studioRecordingStartCoordinator.js",
+        "tests/world-system-host-lifecycle.test.mjs",
+        "tests/world-system-node-tests.mjs",
+        "vehicleRoadController.js",
+        "vercel.json",
+        "world-district-composer.html",
+        "world-system-preview.html",
+        "world.js",
+        "worldAccessGate.js",
+        "worldBuilder.js",
+        "worldConnectionBuilder.js",
+        "worldDistrictFactory.js",
+        "worldDistrictProxyBuilder.js",
+        "worldDistrictSchema.js",
+        "worldDistrictStreaming.js",
+        "worldDistricts/conferenceCenter.js",
+        "worldNavigation.js",
+        "worldParcelBuilder.js",
+        "worldStreaming.js",
+        "worldSystem.js",
+        "worldSystemHost.js",
+        "worldSystemRuntime.js",
+        "worldTerrainBuilder.js",
+        "worldTerrainMath.js",
+        "worldVehicleRoadRules.js"
+      ],
+      "changedFileCount": 100,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/31/files",
+      "pathAreas": [
+        ".github",
+        "CONFERENCE_CENTER_COMPLETION_BLUEPRINT.md",
+        "WORLD_SYSTEM_GUIDE.md",
+        "alive.css",
+        "alive.html",
+        "alive.js",
+        "api",
+        "cityMap.js",
+        "conferenceCenterDistrict.js",
+        "development",
+        "deviceGraphics.js",
+        "docs",
+        "engine.js",
+        "floor2StudioApp.js",
+        "floor2VocalBooth3D.js",
+        "main.js",
+        "marina.js",
+        "performanceMonitor.js",
+        "player.js",
+        "renderer.js",
+        "scripts",
+        "server",
+        "studioDAWApp.js",
+        "studioRecordingEngine.js",
+        "studioRecordingStartCoordinator.js",
+        "tests",
+        "vehicleRoadController.js",
+        "vercel.json",
+        "world-district-composer.html",
+        "world-system-preview.html",
+        "world.js",
+        "worldAccessGate.js",
+        "worldBuilder.js",
+        "worldConnectionBuilder.js",
+        "worldDistrictFactory.js",
+        "worldDistrictProxyBuilder.js",
+        "worldDistrictSchema.js",
+        "worldDistrictStreaming.js",
+        "worldDistricts",
+        "worldNavigation.js",
+        "worldParcelBuilder.js",
+        "worldStreaming.js",
+        "worldSystem.js",
+        "worldSystemHost.js",
+        "worldSystemRuntime.js",
+        "worldTerrainBuilder.js",
+        "worldTerrainMath.js",
+        "worldVehicleRoadRules.js"
+      ]
     },
     {
       "number": 30,
