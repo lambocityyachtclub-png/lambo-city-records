@@ -239,7 +239,7 @@ function renderBlueprintDiscovery(payload) {
       '</span></div><p>SOURCE: ' + escapeHTML((department.sourceFiles || []).length) +
       ' · TESTS: ' + escapeHTML((department.testFiles || []).length) +
       ' · RUNTIME CONNECTED: ' + escapeHTML((department.runtimeConnectedSourceFiles || []).length) +
-      ' · NOT STATically REACHABLE: ' + escapeHTML((department.notStaticallyReachableSourceFiles || []).length) +
+      ' · NOT STATICALLY REACHABLE: ' + escapeHTML((department.notStaticallyReachableSourceFiles || []).length) +
       '</p><p>' + escapeHTML((department.notes || []).join(" ")) + '</p></article>'
     ).join("") +
     (unresolved.length ? '<article class="item"><h3>Unresolved local references</h3>' +
