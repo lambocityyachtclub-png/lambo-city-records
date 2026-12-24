@@ -27,7 +27,7 @@ The inventory artifact `docs/evidence/alive-slice0-repository-inventory-2026-12-
 - Vercel deployment enumeration is complete for the captured snapshot: 1,375 records, 67 explicit Production targets and 1,308 explicit Preview targets (1,039 READY, 331 CANCELED, 4 QUEUED, 1 BUILDING). This does not establish current public-alias mapping or complete deployment-to-PR semantic lineage; no target is inferred from null values.
 - A repository tag inventory has not been verified; no tag-list operation was available in the connector workflow used for this audit.
 
-**F01 status: PARTIAL / BLOCKING.** Counts and metadata snapshot are present; exhaustive per-PR/per-head disposition and deployment provenance are not.
+**F01 status: PARTIAL / BLOCKING.** Every PR, unique branch head, and deployment now has a conservative `unverified` disposition, provenance, provisional ALIVE-F labels where supported, and an explicit next action. Exact-diff semantic review, unlinked-head ancestry/file review, exact-head CI/Preview reconciliation, and deployment-to-PR/current-alias lineage remain open.
 
 ## 3. Current main: runtime-connected work to preserve
 
@@ -151,7 +151,7 @@ These changes are not in current main. They were briefly included in the unappro
 
 ## 11. Required next sequence
 
-1. Finish branch-head and open-PR triage for every relevant capability; record provenance and exact disposition. The 274 branch names and 94 open PRs are not yet fully compared.
+1. Finish branch-head and open-PR triage for every relevant capability; record provenance and exact disposition. Historical audit count only; superseded by the 2026-12-24 paginated snapshot (358 branch refs / 348 unique heads / 142 open PRs).
 2. Reconcile the master city blueprint with current cityMap.js, conferenceCenterDistrict.js, and current runtime registration. Protect the current Convention Center and all approved geography.
 3. Integrate the missing World System capabilities as an opt-in additive layer, beginning with schema/road/access validation and no automatic geometry generation.
 4. Add the safe Visual Engine quality controls as opt-in behavior; test water reflections separately and keep them off by default until iPad measurements pass.
@@ -207,20 +207,20 @@ The six-item machine-readable register is `docs/evidence/alive-slice0-conflict-r
 3. **Preview evidence gap:** READY status, HTTP 200 for selected files, and source-level assertions do not prove the full city rendered or remained interactive. #305–#308 need actual full-world and device evidence.
 4. **Creator Studio location conflict:** #304 recommends Music Estate; #305 implements it as a Preview candidate. This is not a permanent owner-approved reassignment. Creator Estate/Fashion Atelier work remains separate.
 5. **Identity status conflict:** #299 describes account/profile flows, while the functional standard and existing ledger say identity/authentication must be runtime-proven and owner-scoped. Treat it as experimental until guest entry, account claim, cross-device restore, and denial tests are demonstrated.
-6. **Capability-count gap (metadata reconciled for 2026-12-24 snapshot):** the functional standard's 355 branch refs / 141 open PRs is a dated source statement. The refreshed snapshot records 357 branch refs, 347 unique head SHAs, and 142 open PRs. The count discrepancy is resolved for that snapshot only; per-item dispositions and deployment lineage remain incomplete.
+6. **Capability-count gap (metadata reconciled for 2026-12-24 snapshot):** the functional standard's 355 branch refs / 141 open PRs is a dated source statement. The refreshed snapshot records 358 branch refs, 348 unique head SHAs, and 142 open PRs. The count discrepancy is resolved for that snapshot only; per-item dispositions and deployment lineage remain incomplete.
 
 ### Slice 0 exit status
 
 - Reconciled functional requirements: **drafted**; Hero review required.
 - PR #299–#309 mapping: **initial capability disposition complete from PR metadata and patches**; exact branch-wide dependency/file comparison and all evidence links still need completion.
 - Capability ledger update: **candidate update prepared**; full repository-wide branch/PR inventory is not yet complete.
-- F02 owner-console discovery proof: **not complete**.
-- F03 conflict register: **documented conflicts present; automated conflict surfacing not implemented**.
+- F02 owner-console discovery proof: **implemented with route-level tests; live owner-session Preview/iPad proof remains outstanding**.
+- F03 conflict register: **five unresolved scopes are enforced at intent-planning/submission time; changed-file authorization remains separate**.
 - No PR merged, no production deployment, no paid AI, no autonomous action.
 
 
 ### Live repository inventory snapshot
 
-A fresh paginated GitHub API read on 2026-12-24 returned **357 branch refs**, **347 unique branch head SHAs**, and **142 open pull requests**. The earlier functional-standard counts (355 branches / 141 open PRs) are therefore dated and no longer current. The exact branch names/head SHAs and open-PR metadata are preserved in `docs/evidence/alive-slice0-repository-inventory-2026-12-24.json`.
+A fresh paginated GitHub API read on 2026-12-24 returned **358 branch refs**, **348 unique branch head SHAs**, **142 open pull requests**, and 1,375 Vercel deployment records. The earlier functional-standard counts (355 branches / 141 open PRs) are therefore dated and no longer current. The exact branch names/head SHAs and open-PR metadata are preserved in `docs/evidence/alive-slice0-repository-inventory-2026-12-24.json`.
 
-This completes the paginated inventory count and metadata capture, but not the required capability-by-capability review of all 142 open PRs or file-level comparison of every unique branch head. F01 remains **partial** until those dispositions are complete.
+This completes the paginated inventory count and metadata disposition/provenance/next-action labeling. It does not complete exact-diff semantic review, unique-head ancestry/file review, CI/Preview evidence, or deployment-to-PR/current-alias lineage. F01 remains **partial** until those reviews are complete.
