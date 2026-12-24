@@ -62,12 +62,11 @@ test("Slice 0 inventory labels every PR, branch head, deployment and capability 
     typeof item.nextAction === "string" &&
     Array.isArray(item.candidateCapabilityIds)
   ));
-  assert.ok(inventory.branchHeads.every(item =>
-    item.disposition === "unverified" &&
-    typeof item.sha === "string" &&
-    typeof item.commitUrl === "string" &&
-    typeof item.nextAction === "string"
-  ));
+  assert.ok(inventory.branchHeads.every(item => typeof item.sha === "string" && typeof item.commitUrl === "string" && typeof item.nextAction === "string"));
+  assert.equal(inventory.branchHeads.filter(item => item.changedFilesStatus === "covered-by-complete-open-pr-diff").length, 139);
+  assert.equal(inventory.branchHeads.filter(item => item.changedFilesStatus === "unverified-no-open-pr-diff").length, 209);
+  assert.equal(inventory.branchHeads.find(item => item.sha === inventory.mainSha).disposition, "code-only");
+  assert.equal(inventory.branchHeads.find(item => item.sha === inventory.currentPublicAliasEvidence.commitSha).disposition, "runtime-connected");
   assert.ok(inventory.deployments.every(item =>
     item.disposition === "unverified" &&
     typeof item.id === "string" &&
