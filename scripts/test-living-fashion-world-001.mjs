@@ -22,6 +22,13 @@ assert.match(npc, /for \(let i = 0; i < 16; i\+\+\)/, "Existing resident count m
 assert.match(npc, /const x = Math\.cos\(angle\) \* 10/);
 assert.match(npc, /const z = -55 - Math\.sin\(angle\) \* 8/);
 assert.match(crowd, /collision\?\.isBlocked/);
+for (const style of ["resort", "skate", "street", "tailored"]) {
+  assert.ok(dockLife.includes('style: "' + style + '"'), "Villa dock visitors are missing the " + style + " style");
+}
+assert.match(dockLife, /lamboCityDockVisitor_/);
+assert.match(dockLife, /THE CITY IS THE RUNWAY/);
+assert.match(dockLife, /original-skatewear-stripe/);
+assert.match(dockLife, /coastal-open-collar/);
 assert.match(brief, /LAMBO CITY is a living fashion show, not a fashion-show venue/);
 assert.match(brief, /The villa dock is the signature promenade/);
 assert.match(brief, /No production deployment/);
