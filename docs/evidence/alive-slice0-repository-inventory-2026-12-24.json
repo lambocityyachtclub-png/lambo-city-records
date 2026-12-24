@@ -17819,7 +17819,10 @@
       "isRollbackCandidate": false,
       "disposition": "unverified",
       "reviewStatus": "deployment-record-captured; active-alias-and-lineage-review-pending",
-      "nextAction": "Confirm whether this production-target record is the current public alias, map exact source commit to PR/branch, and preserve it as historical evidence only; no promotion or rollback."
+      "nextAction": "Confirm whether this production-target record is the current public alias, map exact source commit to PR/branch, and preserve it as historical evidence only; no promotion or rollback.",
+      "publicAliases": [],
+      "publicAliasStatus": "canceled-production-target; generated aliases only",
+      "activePublicAliases": false
     },
     {
       "id": "dpl_ChJ8zQghqaAqv2xwbyY2DtNJrmQV",
@@ -18524,7 +18527,15 @@
       "isRollbackCandidate": true,
       "disposition": "unverified",
       "reviewStatus": "deployment-record-captured; active-alias-and-lineage-review-pending",
-      "nextAction": "Confirm whether this production-target record is the current public alias, map exact source commit to PR/branch, and preserve it as historical evidence only; no promotion or rollback."
+      "nextAction": "Confirm whether this production-target record is the current public alias, map exact source commit to PR/branch, and preserve it as historical evidence only; no promotion or rollback.",
+      "publicAliases": [
+        "www.lambocityrecords.com",
+        "lambocityrecords.com",
+        "lambo-city-records.vercel.app"
+      ],
+      "publicAliasStatus": "confirmed-current-from-read-only-deployment-details",
+      "activePublicAliases": true,
+      "ownerApprovalStatus": "not-an-owner-approved-rollback-point"
     },
     {
       "id": "dpl_8kKkXuwK7AEaWMeWGZdgkDaxfMLf",
@@ -24569,7 +24580,10 @@
       "isRollbackCandidate": false,
       "disposition": "unverified",
       "reviewStatus": "deployment-record-captured; active-alias-and-lineage-review-pending",
-      "nextAction": "Confirm whether this production-target record is the current public alias, map exact source commit to PR/branch, and preserve it as historical evidence only; no promotion or rollback."
+      "nextAction": "Confirm whether this production-target record is the current public alias, map exact source commit to PR/branch, and preserve it as historical evidence only; no promotion or rollback.",
+      "publicAliases": [],
+      "publicAliasStatus": "historical-production-target; generated Git alias only",
+      "activePublicAliases": false
     },
     {
       "id": "dpl_EVGbnHs6RpRXzVHbQSDhyJ58bNwt",
@@ -36602,5 +36616,37 @@
       ],
       "nextAction": "Inspect current-main runtime source, exact PR diffs, branch ancestry, tests and Preview proof before upgrading this capability's disposition."
     }
-  ]
+  ],
+  "currentPublicAliasEvidence": {
+    "verifiedAt": "2026-12-24",
+    "deploymentId": "dpl_8DDRFekhtjbQLjghA2mJxdU47Nhd",
+    "state": "READY",
+    "target": "production",
+    "branch": "release/interaction-manager-candidate-2026-12-20",
+    "commitSha": "fc5f224bc0352568c501e1a4416ba1e8f96d17ab",
+    "customAliases": [
+      "www.lambocityrecords.com",
+      "lambocityrecords.com"
+    ],
+    "additionalVercelAliases": [
+      "lambo-city-records.vercel.app",
+      "lambo-city-records-lambocityyachtclub-2911s-projects.vercel.app",
+      "lambo-city-records-git-3d578b-lambocityyachtclub-2911s-projects.vercel.app"
+    ],
+    "pr309HistoricalDeployment": {
+      "id": "dpl_6eMo3AiXjk9KzpbMRhPdst841PR2",
+      "commitSha": "08c463335de6ea4d12cbffb625714c2b47bc8f23",
+      "customAliases": [],
+      "state": "READY",
+      "target": "production"
+    },
+    "currentMainProductionRecord": {
+      "id": "dpl_FK9KyWgWEbT4spsSyE31Cibx5xF7",
+      "commitSha": "6134353c9d0e45ca3820db031a094abda682c310",
+      "state": "CANCELED",
+      "target": "production"
+    },
+    "source": "Read-only Vercel get_deployment for all three exact IDs; no aliases or deployment settings were changed.",
+    "limitation": "This confirms the current public alias-bearing deployment and separates it from historical PR #309 and canceled main records. It does not select an owner-approved recovery baseline or authorize rollback."
+  }
 }
