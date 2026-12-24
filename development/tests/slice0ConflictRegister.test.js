@@ -97,7 +97,7 @@ test("small owner inventory summary is consistent with the full evidence artifac
   assert.equal(Object.hasOwn(summary.counts, "prChangedFileListsCompleted"), false);
   assert.equal(summary.mainSha, inventory.mainSha);
   assert.deepEqual(summary.currentPublicAliasEvidence, inventory.currentPublicAliasEvidence);
-  assert.equal(summary.diffAnalysis.docsOnlyPullRequests + summary.diffAnalysis.codeTouchPullRequests, 139);
+  assert.equal(summary.diffAnalysis.documentationOnlyPullRequests + summary.diffAnalysis.codeTouchPullRequests, 142);
   assert.equal(summary.diffAnalysis.codeTouchPullRequestsWithoutTestFiles, 25);
   assert.equal(summary.review.openPRsPendingSemanticReview, 142);
   assert.equal(summary.review.uniqueBranchHeadsPendingReview, 348);
