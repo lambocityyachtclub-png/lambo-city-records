@@ -91,12 +91,11 @@ The new `development/contracts/ownerConflictScopeGuard.js` validates the registe
 
 ## 5. Current exact-head validation
 
-Current head: `63b0b78ce6e55117927919f539abb95ccdc0467c`.
-
-- Development Engine Tests: **200 passed, 0 failed** — [run 51660523899](https://github.com/lambocityyachtclub-png/lambo-city-records/actions/runs/51660523899).
-- ALIVE Preview Baseline Guard: **passed** — [run 51660523888](https://github.com/lambocityyachtclub-png/lambo-city-records/actions/runs/51660523888).
-- The test run also generated and uploaded the read-only ALIVE blueprint discovery report artifact.
-- No manual iPad visual check or live owner-session Preview check is claimed.
+- Development Engine Tests: **200 passed, 0 failed** on application head `c5f41f9cf877eba47d7d1baf7fb8d83f34c719ff` — [run 51660742191](https://github.com/lambocityyachtclub-png/lambo-city-records/actions/runs/51660742191).
+- ALIVE Preview Baseline Guard: **passed** on that head — [run 51660742071](https://github.com/lambocityyachtclub-png/lambo-city-records/actions/runs/51660742071).
+- The run generated and uploaded the read-only ALIVE blueprint discovery report artifact.
+- A separate CI step now syntax-checks the owner console and API route. Its first run on workflow-change head `3befc3abec5c98000183a573b5882127179dc19c` is [run 51660932574](https://github.com/lambocityyachtclub-png/lambo-city-records/actions/runs/51660932574) and is still in progress at this checkpoint.
+- No manual iPad visual check or live BetterAuth owner-session Preview check is claimed.
 
 ## 6. Exact Slice 0 candidate scope relative to PR #310
 
@@ -123,7 +122,7 @@ This is a bounded Slice 0 diff on top of PR #310; it does not need to absorb or 
 
 1. Complete exact-diff and unique-head semantic review for all 142 open PRs and 348 unique branch heads. Confirm each candidate capability label against actual changed paths and dependencies; identify superseded/stale work without deleting or closing anything.
 2. Attach exact-head CI and Preview evidence or an explicit evidence gap/next action to each PR disposition.
-3. Reconcile all 1,375 deployment records to PR/branch/commit lineage and identify the current public alias without changing it.
+3. Finish per-deployment lineage review for the 1,375 deployment records. Current public aliases are verified on `dpl_8DDRFekhtjbQLjghA2mJxdU47Nhd` / commit `fc5f224...`; do not change them.
 4. Complete live F02 proof in a Preview environment: owner session succeeds, unauthenticated application request returns 401, owner console is usable, and no source/task mutation occurs.
 5. Reconcile any remaining stale ledger entries against the current main source and the new dated inventory.
 6. Only after those gates close or Hero explicitly defers them, open one draft Slice 0 PR against PR #310's exact head and post the evidence summary to Issue #43 for Assistant HERO's Observer review.
