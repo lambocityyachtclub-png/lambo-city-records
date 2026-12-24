@@ -3,14 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js" crossorigin />
   <title>LAMBO CITY</title>
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+  <link rel="modulepreload" href="./main.js" />
   <style>
     * { margin: 0; padding: 0; }
-    body { overflow: hidden; background: #000; }
+    body {
+      overflow: hidden;
+      background: linear-gradient(180deg, #010008 0%, #080318 15%, #200840 30%, #5a0d30 45%, #aa2000 58%, #dd4400 70%, #ff9900 88%, #003355 100%);
+    }
   </style>
 </head>
 <body>
-  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
   <script type="module" src="./main.js"></script>
 </body>
 </html>

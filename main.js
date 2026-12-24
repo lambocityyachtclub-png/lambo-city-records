@@ -1,5 +1,5 @@
-// LAMBO CITY startup: make input and HERO playable before optional world systems load.
-// Optional systems are imported and initialized in small ordered stages to preserve frame time.
+// LAMBO CITY startup: build the first-view city scene before the first rendered frame.
+// Remaining world systems are imported and initialized in small ordered stages to preserve frame time.
 import Engine from "./engine.js";
 import Scene from "./scene.js";
 import Camera from "./camera.js";
@@ -8,6 +8,12 @@ import Input from "./input.js";
 import Collision from "./collision.js";
 import Player from "./player.js";
 import PerformanceMonitor from "./performanceMonitor.js";
+import World from "./world.js";
+import Water from "./water.js";
+import Dock from "./dock.js";
+import DockPath from "./dockPath.js";
+import Sky from "./sky.js";
+import Lighting from "./lighting.js";
 
 const engine = new Engine();
 engine.registerSystems({
@@ -16,16 +22,16 @@ engine.registerSystems({
   scene: Scene,
   camera: Camera,
   renderer: Renderer,
-  world: undefined,
+  world: World,
   festivalStageUpgrade: undefined,
   festivalStageArchitecture: undefined,
   festivalStageFinishing: undefined,
   festivalAudienceZone: undefined,
-  water: undefined,
-  dock: undefined,
-  dockPath: undefined,
-  sky: undefined,
-  lighting: undefined,
+  water: Water,
+  dock: Dock,
+  dockPath: DockPath,
+  sky: Sky,
+  lighting: Lighting,
   palms: undefined,
   yacht: undefined,
   npc: undefined,
@@ -89,8 +95,8 @@ engine.registerSystems({
   performanceMonitor: PerformanceMonitor
 });
 
-// Core startup completes synchronously: keyboard listeners, collision, HERO,
-// camera, renderer, and the animation loop are ready before world add-ons load.
+// The first-view city, waterfront, sky, and lighting are initialized before the
+// animation loop starts. Remaining city systems continue loading in the background.
 engine.init();
 
 window.__lamboCityCoreReady = true;
@@ -101,22 +107,14 @@ const startupStages = [
   // Give the player the essential city floor and recognizable world first.
   // Do not make the base world wait for optional stage enhancement imports.
   [
-    ["world", () => import("./world.js")]
-  ],
-  [
     ["festivalStageUpgrade", () => import("./festivalStageUpgrade.js"), "sceneContext"],
     ["festivalStageArchitecture", () => import("./festivalStageArchitecture.js"), "sceneContext"],
     ["festivalStageFinishing", () => import("./festivalStageFinishing.js"), "sceneContext"]
   ],
   [
-    ["festivalAudienceZone", () => import("./festivalAudienceZone.js"), "sceneContext"],
-    ["water", () => import("./water.js")],
-    ["dock", () => import("./dock.js")],
-    ["dockPath", () => import("./dockPath.js")]
+    ["festivalAudienceZone", () => import("./festivalAudienceZone.js"), "sceneContext"]
   ],
   [
-    ["sky", () => import("./sky.js")],
-    ["lighting", () => import("./lighting.js")],
     ["palms", () => import("./palms.js")],
     ["yacht", () => import("./yacht.js")]
   ],
@@ -272,10 +270,6 @@ async function loadWorldInStages() {
           if (initMode === "sceneContext") system.init(engine.scene, engine.context);
           else if (initMode === "none") system.init();
           else if (initMode !== null) system.init(engine.scene);
-          if (name === "world") {
-            window.__lamboCityBaseWorldReady = true;
-            window.__lamboCityBaseWorldReadyAt = performance.now();
-          }
         } catch (error) {
           recordStartupFailure(name, "init", error);
         } finally {
@@ -298,6 +292,7 @@ async function loadWorldInStages() {
 
   window.__lamboCityStartupProgress = { stage: startupStages.length, totalStages: startupStages.length, phase: "complete", completed: true };
   window.__lamboCityWorldReady = true;
+  window.__lamboCityWorldReadyAt = performance.now();
   window.__lamboCityStartupStatus =
     window.__lamboCityStartupFailures.length > 0 ? "degraded" : "ready";
 }

@@ -82,7 +82,6 @@ export default {
       snapshot.domContentLoadedMs = Math.round(navigation.domContentLoadedEventEnd || 0);
       snapshot.loadEventMs = Math.round(navigation.loadEventEnd || 0);
     }
-    let worldReadyStartedAt = performance.now();
     const readLoadMetrics = () => {
       const resources = performance.getEntriesByType?.("resource") || [];
       snapshot.resourceCount = resources.length;
@@ -90,7 +89,7 @@ export default {
         total + (Number(item.transferSize) || Number(item.encodedBodySize) || 0), 0);
       snapshot.loadMetricsSampledAt = Math.round(performance.now());
       if (window.__lamboCityWorldReady && snapshot.worldReadyMs === null) {
-        snapshot.worldReadyMs = Math.round(performance.now() - worldReadyStartedAt);
+        snapshot.worldReadyMs = Math.round(window.__lamboCityWorldReadyAt ?? performance.now());
       }
     };
     readLoadMetrics();
@@ -163,8 +162,7 @@ export default {
         "PROGRAMS     " + snapshot.programs,
         "PIXEL RATIO  " + snapshot.pixelRatio,
         "CORE READY   " + elapsedFromNavigation(window.__lamboCityCoreReadyAt),
-        "FIRST RENDER " + elapsedFromNavigation(window.__lamboCityFirstRenderAt),
-        "FIRST MOVE   " + elapsedFromNavigation(window.__lamboCityFirstMovementAt),
+        "FIRST CITY   " + elapsedFromNavigation(window.__lamboCityFirstCityFrameAt),
         "BASE WORLD   " + elapsedFromNavigation(window.__lamboCityBaseWorldReadyAt),
         "WORLD READY  " + (snapshot.worldReadyMs === null ? "pending" : snapshot.worldReadyMs + " ms"),
         "SLOW STARTUP " + slowStartup,

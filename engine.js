@@ -5,7 +5,7 @@ export default class Engine {
     this.context = { startupPending: new Set(), systemFailures: [] };
     this.failedSystems = new Set();
     this.performanceProfiling = typeof window !== "undefined" &&
-      new URLSearchParams(window.location.search).get("perf") === "1";
+      new URLSearchParams(window.location?.search || "").get("perf") === "1";
     this._systemFrameSamples = new Map();
     this._lastSystemSampleAt = typeof performance !== "undefined" ? performance.now() : 0;
   }
@@ -20,18 +20,31 @@ export default class Engine {
     this.context.camera = this.camera;
     this.context.renderer = this.renderer;
     this.context.systems = this.systems;
+    const initInitialSystem = (name, ...args) => {
+      const system = this.systems[name];
+      if (!system || typeof system.init !== "function") return;
+      try {
+        system.init(...args);
+      } catch (error) {
+        this.disableSystem(name, "init", error);
+      }
+    };
     this.systems.input?.init?.();
     this.systems.performanceMonitor?.init?.(this.renderer, this.context);
-    this.systems.world?.init?.(this.scene);
+    initInitialSystem("world", this.scene);
+    if (!this.failedSystems.has("world") && typeof window !== "undefined") {
+      window.__lamboCityBaseWorldReady = true;
+      window.__lamboCityBaseWorldReadyAt = performance.now();
+    }
     this.systems.festivalStageUpgrade?.init?.(this.scene, this.context);
     this.systems.festivalStageArchitecture?.init?.(this.scene, this.context);
     this.systems.festivalStageFinishing?.init?.(this.scene, this.context);
     this.systems.festivalAudienceZone?.init?.(this.scene, this.context);
-    this.systems.water?.init?.(this.scene);
-    this.systems.dock?.init?.(this.scene);
-    this.systems.dockPath?.init?.(this.scene);
-    this.systems.sky?.init?.(this.scene);
-    this.systems.lighting?.init?.(this.scene);
+    initInitialSystem("water", this.scene);
+    initInitialSystem("dock", this.scene);
+    initInitialSystem("dockPath", this.scene);
+    initInitialSystem("sky", this.scene);
+    initInitialSystem("lighting", this.scene);
     this.systems.palms?.init?.(this.scene);
     this.systems.yacht?.init?.(this.scene);
     this.systems.cars?.init?.(this.scene);
@@ -91,6 +104,10 @@ export default class Engine {
     this.systems.boardwalkOverlooks?.init?.(this.scene);
     this.systems.player?.init?.(this.scene);
     this.systems.hud?.init?.();
+    if (typeof window !== "undefined") {
+      window.__lamboCityInitialSceneReady = !this.failedSystems.has("world");
+      window.__lamboCityInitialSceneReadyAt = performance.now();
+    }
     this.loop();
   }
   loop = (time = 0) => {
@@ -170,6 +187,9 @@ export default class Engine {
       this.renderer.render(this.scene, this.camera);
       if (typeof window !== "undefined" && window.__lamboCityFirstRenderAt == null) {
         window.__lamboCityFirstRenderAt = performance.now();
+      }
+      if (typeof window !== "undefined" && window.__lamboCityInitialSceneReady && window.__lamboCityFirstCityFrameAt == null) {
+        window.__lamboCityFirstCityFrameAt = performance.now();
       }
     } catch (error) {
       this.disableSystem("renderer", "render", error);
