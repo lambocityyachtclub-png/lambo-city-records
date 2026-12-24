@@ -8,10 +8,10 @@
     "deploymentRecords": 1375,
     "distinctBranchRefs": 223,
     "branchesWithHeadSha": 223,
-    "branchesPending": 4,
-    "matchedDeploymentCommitShas": 1190,
-    "unmatchedDeploymentCommitShas": 144,
-    "branchesProcessed": 215,
+    "branchesPending": 0,
+    "matchedDeploymentCommitShas": 1194,
+    "unmatchedDeploymentCommitShas": 140,
+    "branchesProcessed": 223,
     "branchesNeedingMoreHistory": 4,
     "historicalOrDivergedBranches": 0
   },
@@ -7345,14 +7345,14 @@
       "deploymentCommitShas": [
         "eaadb90fb98ad2f1ba621a4177d0493ad1bb9234"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "eaadb90fb98ad2f1ba621a4177d0493ad1bb9234"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/adaptive-device-graphics",
@@ -7363,14 +7363,14 @@
       "deploymentCommitShas": [
         "39173e633b9b9f4a51e5ab2f2819de30c4abb6b7"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "39173e633b9b9f4a51e5ab2f2819de30c4abb6b7"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/hero-celebrity-npc",
@@ -7381,14 +7381,14 @@
       "deploymentCommitShas": [
         "1ecd6ce408b3ae5f426ed356af88c6e2cc21e7cc"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "1ecd6ce408b3ae5f426ed356af88c6e2cc21e7cc"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "studio/vocal-booth-recording-experience",
@@ -7399,14 +7399,14 @@
       "deploymentCommitShas": [
         "3dc15f118b5bf4e91e580fec29bca18dc49b7529"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "3dc15f118b5bf4e91e580fec29bca18dc49b7529"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     }
   ],
   "notes": [
