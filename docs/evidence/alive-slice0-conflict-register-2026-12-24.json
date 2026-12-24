@@ -25,9 +25,13 @@
         {
           "label": "PR #309 bootstrap deployment and commit",
           "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/309"
+        },
+        {
+          "label": "Current alias-bearing production deployment details (read-only)",
+          "url": "https://vercel.com/lambocityyachtclub-2911s-projects/lambo-city-records/8DDRFekhtjbQLjghA2mJxdU47Nhd"
         }
       ],
-      "evidence": "PR #303/#304 refer to commit fc5f224bc0352568c501e1a4416ba1e8f96d17ab; PR #309 records deployment dpl_6eMo3AiXjk9KzpbMRhPdst841PR2 at commit 08c463335de6ea4d12cbffb625714c2b47bc8f23. These are different snapshots.",
+      "evidence": "Vercel's read-only production-target query and deployment details confirm dpl_8DDRFekhtjbQLjghA2mJxdU47Nhd is READY on commit fc5f224bc0352568c501e1a4416ba1e8f96d17ab and currently carries www.lambocityrecords.com and lambocityrecords.com aliases. PR #309 records historical deployment dpl_6eMo3AiXjk9KzpbMRhPdst841PR2 at commit 08c463335de6ea4d12cbffb625714c2b47bc8f23; its current deployment detail has only a generated Git alias, not the public custom aliases. The latest main commit 6134353c9d0e45ca3820db031a094abda682c310 has a CANCELED production-target record (dpl_FK9KyWgWEbT4spsSyE31Cibx5xF7) and did not replace the active public aliases. These are distinct deployment states; none is treated as an owner-approved rollback point.",
       "ownerDecision": "Which snapshot, if either, should be treated as the relevant project baseline? Neither is presumed to be an approved rollback point.",
       "options": [
         "Keep both as historical references and require a fresh owner-selected baseline later.",
@@ -217,7 +221,7 @@
           "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/alive/slice-0-functional-reconciliation-2026-12-24/docs/evidence/alive-slice0-repository-inventory-2026-12-24.json"
         }
       ],
-      "evidence": "The functional standard's 355 branch refs / 141 open PRs was a dated source statement. A fresh paginated GitHub snapshot on 2026-12-24 records 358 branch refs, 348 unique head SHAs, and 142 open PRs. The count discrepancy is reconciled for that snapshot only; exhaustive per-PR/per-head disposition and deployment inventory remain incomplete. F01 remains partial until the individual PR, branch-head and deployment review is complete.",
+      "evidence": "The functional standard's 355 branch refs / 141 open PRs was a dated source statement. A fresh paginated GitHub snapshot on 2026-12-24 records 358 branch refs, 348 unique head SHAs, and 142 open PRs. Vercel pagination records 1,375 deployments: 67 production and 1,308 Preview. Counts are reconciled for this dated snapshot; semantic per-PR/per-head review and deployment-to-PR lineage remain incomplete, so F01 remains partial.",
       "ownerDecision": "No owner decision is required to use the refreshed counts for the dated snapshot. F01 remains partial until every PR/head and deployment has a disposition.",
       "options": [
         "Use the December 24 counts with their capture date and refresh before approval."
