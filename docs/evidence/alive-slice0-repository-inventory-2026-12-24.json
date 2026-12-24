@@ -22,8 +22,8 @@
     "buildingDeployments": 1,
     "prChangedFileListsCompleted": 142,
     "prChangedFileListsPending": 0,
-    "unlinkedHeadComparisonsCompleted": 159,
-    "unlinkedHeadComparisonsPending": 50
+    "unlinkedHeadComparisonsCompleted": 171,
+    "unlinkedHeadComparisonsPending": 38
   },
   "branchHeads": [
     {
@@ -13427,10 +13427,38 @@
       "openPrNumbers": [],
       "disposition": "unverified",
       "commitUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/commit/b1b1206bce58846bcb2882290952e825a42099d7",
-      "nextAction": "Compare this unique commit's tree with main and related heads; identify unique file contribution, reachability, stale/superseded work, and any current runtime use.",
-      "reviewStatus": "unlinked-branch-head; unique-file-and-ancestry-review-pending",
+      "nextAction": "Main comparison: 5 ahead / 123 behind, 8 changed paths. Review exact paths, dependencies, Preview/CI evidence, and whether retained, superseded, recovery-only, or stale. No automatic deletion or closure.",
+      "reviewStatus": "main-diff-metadata-captured; semantic-review-pending",
       "candidateCapabilityIds": [],
-      "changedFilesStatus": "unverified-no-open-pr-diff"
+      "changedFilesStatus": "complete",
+      "comparisonToMain": {
+        "status": "diverged",
+        "aheadBy": 5,
+        "behindBy": 123,
+        "changedFiles": [
+          "STUDIO_WORKFLOW_BLUEPRINT.md",
+          "floor2CitySynth.js",
+          "scripts/test-studio-interface-workflow.mjs",
+          "scripts/test-studio-spacebar-transport.mjs",
+          "studioDAWApp.js",
+          "studioDAWEditScreen.js",
+          "studioDAWExport.js",
+          "studioMultitrackWorkspace.js"
+        ],
+        "changedFileCount": 8,
+        "filesTruncated": false
+      },
+      "changedFiles": [
+        "STUDIO_WORKFLOW_BLUEPRINT.md",
+        "floor2CitySynth.js",
+        "scripts/test-studio-interface-workflow.mjs",
+        "scripts/test-studio-spacebar-transport.mjs",
+        "studioDAWApp.js",
+        "studioDAWEditScreen.js",
+        "studioDAWExport.js",
+        "studioMultitrackWorkspace.js"
+      ],
+      "changedFileCount": 8
     },
     {
       "sha": "56017fd57163139f5a661dadc909a1288f328dcc",
@@ -13466,10 +13494,26 @@
       "openPrNumbers": [],
       "disposition": "unverified",
       "commitUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/commit/2f18c2e53a6867f1e880df928d3cdfaa1f7b62f5",
-      "nextAction": "Compare this unique commit's tree with main and related heads; identify unique file contribution, reachability, stale/superseded work, and any current runtime use.",
-      "reviewStatus": "unlinked-branch-head; unique-file-and-ancestry-review-pending",
+      "nextAction": "Main comparison: 3 ahead / 2 behind, 2 changed paths. Review exact paths, dependencies, Preview/CI evidence, and whether retained, superseded, recovery-only, or stale. No automatic deletion or closure.",
+      "reviewStatus": "main-diff-metadata-captured; semantic-review-pending",
       "candidateCapabilityIds": [],
-      "changedFilesStatus": "unverified-no-open-pr-diff"
+      "changedFilesStatus": "complete",
+      "comparisonToMain": {
+        "status": "diverged",
+        "aheadBy": 3,
+        "behindBy": 2,
+        "changedFiles": [
+          "camera.js",
+          "characterWardrobeSystem.js"
+        ],
+        "changedFileCount": 2,
+        "filesTruncated": false
+      },
+      "changedFiles": [
+        "camera.js",
+        "characterWardrobeSystem.js"
+      ],
+      "changedFileCount": 2
     },
     {
       "sha": "6134353c9d0e45ca3820db031a094abda682c310",
@@ -13477,12 +13521,22 @@
         "main"
       ],
       "openPrNumbers": [],
-      "disposition": "code-only",
+      "disposition": "superseded",
       "commitUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/commit/6134353c9d0e45ca3820db031a094abda682c310",
-      "nextAction": "Preserve as the current source baseline; reconcile its exact file tree with the current alias-bearing production commit and retain the canceled production deployment as historical evidence.",
-      "reviewStatus": "current-main-source; current-public-alias-is-a-different-commit",
+      "nextAction": "Main comparison: 0 ahead / 0 behind, 0 changed paths. Review exact paths, dependencies, Preview/CI evidence, and whether retained, superseded, recovery-only, or stale. No automatic deletion or closure.",
+      "reviewStatus": "main-diff-metadata-captured; semantic-review-pending",
       "candidateCapabilityIds": [],
-      "changedFilesStatus": "unverified-no-open-pr-diff"
+      "changedFilesStatus": "complete",
+      "comparisonToMain": {
+        "status": "identical-to-main",
+        "aheadBy": 0,
+        "behindBy": 0,
+        "changedFiles": [],
+        "changedFileCount": 0,
+        "filesTruncated": false
+      },
+      "changedFiles": [],
+      "changedFileCount": 0
     },
     {
       "sha": "694e907a634ed82ea1dc314bb392ed5a7420076d",
@@ -13492,10 +13546,28 @@
       "openPrNumbers": [],
       "disposition": "unverified",
       "commitUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/commit/694e907a634ed82ea1dc314bb392ed5a7420076d",
-      "nextAction": "Compare this unique commit's tree with main and related heads; identify unique file contribution, reachability, stale/superseded work, and any current runtime use.",
-      "reviewStatus": "unlinked-branch-head; unique-file-and-ancestry-review-pending",
+      "nextAction": "Main comparison: 4 ahead / 91 behind, 3 changed paths. Review exact paths, dependencies, Preview/CI evidence, and whether retained, superseded, recovery-only, or stale. No automatic deletion or closure.",
+      "reviewStatus": "main-diff-metadata-captured; semantic-review-pending",
       "candidateCapabilityIds": [],
-      "changedFilesStatus": "unverified-no-open-pr-diff"
+      "changedFilesStatus": "complete",
+      "comparisonToMain": {
+        "status": "diverged",
+        "aheadBy": 4,
+        "behindBy": 91,
+        "changedFiles": [
+          ".github/workflows/world-system-checks.yml",
+          "dock.js",
+          "scripts/test-dock-light-budget.mjs"
+        ],
+        "changedFileCount": 3,
+        "filesTruncated": false
+      },
+      "changedFiles": [
+        ".github/workflows/world-system-checks.yml",
+        "dock.js",
+        "scripts/test-dock-light-budget.mjs"
+      ],
+      "changedFileCount": 3
     },
     {
       "sha": "3d40dd53bd6ac92b84456f984c0cff0b33399708",
@@ -13505,10 +13577,26 @@
       "openPrNumbers": [],
       "disposition": "unverified",
       "commitUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/commit/3d40dd53bd6ac92b84456f984c0cff0b33399708",
-      "nextAction": "Compare this unique commit's tree with main and related heads; identify unique file contribution, reachability, stale/superseded work, and any current runtime use.",
-      "reviewStatus": "unlinked-branch-head; unique-file-and-ancestry-review-pending",
+      "nextAction": "Main comparison: 8 ahead / 54 behind, 2 changed paths. Review exact paths, dependencies, Preview/CI evidence, and whether retained, superseded, recovery-only, or stale. No automatic deletion or closure.",
+      "reviewStatus": "main-diff-metadata-captured; semantic-review-pending",
       "candidateCapabilityIds": [],
-      "changedFilesStatus": "unverified-no-open-pr-diff"
+      "changedFilesStatus": "complete",
+      "comparisonToMain": {
+        "status": "diverged",
+        "aheadBy": 8,
+        "behindBy": 54,
+        "changedFiles": [
+          "engine.js",
+          "main.js"
+        ],
+        "changedFileCount": 2,
+        "filesTruncated": false
+      },
+      "changedFiles": [
+        "engine.js",
+        "main.js"
+      ],
+      "changedFileCount": 2
     },
     {
       "sha": "c6e1777a0a8654448bdfa71ba7a60143c4245366",
@@ -13568,10 +13656,24 @@
       "openPrNumbers": [],
       "disposition": "unverified",
       "commitUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/commit/5bd77fcda8e111ef29d632eee97d2911ab5d8fbb",
-      "nextAction": "Compare this unique commit's tree with main and related heads; identify unique file contribution, reachability, stale/superseded work, and any current runtime use.",
-      "reviewStatus": "unlinked-branch-head; unique-file-and-ancestry-review-pending",
+      "nextAction": "Main comparison: 1 ahead / 9 behind, 1 changed paths. Review exact paths, dependencies, Preview/CI evidence, and whether retained, superseded, recovery-only, or stale. No automatic deletion or closure.",
+      "reviewStatus": "main-diff-metadata-captured; semantic-review-pending",
       "candidateCapabilityIds": [],
-      "changedFilesStatus": "unverified-no-open-pr-diff"
+      "changedFilesStatus": "complete",
+      "comparisonToMain": {
+        "status": "diverged",
+        "aheadBy": 1,
+        "behindBy": 9,
+        "changedFiles": [
+          "HERO-Lambo-City-Records-standard-cover-3000x3000.jpg"
+        ],
+        "changedFileCount": 1,
+        "filesTruncated": false
+      },
+      "changedFiles": [
+        "HERO-Lambo-City-Records-standard-cover-3000x3000.jpg"
+      ],
+      "changedFileCount": 1
     },
     {
       "sha": "2ce8dac8e8f9685a9b54e72ffd7ea326357d616d",
@@ -13581,10 +13683,24 @@
       "openPrNumbers": [],
       "disposition": "unverified",
       "commitUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/commit/2ce8dac8e8f9685a9b54e72ffd7ea326357d616d",
-      "nextAction": "Compare this unique commit's tree with main and related heads; identify unique file contribution, reachability, stale/superseded work, and any current runtime use.",
-      "reviewStatus": "unlinked-branch-head; unique-file-and-ancestry-review-pending",
+      "nextAction": "Main comparison: 1 ahead / 82 behind, 1 changed paths. Review exact paths, dependencies, Preview/CI evidence, and whether retained, superseded, recovery-only, or stale. No automatic deletion or closure.",
+      "reviewStatus": "main-diff-metadata-captured; semantic-review-pending",
       "candidateCapabilityIds": [],
-      "changedFilesStatus": "unverified-no-open-pr-diff"
+      "changedFilesStatus": "complete",
+      "comparisonToMain": {
+        "status": "diverged",
+        "aheadBy": 1,
+        "behindBy": 82,
+        "changedFiles": [
+          "ROADMAP_ALIVE_SOCIAL_CREATOR.md"
+        ],
+        "changedFileCount": 1,
+        "filesTruncated": false
+      },
+      "changedFiles": [
+        "ROADMAP_ALIVE_SOCIAL_CREATOR.md"
+      ],
+      "changedFileCount": 1
     },
     {
       "sha": "07ad846e18bb94ceaec04889952c5fef2dc696d1",
@@ -13594,10 +13710,24 @@
       "openPrNumbers": [],
       "disposition": "unverified",
       "commitUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/commit/07ad846e18bb94ceaec04889952c5fef2dc696d1",
-      "nextAction": "Compare this unique commit's tree with main and related heads; identify unique file contribution, reachability, stale/superseded work, and any current runtime use.",
-      "reviewStatus": "unlinked-branch-head; unique-file-and-ancestry-review-pending",
+      "nextAction": "Main comparison: 2 ahead / 164 behind, 1 changed paths. Review exact paths, dependencies, Preview/CI evidence, and whether retained, superseded, recovery-only, or stale. No automatic deletion or closure.",
+      "reviewStatus": "main-diff-metadata-captured; semantic-review-pending",
       "candidateCapabilityIds": [],
-      "changedFilesStatus": "unverified-no-open-pr-diff"
+      "changedFilesStatus": "complete",
+      "comparisonToMain": {
+        "status": "diverged",
+        "aheadBy": 2,
+        "behindBy": 164,
+        "changedFiles": [
+          "LAMBO_CITY_CAREER_OPPORTUNITY_AND_RESIDENTIAL_STORYLINE_PLAN.md"
+        ],
+        "changedFileCount": 1,
+        "filesTruncated": false
+      },
+      "changedFiles": [
+        "LAMBO_CITY_CAREER_OPPORTUNITY_AND_RESIDENTIAL_STORYLINE_PLAN.md"
+      ],
+      "changedFileCount": 1
     },
     {
       "sha": "84edf2a385f89d14d3f03f7514daa62f3afc68a8",
@@ -13607,10 +13737,24 @@
       "openPrNumbers": [],
       "disposition": "unverified",
       "commitUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/commit/84edf2a385f89d14d3f03f7514daa62f3afc68a8",
-      "nextAction": "Compare this unique commit's tree with main and related heads; identify unique file contribution, reachability, stale/superseded work, and any current runtime use.",
-      "reviewStatus": "unlinked-branch-head; unique-file-and-ancestry-review-pending",
+      "nextAction": "Main comparison: 1 ahead / 36 behind, 1 changed paths. Review exact paths, dependencies, Preview/CI evidence, and whether retained, superseded, recovery-only, or stale. No automatic deletion or closure.",
+      "reviewStatus": "main-diff-metadata-captured; semantic-review-pending",
       "candidateCapabilityIds": [],
-      "changedFilesStatus": "unverified-no-open-pr-diff"
+      "changedFilesStatus": "complete",
+      "comparisonToMain": {
+        "status": "diverged",
+        "aheadBy": 1,
+        "behindBy": 36,
+        "changedFiles": [
+          "docs/CREATOR_ADVANCEMENT_ECOSYSTEM.md"
+        ],
+        "changedFileCount": 1,
+        "filesTruncated": false
+      },
+      "changedFiles": [
+        "docs/CREATOR_ADVANCEMENT_ECOSYSTEM.md"
+      ],
+      "changedFileCount": 1
     },
     {
       "sha": "978137a2593a72218e144d2508b37e9a6e218fec",
@@ -13660,10 +13804,92 @@
       "openPrNumbers": [],
       "disposition": "unverified",
       "commitUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/commit/0bff99a8f77d5f79239353ee3f3d346bc1dd1863",
-      "nextAction": "Compare this unique commit's tree with main and related heads; identify unique file contribution, reachability, stale/superseded work, and any current runtime use.",
-      "reviewStatus": "unlinked-branch-head; unique-file-and-ancestry-review-pending",
+      "nextAction": "Main comparison: 475 ahead / 168 behind, 35 changed paths. Review exact paths, dependencies, Preview/CI evidence, and whether retained, superseded, recovery-only, or stale. No automatic deletion or closure.",
+      "reviewStatus": "main-diff-metadata-captured; semantic-review-pending",
       "candidateCapabilityIds": [],
-      "changedFilesStatus": "unverified-no-open-pr-diff"
+      "changedFilesStatus": "complete",
+      "comparisonToMain": {
+        "status": "diverged",
+        "aheadBy": 475,
+        "behindBy": 168,
+        "changedFiles": [
+          ".github/workflows/world-system-checks.yml",
+          "CONFERENCE_CENTER_COMPLETION_BLUEPRINT.md",
+          "WORLD_SYSTEM_GUIDE.md",
+          "cityMap.js",
+          "conferenceCenterDistrict.js",
+          "deviceGraphics.js",
+          "docs/LAMBO_CITY_ALIVE_FOUNDATION_AUDIT.md",
+          "engine.js",
+          "main.js",
+          "marina.js",
+          "performanceMonitor.js",
+          "player.js",
+          "renderer.js",
+          "tests/world-system-node-tests.mjs",
+          "vehicleRoadController.js",
+          "world-district-composer.html",
+          "world-system-preview.html",
+          "world.js",
+          "worldAccessGate.js",
+          "worldBuilder.js",
+          "worldConnectionBuilder.js",
+          "worldDistrictFactory.js",
+          "worldDistrictProxyBuilder.js",
+          "worldDistrictSchema.js",
+          "worldDistrictStreaming.js",
+          "worldDistricts/conferenceCenter.js",
+          "worldNavigation.js",
+          "worldParcelBuilder.js",
+          "worldStreaming.js",
+          "worldSystem.js",
+          "worldSystemHost.js",
+          "worldSystemRuntime.js",
+          "worldTerrainBuilder.js",
+          "worldTerrainMath.js",
+          "worldVehicleRoadRules.js"
+        ],
+        "changedFileCount": 35,
+        "filesTruncated": false
+      },
+      "changedFiles": [
+        ".github/workflows/world-system-checks.yml",
+        "CONFERENCE_CENTER_COMPLETION_BLUEPRINT.md",
+        "WORLD_SYSTEM_GUIDE.md",
+        "cityMap.js",
+        "conferenceCenterDistrict.js",
+        "deviceGraphics.js",
+        "docs/LAMBO_CITY_ALIVE_FOUNDATION_AUDIT.md",
+        "engine.js",
+        "main.js",
+        "marina.js",
+        "performanceMonitor.js",
+        "player.js",
+        "renderer.js",
+        "tests/world-system-node-tests.mjs",
+        "vehicleRoadController.js",
+        "world-district-composer.html",
+        "world-system-preview.html",
+        "world.js",
+        "worldAccessGate.js",
+        "worldBuilder.js",
+        "worldConnectionBuilder.js",
+        "worldDistrictFactory.js",
+        "worldDistrictProxyBuilder.js",
+        "worldDistrictSchema.js",
+        "worldDistrictStreaming.js",
+        "worldDistricts/conferenceCenter.js",
+        "worldNavigation.js",
+        "worldParcelBuilder.js",
+        "worldStreaming.js",
+        "worldSystem.js",
+        "worldSystemHost.js",
+        "worldSystemRuntime.js",
+        "worldTerrainBuilder.js",
+        "worldTerrainMath.js",
+        "worldVehicleRoadRules.js"
+      ],
+      "changedFileCount": 35
     },
     {
       "sha": "a8e5ae5d7277c0767d4492a608b73314147432d7",
@@ -13673,10 +13899,40 @@
       "openPrNumbers": [],
       "disposition": "unverified",
       "commitUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/commit/a8e5ae5d7277c0767d4492a608b73314147432d7",
-      "nextAction": "Compare this unique commit's tree with main and related heads; identify unique file contribution, reachability, stale/superseded work, and any current runtime use.",
-      "reviewStatus": "unlinked-branch-head; unique-file-and-ancestry-review-pending",
+      "nextAction": "Main comparison: 23 ahead / 2 behind, 9 changed paths. Review exact paths, dependencies, Preview/CI evidence, and whether retained, superseded, recovery-only, or stale. No automatic deletion or closure.",
+      "reviewStatus": "main-diff-metadata-captured; semantic-review-pending",
       "candidateCapabilityIds": [],
-      "changedFilesStatus": "unverified-no-open-pr-diff"
+      "changedFilesStatus": "complete",
+      "comparisonToMain": {
+        "status": "diverged",
+        "aheadBy": 23,
+        "behindBy": 2,
+        "changedFiles": [
+          ".github/workflows/world-system-checks.yml",
+          "camera.js",
+          "characterWardrobeSystem.js",
+          "docs/LAMBO_CITY_FIRST_OPEN_EXPERIENCE_CREATIVE_BRIEF.md",
+          "docs/PROJECT_CAPABILITY_LEDGER.md",
+          "docs/PROJECT_MASTER_TASK_BOARD.md",
+          "engine.js",
+          "main.js",
+          "scripts/test-startup-isolation.mjs"
+        ],
+        "changedFileCount": 9,
+        "filesTruncated": false
+      },
+      "changedFiles": [
+        ".github/workflows/world-system-checks.yml",
+        "camera.js",
+        "characterWardrobeSystem.js",
+        "docs/LAMBO_CITY_FIRST_OPEN_EXPERIENCE_CREATIVE_BRIEF.md",
+        "docs/PROJECT_CAPABILITY_LEDGER.md",
+        "docs/PROJECT_MASTER_TASK_BOARD.md",
+        "engine.js",
+        "main.js",
+        "scripts/test-startup-isolation.mjs"
+      ],
+      "changedFileCount": 9
     },
     {
       "sha": "5d29557ef95a70845afeb359c28a3f0f94c24ca4",
@@ -13686,10 +13942,92 @@
       "openPrNumbers": [],
       "disposition": "unverified",
       "commitUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/commit/5d29557ef95a70845afeb359c28a3f0f94c24ca4",
-      "nextAction": "Compare this unique commit's tree with main and related heads; identify unique file contribution, reachability, stale/superseded work, and any current runtime use.",
-      "reviewStatus": "unlinked-branch-head; unique-file-and-ancestry-review-pending",
+      "nextAction": "Main comparison: 473 ahead / 168 behind, 35 changed paths. Review exact paths, dependencies, Preview/CI evidence, and whether retained, superseded, recovery-only, or stale. No automatic deletion or closure.",
+      "reviewStatus": "main-diff-metadata-captured; semantic-review-pending",
       "candidateCapabilityIds": [],
-      "changedFilesStatus": "unverified-no-open-pr-diff"
+      "changedFilesStatus": "complete",
+      "comparisonToMain": {
+        "status": "diverged",
+        "aheadBy": 473,
+        "behindBy": 168,
+        "changedFiles": [
+          ".github/workflows/world-system-checks.yml",
+          "WORLD_SYSTEM_GUIDE.md",
+          "cityMap.js",
+          "conferenceCenterDistrict.js",
+          "deviceGraphics.js",
+          "docs/LAMBO_CITY_SPORTS_MOTORS_MASTERPLAN.md",
+          "docs/WORLD_SYSTEM_PHASE_A_SITE_FIT_AUDIT.md",
+          "engine.js",
+          "main.js",
+          "marina.js",
+          "performanceMonitor.js",
+          "player.js",
+          "renderer.js",
+          "tests/world-system-node-tests.mjs",
+          "vehicleRoadController.js",
+          "world-district-composer.html",
+          "world-system-preview.html",
+          "world.js",
+          "worldAccessGate.js",
+          "worldBuilder.js",
+          "worldConnectionBuilder.js",
+          "worldDistrictFactory.js",
+          "worldDistrictProxyBuilder.js",
+          "worldDistrictSchema.js",
+          "worldDistrictStreaming.js",
+          "worldDistricts/conferenceCenter.js",
+          "worldNavigation.js",
+          "worldParcelBuilder.js",
+          "worldStreaming.js",
+          "worldSystem.js",
+          "worldSystemHost.js",
+          "worldSystemRuntime.js",
+          "worldTerrainBuilder.js",
+          "worldTerrainMath.js",
+          "worldVehicleRoadRules.js"
+        ],
+        "changedFileCount": 35,
+        "filesTruncated": false
+      },
+      "changedFiles": [
+        ".github/workflows/world-system-checks.yml",
+        "WORLD_SYSTEM_GUIDE.md",
+        "cityMap.js",
+        "conferenceCenterDistrict.js",
+        "deviceGraphics.js",
+        "docs/LAMBO_CITY_SPORTS_MOTORS_MASTERPLAN.md",
+        "docs/WORLD_SYSTEM_PHASE_A_SITE_FIT_AUDIT.md",
+        "engine.js",
+        "main.js",
+        "marina.js",
+        "performanceMonitor.js",
+        "player.js",
+        "renderer.js",
+        "tests/world-system-node-tests.mjs",
+        "vehicleRoadController.js",
+        "world-district-composer.html",
+        "world-system-preview.html",
+        "world.js",
+        "worldAccessGate.js",
+        "worldBuilder.js",
+        "worldConnectionBuilder.js",
+        "worldDistrictFactory.js",
+        "worldDistrictProxyBuilder.js",
+        "worldDistrictSchema.js",
+        "worldDistrictStreaming.js",
+        "worldDistricts/conferenceCenter.js",
+        "worldNavigation.js",
+        "worldParcelBuilder.js",
+        "worldStreaming.js",
+        "worldSystem.js",
+        "worldSystemHost.js",
+        "worldSystemRuntime.js",
+        "worldTerrainBuilder.js",
+        "worldTerrainMath.js",
+        "worldVehicleRoadRules.js"
+      ],
+      "changedFileCount": 35
     },
     {
       "sha": "0652f2dda9fdff45bdd3f122721f3e4c80b9f297",
