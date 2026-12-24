@@ -82,7 +82,17 @@
       </section>
 
       <section class="panel">
-        <p class="eyebrow">04 / OWNER REVIEW</p>
+        <p class="eyebrow">04 / PROJECT TRUTH</p>
+        <h2>Blueprint discovery</h2>
+        <p class="muted">Run an owner-authenticated, read-only scan of departments, dependencies, source reachability, and unresolved local references. This does not create tasks or modify project files.</p>
+        <div class="status-actions">
+          <button class="quiet" id="blueprint-discovery-button" type="button">Scan project blueprint</button>
+        </div>
+        <div id="blueprint-discovery-results" class="stack"><p class="muted">No discovery scan has been run in this session.</p></div>
+      </section>
+
+      <section class="panel">
+        <p class="eyebrow">05 / OWNER REVIEW</p>
         <h2>Changes awaiting your review</h2>
         <p class="muted">Proposed code changes will appear here only after isolated preparation and passing tests. Approving a review records your decision; it does not silently deploy code.</p>
         <div id="reviews-list" class="stack"><p class="muted">No proposals are awaiting review.</p></div>
