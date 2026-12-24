@@ -35,7 +35,7 @@ async function main(){
   await fs.writeFile(process.env.RUNNER_TEMP+"/alive-approved-release.json",body+"\n",{mode:0o600});
   run("git",["config","user.name","github-actions[bot]"]);run("git",["config","user.email","41898282+github-actions[bot]@users.noreply.github.com"]);
   run("git",["tag","-a",tag,commit,"-m",body]);run("git",["push","origin","refs/tags/"+tag]);
-  run("gh",["release","create",tag,"--title","LAMBO CITY Approved Release "+commit.slice(0,12),"--notes",summary+"\n\nApproved Collection manifest attached. Source-only until full recovery inventory and isolated restore are verified.","--verify-tag","--latest=false"]);
+  run("gh",["release","create",tag,"--title","LAMBO CITY Approved Release "+commit.slice(0,12),"--notes",summary+"\n\nApproved Collection manifest attached. Source-only until full recovery inventory and isolated restore are verified.","--verify-tag"]);
   run("gh",["release","upload",tag,process.env.RUNNER_TEMP+"/alive-approved-release.json#approved-release-manifest.json"]);
   process.stdout.write("Approved Collection source record created: "+tag+"\n");
 }
