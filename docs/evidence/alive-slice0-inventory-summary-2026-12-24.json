@@ -19,10 +19,11 @@
   },
   "review": {
     "openPRsPendingSemanticReview": 142,
-    "uniqueBranchHeadsPendingReview": 347,
+    "uniqueBranchHeadsPendingReview": 346,
     "deploymentsPendingLineageReview": 1374,
     "openPRDiffListsCompleted": 142,
-    "openPRDiffListsPending": 0
+    "openPRDiffListsPending": 0,
+    "uniqueBranchHeadsCoveredByOpenPrDiff": 139
   },
   "limitations": [
     "All branch refs, unique head SHAs, 142 open PR metadata records and 1,375 Vercel deployment records are paginated and captured. Each PR, branch-head SHA, and deployment has a conservative allowed disposition (unverified), provenance links/fields, candidate capability labels where supported, and an explicit next action.",
