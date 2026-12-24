@@ -33,3 +33,16 @@ test("the inventory-count discrepancy is resolved only for its dated snapshot", 
   assert.match(item.evidence, /357 branch refs, 347 unique head SHAs, and 142 open PRs/);
   assert.match(item.evidence, /F01 must remain partial/);
 });
+
+test("the owner blueprint endpoint is structurally behind the existing owner-session 401 gate", async () => {
+  const routePath = fileURLToPath(new URL("../../api/alive/[action].js", import.meta.url));
+  const route = await fs.readFile(routePath, "utf8");
+  const authentication = route.indexOf("owner = await authenticateAliveOwner(req)");
+  const unauthorized = route.indexOf("if (!owner) return send(res, 401");
+  const blueprintAction = route.indexOf('if (action === "blueprint" && method === "GET")');
+  assert.ok(authentication >= 0);
+  assert.ok(unauthorized > authentication);
+  assert.ok(blueprintAction > unauthorized);
+  assert.match(route, /createProjectDiscoveryService/);
+  assert.match(route, /sourceFilesModified|readOnly/);
+});
