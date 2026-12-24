@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 const wardrobe = await readFile(new URL("../characterWardrobeSystem.js", import.meta.url), "utf8");
 const npc = await readFile(new URL("../npc.js", import.meta.url), "utf8");
 const crowd = await readFile(new URL("../characterSystem.js", import.meta.url), "utf8");
+const dockLife = await readFile(new URL("../dockLife.js", import.meta.url), "utf8");
 const brief = await readFile(new URL("../docs/LAMBO_CITY_LIVING_FASHION_WORLD_001.md", import.meta.url), "utf8");
 
 for (const style of ["resort", "skate", "street", "tailored"]) {
