@@ -784,7 +784,7 @@ function buildMusicEstateShell(materials) {
   wall("creatorStudioNorthWall", 8.7, 4.5, 0.35, 0, 2.25, -3.325);
   wall("creatorStudioSouthWall", 8.7, 4.5, 0.35, 0, 2.25, 3.325);
   wall("creatorStudioEastWallFront", 0.35, 4.5, 2.4, 4.325, 2.25, -2.3);
-  wall("creatorStudioEastWallRear", 0.35, 4.5, 2.6, 4.325, 2.25, 2.3);
+  wall("creatorStudioEastWallRear", 0.35, 4.5, 2.4, 4.325, 2.25, 2.3);
   wall("creatorStudioDoorHeader", 0.35, 1.6, 2.2, 4.325, 3.7, 0);
 
   const trim = new THREE.MeshStandardMaterial({
