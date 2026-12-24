@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "id": "alive-slice-0-conflict-register-2026-12-24",
+  "capturedAt": "2026-12-24",
+  "owner": "Hero",
+  "authority": "Hero's direct decision controls; this register records conflicts and does not resolve them.",
+  "status": "draft-owner-decision-required",
+  "policy": "A scope marked blocked must not be planned, edited, merged, or described as approved until Hero records a decision. Discovery is read-only and does not clear a block.",
+  "conflicts": [
+    {
+      "id": "F03-C01",
+      "title": "Baseline provenance differs across candidate PRs",
+      "status": "unresolved",
+      "scopeGate": "blocked",
+      "affectedScopes": [
+        "baseline selection",
+        "recovery target",
+        "release provenance"
+      ],
+      "sources": [
+        {
+          "label": "PR #303 / #304 source reference",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/303"
+        },
+        {
+          "label": "PR #309 bootstrap deployment and commit",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/309"
+        }
+      ],
+      "evidence": "PR #303/#304 refer to commit fc5f224bc0352568c501e1a4416ba1e8f96d17ab; PR #309 records deployment dpl_6eMo3AiXjk9KzpbMRhPdst841PR2 at commit 08c463335de6ea4d12cbffb625714c2b47bc8f23. These are different snapshots.",
+      "ownerDecision": "Which snapshot, if either, should be treated as the relevant project baseline? Neither is presumed to be an approved rollback point.",
+      "options": [
+        "Keep both as historical references and require a fresh owner-selected baseline later.",
+        "Select one exact commit/deployment as the future baseline after full provenance and recovery checks.",
+        "Defer baseline selection; block all recovery and release claims."
+      ]
+    },
+    {
+      "id": "F03-C02",
+      "title": "Recovery branch name implies approval that is not proven",
+      "status": "unresolved",
+      "scopeGate": "blocked",
+      "affectedScopes": [
+        "recovery branch use",
+        "rollback readiness",
+        "baseline claims"
+      ],
+      "sources": [
+        {
+          "label": "PR #300",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/300"
+        },
+        {
+          "label": "PR #305",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/305"
+        }
+      ],
+      "evidence": "PR #300/#305 refer to recovery/owner-approved-production-baseline-2026-12-20. The branch name alone does not prove Hero's approval, full source coverage, external asset coverage, or a successful isolated restore.",
+      "ownerDecision": "Should this branch remain a historical candidate only, or be separately audited for possible recovery use?",
+      "options": [
+        "Keep it as an unapproved historical snapshot; do not use for recovery.",
+        "Run a separate provenance, external-asset, and isolated-restore audit before any future decision.",
+        "Reject it as a recovery candidate."
+      ]
+    },
+    {
+      "id": "F03-C03",
+      "title": "Preview readiness is being mistaken for full-world acceptance",
+      "status": "unresolved",
+      "scopeGate": "blocked",
+      "affectedScopes": [
+        "PR #305–#308 visual acceptance",
+        "startup/runtime claims",
+        "release readiness"
+      ],
+      "sources": [
+        {
+          "label": "PR #305",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/305"
+        },
+        {
+          "label": "PR #306",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/306"
+        },
+        {
+          "label": "PR #307",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/307"
+        },
+        {
+          "label": "PR #308",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/308"
+        }
+      ],
+      "evidence": "READY deployment status, selected-file HTTP 200 checks, and source assertions do not prove the entire city rendered, remained interactive, or met iPad performance requirements. PR #308 changes initial loading of world, water, dock, path, sky, and lighting.",
+      "ownerDecision": "What evidence should be required before these candidates can be called visually accepted?",
+      "options": [
+        "Require fresh full-world desktop and iPad Safari walkthrough evidence for each exact head.",
+        "Keep all four candidates experimental and defer visual acceptance.",
+        "Review each candidate separately; accept only the ones with exact-head visual/device evidence."
+      ]
+    },
+    {
+      "id": "F03-C04",
+      "title": "Creator Studio location is proposed, not permanently assigned",
+      "status": "unresolved",
+      "scopeGate": "blocked",
+      "affectedScopes": [
+        "Music Estate / Creator Studio location",
+        "property assignment",
+        "entitlement or access changes"
+      ],
+      "sources": [
+        {
+          "label": "PR #304",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/304"
+        },
+        {
+          "label": "PR #305",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/305"
+        }
+      ],
+      "evidence": "PR #304 recommends Music Estate; PR #305 implements a Preview candidate. That does not establish a permanent owner-approved property reassignment. Creator Estate/Fashion Atelier work remains separate.",
+      "ownerDecision": "Is Music Estate only a preview candidate, or should it become the permanent Creator Studio location?",
+      "options": [
+        "Keep Music Estate as a Preview-only candidate; no permanent reassignment.",
+        "Approve a permanent assignment after reviewing the exact candidate and property map.",
+        "Defer the location decision and keep Creator Studio unassigned."
+      ]
+    },
+    {
+      "id": "F03-C05",
+      "title": "Identity/account claims exceed currently demonstrated runtime proof",
+      "status": "unresolved",
+      "scopeGate": "blocked",
+      "affectedScopes": [
+        "PR #299 identity integration claims",
+        "account claim and cross-device sync",
+        "player identity takeover/access claims"
+      ],
+      "sources": [
+        {
+          "label": "PR #299",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/299"
+        },
+        {
+          "label": "ALIVE Functional Standard",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/alive/functional-standard-blueprint-2026-12-23/docs/ALIVE_FUNCTIONAL_STANDARD_BLUEPRINT.md"
+        }
+      ],
+      "evidence": "PR #299 describes account/profile flows, while the functional standard requires guest entry, owner-scoped account claim, cross-device restore, and denial/takeover tests. Source presence alone does not prove these runtime flows.",
+      "ownerDecision": "Should PR #299 remain experimental until all owner-scoped runtime proofs exist?",
+      "options": [
+        "Keep experimental and require all listed end-to-end proofs before integration.",
+        "Audit only the isolated identity modules and preserve all player/world runtime files.",
+        "Defer identity integration; no runtime identity claims."
+      ]
+    },
+    {
+      "id": "F03-C06",
+      "title": "Inventory counts in the functional standard are stale",
+      "status": "resolved-metadata-only",
+      "scopeGate": "open-for-count-reporting-only",
+      "affectedScopes": [
+        "F01 branch/PR count statements"
+      ],
+      "sources": [
+        {
+          "label": "ALIVE Functional Standard",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/alive/functional-standard-blueprint-2026-12-23/docs/ALIVE_FUNCTIONAL_STANDARD_BLUEPRINT.md"
+        },
+        {
+          "label": "December 24 inventory snapshot",
+          "url": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/alive/slice-0-functional-reconciliation-2026-12-24/docs/evidence/alive-slice0-repository-inventory-2026-12-24.json"
+        }
+      ],
+      "evidence": "The functional standard's 355 branch refs / 141 open PRs was a dated source statement. The December 24 paginated inventory records 357 branch refs, 347 unique head SHAs, and 142 open PRs. The count discrepancy is reconciled for that snapshot only; exhaustive per-PR/per-head disposition and deployment inventory remain incomplete.",
+      "ownerDecision": "No owner decision is required to use the refreshed counts for the dated snapshot. F01 must remain partial until every PR/head and deployment has a disposition.",
+      "options": [
+        "Use the December 24 counts with their capture date and refresh before approval."
+      ]
+    }
+  ],
+  "enforcementLimitations": [
+    "This file records scope blocks for owner review. It is not yet wired into the task planner's authorization layer; until that enforcement is implemented and tested, the blocks are operational review instructions, not a machine-enforced denial."
+  ],
+  "noAutonomousClearance": true
+}
