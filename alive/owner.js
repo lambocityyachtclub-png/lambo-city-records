@@ -267,6 +267,9 @@ function renderRepositoryInventory(summary, artifactUrl) {
     ["CANCELED DEPLOYMENTS", counts.canceledDeployments ?? "—"]
   ];
   const alias = summary?.currentPublicAliasEvidence;
+  const prDispositions = summary?.prDispositions || {};
+  const branchDispositions = summary?.branchHeadDispositions || {};
+  const capabilityDispositions = summary?.capabilityDispositions || {};
   root.innerHTML = '<div class="meta">INVENTORY CAPTURED: ' + escapeHTML(summary?.capturedAt || "unknown") +
     ' · MAIN SHA: ' + escapeHTML(summary?.mainSha || "unknown") + ' · F01: PARTIAL / REVIEW REQUIRED</div>' +
     '<div class="status-grid">' + cells.map(([label, value]) =>
@@ -289,6 +292,20 @@ function renderRepositoryInventory(summary, artifactUrl) {
     '<p>These counts are not approval or release readiness. Every item remains subject to exact source, CI, Preview, dependency, and owner-authority review.</p></article>' +
     (Array.isArray(summary?.limitations) ? summary.limitations.map(note =>
       '<p class="meta">' + escapeHTML(note) + '</p>').join("") : "") +
+    '<article class="item"><h3>Disposition ledger</h3><p>Open PRs: ' +
+    escapeHTML(prDispositions.total ?? "—") + ' · exact file scopes: ' + escapeHTML(prDispositions.exactChangedFileLists ?? "—") +
+    ' · planned: ' + escapeHTML(prDispositions.counts?.planned ?? "—") + ' · code-only: ' + escapeHTML(prDispositions.counts?.["code-only"] ?? "—") +
+    ' · experimental: ' + escapeHTML(prDispositions.counts?.experimental ?? "—") + ' · partial: ' + escapeHTML(prDispositions.counts?.partial ?? "—") +
+    '</p><p>Unique branch heads: ' + escapeHTML(branchDispositions.uniqueHeads ?? "—") + ' · diff scopes captured: ' +
+    escapeHTML(branchDispositions.diffScopesCaptured ?? "—") + ' · superseded: ' + escapeHTML(branchDispositions.counts?.superseded ?? "—") +
+    ' · code-only: ' + escapeHTML(branchDispositions.counts?.["code-only"] ?? "—") + ' · experimental: ' +
+    escapeHTML(branchDispositions.counts?.experimental ?? "—") + ' · planned: ' + escapeHTML(branchDispositions.counts?.planned ?? "—") +
+    '</p><p>Functional capabilities: ' + escapeHTML(capabilityDispositions.withDisposition ?? "—") + '/' +
+    escapeHTML(capabilityDispositions.total ?? "—") + ' have explicit dispositions.</p><p>' +
+    (prDispositions.artifactUrl ? '<a href="' + escapeHTML(prDispositions.artifactUrl) + '" target="_blank" rel="noopener noreferrer">PR dispositions</a> · ' : "") +
+    (branchDispositions.artifactUrl ? '<a href="' + escapeHTML(branchDispositions.artifactUrl) + '" target="_blank" rel="noopener noreferrer">Branch-head dispositions</a> · ' : "") +
+    (capabilityDispositions.artifactUrl ? '<a href="' + escapeHTML(capabilityDispositions.artifactUrl) + '" target="_blank" rel="noopener noreferrer">33 capability dispositions</a>' : "") +
+    '</p></article>' +
     (artifactUrl ? '<p><a href="' + escapeHTML(artifactUrl) +
       '" target="_blank" rel="noopener noreferrer">Open complete repository inventory evidence</a></p>' : "");
 }
