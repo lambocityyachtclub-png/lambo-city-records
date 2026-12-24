@@ -281,7 +281,7 @@ function renderRepositoryInventory(summary, artifactUrl) {
     escapeHTML(review.openPRsPendingSemanticReview ?? "—") + ' · Unique branch heads pending review: '
     escapeHTML(review.uniqueBranchHeadsPendingReview ?? "—") + ' · Deployments pending lineage review: ' +
     escapeHTML(review.deploymentsPendingLineageReview ?? "—") + '</p>' +
-    '<p>PR diff profile: ' + escapeHTML(summary?.diffAnalysis?.docsOnlyPullRequests ?? "—") + ' docs-only · ' + escapeHTML(summary?.diffAnalysis?.codeTouchPullRequests ?? "—") + ' code-touching · ' + escapeHTML(summary?.diffAnalysis?.codeTouchPullRequestsWithoutTestFiles ?? "—") + ' code-touching PRs have no test file in their changed-file list.</p>' +
+    '<p>PR diff profile: ' + escapeHTML(summary?.diffAnalysis?.documentationOnlyPullRequests ?? "—") + ' docs-only · ' + escapeHTML(summary?.diffAnalysis?.codeTouchPullRequests ?? "—") + ' code-touching · ' + escapeHTML(summary?.diffAnalysis?.codeTouchPullRequestsWithoutTestFiles ?? "—") + ' code-touching PRs have no test file in their changed-file list.</p>' +
     '<p>Highest file-overlap risks: ' + escapeHTML((summary?.diffAnalysis?.highestOverlapFiles || []).slice(0, 5).map(item => item.path + " (" + item.openPullRequests + ")").join(" · ")) + '</p>' +
     '<p>These counts are not approval or release readiness. Every item remains subject to exact source, CI, Preview, dependency, and owner-authority review.</p></article>' +
     (Array.isArray(summary?.limitations) ? summary.limitations.map(note =>
