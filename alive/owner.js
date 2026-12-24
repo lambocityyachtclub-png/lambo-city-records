@@ -286,7 +286,8 @@ function renderRepositoryInventory(summary, artifactUrl) {
     escapeHTML(review.deploymentsPendingLineageReview ?? "—") + '</p>' +
     '<p>Unlinked branch heads compared to main: ' + escapeHTML(review.unlinkedHeadComparisonsCompleted ?? "—") + '/' + escapeHTML((review.unlinkedHeadComparisonsCompleted ?? 0) + (review.unlinkedHeadComparisonsPending ?? 0)) +
     ' · Deployment branch refs mapped: ' + escapeHTML(review.deploymentBranchRefsMapped ?? "—") + '/' + escapeHTML(counts.vercelDeployments ?? "—") +
-    ' · Deployment commits needing ancestry review: ' + escapeHTML(review.deploymentsPendingCommitAncestryReview ?? "—") + '</p>' +
+    ' · Deployment commit-history branches verified: ' + escapeHTML(review.deploymentAncestryBranchesProcessed ?? "—") + '/' + escapeHTML((review.deploymentAncestryBranchesProcessed ?? 0) + (review.deploymentAncestryBranchesPending ?? 0)) + '</p>' +
+    '<p>Deployment commit SHAs matched: ' + escapeHTML(review.matchedDeploymentCommitShas ?? "—") + ' · unmatched: ' + escapeHTML(review.unmatchedDeploymentCommitShas ?? "—") + ' · branches needing more history pages: ' + escapeHTML(review.deploymentAncestryBranchesNeedingMoreHistory ?? "—") + '</p>' +
     '<p>PR diff profile: ' + escapeHTML(summary?.diffAnalysis?.documentationOnlyPullRequests ?? "—") + ' documentation-only · ' + escapeHTML(summary?.diffAnalysis?.codeTouchPullRequests ?? "—") + ' code-touching · ' + escapeHTML(summary?.diffAnalysis?.codeTouchPullRequestsWithoutTestFiles ?? "—") + ' code-touching PRs have no test file in their changed-file list.</p>' +
     '<p>Highest file-overlap risks: ' + escapeHTML((summary?.diffAnalysis?.highestOverlapFiles || []).slice(0, 5).map(item => item.path + " (" + item.openPullRequests + ")").join(" · ")) + '</p>' +
     '<p>These counts are not approval or release readiness. Every item remains subject to exact source, CI, Preview, dependency, and owner-authority review.</p></article>' +
@@ -305,6 +306,7 @@ function renderRepositoryInventory(summary, artifactUrl) {
     (prDispositions.artifactUrl ? '<a href="' + escapeHTML(prDispositions.artifactUrl) + '" target="_blank" rel="noopener noreferrer">PR dispositions</a> · ' : "") +
     (branchDispositions.artifactUrl ? '<a href="' + escapeHTML(branchDispositions.artifactUrl) + '" target="_blank" rel="noopener noreferrer">Branch-head dispositions</a> · ' : "") +
     (capabilityDispositions.artifactUrl ? '<a href="' + escapeHTML(capabilityDispositions.artifactUrl) + '" target="_blank" rel="noopener noreferrer">33 capability dispositions</a>' : "") +
+    (summary?.deploymentAncestryArtifactUrl ? '<p><a href="' + escapeHTML(summary.deploymentAncestryArtifactUrl) + '" target="_blank" rel="noopener noreferrer">Deployment commit ancestry evidence</a></p>' : "") +
     '</p></article>' +
     (artifactUrl ? '<p><a href="' + escapeHTML(artifactUrl) +
       '" target="_blank" rel="noopener noreferrer">Open complete repository inventory evidence</a></p>' : "");
