@@ -1,0 +1,210 @@
+{
+  "schema": "alive-living-project-blueprint",
+  "schemaVersion": 1,
+  "blueprintId": "lambo-city",
+  "blueprintVersion": "1.0.0",
+  "status": "owner-approved-foundation",
+  "identity": {
+    "name": "LAMBO CITY",
+    "kind": "browser-native-digital-world-and-entertainment-platform",
+    "roleInAlive": "first-proving-ground",
+    "northStar": "A connected, cinematic luxury culture destination where people can enter, explore, discover experiences, and feel that the world is alive."
+  },
+  "mission": {
+    "statement": "Make the existing LAMBO CITY world feel real, complete, connected, expressive, and capable of evolving safely.",
+    "successOutcomes": [
+      "Visitors arrive into a recognizable, beautiful world and can explore its existing destinations.",
+      "Music, fashion, entertainment, waterfront life, characters, stores, and social experiences feel like one coherent world.",
+      "Existing approved places, systems, and creative decisions are preserved as the world evolves.",
+      "ALIVE understands the project's purpose and constraints before proposing or performing work."
+    ],
+    "decisionPriority": [
+      "Protect people, ownership, privacy, and the project foundation.",
+      "Preserve approved world behavior and creative intent.",
+      "Advance the highest-priority owner-approved goal.",
+      "Improve reliability, usability, performance, and quality without sacrificing the world identity."
+    ]
+  },
+  "platformBoundary": {
+    "technologyBrand": "ALIVE",
+    "technologyBrandRole": "Independent, reusable software and intelligence platform.",
+    "firstProject": "lambo-city",
+    "firstProjectRelationship": "LAMBO CITY is ALIVE's first proving ground and a project using ALIVE technology; it is not the technical boundary or only future customer.",
+    "ownershipPrinciples": [
+      "ALIVE's reusable engine, contracts, planning, execution, verification, and platform identity remain independent of any one connected project.",
+      "LAMBO CITY retains control of its brand, world, creative direction, audience relationships, and original entertainment intellectual property.",
+      "A connected project receives only the ALIVE capabilities and data access explicitly granted to that integration.",
+      "A software blueprint does not form a legal entity, establish a license, or replace separately approved legal agreements."
+    ],
+    "separationRequirements": [
+      "Keep credentials, owner permissions, project data, financial records, and deployment access scoped to their respective platform or project.",
+      "A failure or suspension of ALIVE must not destroy or disable the core LAMBO CITY experience.",
+      "Do not make LAMBO CITY dependent on cryptocurrency prices, wallets, token liquidity, or speculative trading."
+    ]
+  },
+  "architecture": {
+    "worldRuntime": {
+      "status": "existing-protected-foundation",
+      "technology": "Three.js 0.160.0 with browser-native JavaScript ES modules.",
+      "structure": "main.js registers and coordinates modular systems; engine.js owns the shared world runtime lifecycle.",
+      "constraints": [
+        "Preserve the existing world, camera, player movement, joystick/WASD, collision, and working interactions.",
+        "Do not introduce React, TypeScript, a bundler, or a replacement game framework without a separate owner-approved decision.",
+        "Keep expensive analysis and planning outside the real-time render loop."
+      ]
+    },
+    "aliveControlPlane": {
+      "status": "partially-implemented-and-not-end-to-end-verified",
+      "responsibilities": [
+        "Read the living project blueprint and project evidence.",
+        "Discover source files, departments, dependencies, and known project contracts.",
+        "Translate clear owner intent into scoped, contract-pinned plans.",
+        "Prepare proposed changes in isolated workspaces.",
+        "Run required checks and collect reviewable evidence.",
+        "Record decisions, approvals, results, and recovery references."
+      ],
+      "existingComponents": [
+        "Canonical project contract registry.",
+        "Deterministic Living Contract intent engine.",
+        "Read-only department blueprint discovery.",
+        "Static dependency graph.",
+        "Development task and owner-review system.",
+        "Hosted control-plane and isolated-workspace adapters with execution gates."
+      ],
+      "verificationRule": "Source code existing is not proof that a provider, database, worker, sandbox, or deployment adapter is connected and operating. Report each capability according to verified runtime evidence."
+    },
+    "livingBlueprint": {
+      "sourceOfTruth": "development/blueprints/livingProjectBlueprint.json",
+      "storageModel": "Version-controlled canonical project record. Future database snapshots and cross-device continuity must preserve version history and owner approval.",
+      "updatePolicy": "Discovery and AI may propose blueprint changes, but may not silently overwrite the owner-approved source of truth.",
+      "purpose": "Give ALIVE persistent context for the project's mission, architecture, boundaries, protected invariants, goals, and progression."
+    },
+    "characterIntegration": {
+      "status": "planned-adapter-integration",
+      "principle": "Connect ALIVE to LAMBO CITY's existing player-character system instead of creating a competing avatar or requiring a second character before entry.",
+      "targetBehavior": [
+        "The existing in-world character remains the player's active character from the start.",
+        "ALIVE identity and companion capabilities connect through a defined environment adapter.",
+        "Guest-first entry and local character continuity remain available; account claiming and cross-device sync can be added without blocking entry.",
+        "The character is the human-facing presence; ALIVE intelligence and project orchestration can also operate behind the scenes.",
+        "Each person controls their identity, private memories, and the permissions granted to connected environments."
+      ],
+      "preservationRule": "Do not replace the current character build system, create a duplicate avatar flow, or alter account/security behavior under this blueprint alone."
+    },
+    "blockchain": {
+      "status": "future-option-not-required-for-foundation",
+      "principle": "Use deterministic, versioned software contracts as the initial enforcement layer. Consider blockchain anchoring or on-chain contracts only when a demonstrated trust, portability, or multi-party coordination requirement justifies them.",
+      "notAuthorizedByThisBlueprint": [
+        "Creating or issuing a token.",
+        "Launching a public sale or liquidity pool.",
+        "Connecting a wallet to ordinary LAMBO CITY access.",
+        "Promising token appreciation, yield, profit, or investment returns."
+      ]
+    }
+  },
+  "operatingPrinciples": [
+    "Understand the mission before choosing an implementation.",
+    "Use the approved blueprint and current source evidence together; neither alone proves what is currently working.",
+    "Preserve before improving. Prefer additive, isolated changes over broad rewrites.",
+    "Treat generated discovery as evidence and a draft, never as owner approval.",
+    "Evaluate technical quality and creative quality together.",
+    "If intent, scope, dependencies, permissions, or evidence are ambiguous, stop and ask the owner.",
+    "Every consequential change must be traceable, testable, reviewable, and recoverable.",
+    "The owner can reduce or revoke ALIVE's authority at any time."
+  ],
+  "protectedInvariants": [
+    "ALIVE cannot expand its own authority, rewrite its trust roots, or weaken its safeguards.",
+    "Generated code cannot authorize itself or redefine the contract used to evaluate it.",
+    "LAMBO CITY's approved geography, building positions, footprints, roads, sidewalks, waterfront, dock, marina, boardwalk, Convention Center, Records HQ, Grand Stage, and Jumbotron remain protected.",
+    "Preserve existing player spawn, camera, movement, joystick/WASD controls, collisions, and working interactions.",
+    "Preserve HERO's approved identity, performance, music synchronization, route, and established security behavior.",
+    "Preserve the existing Records HQ Floor 2 Studio production core and its approved workflows.",
+    "Preserve iPad, mobile Safari, and desktop compatibility.",
+    "Keep personal identity, companion memories, credentials, and private project data access-controlled and separate by owner and project.",
+    "No paid AI service, external spending, public release, production deployment, or token launch is enabled by a project blueprint."
+  ],
+  "autonomyPolicy": {
+    "defaultMode": "observer",
+    "currentlyEnforcedLevels": [
+      "observer",
+      "builder",
+      "trusted-operator"
+    ],
+    "allowedWithoutAdditionalApproval": [
+      "Read approved project documents and source files within granted access.",
+      "Run bounded read-only discovery and dependency analysis.",
+      "Compare evidence against canonical contracts.",
+      "Prepare a plan and identify uncertainty, dependencies, and risks."
+    ],
+    "requiresExplicitOwnerApproval": [
+      "Changing the owner-approved blueprint or project mission.",
+      "Changing contracts, permissions, trust roots, or autonomy levels.",
+      "Changing protected world geometry, navigation, camera, identity, security, or account behavior.",
+      "Connecting new external services or enabling paid AI.",
+      "Spending money, signing agreements, granting intellectual-property rights, or changing ownership.",
+      "Merging, releasing, or deploying production changes.",
+      "Issuing tokens, connecting wallets, or launching blockchain financial products."
+    ],
+    "forbidden": [
+      "Self-authorizing new permissions.",
+      "Disabling or bypassing safety controls.",
+      "Exposing credentials or private identity data.",
+      "Spending money or activating paid services without a separately approved process.",
+      "Silently deleting or replacing protected project work."
+    ],
+    "uncertaintyRule": "If the correct action cannot be established from the blueprint, current evidence, and active contract, do not guess; return a clarification or owner-approval requirement."
+  },
+  "changeLifecycle": [
+    "Understand the owner goal and the current project state.",
+    "Resolve the relevant blueprint sections, contracts, dependencies, and protected invariants.",
+    "Create a scoped plan with acceptance criteria, risks, resource budgets, and required evidence.",
+    "Check permissions before any write or external action.",
+    "Prepare authorized changes only in an isolated branch or workspace.",
+    "Run relevant automated, integration, security, performance, and device checks.",
+    "Present the exact diff and evidence for owner review.",
+    "Release only after the required approval; retain an auditable recovery reference."
+  ],
+  "progression": {
+    "currentFoundation": "Connect the versioned Living Blueprint to read-only ALIVE project discovery so future planning and proposal systems receive the same approved mission and constraints.",
+    "milestones": [
+      {
+        "id": "persistent-blueprint",
+        "name": "Persistent Living Blueprint",
+        "outcome": "A versioned, validated project source of truth that ALIVE reads during discovery.",
+        "status": "building"
+      },
+      {
+        "id": "goal-aware-planning",
+        "name": "Goal-Aware Planning",
+        "outcome": "Plans connect owner intent to project outcomes, priorities, dependencies, contracts, and acceptance evidence.",
+        "status": "planned"
+      },
+      {
+        "id": "verified-execution",
+        "name": "Contract-Governed Execution",
+        "outcome": "Authorized work is prepared in isolation, checked against pinned contracts, tested, and presented for review.",
+        "status": "planned"
+      },
+      {
+        "id": "character-adapter",
+        "name": "ALIVE Character Integration",
+        "outcome": "ALIVE identity and companion capabilities connect to the existing LAMBO CITY character system without a duplicate avatar flow.",
+        "status": "planned"
+      },
+      {
+        "id": "portable-platform",
+        "name": "Independent ALIVE Platform",
+        "outcome": "The same blueprint, contract, identity, and execution principles can serve other projects through separate integrations.",
+        "status": "planned"
+      }
+    ]
+  },
+  "auditRequirements": [
+    "Record blueprint ID and version.",
+    "Record the contract IDs and versions used for each plan and change.",
+    "Record the exact changed paths, author/agent, intent, and permission basis.",
+    "Record test results, device evidence, approvals, and execution outcome.",
+    "Record the recovery target and whether the result was released.",
+    "Never label a proposed, queued, or preview-only change as released."
+  ]
+}

@@ -1,15 +1,21 @@
 /**
  * LAMBO CITY — ALIVE Project Discovery Service
  *
- * Runs the repository's existing read-only blueprint scanner on demand and
- * returns a bounded metadata report. It never writes files or creates tasks.
+ * Runs the repository's existing read-only blueprint scanner on demand,
+ * loads the owner-approved Living Project Blueprint, and returns bounded
+ * project context. It never writes files or creates tasks.
  */
 
 import fs from "node:fs/promises";
 import path from "node:path";
 import { discoverBlueprints } from "./discoverBlueprints.mjs";
+import {
+  DEFAULT_LIVING_PROJECT_BLUEPRINT_PATH,
+  createLivingProjectBlueprintSummary,
+  loadLivingProjectBlueprint
+} from "./livingProjectBlueprint.js";
 
-export const PROJECT_DISCOVERY_VERSION = "1.0.0";
+export const PROJECT_DISCOVERY_VERSION = "1.1.0";
 
 function isInside(parent, candidate) {
   const relative = path.relative(parent, candidate);
@@ -27,11 +33,23 @@ function requireDirectory(value) {
   return path.resolve(value);
 }
 
-function createPublicReport(result, maxUnresolvedReferences) {
+function resolveSafeProjectPath(rootDir, relativePath, label) {
+  if (typeof relativePath !== "string" || !relativePath.trim() || path.isAbsolute(relativePath)) {
+    throw new Error("A safe relative " + label + " path is required.");
+  }
+  const resolved = path.resolve(rootDir, relativePath);
+  if (!isInside(rootDir, resolved)) {
+    throw new Error(label + " path must remain inside the project root.");
+  }
+  return resolved;
+}
+
+function createPublicReport(result, maxUnresolvedReferences, livingBlueprint) {
   return Object.freeze({
     schemaVersion: result.schemaVersion,
     generatedAt: result.generatedAt,
     status: "discovery-only",
+    livingBlueprint: createLivingProjectBlueprintSummary(livingBlueprint),
     master: Object.freeze({
       id: result.master.id,
       title: result.master.title,
@@ -68,6 +86,7 @@ function createPublicReport(result, maxUnresolvedReferences) {
     safety: Object.freeze({
       readOnly: true,
       sourceFilesModified: false,
+      blueprintModified: false,
       tasksCreated: false,
       rawFileContentsReturned: false,
       privateQueueAndEnvironmentPathsExcluded: true
@@ -78,14 +97,9 @@ function createPublicReport(result, maxUnresolvedReferences) {
 export function createProjectDiscoveryService(options = {}) {
   const rootDir = requireDirectory(options.rootDir || process.cwd());
   const catalogRelativePath = options.catalogPath || "development/blueprints/departmentCatalog.json";
-  if (typeof catalogRelativePath !== "string" || !catalogRelativePath.trim() || path.isAbsolute(catalogRelativePath)) {
-    throw new Error("A safe relative department catalog path is required.");
-  }
-
-  const catalogPath = path.resolve(rootDir, catalogRelativePath);
-  if (!isInside(rootDir, catalogPath)) {
-    throw new Error("Department catalog path must remain inside the project root.");
-  }
+  const blueprintRelativePath = options.blueprintPath || DEFAULT_LIVING_PROJECT_BLUEPRINT_PATH;
+  const catalogPath = resolveSafeProjectPath(rootDir, catalogRelativePath, "Department catalog");
+  resolveSafeProjectPath(rootDir, blueprintRelativePath, "Living Blueprint");
 
   const maxUnresolvedReferences = options.maxUnresolvedReferences ?? 50;
   if (!Number.isInteger(maxUnresolvedReferences) || maxUnresolvedReferences < 0 || maxUnresolvedReferences > 200) {
@@ -104,9 +118,13 @@ export function createProjectDiscoveryService(options = {}) {
     running = true;
     lastError = null;
     try {
-      const catalog = JSON.parse(await fs.readFile(catalogPath, "utf8"));
+      const [catalogText, livingBlueprint] = await Promise.all([
+        fs.readFile(catalogPath, "utf8"),
+        loadLivingProjectBlueprint({ rootDir, blueprintPath: blueprintRelativePath })
+      ]);
+      const catalog = JSON.parse(catalogText);
       const result = await discoverBlueprints({ rootDir, catalog });
-      lastReport = createPublicReport(result, maxUnresolvedReferences);
+      lastReport = createPublicReport(result, maxUnresolvedReferences, livingBlueprint);
       return lastReport;
     } catch (error) {
       lastError = error.message;
@@ -129,6 +147,11 @@ export function createProjectDiscoveryService(options = {}) {
       enabled,
       running,
       rootConfigured: true,
+      blueprintPathConfigured: true,
+      blueprintLoaded: Boolean(lastReport?.livingBlueprint),
+      blueprintPath: blueprintRelativePath,
+      blueprintId: lastReport?.livingBlueprint?.blueprintId || null,
+      blueprintVersion: lastReport?.livingBlueprint?.blueprintVersion || null,
       lastScanAt: lastReport?.generatedAt || null,
       lastScanStatus: lastReport?.status || null,
       lastError

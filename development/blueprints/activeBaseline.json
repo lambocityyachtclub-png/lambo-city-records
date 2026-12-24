@@ -1,0 +1,11 @@
+{
+  "schema": "alive-baseline-manifest",
+  "schemaVersion": 1,
+  "baselineId": "lambo-city-production-reference-2026-12-23",
+  "status": "reference-only-not-owner-approved-recovery",
+  "ownerApproval": {"status": "not-established", "reason": "Existing repository guardrails explicitly say this deployment is not an owner-approved rollback point."},
+  "deployment": {"provider": "vercel", "deploymentId": "dpl_6eMo3AiXjk9KzpbMRhPdst841PR2", "target": "production", "state": "READY", "url": "https://lambo-city-records-ijkmk7j7c-lambocityyachtclub-2911s-projects.vercel.app"},
+  "source": {"repository": "lambocityyachtclub-png/lambo-city-records", "commitSha": "08c463335de6ea4d12cbffb625714c2b47bc8f23", "treeSha": "1cd4fbf19909e69704bfa89aaf95d96782b9584d", "trackedFileCount": 276, "treeInventoryTruncated": false},
+  "verification": {"status": "source-tree-inventory-only", "sourceTreeVerified": true, "fullProjectRecoveryReady": false, "unverifiedAreas": ["External assets and remotely hosted media", "Deployment configuration references and runtime settings; secret values must never be copied", "External data stores and user-generated runtime data"]},
+  "policy": {"readOnly": true, "neverOverwritePriorBaseline": true, "secretsIncluded": false, "productionChangesAuthorized": false, "rollbackAuthorized": false, "previewsMustRetainBaselineFiles": true}
+}

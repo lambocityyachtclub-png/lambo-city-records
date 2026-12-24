@@ -1,0 +1,33 @@
+name: ALIVE Preview Baseline Guard
+on:
+  push:
+    branches:
+      - "alive/**"
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    name: ALIVE Preview Baseline Guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out full Git history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Node.js 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - name: Verify preview baseline ancestry and file preservation
+        run: node scripts/alive-preview-baseline-check.mjs "$RUNNER_TEMP/alive-preview-baseline-context.json"
+      - name: Attach baseline context to preview review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: alive-preview-baseline-context
+          path: ${{ runner.temp }}/alive-preview-baseline-context.json
+          if-no-files-found: error
+          retention-days: 30
