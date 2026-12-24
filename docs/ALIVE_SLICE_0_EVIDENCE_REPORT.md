@@ -11,7 +11,7 @@
 
 The project now has a clear functional map: ALIVE must connect its development system, identity/Companion system, and in-world city behavior. The new master blueprint gives all 33 required capabilities stable ALIVE-F## identifiers. PRs #299–#308 have been mapped to those IDs and assigned a cautious disposition.
 
-This is an initial evidence-backed reconciliation, not a claim that the full 355-branch / 141-PR inventory is complete. PR descriptions and patches were inspected; the entire branch graph, all unique commits, deployment lineage, and runtime behavior have not yet been exhaustively audited. F01 therefore remains **partial**, not complete.
+GitHub pagination was completed on 2026-12-24: **357 branch refs**, **347 unique branch head SHAs**, and **142 open PRs**. Exact branch names/head SHAs and open-PR metadata are preserved in `docs/evidence/alive-slice0-repository-inventory-2026-12-24.json`. PR descriptions and patches for #299–#308 were inspected. The unique branch histories, all 142 PR capabilities, deployment lineage, and runtime behavior have not yet been exhaustively audited. F01 therefore remains **partial**, not complete.
 
 ## Work performed
 
@@ -20,7 +20,7 @@ This is an initial evidence-backed reconciliation, not a claim that the full 355
 3. Read the existing `docs/PROJECT_CAPABILITY_LEDGER.md` and retained its production/recovery warnings and runtime findings.
 4. Read PR metadata and patches for #299–#308; mapped each distinct capability to ALIVE-F## IDs.
 5. Created this isolated branch from the functional-standard branch head, not from main or a Preview branch.
-6. Added a reconciled master blueprint, machine-readable functional-standard index, ledger addendum, and this evidence report.
+6. Added a reconciled master blueprint, machine-readable functional-standard index, ledger addendum, paginated branch/PR inventory snapshot, and this evidence report.
 
 ## Key decisions
 
@@ -35,7 +35,7 @@ This is an initial evidence-backed reconciliation, not a claim that the full 355
 
 ## Remaining Slice 0 gates
 
-- Exhaustively enumerate current branch heads and open PRs, record head SHAs, unique commits, relevant changed paths, and dispositions; reconcile counts against GitHub at report time.
+- Compare all 347 unique branch head histories and all 142 open PRs for unique capabilities, changed paths, dependencies, and dispositions; attach evidence links.
 - Complete the owner-console read-only discovery view for F02 and verify owner authentication/401 behavior.
 - Implement an explicit F03 conflict register/report that cites conflicting sources and blocks affected work.
 - Attach direct source, CI, deployment, and visual evidence references to each ledger row.
