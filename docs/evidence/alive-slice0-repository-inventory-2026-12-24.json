@@ -20,8 +20,8 @@
     "deploymentPaginationComplete": true,
     "queuedDeployments": 4,
     "buildingDeployments": 1,
-    "prChangedFileListsCompleted": 96,
-    "prChangedFileListsPending": 46
+    "prChangedFileListsCompleted": 108,
+    "prChangedFileListsPending": 34
   },
   "branchHeads": [
     {
@@ -13979,7 +13979,32 @@
         "ALIVE-F29",
         "ALIVE-F30"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "api/alive/[action].js",
+        "development/execution/controlledDevelopmentExecutor.js",
+        "development/execution/vercelSandboxTestRunner.js",
+        "development/providers/developmentProposalProvider.js",
+        "development/runtime/HOSTED_CONTROL_PLANE.md",
+        "development/runtime/aliveApi.js",
+        "development/runtime/hostedAliveControlPlane.js",
+        "development/storage/migrations/001_alive_hosted_control_plane.sql",
+        "development/storage/postgresDevelopmentStorage.js",
+        "development/tests/developmentProposalProvider.test.js",
+        "development/tests/developmentSystem.test.js",
+        "development/tests/hostedAliveApi.test.js",
+        "development/tests/postgresDevelopmentStorage.test.js",
+        "development/tests/vercelSandboxTestRunner.test.js",
+        "package.json"
+      ],
+      "changedFileCount": 15,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/115/files",
+      "pathAreas": [
+        "api",
+        "development",
+        "package.json"
+      ]
     },
     {
       "number": 114,
@@ -14012,7 +14037,18 @@
         "ALIVE-F32",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "development/providers/OPENAI_PROVIDER.md",
+        "development/providers/openAIProposalProvider.js",
+        "development/tests/openAIProposalProvider.test.js"
+      ],
+      "changedFileCount": 3,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/114/files",
+      "pathAreas": [
+        "development"
+      ]
     },
     {
       "number": 113,
@@ -14045,7 +14081,19 @@
         "ALIVE-F32",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "development/engine/developmentSystem.js",
+        "development/execution/isolatedProposalWorkspaceAdapter.js",
+        "development/tests/developmentProposalProvider.test.js",
+        "development/tests/isolatedProposalWorkspaceAdapter.test.js"
+      ],
+      "changedFileCount": 4,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/113/files",
+      "pathAreas": [
+        "development"
+      ]
     },
     {
       "number": 112,
@@ -14078,7 +14126,18 @@
         "ALIVE-F32",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "development/engine/developmentSystem.js",
+        "development/providers/developmentProposalProvider.js",
+        "development/tests/developmentProposalProvider.test.js"
+      ],
+      "changedFileCount": 3,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/112/files",
+      "pathAreas": [
+        "development"
+      ]
     },
     {
       "number": 111,
@@ -14119,7 +14178,20 @@
         "ALIVE-F29",
         "ALIVE-F30"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "development/engine/developmentDirector.js",
+        "development/engine/developmentSystem.js",
+        "development/engine/ownerReviewFeedback.js",
+        "development/storage/developmentReviewStorage.js",
+        "development/tests/developmentSystem.test.js"
+      ],
+      "changedFileCount": 5,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/111/files",
+      "pathAreas": [
+        "development"
+      ]
     },
     {
       "number": 110,
@@ -14158,7 +14230,17 @@
         "ALIVE-F32",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "development/engine/developmentSystem.js",
+        "development/tests/developmentSystem.test.js"
+      ],
+      "changedFileCount": 2,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/110/files",
+      "pathAreas": [
+        "development"
+      ]
     },
     {
       "number": 109,
@@ -14192,7 +14274,18 @@
         "ALIVE-F31",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "development/engine/developmentSystem.js",
+        "development/runners/world/worldDevelopmentRunner.js",
+        "development/tests/developmentSystem.test.js"
+      ],
+      "changedFileCount": 3,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/109/files",
+      "pathAreas": [
+        "development"
+      ]
     },
     {
       "number": 108,
@@ -14233,7 +14326,16 @@
         "ALIVE-F29",
         "ALIVE-F30"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "docs/ALIVE_IP_SECURITY_AND_PORTABILITY.md"
+      ],
+      "changedFileCount": 1,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/108/files",
+      "pathAreas": [
+        "docs"
+      ]
     },
     {
       "number": 106,
@@ -14268,7 +14370,18 @@
         "ALIVE-F25",
         "ALIVE-F28"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "development/hero-review/index.html",
+        "docs/HERO_LOCAL_GLB_VISUAL_REVIEW.md"
+      ],
+      "changedFileCount": 2,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/106/files",
+      "pathAreas": [
+        "development",
+        "docs"
+      ]
     },
     {
       "number": 105,
@@ -14302,7 +14415,18 @@
         "ALIVE-F31",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "development/hero-review/index.html",
+        "docs/HERO_LOCAL_GLB_VISUAL_REVIEW.md"
+      ],
+      "changedFileCount": 2,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/105/files",
+      "pathAreas": [
+        "development",
+        "docs"
+      ]
     },
     {
       "number": 104,
@@ -14336,7 +14460,21 @@
         "ALIVE-F31",
         "ALIVE-F33"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "development/engine/heroGlbAcceptance.js",
+        "development/tests/heroGlbAcceptance.test.js",
+        "docs/HERO_GLB_ACCEPTANCE_PIPELINE.md",
+        "scripts/validate-hero-glb.mjs"
+      ],
+      "changedFileCount": 4,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/104/files",
+      "pathAreas": [
+        "development",
+        "docs",
+        "scripts"
+      ]
     },
     {
       "number": 103,
@@ -14380,7 +14518,16 @@
         "ALIVE-F29",
         "ALIVE-F30"
       ],
-      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review."
+      "capabilityLabelBasis": "PR title, branch prefix and existing ledger area; candidate labels only until exact diff review.",
+      "changedFiles": [
+        "docs/HERO_3D_CHARACTER_REFERENCE_SPEC.md"
+      ],
+      "changedFileCount": 1,
+      "changedFilesStatus": "complete",
+      "changedFilesUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/pull/103/files",
+      "pathAreas": [
+        "docs"
+      ]
     },
     {
       "number": 102,
