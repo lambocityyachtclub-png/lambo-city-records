@@ -66,6 +66,7 @@ These current implementations are the protected runtime base. Older branches mus
 ### Gaps verified in current main
 
 - The discovery method exists, but the current /api/alive/[action] endpoint does not expose a blueprint action and the owner console does not yet show the full read-only department scan.
+- The isolated follow-up branch `alive/slice-0-owner-decision-followup-2026-12-24` adds an owner-authenticated `GET /api/alive/blueprint` action and a manual scan panel in the existing `/alive/` console. It is a candidate only: authenticated Preview success, unauthenticated HTTP 401, browser rendering, and no-mutation behavior have not yet been exercised. Current `main` remains unchanged.
 - playerAccounts.js exists, but current main.js does not register or import it. The current main branch also lacks the profile API route referenced by that module. Treat it as code-only, not a working account system.
 - alive/identity/identityContract.js is a domain contract. It does not itself provide persistent identity storage, account linking, cross-device sync, Companion runtime, or a production identity endpoint.
 - aliveWorldCompanion.js, guestIdentity.js, companionAvatarVisual.js, the identity runtime adapter, and the fuller player identity API are not present in current main.
@@ -199,12 +200,14 @@ These changes are not in current main. They were briefly included in the unappro
 
 ### Conflicts and unresolved evidence
 
+The six-item machine-readable register is `docs/evidence/alive-slice0-conflict-register-2026-12-24.json`. It includes affected scopes, source links, owner questions, and options. Five substantive scopes remain blocked. The register is visible evidence only; its blocks are not yet enforced by the task planner and must not be described as automated denials.
+
 1. **Baseline provenance conflict:** PR #303/#304 refer to production commit `fc5f224bc0352568c501e1a4416ba1e8f96d17ab`, while PR #309 records deployment `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` at `08c463335de6ea4d12cbffb625714c2b47bc8f23`. These are different snapshots. Do not silently equate them or call either an owner-approved rollback point.
 2. **Recovery naming conflict:** PR #300/#305 refer to branch `recovery/owner-approved-production-baseline-2026-12-20`. The branch name is not proof of Hero's approval or full recovery readiness. Verify approval provenance before relying on it.
 3. **Preview evidence gap:** READY status, HTTP 200 for selected files, and source-level assertions do not prove the full city rendered or remained interactive. #305–#308 need actual full-world and device evidence.
 4. **Creator Studio location conflict:** #304 recommends Music Estate; #305 implements it as a Preview candidate. This is not a permanent owner-approved reassignment. Creator Estate/Fashion Atelier work remains separate.
 5. **Identity status conflict:** #299 describes account/profile flows, while the functional standard and existing ledger say identity/authentication must be runtime-proven and owner-scoped. Treat it as experimental until guest entry, account claim, cross-device restore, and denial tests are demonstrated.
-6. **Capability-count gap:** the functional standard's 355 branches / 141 open PRs is a dated source statement, not a live exhaustive inventory. Slice 0 must reconcile actual current GitHub pagination/head SHAs before F01 can be marked complete.
+6. **Capability-count gap (metadata reconciled for 2026-12-24 snapshot):** the functional standard's 355 branch refs / 141 open PRs is a dated source statement. The refreshed snapshot records 357 branch refs, 347 unique head SHAs, and 142 open PRs. The count discrepancy is resolved for that snapshot only; per-item dispositions and deployment lineage remain incomplete.
 
 ### Slice 0 exit status
 
