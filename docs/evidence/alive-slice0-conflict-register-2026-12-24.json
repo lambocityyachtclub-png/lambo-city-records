@@ -5,7 +5,7 @@
   "owner": "Hero",
   "authority": "Hero's direct decision controls; this register records conflicts and does not resolve them.",
   "status": "draft-owner-decision-required",
-  "policy": "A scope marked blocked must not be planned, edited, merged, or described as approved until Hero records a decision. Discovery is read-only and does not clear a block.",
+  "policy": "A scope marked blocked must not be planned, edited, merged, or described as approved until Hero records a decision. The Living Contract planner now enforces the blockedIntentTriggers below before ordinary contract matching. Discovery is read-only and does not clear a block.",
   "conflicts": [
     {
       "id": "F03-C01",
@@ -33,6 +33,15 @@
         "Keep both as historical references and require a fresh owner-selected baseline later.",
         "Select one exact commit/deployment as the future baseline after full provenance and recovery checks.",
         "Defer baseline selection; block all recovery and release claims."
+      ],
+      "blockedIntentTriggers": [
+        "baseline selection",
+        "baseline commit",
+        "recovery target",
+        "release provenance",
+        "select a baseline",
+        "production baseline",
+        "rollback baseline"
       ]
     },
     {
@@ -61,6 +70,14 @@
         "Keep it as an unapproved historical snapshot; do not use for recovery.",
         "Run a separate provenance, external-asset, and isolated-restore audit before any future decision.",
         "Reject it as a recovery candidate."
+      ],
+      "blockedIntentTriggers": [
+        "recovery branch",
+        "recovery readiness",
+        "restore from recovery",
+        "rollback readiness",
+        "owner-approved production baseline",
+        "recovery snapshot"
       ]
     },
     {
@@ -97,6 +114,15 @@
         "Require fresh full-world desktop and iPad Safari walkthrough evidence for each exact head.",
         "Keep all four candidates experimental and defer visual acceptance.",
         "Review each candidate separately; accept only the ones with exact-head visual/device evidence."
+      ],
+      "blockedIntentTriggers": [
+        "preview visual acceptance",
+        "full-world acceptance",
+        "visual acceptance",
+        "preview readiness",
+        "startup runtime acceptance",
+        "claim preview accepted",
+        "full world rendered"
       ]
     },
     {
@@ -125,6 +151,15 @@
         "Keep Music Estate as a Preview-only candidate; no permanent reassignment.",
         "Approve a permanent assignment after reviewing the exact candidate and property map.",
         "Defer the location decision and keep Creator Studio unassigned."
+      ],
+      "blockedIntentTriggers": [
+        "music estate",
+        "creator studio location",
+        "creator studio property",
+        "permanent creator studio",
+        "property assignment",
+        "creator studio reassignment",
+        "studio entitlement"
       ]
     },
     {
@@ -153,6 +188,15 @@
         "Keep experimental and require all listed end-to-end proofs before integration.",
         "Audit only the isolated identity modules and preserve all player/world runtime files.",
         "Defer identity integration; no runtime identity claims."
+      ],
+      "blockedIntentTriggers": [
+        "identity integration",
+        "player identity takeover",
+        "cross-device identity",
+        "cross device identity",
+        "account claim",
+        "identity sync",
+        "player account migration"
       ]
     },
     {
@@ -181,7 +225,7 @@
     }
   ],
   "enforcementLimitations": [
-    "This file records scope blocks for owner review. It is not yet wired into the task planner's authorization layer; until that enforcement is implemented and tested, the blocks are operational review instructions, not a machine-enforced denial."
+    "The planner enforces only the explicit blockedIntentTriggers attached to unresolved conflicts. This is a narrow intent-level gate, not a general changed-file authorization engine; code review and contract path allowlists remain independently required."
   ],
   "noAutonomousClearance": true
 }
