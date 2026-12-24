@@ -251,6 +251,27 @@ function renderBlueprintDiscovery(payload) {
     (safety.privateQueueAndEnvironmentPathsExcluded === true ? "YES" : "UNVERIFIED") + '</p>';
 }
 
+
+function renderConflictRegister(register) {
+  const root = $("conflict-register-results");
+  const conflicts = Array.isArray(register?.conflicts) ? register.conflicts : [];
+  root.innerHTML = '<div class="meta">CONFLICT REGISTER: ' + escapeHTML(register?.status || "unavailable") +
+    ' · OWNER DECISIONS REQUIRED: ' + conflicts.filter(item => item.status === "unresolved").length +
+    ' · NO AUTONOMOUS CLEARANCE: ' + (register?.noAutonomousClearance === true ? "YES" : "UNVERIFIED") + '</div>' +
+    conflicts.map(item =>
+      '<article class="item"><div class="item-head"><h3>' + escapeHTML(item.id + " · " + item.title) +
+      '</h3><span class="pill">' + escapeHTML(item.scopeGate || item.status) +
+      '</span></div><p>' + escapeHTML(item.evidence) + '</p><p><strong>AFFECTED SCOPE:</strong> ' +
+      escapeHTML((item.affectedScopes || []).join(" · ")) + '</p><p><strong>OWNER DECISION:</strong> ' +
+      escapeHTML(item.ownerDecision || "No decision requested.") + '</p><p><strong>OPTIONS:</strong> ' +
+      escapeHTML((item.options || []).join(" | ")) + '</p><div class="portfolio-links">' +
+      (item.sources || []).map(source => '<a href="' + escapeHTML(source.url) +
+      '" target="_blank" rel="noopener noreferrer">' + escapeHTML(source.label) + '</a>').join("") +
+      '</div></article>'
+    ).join("") +
+    (register?.enforcementLimitations || []).map(note => '<p class="meta">ENFORCEMENT LIMITATION: ' + escapeHTML(note) + '</p>').join("");
+}
+
 async function refreshAll() {
   const [status, tasks, reviews] = await Promise.all([
     request("status"),
@@ -328,7 +349,8 @@ $("blueprint-discovery-button").addEventListener("click", async () => {
   try {
     const response = await request("blueprint");
     renderBlueprintDiscovery(response);
-    notify("ALIVE completed its read-only blueprint scan.");
+    renderConflictRegister(response.conflictRegister);
+    notify("ALIVE completed its read-only blueprint scan and loaded the conflict register.");
   } catch (error) {
     notify(error.message);
   } finally {
