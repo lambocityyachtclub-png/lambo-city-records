@@ -18,13 +18,13 @@
 
 The inventory artifact `docs/evidence/alive-slice0-repository-inventory-2026-12-24.json` was read from the Slice 0 branch and its internal counts were checked:
 
-- **357 branch refs** recorded.
-- **347 unique branch head SHAs** computed from those 357 records.
+- **358 branch refs** recorded.
+- **348 unique branch head SHAs** computed from those 358 records.
 - **142 open pull requests** recorded.
-- The JSON contains 357 branch entries and 142 PR metadata entries. Its scope note explicitly says this is inventory evidence, **not** a complete capability-by-capability disposition of every open PR.
+- The JSON contains 358 branch entries, 348 unique head records, 142 open-PR metadata entries, and 1,375 Vercel deployment records. Its scope note explicitly says this is inventory evidence, **not** a complete capability-by-capability disposition of every open PR.
 - The branch and PR metadata snapshot is dated 2026-12-24. It is not a guarantee that refs or PR states remain unchanged after capture; refresh it immediately before final Slice 0 approval.
-- The owner-required F01 disposition of every one of the 142 PRs and 347 unique branch heads is **NOT COMPLETE**. The prior inspection of PRs #299–#308 is targeted evidence only. Unique capabilities, changed paths, dependencies, duplicate work, abandoned work, and next actions still need per-item review and evidence links.
-- Deployment inventory is also **NOT COMPLETE**: this run did not enumerate all Vercel deployments, aliases, preview/prod targets, commit ancestry, or their relationship to the 142 PRs. Do not mark F01 complete.
+- The inventory now assigns every PR, unique head SHA, and deployment a conservative `unverified` disposition, provenance, candidate ALIVE-F labels where supported, and an explicit next action. The 142 PRs are classified by area (26 ALIVE engine, 48 identity/owner, 39 world/visitor, 13 Studio/audio, 13 other, 3 documentation). These are metadata/title-based labels, not semantic approval. Exact diff and unique-head content review, dependency decisions, CI/Preview proof, and active-alias lineage remain outstanding.
+- Vercel deployment enumeration is complete for the captured snapshot: 1,375 records, 67 explicit Production targets and 1,308 explicit Preview targets (1,039 READY, 331 CANCELED, 4 QUEUED, 1 BUILDING). This does not establish current public-alias mapping or complete deployment-to-PR semantic lineage; no target is inferred from null values.
 - A repository tag inventory has not been verified; no tag-list operation was available in the connector workflow used for this audit.
 
 **F01 status: PARTIAL / BLOCKING.** Counts and metadata snapshot are present; exhaustive per-PR/per-head disposition and deployment provenance are not.
@@ -65,7 +65,7 @@ These current implementations are the protected runtime base. Older branches mus
 
 ### Gaps verified in current main
 
-- The discovery method exists, but the current /api/alive/[action] endpoint does not expose a blueprint action and the owner console does not yet show the full read-only department scan.
+- The current `main` still lacks the blueprint API/console scan. The isolated Slice 0 follow-up branch adds owner-authenticated `GET /api/alive/blueprint`, the manual scan panel, bounded department/dependency/reachability/missing-reference report, and conflict register rendering. It remains unverified on a live owner-authenticated Preview.
 - The isolated follow-up branch `alive/slice-0-owner-decision-followup-2026-12-24` adds an owner-authenticated `GET /api/alive/blueprint` action and a manual scan panel in the existing `/alive/` console. It is a candidate only: authenticated Preview success, unauthenticated HTTP 401, browser rendering, and no-mutation behavior have not yet been exercised. Current `main` remains unchanged.
 - playerAccounts.js exists, but current main.js does not register or import it. The current main branch also lacks the profile API route referenced by that module. Treat it as code-only, not a working account system.
 - alive/identity/identityContract.js is a domain contract. It does not itself provide persistent identity storage, account linking, cross-device sync, Companion runtime, or a production identity endpoint.
@@ -200,7 +200,7 @@ These changes are not in current main. They were briefly included in the unappro
 
 ### Conflicts and unresolved evidence
 
-The six-item machine-readable register is `docs/evidence/alive-slice0-conflict-register-2026-12-24.json`. It includes affected scopes, source links, owner questions, and options. Five substantive scopes remain blocked. The register is visible evidence only; its blocks are not yet enforced by the task planner and must not be described as automated denials.
+The six-item machine-readable register is `docs/evidence/alive-slice0-conflict-register-2026-12-24.json`. Five unresolved scopes now include explicit blocked intent triggers. `development/contracts/ownerConflictScopeGuard.js` loads and validates the register fail-closed; `livingContractEngine.js` blocks matching intents with `owner_decision_required` before contract planning/submission. Negative tests cover all five scopes. This is intent-level enforcement, not a general changed-file authorization engine; normal path allowlists and review still apply.
 
 1. **Baseline provenance conflict:** PR #303/#304 refer to production commit `fc5f224bc0352568c501e1a4416ba1e8f96d17ab`, while PR #309 records deployment `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` at `08c463335de6ea4d12cbffb625714c2b47bc8f23`. These are different snapshots. Do not silently equate them or call either an owner-approved rollback point.
 2. **Recovery naming conflict:** PR #300/#305 refer to branch `recovery/owner-approved-production-baseline-2026-12-20`. The branch name is not proof of Hero's approval or full recovery readiness. Verify approval provenance before relying on it.
