@@ -8,10 +8,10 @@
     "deploymentRecords": 1375,
     "distinctBranchRefs": 223,
     "branchesWithHeadSha": 223,
-    "branchesPending": 31,
-    "matchedDeploymentCommitShas": 1163,
-    "unmatchedDeploymentCommitShas": 171,
-    "branchesProcessed": 192,
+    "branchesPending": 16,
+    "matchedDeploymentCommitShas": 1178,
+    "unmatchedDeploymentCommitShas": 156,
+    "branchesProcessed": 207,
     "branchesNeedingMoreHistory": 4,
     "historicalOrDivergedBranches": 0
   },
@@ -6859,14 +6859,14 @@
       "deploymentCommitShas": [
         "b3a9c78af5dde5e423233f76e77d48d9d900f499"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "b3a9c78af5dde5e423233f76e77d48d9d900f499"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/hero-review-memory-safety-2026-11-18",
@@ -6877,14 +6877,14 @@
       "deploymentCommitShas": [
         "290fe96ec8f59ac71f46b61416eb365ac6313eed"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "290fe96ec8f59ac71f46b61416eb365ac6313eed"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/hero-glb-visual-review-2026-11-18",
@@ -6895,14 +6895,14 @@
       "deploymentCommitShas": [
         "d6ba0ad09751cef81fd81b1eb337f23b50b0f5d0"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "d6ba0ad09751cef81fd81b1eb337f23b50b0f5d0"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "docs/hero-3d-reference-acceptance-2026-11-17",
@@ -6913,14 +6913,14 @@
       "deploymentCommitShas": [
         "881961234b93ef878c965ebf0c11a073b9aed045"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "881961234b93ef878c965ebf0c11a073b9aed045"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "integration/alive-postgres-identity-storage-2026-11-17",
@@ -6931,14 +6931,14 @@
       "deploymentCommitShas": [
         "519bb522bd02431cfd8709a8e3b4d14793c44bfb"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "519bb522bd02431cfd8709a8e3b4d14793c44bfb"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "integration/alive-owner-scoped-identity-service-2026-11-17",
@@ -6949,14 +6949,14 @@
       "deploymentCommitShas": [
         "9ba47d965d9dbb7d241b666a5097c6f3787aff1e"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "9ba47d965d9dbb7d241b666a5097c6f3787aff1e"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "studio/final-unified-workflow",
@@ -6967,14 +6967,14 @@
       "deploymentCommitShas": [
         "4b266ef06cc7c67f1b93edd2e35880fc1c59c31d"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "4b266ef06cc7c67f1b93edd2e35880fc1c59c31d"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/lambo-city-visual-engine-foundation",
@@ -6985,14 +6985,14 @@
       "deploymentCommitShas": [
         "2320e8695cae9dfb6334e76026de174f6ff2b45f"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "2320e8695cae9dfb6334e76026de174f6ff2b45f"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/hero-security-detail-and-paparazzi",
@@ -7003,14 +7003,14 @@
       "deploymentCommitShas": [
         "974280caf80099aa1c78ea52c92dc974115fb81e"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "974280caf80099aa1c78ea52c92dc974115fb81e"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "strategy/alive-acceleration-floor2-pilot-2026-11-14",
@@ -7021,14 +7021,14 @@
       "deploymentCommitShas": [
         "48566242c77680d210ab8a96750517fe151853d0"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "48566242c77680d210ab8a96750517fe151853d0"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/hero-stage-side-stairs-exit",
@@ -7039,14 +7039,14 @@
       "deploymentCommitShas": [
         "e276a7b2be24c2be88ff7cce6a3b2c439136ed40"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "e276a7b2be24c2be88ff7cce6a3b2c439136ed40"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/creator-safe-hero-studio-invite",
@@ -7057,14 +7057,14 @@
       "deploymentCommitShas": [
         "89b4c4381be5611f22e36ba68df8b6fe4c15190a"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "89b4c4381be5611f22e36ba68df8b6fe4c15190a"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/hero-account-integration",
@@ -7075,14 +7075,14 @@
       "deploymentCommitShas": [
         "f746452ed54a4d57b12df748a9221a7b13aa8478"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "f746452ed54a4d57b12df748a9221a7b13aa8478"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/convention-center-world-core-mainline",
@@ -7093,14 +7093,14 @@
       "deploymentCommitShas": [
         "e4b333dc3240674ea6d7f76a6215ccfffde0f9fe"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "e4b333dc3240674ea6d7f76a6215ccfffde0f9fe"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "release/startup-recovery-integrated-2026-11-12",
@@ -7111,14 +7111,14 @@
       "deploymentCommitShas": [
         "87738720eb5612cf5cbc6c7fe554802ec646e263"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "87738720eb5612cf5cbc6c7fe554802ec646e263"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "integration/studio-vocalbooth-2026-11-10",
