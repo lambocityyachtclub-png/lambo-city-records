@@ -1,0 +1,2860 @@
+{
+  "capturedAt": "2026-12-24",
+  "repository": "lambocityyachtclub-png/lambo-city-records",
+  "branchRefCount": 357,
+  "uniqueHeadShaCount": 347,
+  "openPullRequestCount": 142,
+  "branches": [
+    {
+      "name": "alive/adaptive-execution-controlled-scheduler-2026-12-20",
+      "headSha": "ff0d70767026128edf53019d85eb25921df938f0"
+    },
+    {
+      "name": "alive/adaptive-execution-spatial-awareness-2026-12-20",
+      "headSha": "604172d939f3aacd26f55f58db33e25ba0b72f98"
+    },
+    {
+      "name": "alive/adaptive-resource-governance-2026-12-20",
+      "headSha": "52e084989756a90fee673fca09d203c519f91ae6"
+    },
+    {
+      "name": "alive/ai-gateway-proposal-provider",
+      "headSha": "6224904d3b1c8f0ee1c06a1a23e57b7aa8781466"
+    },
+    {
+      "name": "alive/blueprint-discovery-mainline",
+      "headSha": "03c62e7fadfc8312bf17f9420f751ccb23c1f074"
+    },
+    {
+      "name": "alive/companion-memory-contract-mainline-2026-11-29",
+      "headSha": "14b9f2723a9a4b4aae5a8625aa12be8e0f90fbb1"
+    },
+    {
+      "name": "alive/companion-memory-owner-console-2026-11-20",
+      "headSha": "9abfef70b61372eb153edae15d99961a343235d0"
+    },
+    {
+      "name": "alive/companion-memory-owner-review-2026-11-20",
+      "headSha": "30be311a9c596f4819205d02530be0be48d0d640"
+    },
+    {
+      "name": "alive/contract-checked-release-gate",
+      "headSha": "25cfca6bfe84392f37ef261a5321c0fcfb1f1fd4"
+    },
+    {
+      "name": "alive/contract-engine-integration",
+      "headSha": "76ad67673daa9818b433b773b0aaf2c0b4380161"
+    },
+    {
+      "name": "alive/contract-path-alignment",
+      "headSha": "904ca73988ee569b0ce34578f1a4b8c3ff7dce1e"
+    },
+    {
+      "name": "alive/contract-registry-v1",
+      "headSha": "0a3b57491942e1e5ac9c72ab81e90d492039ffa1"
+    },
+    {
+      "name": "alive/contracted-executor-v1",
+      "headSha": "ad4522b6b55a91ace10c4aaa26f8e16d97af68ac"
+    },
+    {
+      "name": "alive/core-architecture-blueprint",
+      "headSha": "02d673c0a456fc42a1a96f330c477a9c93ff1a5e"
+    },
+    {
+      "name": "alive/cross-system-coordination-2026-12-20",
+      "headSha": "61a2ba70df99932241fd02dcef7c0e5223213688"
+    },
+    {
+      "name": "alive/department-reconciliation-mainline",
+      "headSha": "db631deda357ad2b5d6c568fe992438de9866478"
+    },
+    {
+      "name": "alive/dock-first-adaptive-activation-2026-12-20",
+      "headSha": "bcec772fa69ea7a87908af1c62480dd2e1dedf89"
+    },
+    {
+      "name": "alive/email-delivery-diagnostics-2026-11-20",
+      "headSha": "2477777b6fede3697f9fd41bb8f87dad9693e9d3"
+    },
+    {
+      "name": "alive/encrypted-offsite-backups-2026-11-18",
+      "headSha": "a28940ae665f8d5f5dc77a68a3268e010d29c161"
+    },
+    {
+      "name": "alive/executor-resource-budgets",
+      "headSha": "2fad3c7da6a1158146fa5cbab0f91a2fa35143c0"
+    },
+    {
+      "name": "alive/existing-character-runtime-binding-2026-11-18",
+      "headSha": "ec88536fae4b7626298679ad36c01e120ef88162"
+    },
+    {
+      "name": "alive/existing-hero-runtime-host-binding-2026-11-20",
+      "headSha": "e8a4f627205bb99ac15d9cd7e78d2a7d41fa1894"
+    },
+    {
+      "name": "alive/finish-accounts-character-preview-2026-12-21",
+      "headSha": "26b99bebb02aa9a7981af9d11c0d7771ec9e8b20"
+    },
+    {
+      "name": "alive/founder-enrollment-no-email-preview-2026-11-22",
+      "headSha": "3655e4ca17cb85803e566d4c927bdde1c2c34afa"
+    },
+    {
+      "name": "alive/founders-room-first-visit-preview",
+      "headSha": "00dd3d3c3a0cc763701dd2eb8f3fc4b320e73465"
+    },
+    {
+      "name": "alive/functional-standard-blueprint-2026-12-23",
+      "headSha": "84e1e2ec0d23f4014afbf527d3f1cde6505f22a2"
+    },
+    {
+      "name": "alive/guest-first-companion-2026-11-27",
+      "headSha": "a0555833971fc6719def9a19406331dded9cc973"
+    },
+    {
+      "name": "alive/guest-first-companion-current-main",
+      "headSha": "474f8a5266976cedd74c97548a7da1d643a45c48"
+    },
+    {
+      "name": "alive/hosted-discovery-workspace-v1",
+      "headSha": "048aa50f807699c635e9a2fad5e69f98a2b56dff"
+    },
+    {
+      "name": "alive/hosted-neon-control-plane",
+      "headSha": "7a95726823ae7060a8273f75e1e2562cdab47374"
+    },
+    {
+      "name": "alive/hosted-neon-control-plane-mainline",
+      "headSha": "0a03492d5a54ccbd6782beb79aa70d838cffe71b"
+    },
+    {
+      "name": "alive/hosted-openai-control-plane-2026-11-18",
+      "headSha": "9d001ea7f84f31aba0fd5e282fbaf7b3cd1fe8f4"
+    },
+    {
+      "name": "alive/hosted-owner-console",
+      "headSha": "56890bf84c89241f34d329f9c6c424b6e94a051a"
+    },
+    {
+      "name": "alive/hosted-owner-console-mainline",
+      "headSha": "406a22c3caff7ac9c0f5b1ded78822f2a1d903e5"
+    },
+    {
+      "name": "alive/hosted-runtime-dependency-manifest-2026-11-21",
+      "headSha": "55dd9c47c417c93e8041cb40ec75c601df181680"
+    },
+    {
+      "name": "alive/identity-grant-ambiguity-guard-2026-12-22",
+      "headSha": "bafc9a4c542172357cce11830b5daa6276a374d6"
+    },
+    {
+      "name": "alive/identity-grant-uniqueness-2026-11-27",
+      "headSha": "acc079d04e28a4c8cab0d38414b6e112b7ca1222"
+    },
+    {
+      "name": "alive/identity-runtime-adapter-current-main-2026-12-02",
+      "headSha": "a4b7352e6d25efa807c951b908cbb6287580ad70"
+    },
+    {
+      "name": "alive/identity-runtime-adapter-mainline-2026-11-28",
+      "headSha": "d030dec493a2843836d9dade76076e12e651e0ef"
+    },
+    {
+      "name": "alive/identity-runtime-adapter-mainline-2026-12-08",
+      "headSha": "ff36142033f66983ef46348d02f4901fe7533802"
+    },
+    {
+      "name": "alive/implementation-status",
+      "headSha": "e2a9c4adf9b374c1e19e2a9faafb1188b48a7c83"
+    },
+    {
+      "name": "alive/intelligent-runtime-optimization-2026-12-20",
+      "headSha": "dfd98f04db039942f1d66c3466432f8bec392b9e"
+    },
+    {
+      "name": "alive/ip-security-ownership-boundary-2026-11-17",
+      "headSha": "c64fa05f97881ea563b7e984ae4532aab299efb3"
+    },
+    {
+      "name": "alive/isolated-ai-execution-bridge",
+      "headSha": "4e9cfc336dfc124feba77189ff3e29a6aff66f3d"
+    },
+    {
+      "name": "alive/isolated-proposal-workspace",
+      "headSha": "146a1eb494a6db421c2f2933dcaabd15913e8e9e"
+    },
+    {
+      "name": "alive/isolated-proposal-workspace-2026-11-18",
+      "headSha": "5d12175eaaa6820567457b3577878dcf51edee9b"
+    },
+    {
+      "name": "alive/live-project-discovery",
+      "headSha": "d58d5891456148a1177a8fc496a937cf614101f2"
+    },
+    {
+      "name": "alive/living-blueprint-foundation-2026-12-23",
+      "headSha": "9201136cbc9a174a7d6e116e2e0bde3a9f2b022d"
+    },
+    {
+      "name": "alive/living-contract-batch-engine-2026-11-25",
+      "headSha": "c9bdc391d1684242df645c91aef87fb899591148"
+    },
+    {
+      "name": "alive/living-contract-engine-mainline",
+      "headSha": "1e7f339a0190ecc99469297842ca6be55ad9ab63"
+    },
+    {
+      "name": "alive/local-git-workspace-adapter-2026-11-25",
+      "headSha": "e71ea6ea1c7f940930e065656e52f30928aa6d95"
+    },
+    {
+      "name": "alive/local-owner-host-runtime-2026-11-25",
+      "headSha": "26ad83a3e85f4973ad325191731ba4a746e68c3d"
+    },
+    {
+      "name": "alive/local-owner-workspace",
+      "headSha": "25454e4b4a60bdef7efb1d29c6a05337690084cf"
+    },
+    {
+      "name": "alive/local-proposal-queue-2026-11-25",
+      "headSha": "2a4a4c7bd28fec09c786a0ac2cc96ec6fac09c1b"
+    },
+    {
+      "name": "alive/luxury-brand-roadmap-2026-11-27",
+      "headSha": "70da221b021b62ec470ced4bf1082a9caaf2674b"
+    },
+    {
+      "name": "alive/mainline-integration-2026-11-20",
+      "headSha": "28475c7fe3ecb017ee2a5cb9862b90d2b068a14c"
+    },
+    {
+      "name": "alive/master-product-blueprint-2026-11-19",
+      "headSha": "623d9991363da68549380647bfb0fa535800d094"
+    },
+    {
+      "name": "alive/neon-persistent-task-storage",
+      "headSha": "65a0fb86c59cf1bec946bf568a5f500149a99125"
+    },
+    {
+      "name": "alive/neon-runtime-integration",
+      "headSha": "8f1e65ae94f41984f324b42e47a97d6ab0ff4eaf"
+    },
+    {
+      "name": "alive/neon-schema-alignment-mainline-2026-11-20",
+      "headSha": "51b01630161eec83d0f9793386523443c277c2bd"
+    },
+    {
+      "name": "alive/no-paid-assistant-proposal-handoff-2026-11-30",
+      "headSha": "3e807028b3b1def87f5b0905df51d085a8e854f0"
+    },
+    {
+      "name": "alive/no-paid-private-proposal-handoff-2026-11-30",
+      "headSha": "6ba3f9ae4176b85a3c333602b7f2f71c3556d9d2"
+    },
+    {
+      "name": "alive/no-paid-private-proposal-handoff-mainline-2026-11-30",
+      "headSha": "2b1422cf5ac0f69c27bd9b53972d459c897e2ca3"
+    },
+    {
+      "name": "alive/no-paid-worker-assistant-patch-2026-11-30",
+      "headSha": "c3a2070af8b2cdcd1b519ba42272f32d57c723e0"
+    },
+    {
+      "name": "alive/openai-proposal-provider-2026-11-18",
+      "headSha": "ae388104ac78329a13ef0d03b15654f112ee50d9"
+    },
+    {
+      "name": "alive/owner-approval-guard-current-main-2026-11-27",
+      "headSha": "dc2d4f221b206ae1777d17a629c438d2668183bd"
+    },
+    {
+      "name": "alive/owner-auth-completion-2026-11-19",
+      "headSha": "60dc80faafd9f79ac9b378626726a1853c895e7c"
+    },
+    {
+      "name": "alive/owner-auth-schema-migration",
+      "headSha": "44c88e708c80bc5790de76b710ecace0e44ee81b"
+    },
+    {
+      "name": "alive/owner-auth-session-2026-11-17",
+      "headSha": "93960ea07c11e6f5793bd2acee2993b58e8e9521"
+    },
+    {
+      "name": "alive/owner-console-final",
+      "headSha": "5c00cb90f188eeda897c2cfd6e7efb89fb1aacec"
+    },
+    {
+      "name": "alive/owner-dashboard-2026-11-17",
+      "headSha": "c3768d7568f7182d4c8beea2a2239780f0d5e301"
+    },
+    {
+      "name": "alive/owner-e2e-test-2026-12-21",
+      "headSha": "5e902ae6d7ebfbd0e88d080d32bf52c80d8ae5ef"
+    },
+    {
+      "name": "alive/owner-enrollment-token-hygiene-2026-11-22",
+      "headSha": "ceb65ea22ab4cacfbb1296e6858deb83615cc8d3"
+    },
+    {
+      "name": "alive/owner-private-companion-vault-2026-11-19",
+      "headSha": "ed1451cf6a030cbc99a8f9badcdb9d392cb6d105"
+    },
+    {
+      "name": "alive/owner-project-portfolio-readonly-2026-12-21",
+      "headSha": "13d3b9cb906442ecc26418db29cf6af3fe920473"
+    },
+    {
+      "name": "alive/owner-review-decision-gate-2026-11-25",
+      "headSha": "8765a368166812d1d0acfe876239188b6ff296a2"
+    },
+    {
+      "name": "alive/owner-review-feedback-2026-11-17",
+      "headSha": "a92754287412459d0c9c931e885a43d7143be372"
+    },
+    {
+      "name": "alive/passkey-first-owner-access-2026-11-25",
+      "headSha": "644aec8c602f812b85db941e9b2c94612e2b09fd"
+    },
+    {
+      "name": "alive/performance-loading-polish",
+      "headSha": "9aa04007ccadfac2eee80ed2ed0b0687896fd962"
+    },
+    {
+      "name": "alive/persistent-identity-companion-storage-2026-11-19",
+      "headSha": "11e789884deb9a0b0948bd9f32e05cd8ea8e8a3a"
+    },
+    {
+      "name": "alive/persistent-scheduled-worker-2026-11-19",
+      "headSha": "15004688919eb2df9d778b25b3a9187fe8f56c36"
+    },
+    {
+      "name": "alive/player-accounts-isolation-2026-12-21",
+      "headSha": "5241667db35dfd0afc754d015e4453c4f50338c8"
+    },
+    {
+      "name": "alive/private-queue-core-mainline-2026-12-12",
+      "headSha": "0aaea041946e864f7a565fb019d9327101d805c8"
+    },
+    {
+      "name": "alive/private-telemetry-bridge-2026-12-20",
+      "headSha": "2bbd6b859e8c6f76bb063726472cd4d9ff816b44"
+    },
+    {
+      "name": "alive/project-control-center-roadmap-2026-12-21",
+      "headSha": "b0df93577d37f5d01a8778e3c52685b2b6d61c17"
+    },
+    {
+      "name": "alive/public-companion-studio-blueprint-2026-11-20",
+      "headSha": "3f2e7475b4cd8d882a786b94e0d4e92656547f9b"
+    },
+    {
+      "name": "alive/public-companion-studio-implementation-2026-11-21",
+      "headSha": "13404732a2d9918185150c7a05f0d7e3a91f95a5"
+    },
+    {
+      "name": "alive/reconciled-owner-release-guard-2026-11-27",
+      "headSha": "2f0f9fb94a619f80a404d5cbff1afe7960300cfa"
+    },
+    {
+      "name": "alive/require-owner-approval-for-production-2026-11-26",
+      "headSha": "45eea396d24b08e9e316aa42fd1534dcb0d0838d"
+    },
+    {
+      "name": "alive/runtime-source-reconciliation",
+      "headSha": "f98dffa6ae4a010908b2769ee2bf3347be4ba633"
+    },
+    {
+      "name": "alive/schema-alignment-2026-11-20",
+      "headSha": "7daa289ba499de4d66bf60046670b6774a799e36"
+    },
+    {
+      "name": "alive/self-monitoring-alerts-2026-12-20",
+      "headSha": "4f957afa4a975c6a9589f1a3e12466ce9e9c5081"
+    },
+    {
+      "name": "alive/simplified-owner-access-2026-12-21",
+      "headSha": "14b5867a54f7e9075d73664f8b95287e8bc3e6ac"
+    },
+    {
+      "name": "alive/slice-0-functional-reconciliation-2026-12-24",
+      "headSha": "38604deadf66e725dacb74f3bbe56948afc50ae1"
+    },
+    {
+      "name": "alive/static-dependency-map",
+      "headSha": "e19ca675c3b573677fa0f17615ecca476c6bb27f"
+    },
+    {
+      "name": "alive/update-implementation-status-2026-11-26",
+      "headSha": "aa53fa3d528e83ab3a919663af5138b31ca9b87d"
+    },
+    {
+      "name": "alive/vendor-neutral-proposal-provider-2026-11-18",
+      "headSha": "84a4738ea71bd7bbf8c1e5295e147dc0f56e287b"
+    },
+    {
+      "name": "alive/worker-readiness-allowlist-guard-2026-11-20",
+      "headSha": "d558a3edd6edcb3eef1cca3e9be9f21c771ea3cc"
+    },
+    {
+      "name": "alive/world-development-runner-2026-11-17",
+      "headSha": "39b97ba94487747a38c8d58c5a5b136205f36fab"
+    },
+    {
+      "name": "alive/world-executor-integration-2026-11-17",
+      "headSha": "f068d96d0700ef0a6a773e5c1a58ce40f9ff313a"
+    },
+    {
+      "name": "alive/world-runner-executor-mainline-2026-11-23",
+      "headSha": "b96147090b344025f4fbcaf697de7c0f59a3950d"
+    },
+    {
+      "name": "alive/world-runner-mainline-reconcile-2026-11-24",
+      "headSha": "f14897bdae0961bf8238ded9b9576229d16234fd"
+    },
+    {
+      "name": "alive/world-runner-v1",
+      "headSha": "e1ce886e15db7b05f8b9608a8d4381de97111b95"
+    },
+    {
+      "name": "alive-proposal/alive-operator-guide-v2",
+      "headSha": "3a5eaa73303990aff29ee07707498c5c9bc3b5f0"
+    },
+    {
+      "name": "alive-proposal/vision-intake-review-v1",
+      "headSha": "5874b4cd5baa709960019a4f70942592b9c3c3ee"
+    },
+    {
+      "name": "architecture/citywide-property-collection-registry-2026-12-22",
+      "headSha": "fe4f5c7bc891548be7bad55c7e8658ace02f6c3a"
+    },
+    {
+      "name": "architecture/hq-yacht-club-reconciliation-2026-12-22",
+      "headSha": "3116fc58add1f493afba6673894c4017eb587d26"
+    },
+    {
+      "name": "architecture/property-by-property-reconciliation-2026-12-22",
+      "headSha": "4555fae8bb695a2e9d71bd3aec8ccf7deb2ab0a7"
+    },
+    {
+      "name": "audit/interaction-runtime-live-baseline-2026-12-20",
+      "headSha": "c3d00e93cfbc4cf9c6e35531a7123af6560a3884"
+    },
+    {
+      "name": "backup/creator-studio-product-baseline-2026-12-23",
+      "headSha": "fc5f224bc0352568c501e1a4416ba1e8f96d17ab"
+    },
+    {
+      "name": "backup/live-production-baseline-2026-12-16",
+      "headSha": "6ff83d52a3881f83f2c40a4837ce4569eb3f9608"
+    },
+    {
+      "name": "backup/production-baseline-2026-11-10",
+      "headSha": "5f9d0578d4556a68d1cdd927cfcc5d4dba1d84e7"
+    },
+    {
+      "name": "candidate/lc-alive-release-2026-11-10",
+      "headSha": "ab26bce1f1ae299b4e0020d7b7fabe82a97ced6d"
+    },
+    {
+      "name": "chore/restore-main-after-account-file",
+      "headSha": "3e74423c7867238203fc8ed269744f1c8df1653c"
+    },
+    {
+      "name": "cleanup-clear-boardwalk-streets",
+      "headSha": "d33e16f0be8242d709d8fd0bbb3177ba8cc74147"
+    },
+    {
+      "name": "creative/lambo-city-luxury-visual-direction-2026-12-01",
+      "headSha": "e16aedcac2afc0f653213754983031d1431deac8"
+    },
+    {
+      "name": "creative-director/first-visit-progression-2026-11-22",
+      "headSha": "44265ab6108762bb65f3c0608a4ccb75e7a753d3"
+    },
+    {
+      "name": "creative-director/player-phone-messaging-2026-11-22",
+      "headSha": "dbd3be86be894d86c9fcd8aa484c0fce8eca428e"
+    },
+    {
+      "name": "direction/independent-entertainment-ecosystem",
+      "headSha": "cd61a14b7f7c7da9309dd1f3caa89c7a020c023d"
+    },
+    {
+      "name": "docs/alive-lambo-city-company-boundaries",
+      "headSha": "850e4413da427d498bc8ddf5a5d6a663a5c3344e"
+    },
+    {
+      "name": "docs/alive-owner-access-telemetry-priority-2026-12-20",
+      "headSha": "b5410bcd58f8c33ddf4ae0bf1c980b109045e248"
+    },
+    {
+      "name": "docs/alive-speed-first-development-charter-2026-11-25",
+      "headSha": "6b5a22802a280fdcc014668fe3eebd1a0b096fe0"
+    },
+    {
+      "name": "docs/correct-recovery-baseline-and-capability-ledger-2026-12-04",
+      "headSha": "d43ce2b2685b87ab13d7990f4d6785532b0e138b"
+    },
+    {
+      "name": "docs/five-step-master-roadmap",
+      "headSha": "2c6a93e99f54e3fa1927d424512989e0f2a2236e"
+    },
+    {
+      "name": "docs/hero-3d-reference-acceptance-2026-11-17",
+      "headSha": "881961234b93ef878c965ebf0c11a073b9aed045"
+    },
+    {
+      "name": "docs/hero-story-behind-the-hero-direction-2026-12-20",
+      "headSha": "be07e75b6940b2f4524cf729b549325c4d77c914"
+    },
+    {
+      "name": "docs/lambo-city-architectural-reference-book-2026-12-22",
+      "headSha": "369b9265991fc751ee5c61300166a58041604043"
+    },
+    {
+      "name": "docs/lambo-city-university-creator-coop-2026-12-14",
+      "headSha": "8d7678e6a9b1e5d42dc4828103991d47988db367"
+    },
+    {
+      "name": "docs/lambo-city-working-agreement-2026-12-20",
+      "headSha": "7ed296f31163a0c70f1c30075cbfe9eb4821da17"
+    },
+    {
+      "name": "docs/living-code-smart-code-direction",
+      "headSha": "57042e31ab6b30ccc9a181ba8cac97b604f6eace"
+    },
+    {
+      "name": "docs/production-recovery-verification-2026-12-20",
+      "headSha": "4c40e300aead1e4d365dc966c5b1f518e09a7f97"
+    },
+    {
+      "name": "extend-records-hq-roundabout-approach",
+      "headSha": "0118cd4391554e44548f5c84d9b246051e499738"
+    },
+    {
+      "name": "feat/alive-blueprint-discovery",
+      "headSha": "2a25751715b14358919763d38f5ffa97416216dc"
+    },
+    {
+      "name": "feat/alive-blueprint-discovery-verified",
+      "headSha": "b4928644ef7811518b0220dcf8c8af154b26a7d5"
+    },
+    {
+      "name": "feat/alive-blueprint-reconciliation",
+      "headSha": "e43269a837a59b0449134d83f6af603e902bc9a6"
+    },
+    {
+      "name": "feat/alive-department-blueprints",
+      "headSha": "825b5bed6aacc28657b18273a63de972500ed168"
+    },
+    {
+      "name": "feat/alive-department-source-verification",
+      "headSha": "03b69c19ec6c2f4c34a999f2219123687f72154d"
+    },
+    {
+      "name": "feat/alive-development-worker-foundation",
+      "headSha": "9dbefb3ceb4b38e7bba39f3ab4629e831f03a97d"
+    },
+    {
+      "name": "feat/alive-implementation-readiness-map",
+      "headSha": "94b76b562405598ab705992ecb5e7071e021262b"
+    },
+    {
+      "name": "feat/alive-local-first-core",
+      "headSha": "7f0f25c3ea1621284f22a60b839a2902964d05e0"
+    },
+    {
+      "name": "feat/floor2-studio-primary-flow",
+      "headSha": "3c4abdfd323af48087143e7a8ede927fb447f6a7"
+    },
+    {
+      "name": "feat/floor2-vocal-pitch-correction-controls",
+      "headSha": "1777371997b46385ed5b899065cadb219081eaa5"
+    },
+    {
+      "name": "feat/mpc-performance-folder",
+      "headSha": "c020b3a46c772b246b2ac7b930f639235934a178"
+    },
+    {
+      "name": "feat/vocal-booth-voice-notes-toggle",
+      "headSha": "5462912b26438274c901ed930bc73250340606e7"
+    },
+    {
+      "name": "feature/adaptive-device-graphics",
+      "headSha": "39173e633b9b9f4a51e5ab2f2819de30c4abb6b7"
+    },
+    {
+      "name": "feature/adaptive-device-graphics-mainline",
+      "headSha": "25f0972150c38fcf6f6864d256af3783087c813a"
+    },
+    {
+      "name": "feature/alive-fashion-character-v1",
+      "headSha": "3154fa41979ce75b80de0ebb47d713762b3f3435"
+    },
+    {
+      "name": "feature/alive-water-beach-experience-design-2026-12-08",
+      "headSha": "d2b03ad226043fadda7f74de4c808384b1f617ee"
+    },
+    {
+      "name": "feature/arcade-cinema-visual-design-spec-2026-12-07",
+      "headSha": "870abf06a010d85b2f0093fa2ede448b92e4e26f"
+    },
+    {
+      "name": "feature/arena-district-full-upgrade",
+      "headSha": "5432734e75b7c80046ca4407b0d9e7df929cbe22"
+    },
+    {
+      "name": "feature/branded-billboard-placeholder-art",
+      "headSha": "8738288b288cf8d2cf43e6d56c514039cd62f092"
+    },
+    {
+      "name": "feature/celebrity-country-club-golf-standalone-2026-12-18",
+      "headSha": "6971ee44f708e9d84629722b381a9c36ed67c2d0"
+    },
+    {
+      "name": "feature/concert-audio-approach-build",
+      "headSha": "c0653e5676bb28ad0088d2fc01b73f60063fbb4b"
+    },
+    {
+      "name": "feature/convention-center-luxury-detail",
+      "headSha": "d3b0c72a2811842ccbbb5ebf60d6fac4e5db2f46"
+    },
+    {
+      "name": "feature/convention-center-monumental-luxury",
+      "headSha": "b5e89e1404c91d0b0192935bd1f0fb7677e9b908"
+    },
+    {
+      "name": "feature/convention-center-world-core-mainline",
+      "headSha": "3d6c760ff108ff97f200cf0ed67cc72e6cc2ddf5"
+    },
+    {
+      "name": "feature/creative-district-arcade-cinema-visual-implementation-2026-12-07",
+      "headSha": "f20e9a0cd47eb939457ba61cf404f13832056758"
+    },
+    {
+      "name": "feature/creative-district-property-revenue-blueprint-2026-12-07",
+      "headSha": "5cc7c9e0d6ec087e9fc4c1a8c0c7e71dd5f85718"
+    },
+    {
+      "name": "feature/creator-estate-fashion-atelier-2026-12-16",
+      "headSha": "55c7a26036922859b396a3aba755cff4795b48d0"
+    },
+    {
+      "name": "feature/creator-safe-hero-studio-invite",
+      "headSha": "1b7125a6d2c8e5f16c04fd34a45e25e0d58eb139"
+    },
+    {
+      "name": "feature/dock-to-hero-live-experience",
+      "headSha": "fa73c39e0da94333fb3b58fd0312e62016007b75"
+    },
+    {
+      "name": "feature/edit-production-motherboard",
+      "headSha": "83762f38409991d696011f0a566a2b5390e22d9a"
+    },
+    {
+      "name": "feature/festival-main-stage-upgrade",
+      "headSha": "644b4686db86820252270e09a580a320691ef99a"
+    },
+    {
+      "name": "feature/festival-main-stage-upgrade-v2",
+      "headSha": "73477c748f6e5c41ad7f5468af485ec3bd7fe969"
+    },
+    {
+      "name": "feature/first-floor-hero-career-center",
+      "headSha": "6c609e4c7c25e9f7a17167b6623364cc257c12c6"
+    },
+    {
+      "name": "feature/floor2-studio-station-wiring",
+      "headSha": "7a6bd042423f97b2f29ad38ee9a5b1394cf023e6"
+    },
+    {
+      "name": "feature/grand-promenade-luxury-materials-2026-12-16",
+      "headSha": "a65e554d5650f91e2a9f342b1d1a2e1e1d7ff11b"
+    },
+    {
+      "name": "feature/grand-stage-architectural-realism",
+      "headSha": "c4bf7088c7384095b2bc2389c414d439bb010666"
+    },
+    {
+      "name": "feature/grand-stage-realism-finish",
+      "headSha": "03563957b9be38483a162c5a7193af46b6504828"
+    },
+    {
+      "name": "feature/hero-account-integration",
+      "headSha": "4f5c984f1a054bdb2a6ae6dd86331e69ed3034b6"
+    },
+    {
+      "name": "feature/hero-business-bowtie",
+      "headSha": "7c146e31f9a22c2ee90cfc62f31b54f4b9209f11"
+    },
+    {
+      "name": "feature/hero-business-bowtie-v2",
+      "headSha": "b37a49836c8c3edffa66f534d773c20178860cc8"
+    },
+    {
+      "name": "feature/hero-career-evidence-workflow",
+      "headSha": "2a3b202b3b3c6b97a728b804636f7ae6ba7785ae"
+    },
+    {
+      "name": "feature/hero-celebrity-npc",
+      "headSha": "1ecd6ce408b3ae5f426ed356af88c6e2cc21e7cc"
+    },
+    {
+      "name": "feature/hero-fashion-experience",
+      "headSha": "ebb3634a3905abfbbd8e76bd77cbabdcf8e773b5"
+    },
+    {
+      "name": "feature/hero-fashion-experience-release",
+      "headSha": "90766d763203b7fbdd8542a7db4bd6c6ff81c2d1"
+    },
+    {
+      "name": "feature/hero-fashion-runway-show",
+      "headSha": "7d7d3e145244fb00155e4bc1791e5a2986320388"
+    },
+    {
+      "name": "feature/hero-glb-acceptance-pipeline-2026-11-18",
+      "headSha": "b3a9c78af5dde5e423233f76e77d48d9d900f499"
+    },
+    {
+      "name": "feature/hero-glb-visual-review-2026-11-18",
+      "headSha": "d6ba0ad09751cef81fd81b1eb337f23b50b0f5d0"
+    },
+    {
+      "name": "feature/hero-hq-invitation",
+      "headSha": "3dddf26d9e62d73d34503fb76b4d120022c0b4d5"
+    },
+    {
+      "name": "feature/hero-mentor-interaction",
+      "headSha": "8363501d873d485862d83ceec7970db92ad44515"
+    },
+    {
+      "name": "feature/hero-offstage-presence",
+      "headSha": "9454ce08151056a06baf9b99b8ea81af4d31b1df"
+    },
+    {
+      "name": "feature/hero-review-memory-safety-2026-11-18",
+      "headSha": "290fe96ec8f59ac71f46b61416eb365ac6313eed"
+    },
+    {
+      "name": "feature/hero-security-detail-and-paparazzi",
+      "headSha": "b64de5d86a5edfa8829f6e5616ab6d37f80c10d7"
+    },
+    {
+      "name": "feature/hero-security-paparazzi",
+      "headSha": "0096ce323e2889c0b0c93de4e17710a7bbe7edc4"
+    },
+    {
+      "name": "feature/hero-song-driven-performance-motion",
+      "headSha": "db878dcd12f5502256a62ee34ad243acceb96231"
+    },
+    {
+      "name": "feature/hero-stage-side-stairs-exit",
+      "headSha": "e276a7b2be24c2be88ff7cce6a3b2c439136ed40"
+    },
+    {
+      "name": "feature/lambo-beach-southwest-villa-poc-2026-12-08",
+      "headSha": "8ab4318abb1d718fd9d52ce419cc68de22ef941f"
+    },
+    {
+      "name": "feature/lambo-city-completion",
+      "headSha": "47a91845edf826a8aa0164e130a91838c0864fad"
+    },
+    {
+      "name": "feature/lambo-city-creative-district-blueprint-2026-12-06",
+      "headSha": "3e9bdbfeb8a02396d4dc6de2513e9533b871e06c"
+    },
+    {
+      "name": "feature/lambo-city-signature-checker-craft-2026-12-01",
+      "headSha": "e9d3d910cbdc04ff876422034a19480c417c8f63"
+    },
+    {
+      "name": "feature/lambo-city-visual-engine-foundation",
+      "headSha": "fd9ee1ae46256278a415b83c7853339700df98e3"
+    },
+    {
+      "name": "feature/lambo-luxury-runway-v2",
+      "headSha": "e17b3d626c879a37eb89eb26add652f4514fa4ff"
+    },
+    {
+      "name": "feature/lambo-signature-character-system",
+      "headSha": "85f458d55676d96b5fd30fbaf71dfdf9e82e6d46"
+    },
+    {
+      "name": "feature/lambocity-character-system",
+      "headSha": "b9d1e2f15d8ebcbeb491b7c35b0aff5bd7d3f6b3"
+    },
+    {
+      "name": "feature/lambocity-checker-timber-signature",
+      "headSha": "2a7938c901cc92fb51bda60309d756780431dfa7"
+    },
+    {
+      "name": "feature/luxury-dock-checker-cohesion-2026-12-03",
+      "headSha": "08c463335de6ea4d12cbffb625714c2b47bc8f23"
+    },
+    {
+      "name": "feature/luxury-trunk-showcase-waterfront",
+      "headSha": "8fa987472e4b47fc44b8692e73cec4554e2779e4"
+    },
+    {
+      "name": "feature/luxury-water-surface-response",
+      "headSha": "f30e3d13e36ad970424f29a189969c4147635ec0"
+    },
+    {
+      "name": "feature/luxury-waterfront-cohesion",
+      "headSha": "6daa0e7e7acf31d6db2bdb232101c19d5c04d72c"
+    },
+    {
+      "name": "feature/player-account-foundation",
+      "headSha": "e5e1461153847b69c8ecd062e7428e7c32ac4691"
+    },
+    {
+      "name": "feature/player-account-foundation-clean",
+      "headSha": "253b22d45510ae421e3d88ff0f28c2a6ad47aa41"
+    },
+    {
+      "name": "feature/premium-ipad-graphics-profile",
+      "headSha": "206b7db5a475792c67e3364db65a69b9a08c62b6"
+    },
+    {
+      "name": "feature/premium-runway-characters-v1",
+      "headSha": "715c8fc62834510ba84bae4c3fc8bbeff5f02920"
+    },
+    {
+      "name": "feature/song-clock-stage-reactions",
+      "headSha": "e29987141427d9368491af115d6a92a56030f72f"
+    },
+    {
+      "name": "feature/university-fashion-atelier-pilot-2026-12-16",
+      "headSha": "6ff83d52a3881f83f2c40a4837ce4569eb3f9608"
+    },
+    {
+      "name": "feature/visual-realism-crowd-characters-2026-12-06",
+      "headSha": "d4f3a085b5dcd6e47c064d72fc3fd33f136a569b"
+    },
+    {
+      "name": "feature/walk-of-fame-sidewalk-safe-upgrade",
+      "headSha": "e206895fba6829b68779d70f495f5bbedc228b8d"
+    },
+    {
+      "name": "feature/waterfront-storefront-luxury-finish",
+      "headSha": "02f0735e9cf6d7f4f45644c0600706ec0f91df97"
+    },
+    {
+      "name": "feature/yacht-club-passport-identity-2026-12-06",
+      "headSha": "ff5641c8e1e7de6607785325649c6eec903e9cd2"
+    },
+    {
+      "name": "fix/alive-auth-deep-routes-2026-12-21",
+      "headSha": "d6a459702dc2b6d3a970411989d41d42c33fe0e9"
+    },
+    {
+      "name": "fix/arena-outer-street-sidewalk-corners-2026-11-25",
+      "headSha": "443ef754db26363b6697e7c9f8a1e4a6669ce78d"
+    },
+    {
+      "name": "fix/boardwalk-sidewalk-continuity-2026-11-25",
+      "headSha": "24a20614b51bda28df8486415755fba9cfa5d627"
+    },
+    {
+      "name": "fix/boardwalk-transition-overlap",
+      "headSha": "12aa74baddb3a3aac7834b42edaaf2cf1d45b9af"
+    },
+    {
+      "name": "fix/clear-hq-street-sidewalk-overhangs",
+      "headSha": "24a9f10caa578898da70c27f0422782efa3ec4a3"
+    },
+    {
+      "name": "fix/continuous-marina-sidewalk-edges-2026-11-25",
+      "headSha": "75dd87a18a6b75352cf41b5fc67d61ee7e5f53f2"
+    },
+    {
+      "name": "fix/convention-security-music-2026-11-24",
+      "headSha": "193d35958215d2a29b0d46101cdf1ddd1fcb3458"
+    },
+    {
+      "name": "fix/convention-square-corner-sidewalk-returns-2026-11-25",
+      "headSha": "f77174b6d8b137e5a499cae9425681ef6ebf60bc"
+    },
+    {
+      "name": "fix/floor2-mpc-touch-access-2026-12-09",
+      "headSha": "12d0dcfb6db0417b956b73bed9d6031e1ddb260f"
+    },
+    {
+      "name": "fix/floor2-mpc-touch-access-live-2026-12-18",
+      "headSha": "1366ee8fac8ffc160fc01301a9aad6bfb8d1c421"
+    },
+    {
+      "name": "fix/floor2-mpc-touch-access-mainline-2026-12-09",
+      "headSha": "2f59dbb818fc785a74ca5ff310b48c7c5ebe5512"
+    },
+    {
+      "name": "fix/floor2-vocal-booth-workspace-entry",
+      "headSha": "12e2fe14abccc7880f73a7cabd9b2608243e98ec"
+    },
+    {
+      "name": "fix/floor3-elevator-preview",
+      "headSha": "27fdae1f1962d6247472276bd742ffbdb83501c8"
+    },
+    {
+      "name": "fix/hero-dock-route-waterfront-collision",
+      "headSha": "9fcb39745b7109ba9dc1bcc92a41a567cf64716e"
+    },
+    {
+      "name": "fix/hero-everybody-get-up-opening-track-2026-11-27",
+      "headSha": "58e18454d415814bb85e86fc12201709e4903b72"
+    },
+    {
+      "name": "fix/hero-hq-extra-security-figures",
+      "headSha": "601fadd5d6644e144c5a32fdee056cf37d960dd1"
+    },
+    {
+      "name": "fix/hero-original-guards-no-paparazzi",
+      "headSha": "1b323ff8955514a7d0308f70c7b7b5d87f6cf215"
+    },
+    {
+      "name": "fix/hero-performance-ended-exit-2026-11-24",
+      "headSha": "4c3f7606923b38c8a6777d55adae107d466e52a0"
+    },
+    {
+      "name": "fix/hero-performance-song-sync",
+      "headSha": "644b4686db86820252270e09a580a320691ef99a"
+    },
+    {
+      "name": "fix/hero-stage-audio-exit-sequence",
+      "headSha": "dba76053b2b6968d702844577f739e989c7e66da"
+    },
+    {
+      "name": "fix/hero-stage-clearance-route",
+      "headSha": "0ff8930cc3b084a23b66ddd214ce8bf9d218b7d2"
+    },
+    {
+      "name": "fix/hq-rooftop-always-present",
+      "headSha": "d9c8511cfabc9f5104b094d98eacc2baddf28481"
+    },
+    {
+      "name": "fix/hq-rooftop-live-base-2026-12-06",
+      "headSha": "6ff83d52a3881f83f2c40a4837ce4569eb3f9608"
+    },
+    {
+      "name": "fix/interaction-arbitration-plan-2026-12-20",
+      "headSha": "caa5d674f734d33c631150e0f92ab1b06f78b5b1"
+    },
+    {
+      "name": "fix/mpc-performance-internal-only",
+      "headSha": "ca1abc35f738be0d39702e96a297f61d61a59661"
+    },
+    {
+      "name": "fix/original-wasd-keyboard-input-2026-11-27",
+      "headSha": "5f97070d1eb7947900dbe63d963b4eae66067710"
+    },
+    {
+      "name": "fix/records-hq-floor1-tv-protruding-screen",
+      "headSha": "4d49efb5cb5304388bfa505e19ccf96aca40d3ca"
+    },
+    {
+      "name": "fix/remove-six-hq-promenade-pillars",
+      "headSha": "8f6f9e9ce669d77789bf9047eaf6bd858d7bf5c1"
+    },
+    {
+      "name": "fix/restore-hero-stage-sidewalk-clearance-2026-11-25",
+      "headSha": "564b7acfc4a3c5a142d0544456a8891ab79a0305"
+    },
+    {
+      "name": "fix/scope-guard-pr-only",
+      "headSha": "82071cbf8f6ffd8ed012ec79fe31b4845d53cc19"
+    },
+    {
+      "name": "fix/sidewalk-corner-joins-only-2026-11-25",
+      "headSha": "315e95f6d5c6b0dcf1ecb162a5e201d227734e0e"
+    },
+    {
+      "name": "fix/single-owner-interaction-manager-live-baseline-2026-12-20",
+      "headSha": "89af43f04126a35c3e861c58126eb35e5b7f320c"
+    },
+    {
+      "name": "fix/sync-hero-entrance-with-music-2026-11-25",
+      "headSha": "889fe7edaab8e5790ea3ae119f4e14187cdfade9"
+    },
+    {
+      "name": "fix/unified-boardwalk-convention-loop",
+      "headSha": "fbd9ae1c8429bd0b8cd0e7df132d5a6ab01b24f7"
+    },
+    {
+      "name": "fix/walk-controls-boardwalk",
+      "headSha": "7b809cb7b0978cd7024a7b43bbe5af388913d9fe"
+    },
+    {
+      "name": "fix-records-hq-roundabout-connection",
+      "headSha": "967f6e609aeaa24f04e44536048315e56dca7fc4"
+    },
+    {
+      "name": "hero/master-character-asset-pipeline",
+      "headSha": "8cf50e877f5b2148d4e711237e0ae16f51fcbabd"
+    },
+    {
+      "name": "hotfix/startup-isolation-2026-11-12",
+      "headSha": "ad87121e9d080c6e0b9519f1313d2facdae1d477"
+    },
+    {
+      "name": "integration/alive-blueprint-discovery-2026-12-04",
+      "headSha": "ef626099954c2dc878a835f9119c5561bda9c8f3"
+    },
+    {
+      "name": "integration/alive-contract-release-gate-2026-12-04",
+      "headSha": "a7a68acc985544c9f2e81b61d45bbffd361cf2c3"
+    },
+    {
+      "name": "integration/alive-one-shot-worker-core-2026-11-17",
+      "headSha": "c219ec89a55942bdfc6e018a7eacf426321e7bcd"
+    },
+    {
+      "name": "integration/alive-owner-scoped-identity-service-2026-11-17",
+      "headSha": "9ba47d965d9dbb7d241b666a5097c6f3787aff1e"
+    },
+    {
+      "name": "integration/alive-personal-identity-contract-2026-11-17",
+      "headSha": "3d0add71280fb9f4a4e779596b3f6aaac6a059dd"
+    },
+    {
+      "name": "integration/alive-postgres-identity-storage-2026-11-17",
+      "headSha": "519bb522bd02431cfd8709a8e3b4d14793c44bfb"
+    },
+    {
+      "name": "integration/alive-private-queue-owner-workspace-live-2026-12-18",
+      "headSha": "8e837e1a3b9db813b99970b647d4384b790cf88b"
+    },
+    {
+      "name": "integration/automated-project-preservation-guard-2026-12-04",
+      "headSha": "842484062d711d497fab016e412714fe89897127"
+    },
+    {
+      "name": "integration/celebrity-country-club-golf-lambo-city-2026-12-19",
+      "headSha": "d21eeb90c79c75315d20f27e1edfa3b3604c16b5"
+    },
+    {
+      "name": "integration/complete-game-finish-2026-12-05",
+      "headSha": "4cad2653421ee5e6613c65b0c027521ada876514"
+    },
+    {
+      "name": "integration/complete-game-reconciliation-2026-12-05",
+      "headSha": "f841852a8457db32f07cd4e750bd408d86766e8e"
+    },
+    {
+      "name": "integration/complete-project-reconciliation-2026-12-04",
+      "headSha": "d3dc592058d39034eb9b4973c10e02e20e5c6325"
+    },
+    {
+      "name": "integration/creator-advancement-prototype-2026-12-04",
+      "headSha": "68abc90e03ee87886420a7d5660ebe74a59dc80c"
+    },
+    {
+      "name": "integration/creator-safe-studio-access-prototype-2026-12-04",
+      "headSha": "3adabfef443f0897639b4f51c91cf25e8c143b26"
+    },
+    {
+      "name": "integration/guest-first-companion-local-2026-12-04",
+      "headSha": "d4fc870d00d05ac9a6ba7dc37b6e6a34344d1627"
+    },
+    {
+      "name": "integration/hero-glb-review-pipeline-2026-12-04",
+      "headSha": "016fc3322860bba60f98c838ef18f28f14160d4f"
+    },
+    {
+      "name": "integration/hero-runtime-safety-2026-11-10",
+      "headSha": "eaadb90fb98ad2f1ba621a4177d0493ad1bb9234"
+    },
+    {
+      "name": "integration/house-of-culture-creative-foundation-2026-12-04",
+      "headSha": "b86f3fadbc0a3426b97b2315abae63145e1eaeb1"
+    },
+    {
+      "name": "integration/lambo-city-full-game-2026-12-05",
+      "headSha": "48fbace2ef56d9d9bf32763fafc008c05ffdbdf2"
+    },
+    {
+      "name": "integration/lambo-city-full-game-startup-fix-2026-12-05",
+      "headSha": "85069e5b036ef1d1537f28fa4d79980487f271cd"
+    },
+    {
+      "name": "integration/lc-alive-agentic-worker-2026-11-10",
+      "headSha": "fd0af9e3fab7fd9b28b7c6da4dd7f13703333684"
+    },
+    {
+      "name": "integration/lc-alive-complete-validation-2026-11-10",
+      "headSha": "8ddd14429f3d2ce6cb47b50b68bccf6d53b36ddb"
+    },
+    {
+      "name": "integration/lc-alive-content-catalog-2026-11-10",
+      "headSha": "64415936ad66ee8ad4aa5263b8c1c6d770468b5f"
+    },
+    {
+      "name": "integration/lc-alive-foundation-prototype-2026-11-10",
+      "headSha": "9f8a740a9c3b1851c64bb16d7f0edef913e99c7f"
+    },
+    {
+      "name": "integration/lc-alive-oidc-private-queue-2026-11-12",
+      "headSha": "c3f1e8f46748ba61d7ebea39a5887a3aa96af069"
+    },
+    {
+      "name": "integration/lc-alive-oidc-worker-2026-11-12",
+      "headSha": "711597a05846b52b77686a5d1a51746d43220821"
+    },
+    {
+      "name": "integration/lc-alive-release-candidate-2026-11-10",
+      "headSha": "33ebbd2d736e2748d2d61460e3009d7c80dd222b"
+    },
+    {
+      "name": "integration/lc-alive-specialist-workers-2026-11-10",
+      "headSha": "198fa535c77ca27a62cb35f50f62601b31927e5b"
+    },
+    {
+      "name": "integration/player-accounts-clean-2026-11-17",
+      "headSha": "fe9bc9f81f890fa7d3120ad49972ac7cc2143205"
+    },
+    {
+      "name": "integration/restore-aligned-grand-stage-stairs-2026-12-04",
+      "headSha": "90110692e83a61e08988362f10b037e79b1797e4"
+    },
+    {
+      "name": "integration/restore-stage-stair-openings-2026-12-04",
+      "headSha": "ffce7ea5e2e8cf99711958a6934c4a03e818b7de"
+    },
+    {
+      "name": "integration/runtime-repair-candidate-2026-12-05",
+      "headSha": "6ff83d52a3881f83f2c40a4837ce4569eb3f9608"
+    },
+    {
+      "name": "integration/studio-final-rebased-2026-11-17",
+      "headSha": "b1b1206bce58846bcb2882290952e825a42099d7"
+    },
+    {
+      "name": "integration/studio-vocalbooth-2026-11-10",
+      "headSha": "56017fd57163139f5a661dadc909a1288f328dcc"
+    },
+    {
+      "name": "integration/verified-runtime-repairs-2026-12-05",
+      "headSha": "2f18c2e53a6867f1e880df928d3cdfaa1f7b62f5"
+    },
+    {
+      "name": "main",
+      "headSha": "6134353c9d0e45ca3820db031a094abda682c310"
+    },
+    {
+      "name": "master-build/protected-baseline-2026-12-08",
+      "headSha": "6ff83d52a3881f83f2c40a4837ce4569eb3f9608"
+    },
+    {
+      "name": "perf/dock-light-budget-2026-11-24",
+      "headSha": "694e907a634ed82ea1dc314bb392ed5a7420076d"
+    },
+    {
+      "name": "performance/early-playable-staged-world-load",
+      "headSha": "3d40dd53bd6ac92b84456f984c0cff0b33399708"
+    },
+    {
+      "name": "phase2/hero-character-visual-only-2026-12-23-production-baseline",
+      "headSha": "c6e1777a0a8654448bdfa71ba7a60143c4245366"
+    },
+    {
+      "name": "phase2/hero-character-visual-only-2026-12-23",
+      "headSha": "5bd77fcda8e111ef29d632eee97d2911ab5d8fbb"
+    },
+    {
+      "name": "planning/alive-social-creator-roadmap",
+      "headSha": "2ce8dac8e8f9685a9b54e72ffd7ea326357d616d"
+    },
+    {
+      "name": "planning/career-opportunity-residential-storyline",
+      "headSha": "07ad846e18bb94ceaec04889952c5fef2dc696d1"
+    },
+    {
+      "name": "planning/creator-advancement-ecosystem",
+      "headSha": "84edf2a385f89d14d3f03f7514daa62f3afc68a8"
+    },
+    {
+      "name": "planning/lambo-city-alive-blueprint",
+      "headSha": "978137a2593a72218e144d2508b37e9a6e218fec"
+    },
+    {
+      "name": "planning/lambo-city-alive-foundation-2026-11-10",
+      "headSha": "0bff99a8f77d5f79239353ee3f3d346bc1dd1863"
+    },
+    {
+      "name": "planning/project-master-task-board-2026-12-16",
+      "headSha": "a8e5ae5d7277c0767d4492a608b73314147432d7"
+    },
+    {
+      "name": "planning/sports-motors-masterplan",
+      "headSha": "5d29557ef95a70845afeb359c28a3f0f94c24ca4"
+    },
+    {
+      "name": "polish/cohesive-waterfront-materials-sidewalks-2026-11-24",
+      "headSha": "0652f2dda9fdff45bdd3f122721f3e4c80b9f297"
+    },
+    {
+      "name": "polish/crowd-character-realism-2026-11-24",
+      "headSha": "43e0e1e46d53df48ffef62afe7089a437347231a"
+    },
+    {
+      "name": "polish/palm-canopy-miami-2026-11-24",
+      "headSha": "270f758626b66bd194e7381213f76bb3e1792afb"
+    },
+    {
+      "name": "preview/convention-center-event-hall-milestone-2026-12-21",
+      "headSha": "f2fe4b911f22dafcf0e68edd7349525082196445"
+    },
+    {
+      "name": "preview/convention-center-visual-auditorium-2026-12-22",
+      "headSha": "598f0934e5f0898eb02dc61de0ddc9972bcb835a"
+    },
+    {
+      "name": "preview/creator-studio-access-foundation-2026-12-23",
+      "headSha": "fc64dbfee7042babb054c858670ec4bc2f79d990"
+    },
+    {
+      "name": "preview/creator-studio-recording-software-product-spec-2026-12-23",
+      "headSha": "083cfa2a071aba504fe6828675723d6d15a2b83d"
+    },
+    {
+      "name": "preview/creator-studio-source-capability-audit-2026-12-23",
+      "headSha": "1ad75e8f05e52705064fa61b7c16297235d11553"
+    },
+    {
+      "name": "preview/first-playable-performance-2026-12-23",
+      "headSha": "049f93786aa3a3ff7454681affb7aa1991729c24"
+    },
+    {
+      "name": "preview/first-playable-world-priority-2026-12-23",
+      "headSha": "2534887c12a6b9a5d354419c25f6b8fae1aeaf1c"
+    },
+    {
+      "name": "preview/full-city-hero-account-phone-passport-2026-12-22",
+      "headSha": "ef2f9211a682a88a98d0ac901319bb2bb5865442"
+    },
+    {
+      "name": "preview/instant-city-arrival-2026-12-23",
+      "headSha": "ac93d5617b352b0cdfe0551932009469606989e6"
+    },
+    {
+      "name": "preview/living-fashion-world-001-2026-12-23",
+      "headSha": "cbf374e61bad52743aedc5859f0aff14da64abf3"
+    },
+    {
+      "name": "preview/player-profile-social-phone-2026-12-22",
+      "headSha": "6387c9d7ea3899a68b44010a40235231e028f759"
+    },
+    {
+      "name": "preview/yacht-club-coastal-collection-001-2026-12-23",
+      "headSha": "6e4134b7e98bd4281b94a5b9ec7c642b47a35090"
+    },
+    {
+      "name": "preview/yacht-club-passport-nft-tower-architecture-2026-12-22",
+      "headSha": "b7ad78afb9e7ef1b9f85f6490ec842f149439231"
+    },
+    {
+      "name": "production/founders-club-luxury-world-blueprint",
+      "headSha": "8e471c755145dfe9696c96d3e93b2603bee049dd"
+    },
+    {
+      "name": "protect/founder-controlled-development",
+      "headSha": "1eef78b5b847137631eb264765469ad5b3a7f891"
+    },
+    {
+      "name": "prototype/hero-artist-campaign",
+      "headSha": "a475327066d32ede3431d1f07df540bb5147ba8f"
+    },
+    {
+      "name": "recovery/owner-approved-production-baseline-2026-12-20",
+      "headSha": "6ff83d52a3881f83f2c40a4837ce4569eb3f9608"
+    },
+    {
+      "name": "release/integrated-validation-2026-11-10",
+      "headSha": "5f9d0578d4556a68d1cdd927cfcc5d4dba1d84e7"
+    },
+    {
+      "name": "release/interaction-manager-candidate-2026-12-20",
+      "headSha": "fc5f224bc0352568c501e1a4416ba1e8f96d17ab"
+    },
+    {
+      "name": "release/natural-marina-water",
+      "headSha": "dd698b70deabacdd0083b8c4a0f4c6e4b65ccead"
+    },
+    {
+      "name": "release/natural-marina-water-current-main",
+      "headSha": "19e2ad61030e31a205878bd539e1290afac0bead"
+    },
+    {
+      "name": "release/startup-recovery-integrated-2026-11-12",
+      "headSha": "1ea301a0a6880000c294ca74f42f05619716720b"
+    },
+    {
+      "name": "release/world-polish-integrated-2026-11-24",
+      "headSha": "ef16862736812d2b3254a417899dfd3aeb62d814"
+    },
+    {
+      "name": "release-backup/pre-convention-security-audio-2026-11-24",
+      "headSha": "43bd0c4a76e066dbc7682df50a996a0f4a80a289"
+    },
+    {
+      "name": "release-backup/pre-hero-sidewalk-correction-2026-11-25",
+      "headSha": "192eb914750e33486b98c090561e28dada74f4ae"
+    },
+    {
+      "name": "release-backup/pre-square-corner-returns-2026-11-25",
+      "headSha": "4fe0dea684336c591bce23579e8bba3b41de4650"
+    },
+    {
+      "name": "release-backup/pre-world-polish-2026-11-24",
+      "headSha": "d2e8207eec4fed2de52f0e4d0cedd06b8c9f351e"
+    },
+    {
+      "name": "restore/independent-milestone-world-2026-11-12",
+      "headSha": "64d98dab5a0e3cd01dc77572674b391c7e3ada8e"
+    },
+    {
+      "name": "restore/latest-integrated-features-2026-11-12",
+      "headSha": "b8fc60e1b346c6b6956a627ef47bb04de3ef2385"
+    },
+    {
+      "name": "restore-approved-convention-center-corners-2026-11-25",
+      "headSha": "4a2ef5a18fa9377642542dc0e81cfd3fb93160c5"
+    },
+    {
+      "name": "restore-records-hq-waterfront-boardwalk",
+      "headSha": "2e5cf9ffafe4bd6a71ce184df24315c2d7e00adc"
+    },
+    {
+      "name": "restore-streetlights-palms-fix-hq-roundabout",
+      "headSha": "7c5f050bc037508d8516c3b5f867fa3b57e3ec93"
+    },
+    {
+      "name": "rollback/production-2026-11-10",
+      "headSha": "5f9d0578d4556a68d1cdd927cfcc5d4dba1d84e7"
+    },
+    {
+      "name": "safety/approved-pre-walk-of-fame-2026-12-04",
+      "headSha": "08c463335de6ea4d12cbffb625714c2b47bc8f23"
+    },
+    {
+      "name": "safety/live-unapproved-integration-snapshot-2026-12-05",
+      "headSha": "582b1390114ba54b5183cb3f4e7489c0403abc33"
+    },
+    {
+      "name": "safety/production-baseline-2026-12-04",
+      "headSha": "ccaf7ba91f7072ddc073f8f3bad76e1df5a265ca"
+    },
+    {
+      "name": "safety/verified-main-before-first-experience-2026-12-05",
+      "headSha": "db8bd17da79a0b49656e217a106afacdc7e8752f"
+    },
+    {
+      "name": "strategy/alive-acceleration-floor2-pilot-2026-11-14",
+      "headSha": "48566242c77680d210ab8a96750517fe151853d0"
+    },
+    {
+      "name": "studio/complete-one-stop-production",
+      "headSha": "5b2c2b1bd5c4e81f481c8a05e4270575e3639341"
+    },
+    {
+      "name": "studio/final-unified-workflow",
+      "headSha": "4b266ef06cc7c67f1b93edd2e35880fc1c59c31d"
+    },
+    {
+      "name": "studio/finish-shared-core",
+      "headSha": "ee92b00a6f23773aaa8d2b8d32b40655ecec9869"
+    },
+    {
+      "name": "studio/four-interface-workflow",
+      "headSha": "77d1b877fd8bc568344caa1f7e3b221b09cecbaf"
+    },
+    {
+      "name": "studio/master-limiter-controls",
+      "headSha": "2c9ca4d233e0ca2038b7ed65b2cc95c6de98e1a9"
+    },
+    {
+      "name": "studio/mix-master-console-visual-refresh",
+      "headSha": "4d81abb7ee06128c1096d19f1c69ffaa76b818aa"
+    },
+    {
+      "name": "studio/music-interfaces-final",
+      "headSha": "9766b28bb6ea76907242f12ecfa8dc05cd7a61d2"
+    },
+    {
+      "name": "studio/new-session-live-drummer-workflow",
+      "headSha": "6f0f1b6036c077d8c8f899d3bffa0b2e369781e6"
+    },
+    {
+      "name": "studio/restore-approved-edit-interface",
+      "headSha": "739dc64914ebace75a9d8de3e76bd9d4a5d931fd"
+    },
+    {
+      "name": "studio/unified-mpc-performance-workflow",
+      "headSha": "04a6ef41f44ffdd6b3fd7e0da73b8876ef813445"
+    },
+    {
+      "name": "studio/unified-session-transport",
+      "headSha": "9e6895ea4a596f9c269106731f01c37c2fb57ea2"
+    },
+    {
+      "name": "studio/vocal-booth-city-synth-visuals",
+      "headSha": "b3cffee45fece883e92ad6ed4e32b74397527d8a"
+    },
+    {
+      "name": "studio/vocal-booth-recording-experience",
+      "headSha": "3dc15f118b5bf4e91e580fec29bca18dc49b7529"
+    },
+    {
+      "name": "studio/workflow-mix-mpc-performance",
+      "headSha": "b5e90d8de63bdf73843b7a4a135e33ad8de8e13d"
+    },
+    {
+      "name": "studio-unified-workflow",
+      "headSha": "90b39aac73c36147516db93884065435fe15ac99"
+    },
+    {
+      "name": "test/lock-player-controller-directions",
+      "headSha": "a5abafd6b7676db50d734aac252fec77161d6c88"
+    },
+    {
+      "name": "visual-engine/adaptive-render-quality",
+      "headSha": "e749f5c6dc74b1d73b9d823cb601330fc81062b8"
+    },
+    {
+      "name": "visual-engine/cycle-3-update-loop",
+      "headSha": "94f5812024821447a4f551538b07f79f2fb5b2a8"
+    },
+    {
+      "name": "visual-engine/cycles-4-5",
+      "headSha": "7c3adc2ed122e82176059f28a30157932b4cfb79"
+    },
+    {
+      "name": "world/waterfront-storefront-detail-foundation",
+      "headSha": "eafc293f24c473685a64e6af69f187b6a205eead"
+    }
+  ],
+  "pullRequests": [
+    {
+      "number": 310,
+      "title": "ALIVE functional standard blueprint — what ALIVE must accomplish for LAMBO CITY",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/functional-standard-blueprint-2026-12-23",
+      "headSha": "84e1e2ec0d23f4014afbf527d3f1cde6505f22a2",
+      "baseBranch": "alive/living-blueprint-foundation-2026-12-23",
+      "updatedAt": "2026-12-24T04:12:56Z"
+    },
+    {
+      "number": 309,
+      "title": "Build ALIVE Living Blueprint + Baseline & Recovery System",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/living-blueprint-foundation-2026-12-23",
+      "headSha": "9201136cbc9a174a7d6e116e2e0bde3a9f2b022d",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-24T03:50:21Z"
+    },
+    {
+      "number": 308,
+      "title": "Render the LAMBO CITY arrival scene immediately",
+      "state": "open",
+      "draft": true,
+      "headBranch": "preview/instant-city-arrival-2026-12-23",
+      "headSha": "ac93d5617b352b0cdfe0551932009469606989e6",
+      "baseBranch": "preview/first-playable-world-priority-2026-12-23",
+      "updatedAt": "2026-12-24T02:59:49Z"
+    },
+    {
+      "number": 307,
+      "title": "Prioritize first playable LAMBO CITY world load",
+      "state": "open",
+      "draft": true,
+      "headBranch": "preview/first-playable-world-priority-2026-12-23",
+      "headSha": "2534887c12a6b9a5d354419c25f6b8fae1aeaf1c",
+      "baseBranch": "preview/first-playable-performance-2026-12-23",
+      "updatedAt": "2026-12-24T02:53:58Z"
+    },
+    {
+      "number": 306,
+      "title": "First-Playable Performance: startup and frame diagnostics",
+      "state": "open",
+      "draft": true,
+      "headBranch": "preview/first-playable-performance-2026-12-23",
+      "headSha": "049f93786aa3a3ff7454681affb7aa1991729c24",
+      "baseBranch": "preview/creator-studio-access-foundation-2026-12-23",
+      "updatedAt": "2026-12-24T02:48:23Z"
+    },
+    {
+      "number": 305,
+      "title": "Creator Studio — Build Music Estate room and clear character access",
+      "state": "open",
+      "draft": true,
+      "headBranch": "preview/creator-studio-access-foundation-2026-12-23",
+      "headSha": "fc64dbfee7042babb054c858670ec4bc2f79d990",
+      "baseBranch": "release/interaction-manager-candidate-2026-12-20",
+      "updatedAt": "2026-12-24T02:07:52Z"
+    },
+    {
+      "number": 304,
+      "title": "Audit Creator Studio location and recording product capabilities",
+      "state": "open",
+      "draft": true,
+      "headBranch": "preview/creator-studio-source-capability-audit-2026-12-23",
+      "headSha": "1ad75e8f05e52705064fa61b7c16297235d11553",
+      "baseBranch": "release/interaction-manager-candidate-2026-12-20",
+      "updatedAt": "2026-12-24T01:47:21Z"
+    },
+    {
+      "number": 303,
+      "title": "Define LAMBO CITY Creator Studio and recording software product boundaries",
+      "state": "open",
+      "draft": true,
+      "headBranch": "preview/creator-studio-recording-software-product-spec-2026-12-23",
+      "headSha": "083cfa2a071aba504fe6828675723d6d15a2b83d",
+      "baseBranch": "release/interaction-manager-candidate-2026-12-20",
+      "updatedAt": "2026-12-24T01:41:11Z"
+    },
+    {
+      "number": 302,
+      "title": "LAMBO CITY — The City Is the Runway (Living Fashion World 001)",
+      "state": "open",
+      "draft": true,
+      "headBranch": "preview/living-fashion-world-001-2026-12-23",
+      "headSha": "cbf374e61bad52743aedc5859f0aff14da64abf3",
+      "baseBranch": "preview/yacht-club-coastal-collection-001-2026-12-23",
+      "updatedAt": "2026-12-24T00:05:49Z"
+    },
+    {
+      "number": 301,
+      "title": "Yacht Club — Coastal Collection 001 visual direction",
+      "state": "open",
+      "draft": true,
+      "headBranch": "preview/yacht-club-coastal-collection-001-2026-12-23",
+      "headSha": "6e4134b7e98bd4281b94a5b9ec7c642b47a35090",
+      "baseBranch": "recovery/owner-approved-production-baseline-2026-12-20",
+      "updatedAt": "2026-12-23T23:41:03Z"
+    },
+    {
+      "number": 300,
+      "title": "HERO — locked-reference character and coastal stage integration",
+      "state": "open",
+      "draft": true,
+      "headBranch": "phase2/hero-character-visual-only-2026-12-23-production-baseline",
+      "headSha": "c6e1777a0a8654448bdfa71ba7a60143c4245366",
+      "baseBranch": "recovery/owner-approved-production-baseline-2026-12-20",
+      "updatedAt": "2026-12-23T23:42:07Z"
+    },
+    {
+      "number": 299,
+      "title": "Integrate player identity, City Phone, and ALIVE 360 Character Studio into full city Preview",
+      "state": "open",
+      "draft": true,
+      "headBranch": "preview/full-city-hero-account-phone-passport-2026-12-22",
+      "headSha": "ef2f9211a682a88a98d0ac901319bb2bb5865442",
+      "baseBranch": "preview/convention-center-visual-auditorium-2026-12-22",
+      "updatedAt": "2026-12-23T10:28:51Z"
+    },
+    {
+      "number": 298,
+      "title": "ALIVE: reject ambiguous duplicate identity grants",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/identity-grant-ambiguity-guard-2026-12-22",
+      "headSha": "bafc9a4c542172357cce11830b5daa6276a374d6",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-23T07:06:03Z"
+    },
+    {
+      "number": 297,
+      "title": "Player profiles, Yacht Club ID and LAMBO CITY Phone Preview",
+      "state": "open",
+      "draft": true,
+      "headBranch": "preview/player-profile-social-phone-2026-12-22",
+      "headSha": "6387c9d7ea3899a68b44010a40235231e028f759",
+      "baseBranch": "preview/yacht-club-passport-nft-tower-architecture-2026-12-22",
+      "updatedAt": "2026-12-22T06:29:52Z"
+    },
+    {
+      "number": 296,
+      "title": "Yacht Club passport, NFT boarding pass and landmark Preview",
+      "state": "open",
+      "draft": true,
+      "headBranch": "preview/yacht-club-passport-nft-tower-architecture-2026-12-22",
+      "headSha": "b7ad78afb9e7ef1b9f85f6490ec842f149439231",
+      "baseBranch": "architecture/hq-yacht-club-reconciliation-2026-12-22",
+      "updatedAt": "2026-12-22T06:06:09Z"
+    },
+    {
+      "number": 295,
+      "title": "architecture: reconcile Records HQ and Yacht Club; rename Club Vista",
+      "state": "open",
+      "draft": true,
+      "headBranch": "architecture/hq-yacht-club-reconciliation-2026-12-22",
+      "headSha": "3116fc58add1f493afba6673894c4017eb587d26",
+      "baseBranch": "architecture/property-by-property-reconciliation-2026-12-22",
+      "updatedAt": "2026-12-22T05:43:32Z"
+    },
+    {
+      "number": 294,
+      "title": "architecture: reconcile arena villas and waterfront estates",
+      "state": "open",
+      "draft": true,
+      "headBranch": "architecture/property-by-property-reconciliation-2026-12-22",
+      "headSha": "4555fae8bb695a2e9d71bd3aec8ccf7deb2ab0a7",
+      "baseBranch": "architecture/citywide-property-collection-registry-2026-12-22",
+      "updatedAt": "2026-12-22T05:40:47Z"
+    },
+    {
+      "number": 293,
+      "title": "architecture: establish LAMBO CITY property collection registry",
+      "state": "open",
+      "draft": true,
+      "headBranch": "architecture/citywide-property-collection-registry-2026-12-22",
+      "headSha": "fe4f5c7bc891548be7bad55c7e8658ace02f6c3a",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-22T05:35:29Z"
+    },
+    {
+      "number": 292,
+      "title": "ALIVE: connect read-only project portfolio to existing owner console",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/owner-project-portfolio-readonly-2026-12-21",
+      "headSha": "13d3b9cb906442ecc26418db29cf6af3fe920473",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-22T05:18:10Z"
+    },
+    {
+      "number": 291,
+      "title": "ALIVE: establish evidence-backed LAMBO CITY project control center",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/project-control-center-roadmap-2026-12-21",
+      "headSha": "b0df93577d37f5d01a8778e3c52685b2b6d61c17",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-22T05:14:16Z"
+    },
+    {
+      "number": 290,
+      "title": "Convention Center: immersive multi-level auditorium visual milestone",
+      "state": "open",
+      "draft": true,
+      "headBranch": "preview/convention-center-visual-auditorium-2026-12-22",
+      "headSha": "598f0934e5f0898eb02dc61de0ddc9972bcb835a",
+      "baseBranch": "preview/convention-center-event-hall-milestone-2026-12-21",
+      "updatedAt": "2026-12-22T05:26:27Z"
+    },
+    {
+      "number": 289,
+      "title": "Convention Center: transformable culture, entertainment & innovation hall",
+      "state": "open",
+      "draft": true,
+      "headBranch": "preview/convention-center-event-hall-milestone-2026-12-21",
+      "headSha": "f2fe4b911f22dafcf0e68edd7349525082196445",
+      "baseBranch": "alive/finish-accounts-character-preview-2026-12-21",
+      "updatedAt": "2026-12-22T04:53:30Z"
+    },
+    {
+      "number": 288,
+      "title": "Document LAMBO CITY architecture and transformable Convention Center experience",
+      "state": "open",
+      "draft": true,
+      "headBranch": "docs/lambo-city-architectural-reference-book-2026-12-22",
+      "headSha": "369b9265991fc751ee5c61300166a58041604043",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-22T04:23:24Z"
+    },
+    {
+      "number": 287,
+      "title": "ALIVE: connect guest Companion, player accounts, and persistent character identity",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/finish-accounts-character-preview-2026-12-21",
+      "headSha": "26b99bebb02aa9a7981af9d11c0d7771ec9e8b20",
+      "baseBranch": "alive/player-accounts-isolation-2026-12-21",
+      "updatedAt": "2026-12-22T03:07:45Z"
+    },
+    {
+      "number": 286,
+      "title": "Simplify ALIVE owner access to email-first sign-in",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/simplified-owner-access-2026-12-21",
+      "headSha": "14b5867a54f7e9075d73664f8b95287e8bc3e6ac",
+      "baseBranch": "fix/alive-auth-deep-routes-2026-12-21",
+      "updatedAt": "2026-12-21T19:23:39Z"
+    },
+    {
+      "number": 285,
+      "title": "Document current priority: ALIVE owner access and telemetry",
+      "state": "open",
+      "draft": false,
+      "headBranch": "docs/alive-owner-access-telemetry-priority-2026-12-20",
+      "headSha": "b5410bcd58f8c33ddf4ae0bf1c980b109045e248",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-21T06:03:54Z"
+    },
+    {
+      "number": 283,
+      "title": "ALIVE: add private owner-only performance telemetry bridge",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/private-telemetry-bridge-2026-12-20",
+      "headSha": "2bbd6b859e8c6f76bb063726472cd4d9ff816b44",
+      "baseBranch": "alive/self-monitoring-alerts-2026-12-20",
+      "updatedAt": "2026-12-21T09:12:00Z"
+    },
+    {
+      "number": 282,
+      "title": "ALIVE: add automatic performance health detection",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/self-monitoring-alerts-2026-12-20",
+      "headSha": "4f957afa4a975c6a9589f1a3e12466ce9e9c5081",
+      "baseBranch": "alive/intelligent-runtime-optimization-2026-12-20",
+      "updatedAt": "2026-12-21T03:31:04Z"
+    },
+    {
+      "number": 281,
+      "title": "ALIVE: intelligent runtime diagnostics and performance baseline",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/intelligent-runtime-optimization-2026-12-20",
+      "headSha": "dfd98f04db039942f1d66c3466432f8bec392b9e",
+      "baseBranch": "alive/adaptive-execution-controlled-scheduler-2026-12-20",
+      "updatedAt": "2026-12-21T03:19:42Z"
+    },
+    {
+      "number": 277,
+      "title": "ALIVE: add controlled destination preparation scheduling",
+      "state": "open",
+      "draft": false,
+      "headBranch": "alive/adaptive-execution-controlled-scheduler-2026-12-20",
+      "headSha": "ff0d70767026128edf53019d85eb25921df938f0",
+      "baseBranch": "release/interaction-manager-candidate-2026-12-20",
+      "updatedAt": "2026-12-21T02:33:31Z"
+    },
+    {
+      "number": 276,
+      "title": "ALIVE: add spatial awareness and adaptive priority planning",
+      "state": "open",
+      "draft": false,
+      "headBranch": "alive/adaptive-execution-spatial-awareness-2026-12-20",
+      "headSha": "604172d939f3aacd26f55f58db33e25ba0b72f98",
+      "baseBranch": "release/interaction-manager-candidate-2026-12-20",
+      "updatedAt": "2026-12-21T00:44:09Z"
+    },
+    {
+      "number": 274,
+      "title": "Audit live interaction ownership before runtime changes",
+      "state": "open",
+      "draft": true,
+      "headBranch": "audit/interaction-runtime-live-baseline-2026-12-20",
+      "headSha": "c3d00e93cfbc4cf9c6e35531a7123af6560a3884",
+      "baseBranch": "recovery/owner-approved-production-baseline-2026-12-20",
+      "updatedAt": "2026-12-20T23:44:10Z"
+    },
+    {
+      "number": 273,
+      "title": "Plan: single-owner world interaction arbitration",
+      "state": "open",
+      "draft": true,
+      "headBranch": "fix/interaction-arbitration-plan-2026-12-20",
+      "headSha": "caa5d674f734d33c631150e0f92ab1b06f78b5b1",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-20T23:07:05Z"
+    },
+    {
+      "number": 272,
+      "title": "Document founder-approved HERO cinematic story direction",
+      "state": "open",
+      "draft": false,
+      "headBranch": "docs/hero-story-behind-the-hero-direction-2026-12-20",
+      "headSha": "be07e75b6940b2f4524cf729b549325c4d77c914",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-20T22:58:24Z"
+    },
+    {
+      "number": 271,
+      "title": "ALIVE: connect the private no-paid queue to the live owner workspace",
+      "state": "open",
+      "draft": true,
+      "headBranch": "integration/alive-private-queue-owner-workspace-live-2026-12-18",
+      "headSha": "8e837e1a3b9db813b99970b647d4384b790cf88b",
+      "baseBranch": "integration/runtime-repair-candidate-2026-12-05",
+      "updatedAt": "2026-12-18T18:18:50Z"
+    },
+    {
+      "number": 270,
+      "title": "Rework Grand Promenade as a realistic luxury villa waterfront",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feature/grand-promenade-luxury-materials-2026-12-16",
+      "headSha": "a65e554d5650f91e2a9f342b1d1a2e1e1d7ff11b",
+      "baseBranch": "integration/runtime-repair-candidate-2026-12-05",
+      "updatedAt": "2026-12-18T19:13:33Z"
+    },
+    {
+      "number": 269,
+      "title": "Fix Floor 2 MPC touch routing on the live source baseline",
+      "state": "open",
+      "draft": true,
+      "headBranch": "fix/floor2-mpc-touch-access-live-2026-12-18",
+      "headSha": "1366ee8fac8ffc160fc01301a9aad6bfb8d1c421",
+      "baseBranch": "integration/runtime-repair-candidate-2026-12-05",
+      "updatedAt": "2026-12-18T18:11:50Z"
+    },
+    {
+      "number": 268,
+      "title": "Build Creator Estate Fashion Atelier foundation",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feature/creator-estate-fashion-atelier-2026-12-16",
+      "headSha": "55c7a26036922859b396a3aba755cff4795b48d0",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-16T18:56:31Z"
+    },
+    {
+      "number": 267,
+      "title": "docs: define LAMBO CITY University and Creator Co-op",
+      "state": "open",
+      "draft": false,
+      "headBranch": "docs/lambo-city-university-creator-coop-2026-12-14",
+      "headSha": "8d7678e6a9b1e5d42dc4828103991d47988db367",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-15T06:10:14Z"
+    },
+    {
+      "number": 266,
+      "title": "ALIVE: add isolated no-paid private proposal queue core",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/private-queue-core-mainline-2026-12-12",
+      "headSha": "0aaea041946e864f7a565fb019d9327101d805c8",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-18T18:17:58Z"
+    },
+    {
+      "number": 265,
+      "title": "Fix Floor 2 MPC touch routing on current main",
+      "state": "open",
+      "draft": true,
+      "headBranch": "fix/floor2-mpc-touch-access-mainline-2026-12-09",
+      "headSha": "2f59dbb818fc785a74ca5ff310b48c7c5ebe5512",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-18T18:18:06Z"
+    },
+    {
+      "number": 264,
+      "title": "Restore direct touch access to the Floor 2 MPC",
+      "state": "open",
+      "draft": false,
+      "headBranch": "fix/floor2-mpc-touch-access-2026-12-09",
+      "headSha": "12d0dcfb6db0417b956b73bed9d6031e1ddb260f",
+      "baseBranch": "integration/runtime-repair-candidate-2026-12-05",
+      "updatedAt": "2026-12-10T02:19:44Z"
+    },
+    {
+      "number": 263,
+      "title": "ALIVE: bind personal identities to existing host characters",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/identity-runtime-adapter-mainline-2026-12-08",
+      "headSha": "ff36142033f66983ef46348d02f4901fe7533802",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-09T07:31:54Z"
+    },
+    {
+      "number": 262,
+      "title": "feat: convert Club Vista to Arcade and Movie Estate to Cinema",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feature/creative-district-arcade-cinema-visual-implementation-2026-12-07",
+      "headSha": "f20e9a0cd47eb939457ba61cf404f13832056758",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-07T09:06:45Z"
+    },
+    {
+      "number": 261,
+      "title": "docs: define safe Arcade and Cinema visual design scope",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feature/arcade-cinema-visual-design-spec-2026-12-07",
+      "headSha": "870abf06a010d85b2f0093fa2ede448b92e4e26f",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-07T08:39:06Z"
+    },
+    {
+      "number": 260,
+      "title": "docs: add Creative District property and revenue blueprint",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feature/creative-district-property-revenue-blueprint-2026-12-07",
+      "headSha": "5cc7c9e0d6ec087e9fc4c1a8c0c7e71dd5f85718",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-07T08:30:45Z"
+    },
+    {
+      "number": 259,
+      "title": "docs: define LAMBO CITY Creative District powered by ALIVE",
+      "state": "open",
+      "draft": false,
+      "headBranch": "feature/lambo-city-creative-district-blueprint-2026-12-06",
+      "headSha": "3e9bdbfeb8a02396d4dc6de2513e9533b871e06c",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-07T07:09:00Z"
+    },
+    {
+      "number": 258,
+      "title": "feat: upgrade existing Grand Stage crowd to realistic human characters",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feature/visual-realism-crowd-characters-2026-12-06",
+      "headSha": "d4f3a085b5dcd6e47c064d72fc3fd33f136a569b",
+      "baseBranch": "integration/runtime-repair-candidate-2026-12-05",
+      "updatedAt": "2026-12-07T03:40:35Z"
+    },
+    {
+      "number": 255,
+      "title": "Repair first-open world startup and define the LAMBO CITY experience",
+      "state": "open",
+      "draft": true,
+      "headBranch": "integration/runtime-repair-candidate-2026-12-05",
+      "headSha": "6ff83d52a3881f83f2c40a4837ce4569eb3f9608",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-18T18:11:30Z"
+    },
+    {
+      "number": 254,
+      "title": "Unblock the clean full-game build and verify world startup",
+      "state": "open",
+      "draft": false,
+      "headBranch": "integration/lambo-city-full-game-startup-fix-2026-12-05",
+      "headSha": "85069e5b036ef1d1537f28fa4d79980487f271cd",
+      "baseBranch": "integration/lambo-city-full-game-2026-12-05",
+      "updatedAt": "2026-12-05T08:04:07Z"
+    },
+    {
+      "number": 243,
+      "title": "[DRAFT] Reconcile Studio unified workflow branch against current shared core",
+      "state": "open",
+      "draft": false,
+      "headBranch": "studio/final-unified-workflow",
+      "headSha": "4b266ef06cc7c67f1b93edd2e35880fc1c59c31d",
+      "baseBranch": "integration/complete-game-reconciliation-2026-12-05",
+      "updatedAt": "2026-12-05T07:36:30Z"
+    },
+    {
+      "number": 241,
+      "title": "[DRAFT] Reconcile ALIVE guest-first Companion and player identity work",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/guest-first-companion-current-main",
+      "headSha": "474f8a5266976cedd74c97548a7da1d643a45c48",
+      "baseBranch": "integration/complete-game-reconciliation-2026-12-05",
+      "updatedAt": "2026-12-05T07:33:33Z"
+    },
+    {
+      "number": 239,
+      "title": "Document ALIVE and LAMBO CITY company boundaries",
+      "state": "open",
+      "draft": false,
+      "headBranch": "docs/alive-lambo-city-company-boundaries",
+      "headSha": "850e4413da427d498bc8ddf5a5d6a663a5c3344e",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T04:47:44Z"
+    },
+    {
+      "number": 238,
+      "title": "docs: add LAMBO CITY five-step master roadmap",
+      "state": "open",
+      "draft": false,
+      "headBranch": "docs/five-step-master-roadmap",
+      "headSha": "2c6a93e99f54e3fa1927d424512989e0f2a2236e",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T04:48:52Z"
+    },
+    {
+      "number": 230,
+      "title": "ALIVE: reconcile reusable identity runtime adapter onto current main",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/identity-runtime-adapter-current-main-2026-12-02",
+      "headSha": "a4b7352e6d25efa807c951b908cbb6287580ad70",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 219,
+      "title": "Docs: record LAMBO CITY luxury creative direction and hard rollout",
+      "state": "open",
+      "draft": false,
+      "headBranch": "creative/lambo-city-luxury-visual-direction-2026-12-01",
+      "headSha": "e16aedcac2afc0f653213754983031d1431deac8",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 216,
+      "title": "ALIVE: connect owner console to private no-paid proposal queue",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/no-paid-private-proposal-handoff-mainline-2026-11-30",
+      "headSha": "2b1422cf5ac0f69c27bd9b53972d459c897e2ca3",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-18T18:18:02Z"
+    },
+    {
+      "number": 215,
+      "title": "ALIVE: replace paid worker generation with assistant proposal handoff",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/no-paid-worker-assistant-patch-2026-11-30",
+      "headSha": "c3a2070af8b2cdcd1b519ba42272f32d57c723e0",
+      "baseBranch": "integration/lc-alive-agentic-worker-2026-11-10",
+      "updatedAt": "2026-12-01T08:07:44Z"
+    },
+    {
+      "number": 214,
+      "title": "ALIVE: add owner-controlled Companion memory contract — draft review",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/companion-memory-contract-mainline-2026-11-29",
+      "headSha": "14b9f2723a9a4b4aae5a8625aa12be8e0f90fbb1",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 213,
+      "title": "ALIVE: add reusable identity runtime binding boundary",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/identity-runtime-adapter-mainline-2026-11-28",
+      "headSha": "d030dec493a2843836d9dade76076e12e651e0ef",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 212,
+      "title": "ALIVE: reject duplicate personal identity grants",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/identity-grant-uniqueness-2026-11-27",
+      "headSha": "acc079d04e28a4c8cab0d38414b6e112b7ca1222",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 210,
+      "title": "ALIVE: connect guest Companion, player accounts, and owner control plane",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/guest-first-companion-current-main",
+      "headSha": "474f8a5266976cedd74c97548a7da1d643a45c48",
+      "baseBranch": "alive/owner-approval-guard-current-main-2026-11-27",
+      "updatedAt": "2026-11-30T07:26:09Z"
+    },
+    {
+      "number": 209,
+      "title": "ALIVE: require explicit owner approval for every production deployment",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/owner-approval-guard-current-main-2026-11-27",
+      "headSha": "dc2d4f221b206ae1777d17a629c438d2668183bd",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 208,
+      "title": "Document Founders' Club and luxury world production blueprint",
+      "state": "open",
+      "draft": false,
+      "headBranch": "production/founders-club-luxury-world-blueprint",
+      "headSha": "8e471c755145dfe9696c96d3e93b2603bee049dd",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 206,
+      "title": "HERO: master character asset specification and safe integration plan",
+      "state": "open",
+      "draft": true,
+      "headBranch": "hero/master-character-asset-pipeline",
+      "headSha": "8cf50e877f5b2148d4e711237e0ae16f51fcbabd",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 205,
+      "title": "ALIVE: luxury brand system and friends-first roadmap",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/luxury-brand-roadmap-2026-11-27",
+      "headSha": "70da221b021b62ec470ced4bf1082a9caaf2674b",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 204,
+      "title": "ALIVE: guest-first Companion onboarding and account claim",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/guest-first-companion-2026-11-27",
+      "headSha": "a0555833971fc6719def9a19406331dded9cc973",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 203,
+      "title": "ALIVE: enforce explicit owner approval for production releases",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/reconciled-owner-release-guard-2026-11-27",
+      "headSha": "2f0f9fb94a619f80a404d5cbff1afe7960300cfa",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 201,
+      "title": "Restore original WASD keyboard movement",
+      "state": "open",
+      "draft": false,
+      "headBranch": "fix/original-wasd-keyboard-input-2026-11-27",
+      "headSha": "5f97070d1eb7947900dbe63d963b4eae66067710",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 200,
+      "title": "ALIVE: require explicit owner approval for every production release",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/require-owner-approval-for-production-2026-11-26",
+      "headSha": "45eea396d24b08e9e316aa42fd1534dcb0d0838d",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 199,
+      "title": "Add ALIVE contract-checked autonomous release gate",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/contract-checked-release-gate",
+      "headSha": "25cfca6bfe84392f37ef261a5321c0fcfb1f1fd4",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 173,
+      "title": "ALIVE: add local proposal queue and ready-to-run host launcher",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/local-proposal-queue-2026-11-25",
+      "headSha": "2a4a4c7bd28fec09c786a0ac2cc96ec6fac09c1b",
+      "baseBranch": "alive/local-owner-host-runtime-2026-11-25",
+      "updatedAt": "2026-11-26T06:47:50Z"
+    },
+    {
+      "number": 172,
+      "title": "ALIVE: connect local owner host runtime",
+      "state": "open",
+      "draft": false,
+      "headBranch": "alive/local-owner-host-runtime-2026-11-25",
+      "headSha": "26ad83a3e85f4973ad325191731ba4a746e68c3d",
+      "baseBranch": "alive/owner-review-decision-gate-2026-11-25",
+      "updatedAt": "2026-11-25T21:38:05Z"
+    },
+    {
+      "number": 171,
+      "title": "ALIVE: add owner review gate and approved branch publisher",
+      "state": "open",
+      "draft": false,
+      "headBranch": "alive/owner-review-decision-gate-2026-11-25",
+      "headSha": "8765a368166812d1d0acfe876239188b6ff296a2",
+      "baseBranch": "alive/local-git-workspace-adapter-2026-11-25",
+      "updatedAt": "2026-11-25T19:53:58Z"
+    },
+    {
+      "number": 170,
+      "title": "ALIVE: add provider-independent local Git execution workspaces",
+      "state": "open",
+      "draft": false,
+      "headBranch": "alive/local-git-workspace-adapter-2026-11-25",
+      "headSha": "e71ea6ea1c7f940930e065656e52f30928aa6d95",
+      "baseBranch": "alive/living-contract-batch-engine-2026-11-25",
+      "updatedAt": "2026-11-25T19:24:41Z"
+    },
+    {
+      "number": 169,
+      "title": "ALIVE: add deterministic Living Contract batch engine",
+      "state": "open",
+      "draft": false,
+      "headBranch": "alive/living-contract-batch-engine-2026-11-25",
+      "headSha": "c9bdc391d1684242df645c91aef87fb899591148",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 168,
+      "title": "ALIVE: record speed-first contract-driven development direction",
+      "state": "open",
+      "draft": false,
+      "headBranch": "docs/alive-speed-first-development-charter-2026-11-25",
+      "headSha": "6b5a22802a280fdcc014668fe3eebd1a0b096fe0",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 142,
+      "title": "ALIVE: integrate World specialist with opt-in isolated execution",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/world-runner-executor-mainline-2026-11-23",
+      "headSha": "b96147090b344025f4fbcaf697de7c0f59a3950d",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 138,
+      "title": "ALIVE: keep founder enrollment invitation out of browser history",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/owner-enrollment-token-hygiene-2026-11-22",
+      "headSha": "ceb65ea22ab4cacfbb1296e6858deb83615cc8d3",
+      "baseBranch": "alive/founder-enrollment-no-email-preview-2026-11-22",
+      "updatedAt": "2026-11-23T06:39:16Z"
+    },
+    {
+      "number": 137,
+      "title": "Add the LAMBO CITY in-game phone inbox and HERO messages",
+      "state": "open",
+      "draft": true,
+      "headBranch": "creative-director/player-phone-messaging-2026-11-22",
+      "headSha": "dbd3be86be894d86c9fcd8aa484c0fce8eca428e",
+      "baseBranch": "integration/complete-game-reconciliation-2026-12-05",
+      "updatedAt": "2026-12-05T07:24:34Z"
+    },
+    {
+      "number": 136,
+      "title": "First-visit progression: unlock the Studio invitation after HERO's performance",
+      "state": "open",
+      "draft": true,
+      "headBranch": "creative-director/first-visit-progression-2026-11-22",
+      "headSha": "44265ab6108762bb65f3c0608a4ccb75e7a753d3",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 134,
+      "title": "ALIVE: pin and verify hosted runtime dependencies",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/hosted-runtime-dependency-manifest-2026-11-21",
+      "headSha": "55dd9c47c417c93e8041cb40ec75c601df181680",
+      "baseBranch": "alive/worker-readiness-allowlist-guard-2026-11-20",
+      "updatedAt": "2026-11-22T07:15:55Z"
+    },
+    {
+      "number": 133,
+      "title": "ALIVE: fail closed on invalid worker path allowlists",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/worker-readiness-allowlist-guard-2026-11-20",
+      "headSha": "d558a3edd6edcb3eef1cca3e9be9f21c771ea3cc",
+      "baseBranch": "alive/existing-hero-runtime-host-binding-2026-11-20",
+      "updatedAt": "2026-11-21T07:33:30Z"
+    },
+    {
+      "number": 132,
+      "title": "ALIVE: implement first public Companion Studio",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/public-companion-studio-implementation-2026-11-21",
+      "headSha": "13404732a2d9918185150c7a05f0d7e3a91f95a5",
+      "baseBranch": "integration/player-accounts-clean-2026-11-17",
+      "updatedAt": "2026-11-21T04:21:48Z"
+    },
+    {
+      "number": 131,
+      "title": "ALIVE: define the public Companion Studio experience",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/public-companion-studio-blueprint-2026-11-20",
+      "headSha": "3f2e7475b4cd8d882a786b94e0d4e92656547f9b",
+      "baseBranch": "alive/existing-hero-runtime-host-binding-2026-11-20",
+      "updatedAt": "2026-11-21T03:04:28Z"
+    },
+    {
+      "number": 130,
+      "title": "ALIVE: bind the owner identity to the existing HERO runtime",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/existing-hero-runtime-host-binding-2026-11-20",
+      "headSha": "e8a4f627205bb99ac15d9cd7e78d2a7d41fa1894",
+      "baseBranch": "alive/companion-memory-owner-console-2026-11-20",
+      "updatedAt": "2026-11-21T03:59:45Z"
+    },
+    {
+      "number": 129,
+      "title": "ALIVE: connect Companion memory review to the authenticated owner console",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/companion-memory-owner-console-2026-11-20",
+      "headSha": "9abfef70b61372eb153edae15d99961a343235d0",
+      "baseBranch": "alive/companion-memory-owner-review-2026-11-20",
+      "updatedAt": "2026-11-20T21:56:26Z"
+    },
+    {
+      "number": 128,
+      "title": "ALIVE: add owner-controlled Companion memory review",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/companion-memory-owner-review-2026-11-20",
+      "headSha": "30be311a9c596f4819205d02530be0be48d0d640",
+      "baseBranch": "alive/neon-schema-alignment-mainline-2026-11-20",
+      "updatedAt": "2026-11-21T04:10:33Z"
+    },
+    {
+      "number": 127,
+      "title": "ALIVE: align Companion persistence with verified alive-dev schema",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/neon-schema-alignment-mainline-2026-11-20",
+      "headSha": "51b01630161eec83d0f9793386523443c277c2bd",
+      "baseBranch": "alive/mainline-integration-2026-11-20",
+      "updatedAt": "2026-11-21T04:10:32Z"
+    },
+    {
+      "number": 126,
+      "title": "ALIVE: align identity and Companion persistence with approved Neon schema",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/schema-alignment-2026-11-20",
+      "headSha": "7daa289ba499de4d66bf60046670b6774a799e36",
+      "baseBranch": "alive/mainline-integration-2026-11-20",
+      "updatedAt": "2026-11-20T22:19:52Z"
+    },
+    {
+      "number": 125,
+      "title": "ALIVE: establish independent master product blueprint",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/master-product-blueprint-2026-11-19",
+      "headSha": "623d9991363da68549380647bfb0fa535800d094",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 124,
+      "title": "ALIVE: integrate World specialist into current controlled development engine",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/mainline-integration-2026-11-20",
+      "headSha": "28475c7fe3ecb017ee2a5cb9862b90d2b068a14c",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 120,
+      "title": "ALIVE Companion: add owner-private memory and preference vault",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/owner-private-companion-vault-2026-11-19",
+      "headSha": "ed1451cf6a030cbc99a8f9badcdb9d392cb6d105",
+      "baseBranch": "integration/alive-owner-scoped-identity-service-2026-11-17",
+      "updatedAt": "2026-11-19T07:10:22Z"
+    },
+    {
+      "number": 119,
+      "title": "ALIVE: bind personal identities to existing host character runtimes",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/existing-character-runtime-binding-2026-11-18",
+      "headSha": "ec88536fae4b7626298679ad36c01e120ef88162",
+      "baseBranch": "integration/alive-owner-scoped-identity-service-2026-11-17",
+      "updatedAt": "2026-11-18T07:02:03Z"
+    },
+    {
+      "number": 117,
+      "title": "ALIVE owner login: password, passkey, and verified session gate",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/owner-auth-session-2026-11-17",
+      "headSha": "93960ea07c11e6f5793bd2acee2993b58e8e9521",
+      "baseBranch": "alive/owner-dashboard-2026-11-17",
+      "updatedAt": "2026-11-20T03:33:06Z"
+    },
+    {
+      "number": 116,
+      "title": "ALIVE: add private owner control dashboard",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/owner-dashboard-2026-11-17",
+      "headSha": "c3768d7568f7182d4c8beea2a2239780f0d5e301",
+      "baseBranch": "alive/hosted-openai-control-plane-2026-11-18",
+      "updatedAt": "2026-11-18T05:58:18Z"
+    },
+    {
+      "number": 115,
+      "title": "ALIVE: connect OpenAI to the hosted owner control plane",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/hosted-openai-control-plane-2026-11-18",
+      "headSha": "9d001ea7f84f31aba0fd5e282fbaf7b3cd1fe8f4",
+      "baseBranch": "alive/openai-proposal-provider-2026-11-18",
+      "updatedAt": "2026-11-18T05:13:17Z"
+    },
+    {
+      "number": 114,
+      "title": "ALIVE: add the first OpenAI proposal provider",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/openai-proposal-provider-2026-11-18",
+      "headSha": "ae388104ac78329a13ef0d03b15654f112ee50d9",
+      "baseBranch": "alive/isolated-proposal-workspace-2026-11-18",
+      "updatedAt": "2026-11-18T05:00:15Z"
+    },
+    {
+      "number": 113,
+      "title": "ALIVE: connect proposal generation to isolated filesystem workspaces",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/isolated-proposal-workspace-2026-11-18",
+      "headSha": "5d12175eaaa6820567457b3577878dcf51edee9b",
+      "baseBranch": "alive/vendor-neutral-proposal-provider-2026-11-18",
+      "updatedAt": "2026-11-18T04:34:26Z"
+    },
+    {
+      "number": 112,
+      "title": "ALIVE: add vendor-neutral proposal provider boundary",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/vendor-neutral-proposal-provider-2026-11-18",
+      "headSha": "84a4738ea71bd7bbf8c1e5295e147dc0f56e287b",
+      "baseBranch": "alive/owner-review-feedback-2026-11-17",
+      "updatedAt": "2026-11-18T03:40:27Z"
+    },
+    {
+      "number": 111,
+      "title": "ALIVE: add owner PERFECT and CHANGE feedback loop",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/owner-review-feedback-2026-11-17",
+      "headSha": "a92754287412459d0c9c931e885a43d7143be372",
+      "baseBranch": "alive/world-executor-integration-2026-11-17",
+      "updatedAt": "2026-11-18T03:34:07Z"
+    },
+    {
+      "number": 110,
+      "title": "ALIVE: connect world specialist to controlled development execution",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/world-executor-integration-2026-11-17",
+      "headSha": "f068d96d0700ef0a6a773e5c1a58ce40f9ff313a",
+      "baseBranch": "alive/world-development-runner-2026-11-17",
+      "updatedAt": "2026-11-18T03:20:37Z"
+    },
+    {
+      "number": 109,
+      "title": "ALIVE: add LAMBO CITY world development specialist",
+      "state": "open",
+      "draft": false,
+      "headBranch": "alive/world-development-runner-2026-11-17",
+      "headSha": "39b97ba94487747a38c8d58c5a5b136205f36fab",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 108,
+      "title": "ALIVE: establish IP protection, security, and portability boundaries",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive/ip-security-ownership-boundary-2026-11-17",
+      "headSha": "c64fa05f97881ea563b7e984ae4532aab299efb3",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:31Z"
+    },
+    {
+      "number": 106,
+      "title": "HERO: harden local GLB review resource lifecycle",
+      "state": "open",
+      "draft": false,
+      "headBranch": "feature/hero-review-memory-safety-2026-11-18",
+      "headSha": "290fe96ec8f59ac71f46b61416eb365ac6313eed",
+      "baseBranch": "feature/hero-glb-visual-review-2026-11-18",
+      "updatedAt": "2026-11-18T02:28:46Z"
+    },
+    {
+      "number": 105,
+      "title": "HERO: add local Three.js GLB geometry and visual review",
+      "state": "open",
+      "draft": false,
+      "headBranch": "feature/hero-glb-visual-review-2026-11-18",
+      "headSha": "d6ba0ad09751cef81fd81b1eb337f23b50b0f5d0",
+      "baseBranch": "feature/hero-glb-acceptance-pipeline-2026-11-18",
+      "updatedAt": "2026-11-18T02:28:44Z"
+    },
+    {
+      "number": 104,
+      "title": "HERO: add GLB model acceptance and validation pipeline",
+      "state": "open",
+      "draft": false,
+      "headBranch": "feature/hero-glb-acceptance-pipeline-2026-11-18",
+      "headSha": "b3a9c78af5dde5e423233f76e77d48d9d900f499",
+      "baseBranch": "docs/hero-3d-reference-acceptance-2026-11-17",
+      "updatedAt": "2026-11-18T02:28:42Z"
+    },
+    {
+      "number": 103,
+      "title": "HERO: document owner 3D character reference and acceptance target",
+      "state": "open",
+      "draft": false,
+      "headBranch": "docs/hero-3d-reference-acceptance-2026-11-17",
+      "headSha": "881961234b93ef878c965ebf0c11a073b9aed045",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 102,
+      "title": "ALIVE: add transactional PostgreSQL identity storage",
+      "state": "open",
+      "draft": false,
+      "headBranch": "integration/alive-postgres-identity-storage-2026-11-17",
+      "headSha": "519bb522bd02431cfd8709a8e3b4d14793c44bfb",
+      "baseBranch": "integration/alive-owner-scoped-identity-service-2026-11-17",
+      "updatedAt": "2026-11-18T02:27:27Z"
+    },
+    {
+      "number": 101,
+      "title": "ALIVE: add owner-scoped personal identity service",
+      "state": "open",
+      "draft": false,
+      "headBranch": "integration/alive-owner-scoped-identity-service-2026-11-17",
+      "headSha": "9ba47d965d9dbb7d241b666a5097c6f3787aff1e",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 99,
+      "title": "Player accounts: clean passkey-first foundation",
+      "state": "open",
+      "draft": false,
+      "headBranch": "integration/player-accounts-clean-2026-11-17",
+      "headSha": "fe9bc9f81f890fa7d3120ad49972ac7cc2143205",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 96,
+      "title": "Finalize Studio cycle recording and session reliability",
+      "state": "open",
+      "draft": false,
+      "headBranch": "studio/final-unified-workflow",
+      "headSha": "4b266ef06cc7c67f1b93edd2e35880fc1c59c31d",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 86,
+      "title": "LAMBO CITY Visual Engine 2.0 — rendering foundation",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feature/lambo-city-visual-engine-foundation",
+      "headSha": "fd9ee1ae46256278a415b83c7853339700df98e3",
+      "baseBranch": "integration/complete-game-reconciliation-2026-12-05",
+      "updatedAt": "2026-12-05T07:33:27Z"
+    },
+    {
+      "number": 85,
+      "title": "Add HERO's security detail and festival paparazzi",
+      "state": "open",
+      "draft": false,
+      "headBranch": "feature/hero-security-detail-and-paparazzi",
+      "headSha": "b64de5d86a5edfa8829f6e5616ab6d37f80c10d7",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 80,
+      "title": "Add ALIVE acceleration strategy and Floor 2 pilot",
+      "state": "open",
+      "draft": true,
+      "headBranch": "strategy/alive-acceleration-floor2-pilot-2026-11-14",
+      "headSha": "48566242c77680d210ab8a96750517fe151853d0",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 76,
+      "title": "Add side stairs and complete HERO's stage exit",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feature/hero-stage-side-stairs-exit",
+      "headSha": "e276a7b2be24c2be88ff7cce6a3b2c439136ed40",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 74,
+      "title": "Creator-safe Studio access and HERO's personal HQ invitation",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feature/creator-safe-hero-studio-invite",
+      "headSha": "1b7125a6d2c8e5f16c04fd34a45e25e0d58eb139",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 73,
+      "title": "Integrate HERO's HQ invitation with player accounts",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feature/hero-account-integration",
+      "headSha": "4f5c984f1a054bdb2a6ae6dd86331e69ed3034b6",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 68,
+      "title": "World System: port isolated Convention Center foundation to mainline",
+      "state": "open",
+      "draft": false,
+      "headBranch": "feature/convention-center-world-core-mainline",
+      "headSha": "3d6c760ff108ff97f200cf0ed67cc72e6cc2ddf5",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 64,
+      "title": "ALIVE: add local-only owner planning workspace",
+      "state": "open",
+      "draft": false,
+      "headBranch": "alive/local-owner-workspace",
+      "headSha": "25454e4b4a60bdef7efb1d29c6a05337690084cf",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 55,
+      "title": "Protect LAMBO CITY startup and preserve latest production features",
+      "state": "open",
+      "draft": true,
+      "headBranch": "release/startup-recovery-integrated-2026-11-12",
+      "headSha": "1ea301a0a6880000c294ca74f42f05619716720b",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 53,
+      "title": "Floor 2: finish immersive Vocal Booth interface",
+      "state": "open",
+      "draft": true,
+      "headBranch": "integration/studio-vocalbooth-2026-11-10",
+      "headSha": "56017fd57163139f5a661dadc909a1288f328dcc",
+      "baseBranch": "feature/lambo-city-completion",
+      "updatedAt": "2026-11-13T05:16:39Z"
+    },
+    {
+      "number": 52,
+      "title": "ALIVE: add local-first browser control plane",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feat/alive-local-first-core",
+      "headSha": "7f0f25c3ea1621284f22a60b839a2902964d05e0",
+      "baseBranch": "feat/alive-department-source-verification",
+      "updatedAt": "2026-11-13T03:27:05Z"
+    },
+    {
+      "number": 51,
+      "title": "Floor 2: restore six-step Studio workflow and keep Live Drummer optional",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feat/floor2-studio-primary-flow",
+      "headSha": "3c4abdfd323af48087143e7a8ede927fb447f6a7",
+      "baseBranch": "feat/alive-implementation-readiness-map",
+      "updatedAt": "2026-11-13T02:52:41Z"
+    },
+    {
+      "number": 50,
+      "title": "ALIVE: map department implementation readiness and Floor 2 priority",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feat/alive-implementation-readiness-map",
+      "headSha": "94b76b562405598ab705992ecb5e7071e021262b",
+      "baseBranch": "feat/alive-department-source-verification",
+      "updatedAt": "2026-11-13T02:56:37Z"
+    },
+    {
+      "number": 49,
+      "title": "ALIVE: verify department source, registration, and test evidence",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feat/alive-department-source-verification",
+      "headSha": "03b69c19ec6c2f4c34a999f2219123687f72154d",
+      "baseBranch": "feat/alive-department-blueprints",
+      "updatedAt": "2026-11-13T02:54:18Z"
+    },
+    {
+      "number": 48,
+      "title": "ALIVE: author Master and ten Department Blueprint drafts",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feat/alive-department-blueprints",
+      "headSha": "825b5bed6aacc28657b18273a63de972500ed168",
+      "baseBranch": "feat/alive-blueprint-reconciliation",
+      "updatedAt": "2026-11-13T02:17:13Z"
+    },
+    {
+      "number": 47,
+      "title": "ALIVE: reconcile Master and Department Blueprint evidence",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feat/alive-blueprint-reconciliation",
+      "headSha": "e43269a837a59b0449134d83f6af603e902bc9a6",
+      "baseBranch": "feat/alive-blueprint-discovery-verified",
+      "updatedAt": "2026-11-13T02:03:45Z"
+    },
+    {
+      "number": 46,
+      "title": "ALIVE: add Master and Department Blueprint discovery",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feat/alive-blueprint-discovery-verified",
+      "headSha": "b4928644ef7811518b0220dcf8c8af154b26a7d5",
+      "baseBranch": "integration/lc-alive-release-candidate-2026-11-10",
+      "updatedAt": "2026-11-13T00:51:54Z"
+    },
+    {
+      "number": 44,
+      "title": "ALIVE: add bounded development worker foundation",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feat/alive-development-worker-foundation",
+      "headSha": "9dbefb3ceb4b38e7bba39f3ab4629e831f03a97d",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 32,
+      "title": "Add HERO career records and evidence review workflow",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feature/hero-career-evidence-workflow",
+      "headSha": "2a3b202b3b3c6b97a728b804636f7ae6ba7785ae",
+      "baseBranch": "prototype/hero-artist-campaign",
+      "updatedAt": "2026-11-11T02:40:18Z"
+    },
+    {
+      "number": 31,
+      "title": "ALIVE release candidate: Studio, World System, and controlled development engine",
+      "state": "open",
+      "draft": true,
+      "headBranch": "integration/lc-alive-release-candidate-2026-11-10",
+      "headSha": "33ebbd2d736e2748d2d61460e3009d7c80dd222b",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 30,
+      "title": "LAMBO CITY ALIVE release candidate: Studio, World System, and controlled development engine",
+      "state": "open",
+      "draft": true,
+      "headBranch": "integration/lc-alive-agentic-worker-2026-11-10",
+      "headSha": "fd0af9e3fab7fd9b28b7c6da4dd7f13703333684",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 29,
+      "title": "[ALIVE] Harden the owner Vision Intake Planner",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive-proposal/vision-intake-review-v1",
+      "headSha": "5874b4cd5baa709960019a4f70942592b9c3c3ee",
+      "baseBranch": "integration/lc-alive-agentic-worker-2026-11-10",
+      "updatedAt": "2026-11-10T17:39:33Z"
+    },
+    {
+      "number": 28,
+      "title": "[ALIVE] Write the LAMBO CITY ALIVE operator guide",
+      "state": "open",
+      "draft": true,
+      "headBranch": "alive-proposal/alive-operator-guide-v2",
+      "headSha": "3a5eaa73303990aff29ee07707498c5c9bc3b5f0",
+      "baseBranch": "integration/lc-alive-agentic-worker-2026-11-10",
+      "updatedAt": "2026-11-10T17:22:54Z"
+    },
+    {
+      "number": 27,
+      "title": "LAMBO CITY ALIVE: bounded hosted specialist coding pipeline",
+      "state": "open",
+      "draft": true,
+      "headBranch": "integration/lc-alive-agentic-worker-2026-11-10",
+      "headSha": "fd0af9e3fab7fd9b28b7c6da4dd7f13703333684",
+      "baseBranch": "integration/lc-alive-complete-validation-2026-11-10",
+      "updatedAt": "2026-11-12T19:57:24Z"
+    },
+    {
+      "number": 26,
+      "title": "LAMBO CITY ALIVE: integrated foundation validation candidate",
+      "state": "open",
+      "draft": true,
+      "headBranch": "integration/lc-alive-complete-validation-2026-11-10",
+      "headSha": "8ddd14429f3d2ce6cb47b50b68bccf6d53b36ddb",
+      "baseBranch": "feature/lambo-city-completion",
+      "updatedAt": "2026-11-10T20:44:17Z"
+    },
+    {
+      "number": 21,
+      "title": "Planning: preserve LAMBO CITY ALIVE master blueprint",
+      "state": "open",
+      "draft": true,
+      "headBranch": "planning/lambo-city-alive-blueprint",
+      "headSha": "978137a2593a72218e144d2508b37e9a6e218fec",
+      "baseBranch": "feature/lambo-city-completion",
+      "updatedAt": "2026-11-10T09:54:28Z"
+    },
+    {
+      "number": 19,
+      "title": "Complete LAMBO CITY graphics and Arena District foundation",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feature/lambo-city-completion",
+      "headSha": "47a91845edf826a8aa0164e130a91838c0864fad",
+      "baseBranch": "integration/complete-game-reconciliation-2026-12-05",
+      "updatedAt": "2026-12-05T07:33:25Z"
+    },
+    {
+      "number": 18,
+      "title": "Add adaptive device graphics profiles",
+      "state": "open",
+      "draft": false,
+      "headBranch": "feature/adaptive-device-graphics",
+      "headSha": "39173e633b9b9f4a51e5ab2f2819de30c4abb6b7",
+      "baseBranch": "integration/complete-game-reconciliation-2026-12-05",
+      "updatedAt": "2026-12-05T07:33:29Z"
+    },
+    {
+      "number": 17,
+      "title": "Create HERO's post-performance celebrity entrance",
+      "state": "open",
+      "draft": true,
+      "headBranch": "feature/hero-celebrity-npc",
+      "headSha": "1ecd6ce408b3ae5f426ed356af88c6e2cc21e7cc",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    },
+    {
+      "number": 16,
+      "title": "Improve Vocal Booth recording controls and count-in",
+      "state": "open",
+      "draft": false,
+      "headBranch": "studio/vocal-booth-recording-experience",
+      "headSha": "3dc15f118b5bf4e91e580fec29bca18dc49b7529",
+      "baseBranch": "main",
+      "updatedAt": "2026-12-05T05:39:32Z"
+    }
+  ],
+  "scopeNote": "Complete paginated names/head-SHA and open-PR metadata snapshot. This is inventory evidence, not a complete capability-by-capability disposition of every open PR."
+}
