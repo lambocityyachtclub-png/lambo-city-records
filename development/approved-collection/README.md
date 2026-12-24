@@ -1,38 +1,29 @@
-# ALIVE — Approved Collection
+# ALIVE — LAMBO CITY Approved Collection
 
-This is the catalog for owner-approved LAMBO CITY production milestones. It is deliberately separate from experimental work, previews, and the active development baseline.
+The Approved Collection is the permanent, owner-governed history of LAMBO CITY releases that the owner explicitly approved and that successfully reached Production.
 
-## What belongs here
+## How a milestone qualifies
 
-Only a specific release that the owner explicitly approved for production and that was successfully deployed to the production site may be added. A successful deployment event by itself is not sufficient proof of owner approval. If approval identity or release provenance is uncertain, capture must stop and the item stays out of this collection.
+A production deployment is not automatically an approved milestone. The owner must deliberately run **ALIVE Approved Collection Capture** in GitHub Actions and provide the exact production deployment ID, deployed commit SHA, production URL, and a short approval summary. The workflow verifies that the actor is the configured repository owner, the deployment is Production, the deployment points to that exact commit, and a successful deployment status exists.
 
-Each entry should preserve:
-- A stable collection ID and approval/deployment date.
-- The exact production deployment ID and public URL.
-- The exact Git commit and tree SHA.
-- The approved release summary and changed-file list.
-- Verification status for source, external assets, configuration references, and runtime data.
-- A direct route to the immutable source version and its recovery instructions.
+Each successful capture creates a uniquely named annotated Git tag and GitHub Release with a machine-readable manifest attached. Existing tags are never overwritten. Browse the collection in the repository's GitHub Releases page and open the attached `approved-release-manifest.json` to inspect its provenance.
 
-## Storage model: one history, not repeated full copies
+## Storage efficiency
 
-Git already stores file contents as content-addressed objects. When two approved releases contain identical files, Git can reuse the same underlying blob rather than storing another copy. The collection should therefore store compact manifests and references to immutable commits/trees, not duplicate project folders for every release.
+The archive stores immutable Git commit/tree references and compact manifests. Git content-addresses file blobs, so unchanged file contents are shared between releases instead of duplicated in full. The release manifest records the tree SHA and tracked-file inventory.
 
-Large external media and other non-Git assets should use a separately inventoried, content-addressed archive with checksums and retention controls. Do not copy secret values, tokens, private keys, or .env files. Record safe configuration variable names and dependency references only.
+External assets are not silently assumed to be backed up. Media, remote models, storage objects, databases, runtime data, and deployment configuration references require separate inventories and checksums. Never archive secret values, tokens, private keys, or `.env` files. Git LFS pointers cause capture to stop until their external objects have an explicit archival plan.
 
-A source commit is not a full recovery copy. An entry must remain marked source-only until its external assets, safe runtime configuration references, and required data dependencies are captured and a restore test succeeds.
+## Recovery status
 
-## Navigation and restoration
+New records are deliberately marked `captured-source-only`. They are not full recovery copies until all required external dependencies have been inventoried and an isolated restore test succeeds. The capture workflow does not perform a production rollback or deployment.
 
-The index is the single catalog for approved milestones. Each release manifest is immutable and points to the exact source version. To revisit a milestone, ALIVE should open its commit/preview or prepare an isolated recovery preview from that exact version. Never move production backwards automatically. Any production restore or rollback requires the owner's explicit approval of that exact target.
+## Safety
 
-## Status vocabulary
-
-- `captured-source-only`: exact deployed source is recorded; complete restoration is not proven.
-- `recovery-inventory-in-progress`: external dependencies are being inventoried.
-- `recovery-verified`: source and required external dependencies have checksums and a successful isolated restore test.
-- `approval-unverified`: deployment exists but owner approval cannot be reliably established; it is not an Approved Collection entry.
-
-## Current state
-
-The collection is initialized but empty. The existing production reference in `development/blueprints/activeBaseline.json` is explicitly reference-only and is not retroactively promoted into this collection. The capture workflow must be hardened to require explicit owner approval evidence before adding future entries.
+- Only the configured repository owner can run the capture workflow.
+- The deployment ID must resolve to the supplied exact commit and Production environment.
+- A successful production status is required.
+- A duplicate tag is rejected; prior history is never rewritten.
+- Production rollback always requires separate explicit owner approval.
+- Configure a GitHub tag ruleset for `alive-approved-*` to block updates and deletion before claiming server-enforced immutability.
+- This workflow creates source records only. It does not change the live site.

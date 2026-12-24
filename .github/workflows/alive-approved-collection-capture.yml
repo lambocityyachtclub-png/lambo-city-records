@@ -1,0 +1,55 @@
+name: ALIVE Approved Collection Capture
+on:
+  workflow_dispatch:
+    inputs:
+      deployment_id:
+        description: Exact GitHub production deployment ID
+        required: true
+        type: string
+      commit_sha:
+        description: Exact 40-character deployed commit SHA
+        required: true
+        type: string
+      deployment_url:
+        description: Production deployment URL
+        required: true
+        type: string
+      approval_summary:
+        description: Short description of what the owner approved
+        required: true
+        type: string
+permissions:
+  contents: write
+  deployments: read
+jobs:
+  capture:
+    if: github.actor == 'lambocityyachtclub-png'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact approved source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.commit_sha }}
+          fetch-depth: 0
+      - name: Set up Node.js 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - name: Verify explicit owner approval and production deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          INPUT_DEPLOYMENT_ID: ${{ inputs.deployment_id }}
+          INPUT_COMMIT_SHA: ${{ inputs.commit_sha }}
+          INPUT_DEPLOYMENT_URL: ${{ inputs.deployment_url }}
+          INPUT_APPROVAL_SUMMARY: ${{ inputs.approval_summary }}
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: node scripts/alive-capture-approved-release.mjs
+      - name: Attach source manifest to workflow run
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: alive-approved-release-manifest
+          path: ${{ runner.temp }}/alive-approved-release.json
+          if-no-files-found: error
+          retention-days: 90
