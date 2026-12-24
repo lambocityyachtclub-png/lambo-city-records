@@ -191,9 +191,10 @@ export async function createDevelopmentSystem(options = {}) {
     capabilities: [
       "read-only-repository-inventory",
       "department-blueprint-discovery",
-      "static-dependency-mapping"
+      "static-dependency-mapping",
+      "living-project-blueprint-context"
     ],
-    description: "Scans project files on demand and returns a bounded, read-only discovery report."
+    description: "Reads the owner-approved Living Project Blueprint and combines it with bounded, read-only source and dependency discovery."
   });
 
   registry.registerModule({
