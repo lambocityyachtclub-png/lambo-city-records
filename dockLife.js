@@ -6,12 +6,12 @@
 import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
 
 const VISITORS = [
-  { x: -3.8, z: -30, color: 0x263f66, line: "HERO is performing up ahead." },
-  { x:  3.5, z: -22, color: 0x7a3445, line: "You can hear the stage from here." },
-  { x: -3.2, z:  -8, color: 0x28634f, line: "Let's get a little closer." },
-  { x:  3.7, z:   2, color: 0x80612e, line: "The waterfront looks incredible tonight." },
-  { x: -3.5, z:  20, color: 0x59447d, line: "I heard HERO is putting on a show." },
-  { x:  3.4, z:  27, color: 0x3e5962, line: "Meet you closer to the stage." }
+  { x: -3.8, z: -30, color: 0x0d9eaa, accent: 0xff7869, style: "resort", line: "HERO is performing up ahead." },
+  { x:  3.5, z: -22, color: 0xe3b84f, accent: 0x20374b, style: "skate", line: "You can hear the stage from here." },
+  { x: -3.2, z:  -8, color: 0x6db9a9, accent: 0x176bff, style: "street", line: "Let's get a little closer." },
+  { x:  3.7, z:   2, color: 0xe8e0cf, accent: 0xc6a45b, style: "tailored", line: "The waterfront looks incredible tonight." },
+  { x: -3.5, z:  20, color: 0xe96f61, accent: 0x72d6c6, style: "resort", line: "I heard HERO is putting on a show." },
+  { x:  3.4, z:  27, color: 0x17483e, accent: 0xd3b36e, style: "skate", line: "Meet you closer to the stage." }
 ];
 
 const CHATTER = [
@@ -66,13 +66,54 @@ function pickTarget(visitor) {
 function createVisitor(scene, spec, index) {
   const root = new THREE.Group();
   root.name = "lamboCityDockVisitor_" + (index + 1);
-  const outfit = new THREE.MeshStandardMaterial({ color: spec.color, roughness: 0.78 });
+  const outfit = new THREE.MeshStandardMaterial({ color: spec.color, roughness: 0.68 });
+  const accent = new THREE.MeshStandardMaterial({ color: spec.accent, roughness: 0.52, metalness: 0.06 });
   const skin = new THREE.MeshStandardMaterial({ color: 0x9a684b, roughness: 0.9 });
   const dark = new THREE.MeshStandardMaterial({ color: 0x17191d, roughness: 0.85 });
 
   const torso = new THREE.Mesh(new THREE.BoxGeometry(0.78, 1.35, 0.44), outfit);
   torso.position.y = 1.52;
   root.add(torso);
+
+  // The dock is the city's everyday promenade: each visitor gets a small,
+  // original style cue rather than a matching runway costume or brand logo.
+  const addStyleDetail = (name, geometry, material, position, rotation) => {
+    const detail = new THREE.Mesh(geometry, material);
+    detail.name = name;
+    detail.position.set(position[0], position[1], position[2]);
+    if (rotation) detail.rotation.set(rotation[0], rotation[1], rotation[2]);
+    root.add(detail);
+    return detail;
+  };
+  if (spec.style === "resort") {
+    [-1, 1].forEach(side => addStyleDetail("coastal-open-collar",
+      new THREE.BoxGeometry(0.14, 0.28, 0.045), accent,
+      [side * 0.105, 1.94, 0.245], [0, 0, side * -0.28]));
+    addStyleDetail("resort-shirt-pocket", new THREE.BoxGeometry(0.15, 0.18, 0.035),
+      accent, [0.23, 1.58, 0.245]);
+  } else if (spec.style === "skate") {
+    addStyleDetail("original-skatewear-stripe", new THREE.BoxGeometry(0.52, 0.085, 0.035),
+      accent, [0, 1.72, 0.245]);
+    addStyleDetail("original-skatewear-patch", new THREE.BoxGeometry(0.14, 0.14, 0.035),
+      outfit, [-0.23, 1.54, 0.25]);
+  } else if (spec.style === "street") {
+    const hood = addStyleDetail("relaxed-streetwear-hood", new THREE.SphereGeometry(0.27, 10, 8),
+      outfit, [0, 2.08, -0.19]);
+    hood.scale.set(1, 0.82, 0.58);
+    addStyleDetail("streetwear-front-pocket", new THREE.BoxGeometry(0.44, 0.20, 0.035),
+      accent, [0, 1.30, 0.245]);
+  } else {
+    [-1, 1].forEach(side => addStyleDetail("tailored-lapel",
+      new THREE.BoxGeometry(0.13, 0.36, 0.04), accent,
+      [side * 0.11, 1.83, 0.245], [0, 0, side * 0.20]));
+    addStyleDetail("tailored-button", new THREE.SphereGeometry(0.035, 8, 6),
+      accent, [0, 1.60, 0.27]);
+  }
+  root.userData.lamboCityWardrobe = {
+    style: spec.style,
+    palette: spec.color,
+    collection: "LAMBO CITY — THE CITY IS THE RUNWAY"
+  };
 
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 10, 8), skin);
   head.position.y = 2.48;
