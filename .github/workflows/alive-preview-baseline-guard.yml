@@ -1,5 +1,8 @@
 name: ALIVE Preview Baseline Guard
 on:
+  push:
+    branches:
+      - "alive/**"
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
