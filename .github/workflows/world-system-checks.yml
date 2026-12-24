@@ -131,6 +131,7 @@ on:
       - "dockPath.js"
       - "dockLuxuryOverhaul.js"
       - "collision.js"
+      - "creatorStudio.js"
       - "scripts/test-estate-access-walkways.mjs"
       - "grandStagePier.js"
       - "dockMaterialPalette.js"
