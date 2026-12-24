@@ -9,9 +9,10 @@
 
 **No owner-approved rollback point is established by the evidence reviewed here.** The baseline reference in PR #309 is not an owner-approved rollback point and is not a full recovery copy.
 
-- The previously recorded public-alias mapping to deployment `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` / source commit `08c463335de6ea4d12cbffb625714c2b47bc8f23` is a historical observation from the earlier ledger. This run did not independently query Vercel's current alias/deployment state; do not present that mapping as freshly verified.
-- The previously recorded production-target build `dpl_B8fh8iGBpvm3NY5EvKpqWoHKqcGZ` and the prior alias-reassignment incident involving `dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC` remain historical investigation records, not release or rollback authorization.
-- The bootstrap reference in PR #309 (`dpl_6eMo3AiXjk9KzpbMRhPdst841PR2`, source `08c4633...`) is explicitly reference-only.
+- **Fresh Vercel alias check (2026-12-24):** deployment `dpl_8DDRFekhtjbQLjghA2mJxdU47Nhd` is `READY`, target `production`, source commit `fc5f224bc0352568c501e1a4416ba1e8f96d17ab` on `release/interaction-manager-candidate-2026-12-20`. Its alias list includes `www.lambocityrecords.com` and `lambocityrecords.com`; this is the currently verified public-alias-bearing production deployment.
+- The later production-target record `dpl_FK9KyWgWEbT4spsSyE31Cibx5xF7` for current `main` SHA `6134353c9d0e45ca3820db031a094abda682c310` is `CANCELED` and carries only generated Git aliases. It did not replace the public aliases.
+- The PR #309 bootstrap reference `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` at source `08c463335de6ea4d12cbffb625714c2b47bc8f23` is `READY` as a production-target record but its current alias list contains only a generated Git alias, not the public custom domains. It is historical reference only.
+- The earlier `dpl_B8fh8iGBpvm3NY5EvKpqWoHKqcGZ` and alias-reassignment incident `dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC` remain historical investigation records, not release or rollback authorization.
 - Do not reset, promote, reassign aliases, deploy, or roll back based on this ledger. Production state must be freshly reconciled from Vercel before any release decision.
 
 ## 2. Repository inventory — refreshed metadata snapshot
@@ -25,7 +26,7 @@ The inventory artifact `docs/evidence/alive-slice0-repository-inventory-2026-12-
 - The branch and PR metadata snapshot is dated 2026-12-24. It is not a guarantee that refs or PR states remain unchanged after capture; refresh it immediately before final Slice 0 approval.
 - The inventory now assigns every PR, unique head SHA, and deployment a conservative `unverified` disposition, provenance, candidate ALIVE-F labels where supported, and an explicit next action. The 142 PRs are classified by area (26 ALIVE engine, 48 identity/owner, 39 world/visitor, 13 Studio/audio, 13 other, 3 documentation). These are metadata/title-based labels, not semantic approval. Exact diff and unique-head content review, dependency decisions, CI/Preview proof, and active-alias lineage remain outstanding.
 - Vercel deployment enumeration is complete for the captured snapshot: 1,375 records, 67 explicit Production targets and 1,308 explicit Preview targets (1,039 READY, 331 CANCELED, 4 QUEUED, 1 BUILDING). This does not establish current public-alias mapping or complete deployment-to-PR semantic lineage; no target is inferred from null values.
-- A repository tag inventory has not been verified; no tag-list operation was available in the connector workflow used for this audit.
+- A repository tag inventory remains unverified; the connected GitHub fetch operation did not permit the tag-list endpoint in this run.
 
 **F01 status: PARTIAL / BLOCKING.** Every PR, unique branch head, and deployment now has a conservative `unverified` disposition, provenance, provisional ALIVE-F labels where supported, and an explicit next action. Exact-diff semantic review, unlinked-head ancestry/file review, exact-head CI/Preview reconciliation, and deployment-to-PR/current-alias lineage remain open.
 
@@ -66,7 +67,7 @@ These current implementations are the protected runtime base. Older branches mus
 ### Gaps verified in current main
 
 - The current `main` still lacks the blueprint API/console scan. The isolated Slice 0 follow-up branch adds owner-authenticated `GET /api/alive/blueprint`, the manual scan panel, bounded department/dependency/reachability/missing-reference report, and conflict register rendering. It remains unverified on a live owner-authenticated Preview.
-- The isolated follow-up branch `alive/slice-0-owner-decision-followup-2026-12-24` adds an owner-authenticated `GET /api/alive/blueprint` action and a manual scan panel in the existing `/alive/` console. It is a candidate only: authenticated Preview success, unauthenticated HTTP 401, browser rendering, and no-mutation behavior have not yet been exercised. Current `main` remains unchanged.
+- The isolated follow-up branch adds owner-authenticated `GET /api/alive/blueprint`, the manual discovery panel, the six-item conflict register, and an owner-only repository inventory summary panel. CI route tests prove 401 before discovery without a verified owner, 200 with a verified-owner test double, bounded read-only response, and 503 fail-closed behavior. Actual BetterAuth cookie authentication and live owner Preview/browser/iPad review remain unverified. Current `main` remains unchanged.
 - playerAccounts.js exists, but current main.js does not register or import it. The current main branch also lacks the profile API route referenced by that module. Treat it as code-only, not a working account system.
 - alive/identity/identityContract.js is a domain contract. It does not itself provide persistent identity storage, account linking, cross-device sync, Companion runtime, or a production identity endpoint.
 - aliveWorldCompanion.js, guestIdentity.js, companionAvatarVisual.js, the identity runtime adapter, and the fuller player identity API are not present in current main.
