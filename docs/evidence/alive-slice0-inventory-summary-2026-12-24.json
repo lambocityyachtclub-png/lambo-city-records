@@ -19,7 +19,7 @@
   },
   "review": {
     "openPRsPendingSemanticReview": 142,
-    "uniqueBranchHeadsPendingReview": 348,
+    "uniqueBranchHeadsPendingReview": 332,
     "deploymentsPendingLineageReview": 1374,
     "openPRDiffListsCompleted": 142,
     "openPRDiffListsPending": 0,
@@ -29,14 +29,24 @@
     "deploymentBranchRefsMapped": 1375,
     "deploymentBranchRefsMissing": 0,
     "deploymentsCommitMatchesNamedBranchHead": 196,
-    "deploymentsPendingCommitAncestryReview": 1179
+    "deploymentsPendingCommitAncestryReview": 1179,
+    "uniqueBranchHeadsWithDisposition": 348,
+    "uniqueBranchHeadsSuperseded": 16,
+    "uniqueBranchHeadDiffScopesCaptured": 348,
+    "uniqueBranchHeadDiffScopesPending": 0,
+    "capabilitiesWithDisposition": 33,
+    "capabilitiesTotal": 33,
+    "prDispositionsComplete": 142,
+    "prDispositionsPending": 0
   },
   "limitations": [
-    "All branch refs, unique head SHAs, 142 open PR metadata records and 1,375 Vercel deployment records are paginated and captured. Each PR, branch-head SHA, and deployment has a conservative allowed disposition (unverified), provenance links/fields, candidate capability labels where supported, and an explicit next action.",
-    "Candidate capability labels are derived from PR title, branch prefix and the existing ledger area. They are not confirmed semantic mappings until the exact PR diff and unique head content are reviewed.",
-    "F01 is still partial: per-item semantic review of all 142 PR diffs, 348 unique head histories, CI/Preview evidence and deployment-to-PR/current-alias lineage has not been completed. Metadata completeness is not capability acceptance.",
-    "Deployment targets are captured from Vercel's explicit target-filtered queries: 67 production and 1,308 Preview. Null target values are not guessed. A production-target record does not by itself prove that it currently serves the public alias.",
-    "Conservative dispositions are available in the linked PR, unique branch-head and 33-capability disposition artifacts. They are scope/provenance classifications, not runtime acceptance or merge authorization."
+    "All 142 open PRs have exact changed-file lists, base/head provenance, PR/diff/files/check links, conservative dispositions and next actions. Semantic runtime/owner acceptance remains separate.",
+    "All 348 unique branch heads have exact diff scope: 139 linked heads use their open PR diff(s), and 209 unlinked heads were compared to current main. Sixteen heads have no unique commits ahead of main and are labeled superseded; no branch was deleted.",
+    "All 33 ALIVE functional requirements have an explicit conservative disposition, relevant PR/branch/file evidence where available, and a next action. Partial/planned/experimental/code-only/unverified are not release-ready.",
+    "All 1,375 Vercel deployments have branch and commit metadata, target, status, URL, disposition and next action. 642 map to an open PR branch; 196 deployment commits exactly match a named branch head. Commit ancestry remains unverified for 1,179 records.",
+    "Current public production aliases are verified on deployment dpl_8DDRFekhtjbQLjghA2mJxdU47Nhd at commit fc5f224bc0352568c501e1a4416ba1e8f96d17ab. No production alias or deployment was changed.",
+    "GitHub tag inventory remains unverified because the connected read-only GitHub fetch did not permit the tags endpoint.",
+    "No PR/branch closure or deletion, merge, production deployment, paid AI, credential/environment change, or autonomous execution is authorized or performed."
   ],
   "currentPublicAliasEvidence": {
     "verifiedAt": "2026-12-24",
