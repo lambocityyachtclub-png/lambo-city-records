@@ -137,6 +137,20 @@ export default {
     if (now - (snapshot.loadMetricsSampledAt || 0) >= 2000) this._readLoadMetrics?.();
 
     if (overlay) {
+      const elapsedFromNavigation = timestamp =>
+        timestamp == null ? "pending" : Math.round(timestamp) + " ms";
+      const startup = window.__lamboCityStartupMetrics?.initBySystem || {};
+      const slowStartup = Object.entries(startup)
+        .sort((a, b) => b[1].ms - a[1].ms)
+        .slice(0, 4)
+        .map(([name, value]) => name + " " + value.ms + "ms")
+        .join(", ") || "pending";
+      const hotUpdates = window.__lamboCitySystemPerformance?.hottest || {};
+      const hotUpdateText = Object.entries(hotUpdates)
+        .slice(0, 4)
+        .map(([name, value]) => name + " " + value.averageMs + "ms")
+        .join(", ") || "pending";
+
       overlay.textContent = [
         "LAMBO CITY  /  PERF",
         "QUALITY      " + snapshot.graphicsTier.toUpperCase(),
@@ -148,7 +162,12 @@ export default {
         "TEXTURES     " + snapshot.textures,
         "PROGRAMS     " + snapshot.programs,
         "PIXEL RATIO  " + snapshot.pixelRatio,
+        "CORE READY   " + elapsedFromNavigation(window.__lamboCityCoreReadyAt),
+        "FIRST RENDER " + elapsedFromNavigation(window.__lamboCityFirstRenderAt),
+        "FIRST MOVE   " + elapsedFromNavigation(window.__lamboCityFirstMovementAt),
         "WORLD READY  " + (snapshot.worldReadyMs === null ? "pending" : snapshot.worldReadyMs + " ms"),
+        "SLOW STARTUP " + slowStartup,
+        "HOT UPDATES  " + hotUpdateText,
         "TRANSFER     " + Math.round(snapshot.resourceBytes / 1024) + " KB / " + snapshot.resourceCount + " files",
         "LONG TASKS   " + snapshot.longTasks,
         "VIEWPORT     " + snapshot.viewport
