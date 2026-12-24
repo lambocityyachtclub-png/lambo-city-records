@@ -102,4 +102,6 @@ test("small owner inventory summary is consistent with the full evidence artifac
   assert.equal(summary.review.openPRsPendingSemanticReview, 142);
   assert.equal(summary.review.uniqueBranchHeadsPendingReview, 332);
   assert.equal(summary.review.deploymentsPendingLineageReview, 1374);
+  assert.equal(summary.review.deploymentAncestryBranchesProcessed, 87);
+  assert.equal(summary.review.deploymentAncestryBranchesPending, 136);
 });
