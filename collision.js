@@ -98,7 +98,7 @@ function isOutsideSafeWaterfrontSurface(x, z, radius) {
   // opening the surrounding water or changing any estate positions.
   const insideCreatorStudioInterior =
     x - radius >= -20.0 &&
-    x + radius <= -12.0 &&
+    x + radius <= -11.2 &&
     z - radius >= -23.0 &&
     z + radius <= -17.0;
 
