@@ -68,6 +68,15 @@ test("ALIVE blueprint endpoint serves bounded read-only discovery after owner au
   assert.equal(res.body.inventorySummary.counts.vercelDeployments, 1375);
   assert.equal(res.body.inventorySummary.counts.productionDeployments, 67);
   assert.equal(res.body.inventorySummary.counts.previewDeployments, 1308);
+  assert.equal(res.body.inventorySummary.prDispositions.total, 142);
+  assert.equal(res.body.inventorySummary.prDispositions.exactChangedFileLists, 142);
+  assert.equal(res.body.inventorySummary.branchHeadDispositions.uniqueHeads, 348);
+  assert.equal(res.body.inventorySummary.branchHeadDispositions.diffScopesCaptured, 348);
+  assert.equal(res.body.inventorySummary.capabilityDispositions.total, 33);
+  assert.equal(res.body.inventorySummary.capabilityDispositions.withDisposition, 33);
+  assert.match(res.body.inventorySummary.prDispositions.artifactUrl, /alive-slice0-pr-dispositions-2026-12-24\.json$/);
+  assert.match(res.body.inventorySummary.branchHeadDispositions.artifactUrl, /alive-slice0-branch-head-dispositions-2026-12-24\.json$/);
+  assert.match(res.body.inventorySummary.capabilityDispositions.artifactUrl, /alive-slice0-capability-dispositions-2026-12-24\.json$/);
   assert.deepEqual(res.body.inventorySummary.currentPublicAliasEvidence.customAliases, ["www.lambocityrecords.com", "lambocityrecords.com"]);
   assert.equal(res.body.inventorySummary.currentPublicAliasEvidence.deploymentId, "dpl_8DDRFekhtjbQLjghA2mJxdU47Nhd");
   assert.equal(res.body.inventorySummary.review.openPRDiffListsCompleted, 142);
