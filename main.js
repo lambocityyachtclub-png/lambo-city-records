@@ -1,5 +1,5 @@
-// LAMBO CITY startup: make input and HERO playable before optional world systems load.
-// Optional systems are imported and initialized in small ordered stages to preserve frame time.
+// LAMBO CITY startup: build the first-view city scene before the first rendered frame.
+// Remaining world systems are imported and initialized in small ordered stages to preserve frame time.
 import Engine from "./engine.js";
 import Scene from "./scene.js";
 import Camera from "./camera.js";
@@ -95,8 +95,8 @@ engine.registerSystems({
   performanceMonitor: PerformanceMonitor
 });
 
-// Core startup completes synchronously: keyboard listeners, collision, HERO,
-// camera, renderer, and the animation loop are ready before world add-ons load.
+// The first-view city, waterfront, sky, and lighting are initialized before the
+// animation loop starts. Remaining city systems continue loading in the background.
 engine.init();
 
 window.__lamboCityCoreReady = true;
