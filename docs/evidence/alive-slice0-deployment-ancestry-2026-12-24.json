@@ -8,10 +8,10 @@
     "deploymentRecords": 1375,
     "distinctBranchRefs": 223,
     "branchesWithHeadSha": 223,
-    "branchesPending": 136,
-    "matchedDeploymentCommitShas": 699,
-    "unmatchedDeploymentCommitShas": 635,
-    "branchesProcessed": 87,
+    "branchesPending": 121,
+    "matchedDeploymentCommitShas": 764,
+    "unmatchedDeploymentCommitShas": 570,
+    "branchesProcessed": 102,
     "branchesNeedingMoreHistory": 3,
     "historicalOrDivergedBranches": 0
   },
@@ -3804,8 +3804,7 @@
         "875ad14f10255e8bf79224bb5a905a252c2efe86",
         "f5ef43acbc180d1b3b0dfd71b7cea2079f003728"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "7d7d3e145244fb00155e4bc1791e5a2986320388",
         "327f0113a23d753b4574ab04e4e4547914ed13c0",
         "aef54764ba565e51c0fb7a2447dc8a0c4ee6b904",
@@ -3814,10 +3813,11 @@
         "875ad14f10255e8bf79224bb5a905a252c2efe86",
         "f5ef43acbc180d1b3b0dfd71b7cea2079f003728"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "alive/identity-runtime-adapter-current-main-2026-12-02",
@@ -3834,17 +3834,17 @@
         "97f0b3ae91efbb02d8cd613bdbed81b21faa64d7",
         "e2f79dc3e1b0fc465652791ea80c328f58e873e5"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "a4b7352e6d25efa807c951b908cbb6287580ad70",
         "fd4c16c48fd8826ef968b465af94ab2952d70e0c",
         "97f0b3ae91efbb02d8cd613bdbed81b21faa64d7",
         "e2f79dc3e1b0fc465652791ea80c328f58e873e5"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/lambo-city-signature-checker-craft-2026-12-01",
@@ -3869,8 +3869,7 @@
         "f40a0aacde8e34106c48437d1ebfb97fc62e9b80",
         "5e773981810524e449ccae554c5f6b7cd96f8ac2"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "e9d3d910cbdc04ff876422034a19480c417c8f63",
         "e7b6adf9900391c0488d8a42fcea994ac543a37b",
         "4c9d536a13290ba4c0825b857bb1cc3d4401e6d6",
@@ -3880,10 +3879,11 @@
         "f40a0aacde8e34106c48437d1ebfb97fc62e9b80",
         "5e773981810524e449ccae554c5f6b7cd96f8ac2"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/lambocity-checker-timber-signature",
@@ -3904,8 +3904,7 @@
         "c85ca14ffce0bc8451ba52d6047f400df059e1cb",
         "480a0cca33651a36ac3babe7a3724e323c3f0776"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "2a7938c901cc92fb51bda60309d756780431dfa7",
         "32c902a3cee87e461a99858e84fcdbcc86022494",
         "d3f952abf987a67e2580502a22a5ddf73d0ba597",
@@ -3913,10 +3912,11 @@
         "c85ca14ffce0bc8451ba52d6047f400df059e1cb",
         "480a0cca33651a36ac3babe7a3724e323c3f0776"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/luxury-trunk-showcase-waterfront",
@@ -3933,17 +3933,17 @@
         "c4d27312159f83ad89e613def512c5186b0737b3",
         "7c417a4e50a83b3731f4846777e265d7ff0527a1"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "8fa987472e4b47fc44b8692e73cec4554e2779e4",
         "a729fc13d8c2b8e62d81ded8e3e70312dc5b7722",
         "c4d27312159f83ad89e613def512c5186b0737b3",
         "7c417a4e50a83b3731f4846777e265d7ff0527a1"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/waterfront-storefront-luxury-finish",
@@ -3956,15 +3956,15 @@
         "02f0735e9cf6d7f4f45644c0600706ec0f91df97",
         "f6fd80a607853cdeb4224ef108fa83902caa8944"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "02f0735e9cf6d7f4f45644c0600706ec0f91df97",
         "f6fd80a607853cdeb4224ef108fa83902caa8944"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/premium-ipad-graphics-profile",
@@ -3977,15 +3977,15 @@
         "206b7db5a475792c67e3364db65a69b9a08c62b6",
         "9ecd628650e9d53247aa7d0ea3f083d4f4331f22"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "206b7db5a475792c67e3364db65a69b9a08c62b6",
         "9ecd628650e9d53247aa7d0ea3f083d4f4331f22"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "docs/living-code-smart-code-direction",
@@ -3996,14 +3996,14 @@
       "deploymentCommitShas": [
         "57042e31ab6b30ccc9a181ba8cac97b604f6eace"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "57042e31ab6b30ccc9a181ba8cac97b604f6eace"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/luxury-water-surface-response",
@@ -4014,14 +4014,14 @@
       "deploymentCommitShas": [
         "f30e3d13e36ad970424f29a189969c4147635ec0"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "f30e3d13e36ad970424f29a189969c4147635ec0"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "release/natural-marina-water-current-main",
@@ -4032,14 +4032,14 @@
       "deploymentCommitShas": [
         "19e2ad61030e31a205878bd539e1290afac0bead"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "19e2ad61030e31a205878bd539e1290afac0bead"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "creative/lambo-city-luxury-visual-direction-2026-12-01",
@@ -4052,15 +4052,15 @@
         "e16aedcac2afc0f653213754983031d1431deac8",
         "e0f8b1b0d2afd12ce1dcd12d05362e8359aa55d9"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "e16aedcac2afc0f653213754983031d1431deac8",
         "e0f8b1b0d2afd12ce1dcd12d05362e8359aa55d9"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/convention-center-monumental-luxury",
@@ -4075,16 +4075,16 @@
         "3c691a93871e0b8b094c46857311fad50d0bbf60",
         "289812a2afdb6fa983a4e4d44b742d2137c9e2d2"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "b5e89e1404c91d0b0192935bd1f0fb7677e9b908",
         "3c691a93871e0b8b094c46857311fad50d0bbf60",
         "289812a2afdb6fa983a4e4d44b742d2137c9e2d2"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/hero-fashion-experience-release",
@@ -4129,8 +4129,7 @@
         "2adb3b73feadb9124c2b8dd94bd8381e9eaf1c14",
         "16618fc39b4af2b2ecaef5c4bd018a0eecd087fa"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "90766d763203b7fbdd8542a7db4bd6c6ff81c2d1",
         "432dc464ff48b51fd70741c3d745fb6817eb4d61",
         "752423a7926ff8828db1487474cae72589d00ea0",
@@ -4150,10 +4149,11 @@
         "2adb3b73feadb9124c2b8dd94bd8381e9eaf1c14",
         "16618fc39b4af2b2ecaef5c4bd018a0eecd087fa"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/hero-fashion-experience",
@@ -4172,18 +4172,18 @@
         "c5cd2988f084b8d17339cf1d204699278c7b3321",
         "632d03e613f04c174458a3ccfb76e212e708565d"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "ebb3634a3905abfbbd8e76bd77cbabdcf8e773b5",
         "ab1c2699883d516f06bff956345c0fa2084e17ff",
         "49226d0d9eb886e856acfb08c9d7b395e65f0cc0",
         "c5cd2988f084b8d17339cf1d204699278c7b3321",
         "632d03e613f04c174458a3ccfb76e212e708565d"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "release/natural-marina-water",
@@ -4194,14 +4194,14 @@
       "deploymentCommitShas": [
         "dd698b70deabacdd0083b8c4a0f4c6e4b65ccead"
       ],
-      "matchedCommitShas": [],
-      "missingCommitShas": [
+      "matchedCommitShas": [
         "dd698b70deabacdd0083b8c4a0f4c6e4b65ccead"
       ],
-      "pagesRead": 0,
-      "nextPage": 1,
-      "status": "pending",
-      "nextAction": "Fetch the branch's paginated commit history and match every deployment commit SHA."
+      "missingCommitShas": [],
+      "pagesRead": 1,
+      "nextPage": null,
+      "status": "ancestry-verified",
+      "nextAction": "All deployment commit SHAs found in current named branch history."
     },
     {
       "branch": "feature/luxury-waterfront-cohesion",
