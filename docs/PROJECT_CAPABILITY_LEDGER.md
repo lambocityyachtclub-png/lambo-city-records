@@ -214,7 +214,7 @@ The six-item machine-readable register is `docs/evidence/alive-slice0-conflict-r
 
 - Reconciled functional requirements: **drafted**; Hero review required.
 - PR #299–#309 mapping: **initial capability disposition complete from PR metadata and patches**; exact branch-wide dependency/file comparison and all evidence links still need completion.
-- Capability ledger update: **candidate update prepared**; full repository-wide branch/PR inventory is not yet complete.
+- Capability ledger update: **complete metadata snapshot refreshed**; per-item semantic PR/head review and deployment-to-PR lineage remain incomplete.
 - F02 owner-console discovery proof: **implemented with route-level tests; live owner-session Preview/iPad proof remains outstanding**.
 - F03 conflict register: **five unresolved scopes are enforced at intent-planning/submission time; changed-file authorization remains separate**.
 - No PR merged, no production deployment, no paid AI, no autonomous action.
