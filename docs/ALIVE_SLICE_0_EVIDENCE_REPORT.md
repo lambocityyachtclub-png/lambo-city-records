@@ -11,7 +11,7 @@
 
 The project now has a clear functional map: ALIVE must connect its development system, identity/Companion system, and in-world city behavior. The new master blueprint gives all 33 required capabilities stable ALIVE-F## identifiers. PRs #299–#308 have been mapped to those IDs and assigned a cautious disposition.
 
-GitHub pagination was completed on 2026-12-24: **357 branch refs**, **347 unique branch head SHAs**, and **142 open PRs**. Exact branch names/head SHAs and open-PR metadata are preserved in `docs/evidence/alive-slice0-repository-inventory-2026-12-24.json`. PR descriptions and patches for #299–#308 were inspected. The unique branch histories, all 142 PR capabilities, deployment lineage, and runtime behavior have not yet been exhaustively audited. F01 therefore remains **partial**, not complete.
+GitHub pagination was completed on 2026-12-24: **358 branch refs**, **348 unique branch head SHAs**, and **142 open PRs**. Exact branch names/head SHAs and open-PR metadata are preserved in `docs/evidence/alive-slice0-repository-inventory-2026-12-24.json`. PR descriptions and patches for #299–#308 were inspected. The unique branch histories, all 142 PR capabilities, deployment lineage, and runtime behavior have not yet been exhaustively audited. F01 therefore remains **partial**, not complete.
 
 ## Work performed
 
@@ -54,7 +54,7 @@ No merge, production deployment, alias change, rollback, paid AI, autonomous exe
 
 ### F01 — inventory truth
 
-The December 24 snapshot contains 357 branch refs, 347 unique head SHAs, and 142 open PR metadata entries. The snapshot's own scope note says it is not a full capability-by-capability disposition. Deployment enumeration and lineage are not freshly complete. F01 remains **PARTIAL / BLOCKING**. The ledger's stale top sections have been refreshed inline and explicitly distinguish historical deployment notes from freshly verified deployment state.
+The December 24 snapshot contains 358 branch refs, 347 unique head SHAs, and 142 open PR metadata entries. The snapshot's own scope note says it is not a full capability-by-capability disposition. Deployment enumeration and lineage are not freshly complete. F01 remains **PARTIAL / BLOCKING**. The ledger's stale top sections have been refreshed inline and explicitly distinguish historical deployment notes from freshly verified deployment state.
 
 ### F02 — owner-only discovery candidate
 
@@ -64,7 +64,7 @@ Added an authenticated `GET /api/alive/blueprint` action in `api/alive/[action].
 
 ### F03 — sourced conflict register
 
-Added `docs/evidence/alive-slice0-conflict-register-2026-12-24.json` with six sourced items, affected scopes, cited PR/blueprint evidence, owner decision questions, and options. The refreshed branch/PR count discrepancy is resolved for the dated metadata snapshot only. Five substantive scopes remain blocked pending Hero's decisions or the listed evidence.
+Added `docs/evidence/alive-slice0-conflict-register-2026-12-24.json` with six sourced items, affected scopes, cited PR/blueprint evidence, owner decision questions, and options. The refreshed branch/PR count discrepancy is resolved for the dated metadata snapshot only. Five substantive scopes remain blocked pending Hero's decisions or the listed evidence; their matching intents are now blocked in the Living Contract planner.
 
 **Important enforcement limit:** the register explicitly states that its block entries are not yet wired into the task planner's authorization layer. They are visible owner-review blocks, not machine-enforced denials. Do not claim F03 is fully enforced.
 
@@ -86,10 +86,10 @@ Other exact-head evidence for PR #309: Development Engine Tests passed (run [515
 
 ### Remaining owner gates before final Slice 0 package
 
-1. Complete per-item disposition/provenance/next action for all 142 open PRs and 347 unique branch heads, with per-PR evidence links.
+1. Complete per-item disposition/provenance/next action for all 142 open PRs and 348 unique branch heads, with per-PR evidence links.
 2. Complete Vercel deployment inventory and deployment-to-commit/PR lineage; refresh the inventory snapshot.
 3. Verify F02 in a fresh Preview: owner session succeeds; unauthenticated request returns 401; UI is readable and bounded; no task/source mutation occurs.
-4. Connect F03 blocks to the planner/authorization path and add negative tests, or explicitly decide that the register is a human approval gate only.
+4. Expand F03 beyond explicit intent triggers only if later owner-approved scope requires changed-file authorization; current intent-level negative tests are in place.
 5. Reconcile all stale ledger rows and attach per-PR CI/preview/source evidence, including intermediate failure causes where relevant.
 6. Re-run Change Scope Guard after the PR #309 description correction and wait for follow-up Development Engine Tests to finish.
 7. Create one final draft Slice 0 PR with the exact changed-file list and evidence pack only after these gates are closed or explicitly marked owner-deferred.
