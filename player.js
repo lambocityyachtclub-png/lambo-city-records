@@ -540,6 +540,9 @@ export default {
 
     }
 
+    const startX = player.position.x;
+    const startZ = player.position.z;
+
     const newX =
       player.position.x +
       dx * speed;
@@ -596,6 +599,14 @@ export default {
       player.position.z =
         newZ;
 
+    }
+
+    if (
+      moving &&
+      window.__lamboCityFirstMovementAt == null &&
+      (player.position.x !== startX || player.position.z !== startZ)
+    ) {
+      window.__lamboCityFirstMovementAt = performance.now();
     }
 
     /*

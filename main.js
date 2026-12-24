@@ -93,6 +93,10 @@ engine.registerSystems({
 // camera, renderer, and the animation loop are ready before world add-ons load.
 engine.init();
 
+window.__lamboCityCoreReady = true;
+window.__lamboCityCoreReadyAt = performance.now();
+window.__lamboCityStartupMetrics = { initBySystem: {}, stages: [] };
+
 const startupStages = [
   [
     ["world", () => import("./world.js")],
@@ -219,6 +223,7 @@ async function loadWorldInStages() {
   window.__lamboCityStartupStatus = "loading";
 
   for (let stageIndex = 0; stageIndex < startupStages.length; stageIndex++) {
+    const stageStartedAt = performance.now();
     const stage = startupStages[stageIndex];
     window.__lamboCityStartupProgress = {
       stage: stageIndex + 1,
@@ -258,6 +263,7 @@ async function loadWorldInStages() {
       window.__lamboCityStartupProgress.currentModule = name;
       window.__lamboCityStartupProgress.phase = "initializing";
       if (!failed && system && !engine.failedSystems.has(name)) {
+        const moduleInitStartedAt = performance.now();
         try {
           if (initMode === "sceneContext") system.init(engine.scene, engine.context);
           else if (initMode === "none") system.init();
@@ -265,12 +271,21 @@ async function loadWorldInStages() {
         } catch (error) {
           recordStartupFailure(name, "init", error);
         } finally {
+          window.__lamboCityStartupMetrics.initBySystem[name] = {
+            ms: Number((performance.now() - moduleInitStartedAt).toFixed(1)),
+            stage: stageIndex + 1
+          };
           if (initMode !== null) engine.context.startupPending.delete(name);
         }
       }
       window.__lamboCityStartupProgress.completedModules += 1;
       await yieldToRender();
     }
+    window.__lamboCityStartupMetrics.stages.push({
+      stage: stageIndex + 1,
+      ms: Number((performance.now() - stageStartedAt).toFixed(1)),
+      modules: stage.length
+    });
   }
 
   window.__lamboCityStartupProgress = { stage: startupStages.length, totalStages: startupStages.length, phase: "complete", completed: true };
