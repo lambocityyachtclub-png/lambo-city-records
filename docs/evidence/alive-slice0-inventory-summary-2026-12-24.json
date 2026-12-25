@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-24T20:18:19.343Z",
+  "mainSha": "6134353c9d0e45ca3820db031a094abda682c310",
+  "counts": {
+    "branchRefs": 358,
+    "uniqueBranchHeadShas": 348,
+    "duplicateHeadRefs": 10,
+    "openPullRequests": 142,
+    "vercelDeployments": 1375,
+    "productionDeployments": 67,
+    "previewDeployments": 1308,
+    "readyDeployments": 1039,
+    "canceledDeployments": 331,
+    "queuedDeployments": 4,
+    "buildingDeployments": 1,
+    "unclassifiedDeployments": 0,
+    "deploymentPaginationComplete": true
+  },
+  "review": {
+    "openPRsPendingSemanticReview": 142,
+    "uniqueBranchHeadsPendingReview": 332,
+    "deploymentsPendingLineageReview": 1374,
+    "openPRDiffListsCompleted": 142,
+    "openPRDiffListsPending": 0,
+    "uniqueBranchHeadsCoveredByOpenPrDiff": 139,
+    "unlinkedHeadComparisonsCompleted": 209,
+    "unlinkedHeadComparisonsPending": 0,
+    "deploymentBranchRefsMapped": 1375,
+    "deploymentBranchRefsMissing": 0,
+    "deploymentsCommitMatchesNamedBranchHead": 196,
+    "deploymentsPendingCommitAncestryReview": 1179,
+    "uniqueBranchHeadsWithDisposition": 348,
+    "uniqueBranchHeadsSuperseded": 16,
+    "uniqueBranchHeadDiffScopesCaptured": 348,
+    "uniqueBranchHeadDiffScopesPending": 0,
+    "capabilitiesWithDisposition": 33,
+    "capabilitiesTotal": 33,
+    "prDispositionsComplete": 142,
+    "prDispositionsPending": 0,
+    "deploymentAncestryBranchesProcessed": 132,
+    "deploymentAncestryBranchesPending": 91,
+    "deploymentAncestryBranchesNeedingMoreHistory": 4,
+    "matchedDeploymentCommitShas": 975,
+    "unmatchedDeploymentCommitShas": 359
+  },
+  "limitations": [
+    "All 142 open PRs have exact changed-file lists, base/head provenance, PR/diff/files/check links, conservative dispositions and next actions. Semantic runtime/owner acceptance remains separate.",
+    "All 348 unique branch heads have exact diff scope: 139 linked heads use their open PR diff(s), and 209 unlinked heads were compared to current main. Sixteen heads have no unique commits ahead of main and are labeled superseded; no branch was deleted.",
+    "All 33 ALIVE functional requirements have an explicit conservative disposition, relevant PR/branch/file evidence where available, and a next action. Partial/planned/experimental/code-only/unverified are not release-ready.",
+    "All 1,375 Vercel deployments have branch and commit metadata, target, status, URL, disposition and next action. 642 map to an open PR branch; 196 deployment commits exactly match a named branch head. Commit ancestry remains unverified for 1,179 records.",
+    "Current public production aliases are verified on deployment dpl_8DDRFekhtjbQLjghA2mJxdU47Nhd at commit fc5f224bc0352568c501e1a4416ba1e8f96d17ab. No production alias or deployment was changed.",
+    "GitHub tag inventory remains unverified because the connected read-only GitHub fetch did not permit the tags endpoint.",
+    "No PR/branch closure or deletion, merge, production deployment, paid AI, credential/environment change, or autonomous execution is authorized or performed."
+  ],
+  "currentPublicAliasEvidence": {
+    "verifiedAt": "2026-12-24",
+    "deploymentId": "dpl_8DDRFekhtjbQLjghA2mJxdU47Nhd",
+    "state": "READY",
+    "target": "production",
+    "branch": "release/interaction-manager-candidate-2026-12-20",
+    "commitSha": "fc5f224bc0352568c501e1a4416ba1e8f96d17ab",
+    "customAliases": [
+      "www.lambocityrecords.com",
+      "lambocityrecords.com"
+    ],
+    "additionalVercelAliases": [
+      "lambo-city-records.vercel.app",
+      "lambo-city-records-lambocityyachtclub-2911s-projects.vercel.app",
+      "lambo-city-records-git-3d578b-lambocityyachtclub-2911s-projects.vercel.app"
+    ],
+    "pr309HistoricalDeployment": {
+      "id": "dpl_6eMo3AiXjk9KzpbMRhPdst841PR2",
+      "commitSha": "08c463335de6ea4d12cbffb625714c2b47bc8f23",
+      "customAliases": [],
+      "state": "READY",
+      "target": "production"
+    },
+    "currentMainProductionRecord": {
+      "id": "dpl_FK9KyWgWEbT4spsSyE31Cibx5xF7",
+      "commitSha": "6134353c9d0e45ca3820db031a094abda682c310",
+      "state": "CANCELED",
+      "target": "production"
+    },
+    "source": "Read-only Vercel get_deployment for all three exact IDs; no aliases or deployment settings were changed.",
+    "limitation": "This confirms the current public alias-bearing deployment and separates it from historical PR #309 and canceled main records. It does not select an owner-approved recovery baseline or authorize rollback."
+  },
+  "diffAnalysis": {
+    "codeTouchPullRequests": 117,
+    "codeTouchPullRequestsWithTestFiles": 92,
+    "codeTouchPullRequestsWithoutTestFiles": 25,
+    "distinctBaseBranches": 55,
+    "pullRequestsTargetingMain": 61,
+    "pullRequestsTargetingOtherBranches": 81,
+    "highestOverlapFiles": [
+      {
+        "path": "main.js",
+        "openPullRequests": 25
+      },
+      {
+        "path": "development/engine/developmentSystem.js",
+        "openPullRequests": 19
+      },
+      {
+        "path": ".github/workflows/world-system-checks.yml",
+        "openPullRequests": 17
+      },
+      {
+        "path": "development/tests/developmentSystem.test.js",
+        "openPullRequests": 15
+      },
+      {
+        "path": "engine.js",
+        "openPullRequests": 13
+      },
+      {
+        "path": "performanceMonitor.js",
+        "openPullRequests": 12
+      },
+      {
+        "path": ".github/workflows/development-engine-tests.yml",
+        "openPullRequests": 12
+      },
+      {
+        "path": "alive/index.html",
+        "openPullRequests": 11
+      },
+      {
+        "path": "alive/owner.js",
+        "openPullRequests": 11
+      },
+      {
+        "path": "player.js",
+        "openPullRequests": 10
+      }
+    ],
+    "interpretation": "Path overlap is a review-risk indicator, not proof of conflicting edits. These stacks require exact-head/dependency review; do not merge by PR order.",
+    "documentationOnlyPullRequests": 25,
+    "documentationFilesOutsideDocsDirectory": 3
+  },
+  "prDispositions": {
+    "counts": {
+      "planned": 25,
+      "partial": 1,
+      "experimental": 17,
+      "code-only": 99
+    },
+    "exactChangedFileLists": 142,
+    "total": 142,
+    "artifactUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/alive/slice-0-owner-decision-followup-2026-12-24/docs/evidence/alive-slice0-pr-dispositions-2026-12-24.json"
+  },
+  "branchHeadDispositions": {
+    "counts": {
+      "code-only": 275,
+      "planned": 34,
+      "superseded": 16,
+      "experimental": 22,
+      "partial": 1
+    },
+    "uniqueHeads": 348,
+    "diffScopesCaptured": 348,
+    "artifactUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/alive/slice-0-owner-decision-followup-2026-12-24/docs/evidence/alive-slice0-branch-head-dispositions-2026-12-24.json"
+  },
+  "capabilityDispositions": {
+    "total": 33,
+    "withDisposition": 33,
+    "artifactUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/alive/slice-0-owner-decision-followup-2026-12-24/docs/evidence/alive-slice0-capability-dispositions-2026-12-24.json"
+  },
+  "deploymentAncestryArtifactUrl": "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/alive/slice-0-owner-decision-followup-2026-12-24/docs/evidence/alive-slice0-deployment-ancestry-2026-12-24.json"
+}

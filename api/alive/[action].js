@@ -1,7 +1,10 @@
 import { Pool } from "pg";
+import fs from "node:fs/promises";
+import path from "node:path";
 import { authenticateAliveOwner } from "../../alive/server/ownerAuth.js";
 import { isSameOriginRequest } from "../../alive/server/originPolicy.js";
 import { createHostedAliveControlPlane } from "../../development/runtime/hostedAliveControlPlane.js";
+import { createProjectDiscoveryService } from "../../development/blueprints/projectDiscoveryService.js";
 
 let pool;
 let controlPlane;
@@ -53,7 +56,13 @@ function validationStatus(error) {
 
 export const config = { maxDuration: 30 };
 
-export default async function aliveAction(req, res) {
+export function createAliveActionHandler(options = {}) {
+  const authenticateOwner = options.authenticateOwner || authenticateAliveOwner;
+  const discoveryFactory = options.discoveryFactory || createProjectDiscoveryService;
+  const rootDir = options.rootDir || process.cwd();
+  let projectDiscovery;
+
+  return async function aliveAction(req, res) {
   const method = String(req.method || "GET").toUpperCase();
   if (method !== "GET" && method !== "POST") {
     res.setHeader("Allow", "GET, POST");
@@ -62,7 +71,7 @@ export default async function aliveAction(req, res) {
 
   let owner;
   try {
-    owner = await authenticateAliveOwner(req);
+    owner = await authenticateOwner(req);
   } catch {
     return send(res, 503, { error: "ALIVE owner authentication is unavailable." });
   }
@@ -73,6 +82,30 @@ export default async function aliveAction(req, res) {
   }
 
   const action = getAction(req);
+  if (action === "blueprint" && method === "GET") {
+    try {
+      if (!projectDiscovery) {
+        projectDiscovery = discoveryFactory({ rootDir });
+      }
+      const [report, conflictText, inventorySummaryText] = await Promise.all([
+        projectDiscovery.scan(),
+        fs.readFile(path.join(rootDir, "docs/evidence/alive-slice0-conflict-register-2026-12-24.json"), "utf8"),
+        fs.readFile(path.join(rootDir, "docs/evidence/alive-slice0-inventory-summary-2026-12-24.json"), "utf8")
+      ]);
+      const inventorySummary = JSON.parse(inventorySummaryText);
+      return send(res, 200, {
+        snapshot: projectDiscovery.getSnapshot(),
+        report,
+        conflictRegister: JSON.parse(conflictText),
+        inventorySummary,
+        inventoryArtifactUrl: "https://github.com/lambocityyachtclub-png/lambo-city-records/blob/alive/slice-0-owner-decision-followup-2026-12-24/docs/evidence/alive-slice0-repository-inventory-2026-12-24.json",
+        ownerAuthenticated: true,
+        readOnly: true
+      });
+    } catch {
+      return send(res, 503, { error: "ALIVE blueprint discovery is unavailable." });
+    }
+  }
   if (action === "status" && method === "GET") {
     try {
       const control = getControlPlane();
@@ -194,4 +227,7 @@ export default async function aliveAction(req, res) {
   }
 
   return send(res, 404, { error: "Unknown ALIVE action." });
+  };
 }
+
+export default createAliveActionHandler();

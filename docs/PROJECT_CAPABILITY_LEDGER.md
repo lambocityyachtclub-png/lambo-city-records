@@ -1,35 +1,34 @@
 # LAMBO CITY — Project Capability Ledger
 
-**Audit status:** IN PROGRESS. This is an evidence ledger, not a release approval.  
-**Last updated:** 2026-12-04 (repository activity may display 2026-12-05 UTC).  
-**Repository:** lambocityyachtclub-png/lambo-city-records.
+**Audit status:** IN PROGRESS — Slice 0 interim draft; not an approval or release record.  
+**Last reconciled:** 2026-12-24 (owner decision comment `8027983391`).  
+**Repository:** `lambocityyachtclub-png/lambo-city-records`.  
+**Current main SHA verified in this run:** `6134353c9d0e45ca3820db031a094abda682c310`.
 
 ## 1. Current production and recovery state
 
-**There is currently no owner-approved rollback point identified. Do not treat the live site or commit 08c4633 as the correct recovery point.**
+**No owner-approved rollback point is established by the evidence reviewed here.** The baseline reference in PR #309 is not an owner-approved rollback point and is not a full recovery copy.
 
-- The three public aliases currently resolve to deployment dpl_6eMo3AiXjk9KzpbMRhPdst841PR2, built from commit 08c463335de6ea4d12cbffb625714c2b47bc8f23:
-  - www.lambocityrecords.com
-  - lambocityrecords.com
-  - lambo-city-records.vercel.app
-- The owner explicitly rejected this deployment as the correct rollback point. It is a preserved live snapshot only, not an approved recovery target.
-- Current GitHub main is c35358f0788be4c22d70c4d518018d40ebda2ced. Its application runtime source is unchanged from 08c4633; the intervening main commit is documentation-only.
-- Vercel deployment dpl_B8fh8iGBpvm3NY5EvKpqWoHKqcGZ is a READY production-target build of that documentation-only main commit. It was not assigned to the public aliases and contains no new application runtime.
-- **Production incident:** deployment dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC was created with target=production from integration/complete-project-reconciliation-2026-12-04 at commit 582b1390114ba54b5183cb3f4e7489c0403abc33. The three public aliases were briefly assigned to it even though this was an assistant-generated, unapproved integration branch. That assignment was reversed; all three aliases were verified back on dpl_6eMo3AiXjk9KzpbMRhPdst841PR2. Preserve dpl_Da4q and its branch for investigation, but never treat it as an approved release.
-- safety/approved-pre-walk-of-fame-2026-12-04 points to 08c4633. safety/production-baseline-2026-12-04 points to ccaf7ba. Both are preserved snapshots only; neither is an owner-approved rollback point.
-- The earlier Walk-of-Fame deployment dpl_34WFv77bu6MQFqLVEq3uZaGzan4P is not assigned to the public aliases. Do not reintroduce the stars.
-- No complete, reconciled project candidate has been deployed to the public aliases.
+- **Fresh Vercel alias check (2026-12-24):** deployment `dpl_8DDRFekhtjbQLjghA2mJxdU47Nhd` is `READY`, target `production`, source commit `fc5f224bc0352568c501e1a4416ba1e8f96d17ab` on `release/interaction-manager-candidate-2026-12-20`. Its alias list includes `www.lambocityrecords.com` and `lambocityrecords.com`; this is the currently verified public-alias-bearing production deployment.
+- The later production-target record `dpl_FK9KyWgWEbT4spsSyE31Cibx5xF7` for current `main` SHA `6134353c9d0e45ca3820db031a094abda682c310` is `CANCELED` and carries only generated Git aliases. It did not replace the public aliases.
+- The PR #309 bootstrap reference `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` at source `08c463335de6ea4d12cbffb625714c2b47bc8f23` is `READY` as a production-target record but its current alias list contains only a generated Git alias, not the public custom domains. It is historical reference only.
+- The earlier `dpl_B8fh8iGBpvm3NY5EvKpqWoHKqcGZ` and alias-reassignment incident `dpl_Da4qQLsvwgWM3yZpFujsKpHD6VEC` remain historical investigation records, not release or rollback authorization.
+- Do not reset, promote, reassign aliases, deploy, or roll back based on this ledger. Production state must be freshly reconciled from Vercel before any release decision.
 
-**Release rule:** do not reset, promote, reassign aliases, or deploy a proposed recovery until the capability ledger is complete, the exact candidate has passed its checks, and the owner approves that exact commit.
+## 2. Repository inventory — refreshed metadata snapshot
 
-## 2. Repository inventory
+The inventory artifact `docs/evidence/alive-slice0-repository-inventory-2026-12-24.json` was read from the Slice 0 branch and its internal counts were checked:
 
-- All Git branch-list pages were enumerated: 274 unique branch refs (100 + 100 + 74 + 0).
-- GitHub reports 94 open pull requests.
-- Targeted comparisons have been performed for the major World System, Visual Engine, Studio, ALIVE identity/Companion, dock, stage, and creator branches.
-- The branch-name inventory is exhaustive for the observed repository state. The head-SHA/unique-commit comparison is not yet exhaustive for every branch; relevant branches remain under review.
-- A tag inventory has not been verified. The available GitHub connector does not expose a tag-list operation in this workflow; do not claim tag enumeration is complete.
-- Do not use the earlier 265-branch count or claim the full branch-head audit is complete.
+- **358 branch refs** recorded.
+- **348 unique branch head SHAs** computed from those 358 records.
+- **142 open pull requests** recorded.
+- The JSON contains 358 branch entries, 348 unique head records, 142 open-PR metadata entries, and 1,375 Vercel deployment records. Its scope note explicitly says this is inventory evidence, **not** a complete capability-by-capability disposition of every open PR.
+- The branch and PR metadata snapshot is dated 2026-12-24. It is not a guarantee that refs or PR states remain unchanged after capture; refresh it immediately before final Slice 0 approval.
+- The inventory now assigns every PR, unique head SHA, and deployment a conservative `unverified` disposition, provenance, candidate ALIVE-F labels where supported, and an explicit next action. The 142 PRs are classified by area (26 ALIVE engine, 48 identity/owner, 39 world/visitor, 13 Studio/audio, 13 other, 3 documentation). These are metadata/title-based labels, not semantic approval. Exact diff and unique-head content review, dependency decisions, CI/Preview proof, and active-alias lineage remain outstanding.
+- Vercel deployment enumeration is complete for the captured snapshot: 1,375 records, 67 explicit Production targets and 1,308 explicit Preview targets (1,039 READY, 331 CANCELED, 4 QUEUED, 1 BUILDING). This does not establish current public-alias mapping or complete deployment-to-PR semantic lineage; no target is inferred from null values.
+- A repository tag inventory remains unverified; the connected GitHub fetch operation did not permit the tag-list endpoint in this run.
+
+**F01 status: PARTIAL / BLOCKING.** Every PR, unique branch head, and deployment now has a conservative `unverified` disposition, provenance, provisional ALIVE-F labels where supported, and an explicit next action. Exact-diff semantic review, unlinked-head ancestry/file review, exact-head CI/Preview reconciliation, and deployment-to-PR/current-alias lineage remain open.
 
 ## 3. Current main: runtime-connected work to preserve
 
@@ -67,7 +66,8 @@ These current implementations are the protected runtime base. Older branches mus
 
 ### Gaps verified in current main
 
-- The discovery method exists, but the current /api/alive/[action] endpoint does not expose a blueprint action and the owner console does not yet show the full read-only department scan.
+- The current `main` still lacks the blueprint API/console scan. The isolated Slice 0 follow-up branch adds owner-authenticated `GET /api/alive/blueprint`, the manual scan panel, bounded department/dependency/reachability/missing-reference report, and conflict register rendering. It remains unverified on a live owner-authenticated Preview.
+- The isolated follow-up branch adds owner-authenticated `GET /api/alive/blueprint`, the manual discovery panel, the six-item conflict register, and an owner-only repository inventory summary panel. CI route tests prove 401 before discovery without a verified owner, 200 with a verified-owner test double, bounded read-only response, and 503 fail-closed behavior. Actual BetterAuth cookie authentication and live owner Preview/browser/iPad review remain unverified. Current `main` remains unchanged.
 - playerAccounts.js exists, but current main.js does not register or import it. The current main branch also lacks the profile API route referenced by that module. Treat it as code-only, not a working account system.
 - alive/identity/identityContract.js is a domain contract. It does not itself provide persistent identity storage, account linking, cross-device sync, Companion runtime, or a production identity endpoint.
 - aliveWorldCompanion.js, guestIdentity.js, companionAvatarVisual.js, the identity runtime adapter, and the fuller player identity API are not present in current main.
@@ -152,7 +152,7 @@ These changes are not in current main. They were briefly included in the unappro
 
 ## 11. Required next sequence
 
-1. Finish branch-head and open-PR triage for every relevant capability; record provenance and exact disposition. The 274 branch names and 94 open PRs are not yet fully compared.
+1. Finish branch-head and open-PR triage for every relevant capability; record provenance and exact disposition. Historical audit count only; superseded by the 2026-12-24 paginated snapshot (358 branch refs / 348 unique heads / 142 open PRs).
 2. Reconcile the master city blueprint with current cityMap.js, conferenceCenterDistrict.js, and current runtime registration. Protect the current Convention Center and all approved geography.
 3. Integrate the missing World System capabilities as an opt-in additive layer, beginning with schema/road/access validation and no automatic geometry generation.
 4. Add the safe Visual Engine quality controls as opt-in behavior; test water reflections separately and keep them off by default until iPad measurements pass.
@@ -164,3 +164,64 @@ These changes are not in current main. They were briefly included in the unappro
 10. Obtain owner approval of the exact integrated commit before production deployment. The current live alias and old safety branches are not approved rollback points.
 
 **This ledger is intentionally incomplete where evidence is incomplete. Do not mark the project fully restored until every known unique contribution has an explicit disposition and the owner approves the exact release.**
+
+
+## 12. ALIVE Slice 0 reconciliation — 2026-12-24
+
+**Reconciliation branch:** `alive/slice-0-functional-reconciliation-2026-12-24`  
+**Functional-standard source branch:** `alive/functional-standard-blueprint-2026-12-23`  
+**Functional-standard source commit:** `84e1e2ec0d23f4014afbf527d3f1cde6505f22a2`  
+**PR #309 source head:** `9201136cbc9a174a7d6e116e2e0bde3a9f2b022d`  
+**Scope:** documentation and evidence reconciliation only. No PR was merged or deployed.
+
+### Capability-by-capability PR disposition
+
+| PR | Capability / ALIVE-F## | Evidence state | Slice 0 disposition |
+|---|---|---|---|
+| #299 | Guest-first player identity, optional account claim/sync, Companion appearance and City Phone — F08–F13 | **experimental**. Candidate code and static tests exist on a separate Preview branch; PR description reports automated checks, but that does not establish production runtime integration, cross-device restore, account security, or owner visual acceptance. | **Preserve; reconcile in Slice 2, not merge wholesale.** Separate local guest Companion from server account claims; verify database/auth isolation and runtime wiring; prove candidate approval and Guide/real-Hero boundaries. |
+| #300 | HERO visual identity, stage readability and performance integration — F13, F19, F25, F31, F33 | **experimental**. Procedural HERO visual, three-light stage adjustment, spotlight palette, and regression tests; no sculpted GLB claim. Manual desktop/iPad performance acceptance is still required. | **Preserve as independent visual candidate.** Review exact reference fidelity and stage performance in a full-world Preview; do not combine with other branches before visual approval. |
+| #301 | Yacht Club Coastal Collection 001 runway/fashion direction — F19, F20, F26, F31 | **experimental**. Original palette, woven texture, four runway looks, premium character styling, design brief, and static tests. No manufacturing or sales evidence. | **Preserve as creative candidate.** Keep original LAMBO CITY design language; treat it as presentation/wardrobe work, not a live commerce or property capability. |
+| #302 | Living Fashion World / everyday crowd wardrobe — F18, F19, F20, F31 | **experimental**. Adds varied crowd wardrobe and dock-life styling while retaining documented crowd positions; PR is stacked on #301. | **Preserve stacked dependency; do not merge alone.** Reconcile against #301 and the exact world base; verify crowd count, identity, movement, and full-world appearance before acceptance. |
+| #303 | Creator Studio and recording-software product boundaries — F20, F26, F32 | **planned**. Founder-approved product-contract documentation; no runtime room, license enforcement, checkout, payment, or sale is activated. | **Keep as policy/specification input.** Preserve Floor 2 as the one official Records Studio; dock cabin may be a separate Creator Studio; shared DAW core and separate entitlements remain required. |
+| #304 | Creator Studio source/location and capability audit — F01, F20, F26, F30, F31 | **code-only**. Documentation audit identifies Music Estate (X=-16, Z=-20) as a candidate, Creator Estate as separate Fashion Atelier work, and existing shared DAW; no runtime acceptance. | **Retain as evidence, not a property decision.** Music Estate is only a candidate pending full-world visual review; preserve Creator Estate/Fashion Atelier and existing Floor 2. |
+| #305 | Music Estate Creator Studio room, walkway access, collision, shared DAW entry — F20, F21, F26, F31, F33 | **experimental**. Preview source/tests and endpoint checks are reported; no manual desktop/iPad review, and no account/license gate. | **Preserve for later isolated test.** Do not treat room or location as approved permanently; verify all five estate paths, collision, access, shared DAW, and no Floor 2 changes. |
+| #306 | First-playable startup/frame diagnostics — F31, F33 | **experimental**. Opt-in instrumentation is present on its branch; no target-device measurement report is included in the PR description. | **Preserve as diagnostic candidate.** Require actual before/after iPad and desktop measurements before using it to justify optimization. |
+| #307 | Load base world before optional stage enhancements — F33, F31 | **experimental**. Changes staged startup order and adds base-world-ready metric; no measured device result is claimed. | **Do not accept as a standalone optimization.** Validate complete world parity, stage timing, and all module initialization/error paths against #306's base. |
+| #308 | Render recognizable arrival scene before full world completes — F19, F20, F31, F33 | **experimental**. Changes initial synchronous imports/initialization for world, water, dock, path, sky, and lighting; test additions are source assertions, not a visual proof. | **Hold for full-world regression.** This is the highest-risk startup candidate in the chain because it moves more systems into initial synchronous startup. Verify no duplicate initialization, blank/partial scene, degraded frame time, or missing later systems. |
+| #309 | Living Blueprint, discovery integration, baseline/recovery and Approved Collection foundation — F01–F07, F29–F32 | **partial**. Versioned blueprint and read-only discovery/development wiring exist on branch; Preview guard checks ancestry/file presence, not complete runtime or unchanged file contents. Owner-console scan exposure, complete branch/PR ledger, conflict report, tag immutability, external asset/runtime data recovery, and restore test remain incomplete. | **Use as foundation, not finished ALIVE.** Reconcile into this master standard; keep PR draft/unmerged; strengthen evidence before claiming full recovery or approval capture. |
+
+### PR dependency and stacking notes
+
+- #299 is a separate branch rooted in a Convention Center Preview chain; it is not a clean additive extension of the current #309 baseline.
+- #300 and #301 are separate visual candidates. #302 is explicitly stacked on #301.
+- #303 and #304 are documentation-only candidates on a separate release branch.
+- #305 is a separate Creator Studio implementation branch; #306 is stacked on #305; #307 is stacked on #306; #308 is stacked on #307.
+- #309 targets `main` directly and is not stacked on the #299–#308 Preview chain.
+- These are distinct histories and cannot be safely treated as one merge queue. Any later integration must be file-level and requirement-level, from a named, verified base.
+
+### Conflicts and unresolved evidence
+
+The six-item machine-readable register is `docs/evidence/alive-slice0-conflict-register-2026-12-24.json`. Five unresolved scopes now include explicit blocked intent triggers. `development/contracts/ownerConflictScopeGuard.js` loads and validates the register fail-closed; `livingContractEngine.js` blocks matching intents with `owner_decision_required` before contract planning/submission. Negative tests cover all five scopes. This is intent-level enforcement, not a general changed-file authorization engine; normal path allowlists and review still apply.
+
+1. **Baseline provenance conflict:** PR #303/#304 refer to production commit `fc5f224bc0352568c501e1a4416ba1e8f96d17ab`, while PR #309 records deployment `dpl_6eMo3AiXjk9KzpbMRhPdst841PR2` at `08c463335de6ea4d12cbffb625714c2b47bc8f23`. These are different snapshots. Do not silently equate them or call either an owner-approved rollback point.
+2. **Recovery naming conflict:** PR #300/#305 refer to branch `recovery/owner-approved-production-baseline-2026-12-20`. The branch name is not proof of Hero's approval or full recovery readiness. Verify approval provenance before relying on it.
+3. **Preview evidence gap:** READY status, HTTP 200 for selected files, and source-level assertions do not prove the full city rendered or remained interactive. #305–#308 need actual full-world and device evidence.
+4. **Creator Studio location conflict:** #304 recommends Music Estate; #305 implements it as a Preview candidate. This is not a permanent owner-approved reassignment. Creator Estate/Fashion Atelier work remains separate.
+5. **Identity status conflict:** #299 describes account/profile flows, while the functional standard and existing ledger say identity/authentication must be runtime-proven and owner-scoped. Treat it as experimental until guest entry, account claim, cross-device restore, and denial tests are demonstrated.
+6. **Capability-count gap (metadata reconciled for 2026-12-24 snapshot):** the functional standard's 355 branch refs / 141 open PRs is a dated source statement. The refreshed snapshot records 358 branch refs, 348 unique head SHAs, and 142 open PRs. The count discrepancy is resolved for that snapshot only; per-item dispositions and deployment lineage remain incomplete.
+
+### Slice 0 exit status
+
+- Reconciled functional requirements: **drafted**; Hero review required.
+- PR #299–#309 mapping: **initial capability disposition complete from PR metadata and patches**; exact branch-wide dependency/file comparison and all evidence links still need completion.
+- Capability ledger update: **complete metadata snapshot refreshed**; per-item semantic PR/head review and deployment-to-PR lineage remain incomplete.
+- F02 owner-console discovery proof: **implemented with route-level tests; live owner-session Preview/iPad proof remains outstanding**.
+- F03 conflict register: **five unresolved scopes are enforced at intent-planning/submission time; changed-file authorization remains separate**.
+- No PR merged, no production deployment, no paid AI, no autonomous action.
+
+
+### Live repository inventory snapshot
+
+A fresh paginated GitHub API read on 2026-12-24 returned **358 branch refs**, **348 unique branch head SHAs**, **142 open pull requests**, and 1,375 Vercel deployment records. The earlier functional-standard counts (355 branches / 141 open PRs) are therefore dated and no longer current. The exact branch names/head SHAs and open-PR metadata are preserved in `docs/evidence/alive-slice0-repository-inventory-2026-12-24.json`.
+
+This completes the paginated inventory count and metadata disposition/provenance/next-action labeling. It does not complete exact-diff semantic review, unique-head ancestry/file review, CI/Preview evidence, or deployment-to-PR/current-alias lineage. F01 remains **partial** until those reviews are complete.
