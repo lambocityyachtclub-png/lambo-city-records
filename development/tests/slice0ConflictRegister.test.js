@@ -46,6 +46,7 @@ test("Slice 0 inventory labels every PR, branch head, deployment and capability 
   assert.equal(inventory.counts.deploymentPaginationComplete, true);
   assert.equal(inventory.branches.length, 358);
   assert.equal(inventory.branchHeads.length, 348);
+  assert.equal(inventory.branchHeads.filter(item => item.sha !== inventory.mainSha).length, 347);
   assert.equal(inventory.openPullRequests.length, 142);
   assert.equal(inventory.counts.prChangedFileListsCompleted, 142);
   assert.equal(inventory.counts.prChangedFileListsPending, 0);
