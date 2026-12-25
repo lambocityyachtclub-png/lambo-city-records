@@ -64,7 +64,12 @@ test("Slice 0 inventory labels every PR, branch head, deployment and capability 
   ));
   assert.ok(inventory.branchHeads.every(item => typeof item.sha === "string" && typeof item.commitUrl === "string" && typeof item.nextAction === "string"));
   assert.equal(inventory.branchHeads.filter(item => item.changedFilesStatus === "covered-by-complete-open-pr-diff").length, 139);
-  assert.equal(inventory.branchHeads.filter(item => item.changedFilesStatus === "unverified-no-open-pr-diff").length, 209);
+  assert.equal(inventory.branchHeads.filter(item => item.changedFilesStatus === "unverified-no-open-pr-diff").length, 87);
+  assert.equal(inventory.branchHeads.filter(item => item.changedFilesStatus === "complete").length, 122);
+  assert.equal(
+    inventory.branchHeads.filter(item => item.changedFilesStatus !== "covered-by-complete-open-pr-diff").length,
+    inventory.counts.unlinkedHeadComparisonsCompleted
+  );
   assert.equal(inventory.branchHeads.find(item => item.sha === inventory.mainSha).disposition, "superseded");
   assert.equal(inventory.branchHeads.find(item => item.sha === inventory.currentPublicAliasEvidence.commitSha).disposition, "runtime-connected");
   assert.ok(inventory.deployments.every(item =>
@@ -102,6 +107,10 @@ test("small owner inventory summary is consistent with the full evidence artifac
   assert.equal(summary.review.openPRsPendingSemanticReview, 142);
   assert.equal(summary.review.uniqueBranchHeadsPendingReview, 332);
   assert.equal(summary.review.deploymentsPendingLineageReview, 1374);
-  assert.equal(summary.review.deploymentAncestryBranchesProcessed, 87);
-  assert.equal(summary.review.deploymentAncestryBranchesPending, 136);
+  assert.equal(summary.review.deploymentAncestryBranchesProcessed, 132);
+  assert.equal(summary.review.deploymentAncestryBranchesPending, 91);
+  assert.equal(
+    summary.review.deploymentAncestryBranchesProcessed + summary.review.deploymentAncestryBranchesPending,
+    inventory.counts.deploymentBranchRefs
+  );
 });
