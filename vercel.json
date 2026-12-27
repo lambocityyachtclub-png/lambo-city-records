@@ -20,6 +20,10 @@
     "api/alive/identity.js": {
       "includeFiles": "{server/**/*,alive/identity/**/*,package.json}",
       "maxDuration": 30
+    },
+    "api/player/providers.js": {
+      "includeFiles": "{server/**/*,package.json}",
+      "maxDuration": 15
     }
   }
 }
