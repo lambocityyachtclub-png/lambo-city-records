@@ -119,6 +119,37 @@ async function showSignedIn(user) {
   window.dispatchEvent(new Event("lc-player-account-connected"));
   const profileData = await api("/api/player/profile").catch(() => null);
   const profile = profileData?.profile;
+  let companionIdentity = null;
+  try {
+    const { loadGuestIdentity } = await import("./alive/identity/guestIdentity.js");
+    const guest = loadGuestIdentity();
+    if (guest?.companion) {
+      const identityId = "guest-" + String(guest.guestId).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 100);
+      const synced = await api("/api/alive/identity", {
+        method: "PUT",
+        body: JSON.stringify({
+          identityId,
+          displayName: guest.companion.displayName,
+          characterForm: guest.companion.characterForm,
+          appearanceProfile: guest.companion.appearanceProfile,
+          personality: guest.companion.personality
+        })
+      });
+      companionIdentity = synced.identity || null;
+    } else {
+      const saved = await api("/api/alive/identity");
+      companionIdentity = saved.identity || null;
+    }
+    window.__alivePersonalIdentity = companionIdentity;
+    window.dispatchEvent(new CustomEvent("lc-alive-identity-ready", {
+      detail: { ownerId: user.id, identity: companionIdentity }
+    }));
+  } catch (error) {
+    window.dispatchEvent(new CustomEvent("lc-alive-identity-sync-error", {
+      detail: { ownerId: user.id, message: error?.message || "Companion sync is not available yet." }
+    }));
+    console.warn("[ALIVE] Companion account sync is not ready:", error?.message || "unknown error");
+  }
   const client = await getAuthClient();
   const [accountsResult, passkeysResult] = await Promise.all([
     client.listAccounts().catch(() => ({ data: [] })),
