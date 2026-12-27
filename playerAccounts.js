@@ -1,11 +1,14 @@
 const AUTH_CLIENT_URL = "https://esm.sh/better-auth@1.7.23/client";
-const PASSKEY_CLIENT_URL = "https://esm.sh/@better-auth/passkey@1.7.22/client";
+const PASSKEY_CLIENT_URL = "https://esm.sh/@better-auth/passkey@1.7.23/client";
 const EMAIL_OTP_CLIENT_URL = "https://esm.sh/better-auth@1.7.23/client/plugins";
 
 let authClientPromise;
 let modal;
 let statusNode;
 let activeUser = null;
+let playerAccountModuleInitialized = false;
+let playerSessionPromise = null;
+let availableProviders = { google: false, apple: false, email: false };
 
 async function getAuthClient() {
   if (!authClientPromise) {
@@ -15,7 +18,7 @@ async function getAuthClient() {
       import(EMAIL_OTP_CLIENT_URL)
     ]).then(([core, passkey, email]) => core.createAuthClient({
       baseURL: window.location.origin,
-      plugins: [passkey.passkeyClient(), email.emailOTPClient()]
+      plugins: [passkey.passkeyClient(), email.emailOTPClient(), email.anonymousClient()]
     }));
   }
   return authClientPromise;
@@ -39,6 +42,44 @@ async function api(path, options = {}) {
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(payload.error || "Something went wrong. Please try again.");
   return payload;
+}
+
+function publishPlayerIdentity(user, profile, isSecured = false) {
+  if (!user?.id) return null;
+  const identity = {
+    id: user.id,
+    username: profile?.username || user.name || "LAMBO CITY PLAYER",
+    isAnonymous: user.isAnonymous === true,
+    isSecured: isSecured === true || user.isAnonymous !== true,
+    email: user.isAnonymous === true ? null : (user.email || null),
+    profile: profile || null
+  };
+  window.__lamboCityPlayerIdentity = identity;
+  window.dispatchEvent(new CustomEvent("lc-player-identity-ready", { detail: identity }));
+  return identity;
+}
+
+function ensurePlayerSession() {
+  if (!playerSessionPromise) {
+    playerSessionPromise = (async () => {
+      const client = await getAuthClient();
+      let session = await client.getSession();
+      if (!session.data?.user) {
+        const guest = await client.signIn.anonymous();
+        if (guest?.error) throw new Error(guest.error.message || "Your player identity could not be started.");
+        session = await client.getSession();
+      }
+      const user = session.data?.user;
+      if (!user?.id) throw new Error("Your player identity could not be loaded.");
+      const profileData = await api("/api/player/profile");
+      publishPlayerIdentity(user, profileData.profile);
+      return { user, profile: profileData.profile };
+    })().catch(error => {
+      playerSessionPromise = null;
+      throw error;
+    });
+  }
+  return playerSessionPromise;
 }
 
 function makeButton(label, action, primary = false) {
@@ -74,8 +115,51 @@ function closeModal() {
 
 async function showSignedIn(user) {
   activeUser = user;
+  window.__aliveAccountConnected = true;
+  window.dispatchEvent(new Event("lc-player-account-connected"));
   const profileData = await api("/api/player/profile").catch(() => null);
   const profile = profileData?.profile;
+  let companionIdentity = null;
+  try {
+    const { loadGuestIdentity } = await import("./alive/identity/guestIdentity.js");
+    const guest = loadGuestIdentity();
+    if (guest?.companion) {
+      const identityId = "guest-" + String(guest.guestId).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 100);
+      const synced = await api("/api/alive/identity", {
+        method: "PUT",
+        body: JSON.stringify({
+          identityId,
+          displayName: guest.companion.displayName,
+          characterForm: guest.companion.characterForm,
+          appearanceProfile: guest.companion.appearanceProfile,
+          personality: guest.companion.personality
+        })
+      });
+      companionIdentity = synced.identity || null;
+    } else {
+      const saved = await api("/api/alive/identity");
+      companionIdentity = saved.identity || null;
+    }
+    window.__alivePersonalIdentity = companionIdentity;
+    window.dispatchEvent(new CustomEvent("lc-alive-identity-ready", {
+      detail: { ownerId: user.id, identity: companionIdentity }
+    }));
+  } catch (error) {
+    window.dispatchEvent(new CustomEvent("lc-alive-identity-sync-error", {
+      detail: { ownerId: user.id, message: error?.message || "Companion sync is not available yet." }
+    }));
+    console.warn("[ALIVE] Companion account sync is not ready:", error?.message || "unknown error");
+  }
+  const client = await getAuthClient();
+  const [accountsResult, passkeysResult] = await Promise.all([
+    client.listAccounts().catch(() => ({ data: [] })),
+    client.passkey.listUserPasskeys().catch(() => ({ data: [] }))
+  ]);
+  const linked = new Set((accountsResult.data || []).map(account => account.providerId));
+  const hasPasskey = Array.isArray(passkeysResult.data) && passkeysResult.data.length > 0;
+  const hasSocialProvider = linked.has("google") || linked.has("apple");
+  const isSecured = !user.isAnonymous || hasPasskey || hasSocialProvider;
+  publishPlayerIdentity(user, profile, isSecured);
   const panel = modal?.querySelector("[data-account-content]");
   if (!panel) return;
 
@@ -87,22 +171,212 @@ async function showSignedIn(user) {
   identity.textContent = profile?.username || user.name || user.email;
   identity.style.cssText = "font-size:22px;font-weight:700;color:#fff;margin-bottom:4px;overflow-wrap:anywhere;";
   const email = document.createElement("div");
-  email.textContent = user.email || "";
+  email.textContent = user.isAnonymous || !user.email || user.email.endsWith("@apple.placeholder.invalid") ? "" : user.email;
   email.style.cssText = "font-size:12px;color:#aaa;margin-bottom:16px;";
   const description = document.createElement("p");
   description.textContent = "Your LAMBO CITY identity is connected. Your account can carry your profile and messages across supported devices.";
+  description.textContent = user.isAnonymous && !isSecured
+    ? "Your player already exists in LAMBO CITY. Your character and profile are saved as a guest account on this device. Add a passkey or connect a sign-in provider to protect this same player identity."
+    : "Your LAMBO CITY identity has a secure sign-in method. Your universal player passport is separate from verified Yacht Club membership and its member-only Boarding Pass.";
   description.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 16px;";
+  const passportButton = makeButton("VIEW MY PLAYER PASSPORT", async () => {
+    try {
+      const { openYachtClubPassport } = await import("./yachtClubPassportExperience.js");
+      openYachtClubPassport({ displayName: profile?.username || user.name || "LAMBO CITY PLAYER", avatarImage: (profile?.avatarImages || profile?.avatar_images || [])[0] || "", isSecured });
+    } catch (error) {
+      setStatus(error.message || "The passport preview could not be opened.", true);
+    }
+  }, true);
+  passportButton.style.marginBottom = "10px";
+  const profileButton = makeButton("VIEW MY CHARACTER PROFILE", async () => {
+    try {
+      const { openPlayerProfile } = await import("./playerProfilePhoneExperience.js");
+      openPlayerProfile({
+        username: profile?.username || user.name || "LAMBO CITY PLAYER",
+        bio: profile?.bio || "",
+        avatarImages: Array.isArray(profile?.avatarImages) ? profile.avatarImages : (Array.isArray(profile?.avatar_images) ? profile.avatar_images : []),
+        isSelf: true
+      });
+    } catch (error) {
+      setStatus(error.message || "Your profile could not be opened.", true);
+    }
+  });
+  profileButton.style.marginBottom = "10px";
+  const phoneButton = makeButton("OPEN MY LAMBO CITY PHONE", async () => {
+    try {
+      const { openLamboPhone } = await import("./playerProfilePhoneExperience.js");
+      openLamboPhone({
+        username: profile?.username || user.name || "LAMBO CITY PLAYER",
+        bio: profile?.bio || "",
+        avatarImages: Array.isArray(profile?.avatarImages) ? profile.avatarImages : (Array.isArray(profile?.avatar_images) ? profile.avatar_images : []),
+        isSelf: true
+      });
+    } catch (error) {
+      setStatus(error.message || "Your city phone could not be opened.", true);
+    }
+  });
+  phoneButton.style.marginBottom = "10px";
+
+  const editProfile = makeButton("EDIT MY PLAYER PROFILE", () => {
+    panel.replaceChildren();
+    const editTitle = document.createElement("div");
+    editTitle.textContent = "YOUR PLAYER PROFILE";
+    editTitle.style.cssText = "color:#e4c47f;font-size:11px;letter-spacing:2px;margin-bottom:12px;";
+    const username = makeInput("Your city username", "text", profile?.username || "PLAYER");
+    const bioInput = document.createElement("textarea");
+    bioInput.value = profile?.bio || "";
+    bioInput.maxLength = 280;
+    bioInput.placeholder = "A little about you (optional)";
+    bioInput.style.cssText = "width:100%;min-height:86px;box-sizing:border-box;background:#100d18;border:1px solid rgba(218,190,130,.3);border-radius:9px;color:#fff;padding:13px 12px;font:13px/1.5 Arial,sans-serif;resize:vertical;margin-top:10px;";
+    const save = makeButton("SAVE MY PLAYER PROFILE", async () => {
+      try {
+        setStatus("SAVING YOUR PLAYER PROFILE...");
+        const images = profile?.avatar_images || profile?.avatarImages || [];
+        await api("/api/player/profile", {
+          method: "PUT",
+          body: JSON.stringify({ username: username.value.trim(), bio: bioInput.value, avatarImages: images })
+        });
+        const current = await client.getSession();
+        await showSignedIn(current.data?.user || user);
+      } catch (error) {
+        setStatus(error.message || "Your profile could not be saved.", true);
+      }
+    }, true);
+    const back = makeButton("BACK TO MY ACCOUNT", () => showSignedIn(user));
+    panel.append(editTitle, username, bioInput, save, back);
+    setStatus("YOUR PROFILE BELONGS TO THIS PLAYER CHARACTER.");
+  });
+  editProfile.style.marginBottom = "10px";
   const signOut = makeButton("SIGN OUT", async () => {
     try {
       const client = await getAuthClient();
       await client.signOut();
       activeUser = null;
+      window.__aliveAccountConnected = false;
+      window.dispatchEvent(new Event("lc-player-account-disconnected"));
       renderSignIn();
     } catch (error) {
       setStatus(error.message, true);
     }
   });
-  panel.append(heading, identity, email, description, signOut);
+  const linkButtons = [];
+  const addPasskey = makeButton(hasPasskey ? "ADD ANOTHER PASSKEY" : "SAVE THIS DEVICE WITH A PASSKEY", async () => {
+    try {
+      setStatus("FOLLOW THE SECURE PASSKEY PROMPT ON YOUR DEVICE...");
+      const result = await client.passkey.addPasskey({
+        name: "LAMBO CITY player account",
+        authenticatorAttachment: "platform"
+      });
+      if (result.error) throw new Error(result.error.message || "A passkey could not be saved.");
+      const current = await client.getSession();
+      await showSignedIn(current.data?.user || user);
+      setStatus("PASSKEY SAVED. YOUR EXISTING PLAYER IS NOW PROTECTED BY THIS SIGN-IN METHOD.");
+    } catch (error) {
+      setStatus(error.message, true);
+    }
+  });
+  for (const [provider, label] of [["google", "LINK GOOGLE TO THIS ACCOUNT"], ["apple", "LINK APPLE TO THIS ACCOUNT"]]) {
+    if (availableProviders[provider] && !linked.has(provider)) {
+      linkButtons.push(makeButton(label, async () => {
+        try {
+          setStatus("CONNECTING THIS SIGN-IN TO YOUR PLAYER ACCOUNT...");
+          const result = await client.linkSocial({ provider, callbackURL: window.location.href });
+          if (result?.error) throw new Error(result.error.message || "This sign-in could not be linked.");
+          setStatus("CONFIRM THE LINK IN THE SECURE SIGN-IN WINDOW...");
+        } catch (error) {
+          setStatus(error.message, true);
+        }
+      }));
+    }
+  }
+  if (user.isAnonymous && availableProviders.email) {
+    const divider = document.createElement("div");
+    divider.textContent = "SECURE THIS PLAYER WITH EMAIL";
+    divider.style.cssText = "text-align:center;color:#d8c28e;font-size:9px;letter-spacing:1.5px;margin:18px 0 10px;";
+    const claimEmail = makeInput("Your email address", "email");
+    const claimCode = makeInput("6-digit email code");
+    claimCode.inputMode = "numeric";
+    claimCode.maxLength = 6;
+    claimCode.style.display = "none";
+    const sendClaimCode = makeButton("SEND SECURE CODE", async () => {
+      const cleanEmail = claimEmail.value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        setStatus("Enter a valid email address.", true);
+        return;
+      }
+      try {
+        setStatus("SENDING YOUR SECURE CODE...");
+        const result = await client.emailOtp.sendVerificationOtp({ email: cleanEmail, type: "sign-in" });
+        if (result.error) throw new Error(result.error.message || "The email code could not be sent.");
+        claimCode.style.display = "block";
+        verifyClaim.style.display = "block";
+        setStatus("Check your email. Your existing player will be linked after verification.");
+      } catch (error) { setStatus(error.message, true); }
+    });
+    const verifyClaim = makeButton("VERIFY & SECURE MY PLAYER", async () => {
+      const otp = claimCode.value.trim();
+      if (!/^\d{6}$/.test(otp)) { setStatus("Enter the 6-digit code.", true); return; }
+      try {
+        setStatus("LINKING YOUR EXISTING PLAYER TO YOUR EMAIL...");
+        const result = await client.signIn.emailOtp({ email: claimEmail.value.trim().toLowerCase(), otp, name: profile?.username || user.name });
+        if (result.error) throw new Error(result.error.message || "Your player could not be secured.");
+        const current = await client.getSession();
+        await showSignedIn(current.data?.user || result.data?.user);
+      } catch (error) { setStatus(error.message, true); }
+    }, true);
+    verifyClaim.style.display = "none";
+    panel.append(divider, claimEmail, sendClaimCode, claimCode, verifyClaim);
+  }
+
+  if (user.isAnonymous) {
+    const recoverDivider = document.createElement("div");
+    recoverDivider.textContent = "ALREADY HAVE A PLAYER ACCOUNT?";
+    recoverDivider.style.cssText = "text-align:center;color:#d8c28e;font-size:9px;letter-spacing:1.5px;margin:18px 0 10px;";
+    const recoverPlayer = makeButton("RECOVER MY EXISTING PLAYER WITH A PASSKEY", async () => {
+      try {
+        setStatus("FOLLOW THE PASSKEY PROMPT TO RECOVER YOUR EXISTING PLAYER...");
+        const result = await client.signIn.passkey();
+        if (result.error) throw new Error(result.error.message || "Your existing player could not be recovered.");
+        const session = await client.getSession();
+        if (!session.data?.user) throw new Error("Your passkey was accepted, but your player session could not be loaded.");
+        await showSignedIn(session.data.user);
+        setStatus("WELCOME BACK. YOUR EXISTING PLAYER PROFILE HAS BEEN RESTORED.");
+      } catch (error) {
+        setStatus(error.message || "Passkey recovery could not be completed. Your current guest player is still available.", true);
+      }
+    }, true);
+    const claimNote = document.createElement("div");
+    claimNote.textContent = "Your guest player remains available on this device. If you already secured a player on another device, use the passkey option above to return to that existing identity.";
+    claimNote.style.cssText = "padding:12px;border:1px solid rgba(218,190,130,.25);border-radius:10px;color:#d8c28e;font-size:11px;line-height:1.6;margin-top:12px;";
+    panel.append(recoverDivider, recoverPlayer, claimNote);
+  }
+  if (!profile) {
+    const setupLabel = document.createElement("div");
+    setupLabel.textContent = "CHOOSE YOUR CITY USERNAME";
+    setupLabel.style.cssText = "color:#e4c47f;font-size:10px;letter-spacing:1.5px;margin:8px 0;";
+    const username = makeInput("3–20 letters, numbers, or underscores", "text", "HERO");
+    const saveProfile = makeButton("SAVE MY PLAYER PROFILE", async () => {
+      const cleanName = username.value.trim();
+      if (!/^[a-zA-Z0-9_]{3,20}$/.test(cleanName)) {
+        setStatus("Choose a username with 3–20 letters, numbers, or underscores.", true);
+        return;
+      }
+      try {
+        await api("/api/player/profile", {
+          method: "PUT",
+          body: JSON.stringify({ username: cleanName, avatarImages: [], bio: "" })
+        });
+        const session = await client.getSession();
+        await showSignedIn(session.data?.user || user);
+      } catch (error) {
+        setStatus(error.message, true);
+      }
+    }, true);
+    panel.append(heading, identity, email, description, setupLabel, username, saveProfile, addPasskey, ...linkButtons, signOut);
+  } else {
+    panel.append(heading, identity, email, description, passportButton, profileButton, phoneButton, editProfile, addPasskey, ...linkButtons);
+    if (!user.isAnonymous) panel.append(signOut);
+  }
   setStatus("ACCOUNT CONNECTED");
 }
 
@@ -112,85 +386,99 @@ function renderSignIn() {
   panel.replaceChildren();
 
   const intro = document.createElement("p");
-  intro.textContent = "Create your LAMBO CITY identity with your email and a device passkey. No traditional password is needed.";
-  intro.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 14px;";
+  intro.textContent = "Choose how you want to enter LAMBO CITY. Your player identity stays separate from HERO and private ALIVE Owner access.";
+  intro.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 16px;";
+  panel.append(intro);
 
-  const username = makeInput("Choose a username (3–20 characters)");
-  const email = makeInput("Your email address", "email");
-  const code = makeInput("6-digit email code");
-  code.inputMode = "numeric";
-  code.maxLength = 6;
-  code.style.display = "none";
-
-  const sendCode = makeButton("SEND EMAIL CODE", async () => {
-    const cleanEmail = email.value.trim().toLowerCase();
-    const cleanName = username.value.trim();
-    if (!/^[a-zA-Z0-9_]{3,20}$/.test(cleanName)) {
-      setStatus("Choose a username with 3–20 letters, numbers, or underscores.", true);
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-      setStatus("Enter a valid email address.", true);
-      return;
-    }
+  const guestEntry = makeButton("CONTINUE AS GUEST", async () => {
     try {
-      setStatus("SENDING YOUR SECURE CODE...");
+      setStatus("STARTING YOUR PLAYER IDENTITY...");
+      const guest = await ensurePlayerSession();
+      await showSignedIn(guest.user);
+      setStatus("YOUR PLAYER IS READY. YOU CAN PLAY WITHOUT CREATING AN ACCOUNT.");
+    } catch (error) {
+      setStatus(error.message || "Guest entry could not start. Please try again.", true);
+    }
+  }, true);
+  guestEntry.style.marginBottom = "12px";
+  panel.append(guestEntry);
+
+  const providerButton = (provider, label) => makeButton(label, async () => {
+    try {
+      setStatus("CONNECTING SECURELY...");
       const client = await getAuthClient();
-      const result = await client.emailOtp.sendVerificationOtp({
-        email: cleanEmail,
-        type: "sign-in"
+      const result = await client.signIn.social({
+        provider,
+        callbackURL: window.location.href
       });
-      if (result.error) throw new Error(result.error.message || "The email code could not be sent.");
-      code.style.display = "block";
-      verifyCode.style.display = "block";
-      setStatus("Check your email. The code expires in five minutes.");
+      if (result?.error) throw new Error(result.error.message || "Sign-in could not be started.");
+      setStatus("CONTINUE IN THE SECURE SIGN-IN WINDOW...");
     } catch (error) {
       setStatus(error.message, true);
     }
   }, true);
 
-  const verifyCode = makeButton("VERIFY EMAIL & CREATE PASSKEY", async () => {
-    const cleanEmail = email.value.trim().toLowerCase();
-    const cleanName = username.value.trim();
-    const otp = code.value.trim();
-    if (!/^\d{6}$/.test(otp)) {
-      setStatus("Enter the 6-digit code from your email.", true);
-      return;
-    }
-    try {
-      setStatus("VERIFYING YOUR EMAIL...");
-      const client = await getAuthClient();
-      const result = await client.signIn.emailOtp({
-        email: cleanEmail,
-        otp,
-        name: cleanName
-      });
-      if (result.error) throw new Error(result.error.message || "Email verification failed.");
+  if (availableProviders.google) panel.append(providerButton("google", "CONTINUE WITH GOOGLE"));
+  if (availableProviders.apple) panel.append(providerButton("apple", "CONTINUE WITH APPLE"));
 
-      setStatus("NOW CREATE YOUR DEVICE PASSKEY...");
-      const passkeyResult = await client.passkey.addPasskey({
-        name: "LAMBO CITY Passkey"
-      });
-      if (passkeyResult.error) {
-        throw new Error(passkeyResult.error.message || "Passkey setup was not completed.");
+  if (!availableProviders.google && !availableProviders.apple) {
+    const waiting = document.createElement("div");
+    waiting.textContent = "Google and Apple sign-in are being connected. This Preview is ready for provider credentials; no account needs to be created yet.";
+    waiting.style.cssText = "padding:14px;border:1px solid rgba(218,190,130,.25);border-radius:10px;color:#d8c28e;font-size:12px;line-height:1.6;";
+    panel.append(waiting);
+  }
+
+  if (availableProviders.email) {
+    const divider = document.createElement("div");
+    divider.textContent = "OR USE EMAIL";
+    divider.style.cssText = "text-align:center;color:#8e887e;font-size:9px;letter-spacing:1.5px;margin:18px 0 10px;";
+    const email = makeInput("Your email address", "email");
+    const code = makeInput("6-digit email code");
+    code.inputMode = "numeric";
+    code.maxLength = 6;
+    code.style.display = "none";
+    const sendCode = makeButton("SEND EMAIL CODE", async () => {
+      const cleanEmail = email.value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        setStatus("Enter a valid email address.", true);
+        return;
       }
-
-      await api("/api/player/profile", {
-        method: "PUT",
-        body: JSON.stringify({ username: cleanName, avatarImages: [], bio: "" })
-      });
-      const session = await client.getSession();
-      await showSignedIn(session.data?.user || result.data?.user || { name: cleanName, email: cleanEmail });
-    } catch (error) {
-      setStatus(error.message, true);
-    }
-  }, true);
-  verifyCode.style.display = "none";
+      try {
+        setStatus("SENDING YOUR SECURE CODE...");
+        const client = await getAuthClient();
+        const result = await client.emailOtp.sendVerificationOtp({ email: cleanEmail, type: "sign-in" });
+        if (result.error) throw new Error(result.error.message || "The email code could not be sent.");
+        code.style.display = "block";
+        verifyCode.style.display = "block";
+        setStatus("Check your email. The code expires in five minutes.");
+      } catch (error) {
+        setStatus(error.message, true);
+      }
+    });
+    const verifyCode = makeButton("VERIFY EMAIL & SIGN IN", async () => {
+      const otp = code.value.trim();
+      if (!/^\d{6}$/.test(otp)) {
+        setStatus("Enter the 6-digit code from your email.", true);
+        return;
+      }
+      try {
+        setStatus("VERIFYING YOUR EMAIL...");
+        const client = await getAuthClient();
+        const result = await client.signIn.emailOtp({ email: email.value.trim().toLowerCase(), otp });
+        if (result.error) throw new Error(result.error.message || "Email verification failed.");
+        const session = await client.getSession();
+        await showSignedIn(session.data?.user || result.data?.user);
+      } catch (error) {
+        setStatus(error.message, true);
+      }
+    }, true);
+    verifyCode.style.display = "none";
+    panel.append(divider, email, sendCode, code, verifyCode);
+  }
 
   const divider = document.createElement("div");
   divider.textContent = "ALREADY HAVE AN ACCOUNT?";
   divider.style.cssText = "text-align:center;color:#8e887e;font-size:9px;letter-spacing:1.5px;margin:18px 0 10px;";
-
   const passkeySignIn = makeButton("SIGN IN WITH PASSKEY", async () => {
     try {
       setStatus("FOLLOW THE PASSKEY PROMPT ON YOUR DEVICE...");
@@ -204,10 +492,8 @@ function renderSignIn() {
       setStatus(error.message, true);
     }
   });
-
-  panel.append(intro, username, email, sendCode, code, verifyCode, divider, passkeySignIn);
+  panel.append(divider, passkeySignIn);
 }
-
 function openModal() {
   if (modal) return;
   modal = document.createElement("div");
@@ -236,20 +522,29 @@ function openModal() {
   });
   document.body.appendChild(modal);
 
-  getAuthClient()
-    .then(client => client.getSession())
-    .then(result => {
-      if (result.data?.user) showSignedIn(result.data.user);
-      else renderSignIn();
+  fetch("/api/player/providers", { credentials: "same-origin", cache: "no-store" })
+    .then(response => response.ok ? response.json() : {})
+    .then(providers => { availableProviders = { google: !!providers.google, apple: !!providers.apple, email: !!providers.email }; return getAuthClient(); })
+    .then(async client => {
+      const result = await client.getSession();
+      if (result.data?.user) return result.data.user;
+      const guest = await ensurePlayerSession();
+      return guest.user;
     })
+    .then(user => showSignedIn(user))
     .catch(() => renderSignIn());
 }
 
 export default {
   init() {
+    if (playerAccountModuleInitialized) return;
+    playerAccountModuleInitialized = true;
     window.addEventListener("lc-open-player-account", openModal);
     window.addEventListener("keydown", event => {
       if (event.key === "Escape") closeModal();
+    });
+    ensurePlayerSession().catch(error => {
+      console.warn("[LAMBO CITY] Guest player identity could not be initialized yet:", error?.message || "unknown error");
     });
   }
 };
