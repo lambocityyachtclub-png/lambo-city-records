@@ -31,3 +31,15 @@ No game runtime, HERO model, NPC registration, world geography, camera, controls
 Tests cover exact host-object reference preservation, both character forms, denial of uninvited actors before model resolution, viewer access without owner controls, owner-only Companion policy selection, policy validation, duplicate-grant rejection, missing/unresolved model references, and malformed identities.
 
 This is an Engine + Companion foundation slice, not a live world integration or a claim that HERO is connected to an account. A host-specific HERO resolver, Records HQ permission integration, and physical iPad Safari acceptance remain separate work.
+
+
+## Current-main port verification — 2026-12-26
+
+The original adapter proposal was reviewed against current `main` and ported without its historical branch ancestry.
+
+- Fresh base: `6134353c9d0e45ca3820db031a094abda682c310`.
+- Port branch: `alive/identity-runtime-adapter-current-main-2026-12-26`.
+- Exact intended scope remains the adapter, its focused tests, and this document only.
+- The current-main identity contract exports the required character-form, access, identity-validation, and Companion-policy functions.
+- The host resolver remains an explicit injection point. HERO's playable model is not wired or modified by this adapter.
+- The current-main port is not integrated. Exact-head automated tests and the owner-scope guard must pass before further review.
