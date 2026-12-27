@@ -132,6 +132,26 @@ export const auth = betterAuth({
              ON CONFLICT (user_id) DO NOTHING`,
             [sourceId, targetId]
           );
+          // Move the guest's ALIVE identity to the claimed account without exposing it
+          // or changing its private-memory policy. Update ownerId in the same statement
+          // to preserve the database ownership constraint.
+          try {
+            await pool.query(
+              `UPDATE alive_personal_identities AS source
+               SET owner_id = $2,
+                   record = jsonb_set(source.record, '{ownerId}', to_jsonb($2::text), true),
+                   updated_at = now()
+               WHERE source.owner_id = $1
+                 AND NOT EXISTS (
+                   SELECT 1 FROM alive_personal_identities AS target
+                   WHERE target.identity_id = source.identity_id AND target.owner_id = $2
+                 )`,
+              [sourceId, targetId]
+            );
+          } catch (identityError) {
+            if (identityError?.code !== "42P01") throw identityError;
+            console.warn("[LAMBO CITY] ALIVE identity migration is waiting for the player database migration.");
+          }
         } catch (error) {
           if (error?.code !== "23505") throw error;
           await pool.query(
