@@ -190,6 +190,9 @@ const startupStages = [
   ],
   [
     ["hud", () => import("./hud.js"), "none"]
+  ],
+  [
+    ["playerAccounts", () => import("./playerAccounts.js"), "none"]
   ]
 ];
 
