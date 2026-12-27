@@ -79,6 +79,7 @@ export function createIdentityRuntimeAdapter(options = {}) {
       throw runtimeError("The personal identity has no valid existing model reference.", "ALIVE_RUNTIME_MODEL_REFERENCE_REQUIRED");
 
     // Host resolver may return only a registered, host-owned model object.
+    // It must not resolve arbitrary URLs or another actor's private character assets.
     // No renderer dependency, arbitrary URL fetch, or model mutation occurs here.
     const visual = await resolveExistingModel(modelRef, Object.freeze({ identityId, characterForm, ownerId }));
     if (!visual || typeof visual !== "object")
