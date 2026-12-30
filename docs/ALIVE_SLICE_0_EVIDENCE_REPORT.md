@@ -145,3 +145,17 @@ This section records a read-only verification performed after the original Decem
 - The five unresolved owner-decision conflicts remain blocked. This verification does not choose or clear any owner decision.
 
 **Current conclusion:** Slice 0 remains an interim draft, not complete or approval-ready. No merge, production deployment, alias change, rollback, secret or environment change, paid AI activation, autonomous execution, or Slice 1 work occurred.
+
+
+## 2026-12-29 owner-approved Preview authentication and inventory refresh
+
+- Current GitHub API inventory: **145 open pull requests**, **360 branch refs**, and **350 unique branch-head SHAs** (the branch-ref count includes duplicate heads). These counts supersede the earlier December 24 counts for current repository size only; they do not mean semantic review is complete.
+- The Vercel project deployment API returned **1,120 accessible deployment records** across 12 pages in this check. This is not claimed as the complete historical deployment population; deployment-to-PR and deployment-to-current-alias lineage remains open. The earlier 1,375 count remains the December 24 inventory snapshot.
+- A dedicated Neon branch `alive-slice0-owner-preview-2026-12-29` was created from the ALIVE development branch. The new branch was verified to have the expected owner tables and **zero owner accounts** before use.
+- Five Vercel environment variables were added with **Preview-only** target and exact Git branch scope `alive/slice-0-owner-decision-followup-2026-12-24`: the isolated `DATABASE_URL`, a dedicated Better Auth secret, the existing authorized owner email, and a short-lived one-time founder-enrollment secret plus its expiry. No Production or Development targets were added; no prior production values were read or changed.
+- The exact Slice 0 Preview deployment was redeployed and is **READY** at https://lambo-city-records-f5hljoaw4-lambocityyachtclub-2911s-projects.vercel.app for application commit `6daaf9977646e79d718081e23def9549ef803ed1`.
+- The owner console page returns HTTP 200. An unauthenticated request to `/api/alive/blueprint` now returns the expected application-level **401 Unauthorized** (previously it returned 503). This confirms the Preview authentication service is configured and the unauthenticated gate is active.
+- **A real owner session is not yet proven.** The isolated database still has no owner row. The one-time founder invitation has been configured; Hero must open the private invitation, activate the founder account, and allow the iPad passkey registration to complete. Enrollment is Preview-only, expires after two hours, and permanently closes after the first owner account is created. Do not reuse or forward the invitation.
+- F01 remains partial: the semantic review of every PR/head disposition and the full deployment ancestry/alias lineage are not complete. F03 remains blocked on the five recorded owner decisions. No conflicts were cleared, no PR was merged, and no production alias or deployment was changed.
+
+**Current conclusion:** Preview authentication is configured and its unauthenticated 401 gate is verified, but Slice 0 is not yet complete or approval-ready. The real owner enrollment/session walkthrough and remaining F01/F03 review gates are still outstanding. No production change, paid AI activation, autonomous execution, or Slice 1 work occurred.
