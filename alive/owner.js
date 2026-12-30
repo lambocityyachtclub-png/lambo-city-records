@@ -1,7 +1,14 @@
 const API = "/api/alive/";
 let authClientPromise;
 let enrollmentAuthClientPromise;
-let enrollmentToken = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("enroll") || "";
+const ENROLLMENT_TOKEN_KEY = "alive.owner.enrollmentToken";
+const hashEnrollmentToken = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("enroll") || "";
+let enrollmentToken = hashEnrollmentToken;
+try {
+  if (hashEnrollmentToken) sessionStorage.setItem(ENROLLMENT_TOKEN_KEY, hashEnrollmentToken);
+  else enrollmentToken = sessionStorage.getItem(ENROLLMENT_TOKEN_KEY) || "";
+} catch {}
+let enrollmentReady = false;
 if (enrollmentToken) history.replaceState(null, "", window.location.pathname + window.location.search);
 
 const $ = id => document.getElementById(id);
@@ -76,14 +83,17 @@ async function enterWorkspace() {
 }
 
 async function activateFounder() {
+  if (!enrollmentReady) throw new Error("ALIVE has not verified this invitation yet. Keep this page open and retry the check.");
   const email = $("owner-email").value.trim().toLowerCase();
-  if (!email) throw new Error("Enter your owner email.");
+  if (!email) throw new Error("The authorized owner email could not be loaded. Refresh the invitation page.");
   const password = createFounderCredential();
   const auth = await getEnrollmentAuthClient();
   const result = await auth.signUp.email({ email, password, name: "ALIVE Owner" });
   if (result.error) throw new Error(result.error.message || "Owner activation failed.");
   enrollmentToken = "";
+  enrollmentReady = false;
   enrollmentAuthClientPromise = null;
+  try { sessionStorage.removeItem(ENROLLMENT_TOKEN_KEY); } catch {}
   const session = await (await getAuthClient()).getSession();
   if (!session.data?.user) throw new Error("The account was created but the secure session did not start. Keep this page open and contact support.");
   await enterWorkspace();
@@ -470,7 +480,30 @@ async function initialize() {
     $("auth-description").textContent = "This private one-time invitation activates your founder account. ALIVE will secure this iPad with Face ID or Touch ID.";
     $("activate-button").hidden = false;
     $("passkey-button").hidden = true;
-    $("auth-note").textContent = "Enter the owner email already assigned to this private invitation. The invitation is removed from the address bar immediately.";
+    $("auth-note").textContent = "Verifying the private invitation and isolated Preview database…";
+    $("activate-button").disabled = true;
+    try {
+      const response = await fetch("/api/alive/enrollment-status", {
+        method: "GET",
+        credentials: "same-origin",
+        headers: { "x-alive-owner-enrollment-token": enrollmentToken },
+        cache: "no-store"
+      });
+      let payload = {};
+      try { payload = await response.json(); } catch {}
+      if (!response.ok) throw new Error(payload.error || "Invitation verification failed (" + response.status + ").");
+      if (payload.ready !== true || !payload.ownerEmail) throw new Error("The invitation check did not confirm an available owner account.");
+      $("owner-email").value = payload.ownerEmail;
+      $("auth-description").textContent = "Your private invitation and separate ALIVE Preview database have been verified. Activate your owner account, then secure this iPad with Face ID or Touch ID.";
+      $("auth-note").textContent = "The authorized owner email has been filled in automatically. Your invitation remains available if this page needs to be refreshed.";
+      enrollmentReady = true;
+    } catch (error) {
+      $("auth-description").textContent = "ALIVE could not verify this invitation: " + error.message;
+      $("auth-note").textContent = "No account was created. Keep this page open; the invitation has been retained for a safe retry.";
+      notify(error.message);
+    } finally {
+      $("activate-button").disabled = !enrollmentReady;
+    }
     return;
   }
   $("auth-title").textContent = "Sign in to ALIVE";
