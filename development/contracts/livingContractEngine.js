@@ -7,6 +7,7 @@
  */
 
 import { getProjectContract } from "../../alive/contracts/projectContracts.js";
+import { findOwnerConflictBlocks, getOwnerConflictGuardSnapshot } from "./ownerConflictScopeGuard.js";
 
 const CONTRACTS = Object.freeze([
   Object.freeze({
@@ -212,6 +213,18 @@ export function createLivingContractEngine(options = {}) {
   function planIntent(rawIntent) {
     if (!enabled) throw new Error("ALIVE Living Contract Engine is disabled.");
     const intent = normalizeIntent(rawIntent);
+    const ownerConflictBlocks = findOwnerConflictBlocks(rawIntent);
+    if (ownerConflictBlocks.length) {
+      return Object.freeze({
+        status: "owner_decision_required",
+        intent: rawIntent.trim(),
+        reason: "This instruction overlaps a scope blocked by the owner conflict register. No task was planned or submitted.",
+        ownerConflictBlocks,
+        protectedContracts: [],
+        matchedContracts: [],
+        tasks: []
+      });
+    }
     const protectedMatches = PROTECTED_INTENTS.filter(item =>
       item.triggers.some(trigger => matchesTrigger(intent, trigger))
     );
@@ -324,7 +337,8 @@ export function createLivingContractEngine(options = {}) {
       protectedIntentCount: PROTECTED_INTENTS.length,
       mode: "deterministic_contract_planning",
       executionEnabled: false,
-      productionDeploymentEnabled: false
+      productionDeploymentEnabled: false,
+      ownerConflictGuard: getOwnerConflictGuardSnapshot()
     });
   }
 

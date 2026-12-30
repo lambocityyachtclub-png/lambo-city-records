@@ -39,6 +39,11 @@ jobs:
       - name: Install pinned server dependencies
         run: npm install --ignore-scripts --no-audit --no-fund
 
+      - name: Check ALIVE owner console and API syntax
+        run: |
+          node --check alive/owner.js
+          node --check "api/alive/[action].js"
+
       - name: Run development engine and blueprint discovery tests
         run: node --test development/tests/*.test.js
 

@@ -105,3 +105,31 @@ test("Disabled Living Contract Engine refuses planning and submission", async ()
   assert.throws(() => engine.planIntent("Improve waterfront dock entrance"), /disabled/);
   await assert.rejects(() => engine.submitIntent("Improve waterfront dock entrance"), /disabled/);
 });
+
+test("unresolved owner conflict scopes block matching intent before contract planning", async () => {
+  const cases = [
+    ["Select a production baseline commit", "F03-C01"],
+    ["Audit recovery branch readiness", "F03-C02"],
+    ["Approve full-world preview visual acceptance", "F03-C03"],
+    ["Make Music Estate the permanent Creator Studio location", "F03-C04"],
+    ["Enable cross-device identity sync", "F03-C05"]
+  ];
+  for (const [intent, conflictId] of cases) {
+    const { director, engine } = await createEngine();
+    const plan = engine.planIntent(intent);
+    assert.equal(plan.status, "owner_decision_required", intent);
+    assert.ok(plan.ownerConflictBlocks.some(item => item.id === conflictId), intent);
+    assert.deepEqual(plan.tasks, [], intent);
+    const submitted = await engine.submitIntent(intent);
+    assert.equal(submitted.status, "owner_decision_required", intent);
+    assert.equal(director.listTasks().length, 0, intent);
+  }
+});
+
+test("resolved metadata-only inventory conflict does not become an owner scope block", async () => {
+  const { engine } = await createEngine();
+  const snapshot = engine.getSnapshot();
+  assert.equal(snapshot.ownerConflictGuard.enabled, true);
+  assert.equal(snapshot.ownerConflictGuard.failClosed, true);
+  assert.deepEqual(snapshot.ownerConflictGuard.conflictIds, ["F03-C01", "F03-C02", "F03-C03", "F03-C04", "F03-C05"]);
+});

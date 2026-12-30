@@ -206,5 +206,58 @@
     "Record test results, device evidence, approvals, and execution outcome.",
     "Record the recovery target and whether the result was released.",
     "Never label a proposed, queued, or preview-only change as released."
-  ]
+  ],
+  "functionalStandard": {
+    "canonicalDocument": "docs/ALIVE_FUNCTIONAL_MASTER_BLUEPRINT.md",
+    "sourceBlueprint": "docs/ALIVE_FUNCTIONAL_STANDARD_BLUEPRINT.md",
+    "version": "1.0.0",
+    "authority": "Hero direct decisions and project guardrails remain highest authority; this standard defines functional acceptance and does not grant release authority.",
+    "requirementIds": [
+      "ALIVE-F01",
+      "ALIVE-F02",
+      "ALIVE-F03",
+      "ALIVE-F04",
+      "ALIVE-F05",
+      "ALIVE-F06",
+      "ALIVE-F07",
+      "ALIVE-F08",
+      "ALIVE-F09",
+      "ALIVE-F10",
+      "ALIVE-F11",
+      "ALIVE-F12",
+      "ALIVE-F13",
+      "ALIVE-F14",
+      "ALIVE-F15",
+      "ALIVE-F16",
+      "ALIVE-F17",
+      "ALIVE-F18",
+      "ALIVE-F19",
+      "ALIVE-F20",
+      "ALIVE-F21",
+      "ALIVE-F22",
+      "ALIVE-F23",
+      "ALIVE-F24",
+      "ALIVE-F25",
+      "ALIVE-F26",
+      "ALIVE-F27",
+      "ALIVE-F28",
+      "ALIVE-F29",
+      "ALIVE-F30",
+      "ALIVE-F31",
+      "ALIVE-F32",
+      "ALIVE-F33"
+    ],
+    "currentSlice": "Slice 0 — Truth base",
+    "currentScope": [
+      "ALIVE-F01",
+      "ALIVE-F02",
+      "ALIVE-F03"
+    ],
+    "roleModel": {
+      "owner": "Hero — owner and final approval",
+      "observer": "Assistant HERO — Creative Director / ALIVE Observer",
+      "implementationEngineer": "ChatGPT — implementation engineer"
+    },
+    "evidenceRule": "Branch, commit, test pass, or deployment READY status alone does not prove runtime-connected capability, visual correctness, gameplay correctness, or owner approval."
+  }
 }
