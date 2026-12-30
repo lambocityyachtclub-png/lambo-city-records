@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  getOwnerEnrollmentTokenFailureReason,
   isOwnerSignupRequest,
   isValidOwnerEnrollmentToken
 } from "../../alive/server/ownerEnrollment.js";
@@ -58,4 +59,25 @@ test("Owner state-changing requests must match a trusted origin", () => {
   assert.equal(isSameOriginRequest({
     headers: { origin: "https://attacker.example", "sec-fetch-site": "cross-site" }
   }, env), false);
+});
+
+
+test("Founder enrollment preflight reports safe, distinct invitation failures", () => {
+  const env = {
+    VERCEL_ENV: "preview",
+    ALIVE_OWNER_ENROLLMENT_SECRET: "b".repeat(64),
+    ALIVE_OWNER_ENROLLMENT_EXPIRES_AT: String(2000000000000)
+  };
+  const valid = {
+    method: "GET",
+    url: "/api/alive/enrollment-status",
+    headers: { "x-alive-owner-enrollment-token": "b".repeat(64) }
+  };
+  assert.equal(getOwnerEnrollmentTokenFailureReason(valid, env, 1900000000000), null);
+  assert.equal(getOwnerEnrollmentTokenFailureReason({ ...valid, headers: {} }, env, 1900000000000), "invitation_token_missing");
+  assert.equal(getOwnerEnrollmentTokenFailureReason({ ...valid, headers: { "x-alive-owner-enrollment-token": "wrong" } }, env, 1900000000000), "invitation_token_invalid");
+  assert.equal(getOwnerEnrollmentTokenFailureReason(valid, { ...env, ALIVE_OWNER_ENROLLMENT_EXPIRES_AT: "1899999999999" }, 1900000000000), "invitation_expired");
+  assert.equal(getOwnerEnrollmentTokenFailureReason(valid, { ...env, VERCEL_ENV: "production" }, 1900000000000), "preview_only");
+  assert.equal(getOwnerEnrollmentTokenFailureReason(valid, { ...env, ALIVE_OWNER_ENROLLMENT_SECRET: "" }, 1900000000000), "enrollment_secret_not_configured");
+  assert.equal(getOwnerEnrollmentTokenFailureReason(valid, { ...env, ALIVE_OWNER_ENROLLMENT_EXPIRES_AT: "not-a-time" }, 1900000000000), "expiration_not_configured");
 });
