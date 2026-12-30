@@ -24,10 +24,13 @@ export default async function handler(req, res) {
       }
     }
     return await toNodeHandler(auth.handler)(req, res);
-  } catch {
+  } catch (error) {
+    const name = error instanceof Error ? error.name : "UnknownError";
+    const code = error && typeof error === "object" && "code" in error ? String(error.code) : "UNCLASSIFIED";
+    console.error("[ALIVE_OWNER_AUTH] handler_failed", { name, code });
     res.statusCode = 503;
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     res.setHeader("Cache-Control", "no-store");
-    return res.end(JSON.stringify({ error: "ALIVE owner authentication is not configured." }));
+    return res.end(JSON.stringify({ error: "ALIVE owner authentication could not complete this request. No account was confirmed created.", reference: String(req.headers["x-vercel-id"] || "unavailable") }));
   }
 }
