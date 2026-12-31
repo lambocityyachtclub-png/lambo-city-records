@@ -81,9 +81,11 @@ function makePortrait(parent) {
 
   const eyes = make("div", null, head);
   style(eyes, "position:absolute;top:37px;left:14px;display:flex;gap:17px;");
+  const eyeNodes = [];
   for (let i = 0; i < 2; i++) {
     const eye = make("span", null, eyes);
     style(eye, "width:5px;height:5px;border-radius:50%;background:#29232a;");
+    eyeNodes.push(eye);
   }
 
   const mouth = make("div", null, head);
@@ -100,6 +102,8 @@ function makePortrait(parent) {
     update(values) {
       const appearance = values.appearanceProfile;
       head.style.background = SKIN[appearance.skinTone] || SKIN.medium;
+      head.style.borderRadius = values.characterForm === "stylized" ? "50%" : "46% 46% 43% 43%";
+      for (const eye of eyeNodes) eye.style.background = ({ brown: "#29232a", blue: "#4d83b8", green: "#527c59", hazel: "#8a7045", gray: "#737b83" })[appearance.eyeColor] || "#29232a";
       hair.style.background = HAIR[appearance.hairColor] || HAIR.black;
       hair.style.height = appearance.hairStyle === "long" || appearance.hairStyle === "braids" ? "48px" : appearance.hairStyle === "buzz" ? "15px" : appearance.hairStyle === "none" ? "0" : "27px";
       hair.style.borderRadius = appearance.hairStyle === "curly" ? "48% 48% 34% 34%" : "48% 48% 22% 22%";
@@ -267,7 +271,7 @@ function open() {
   controls.vision.addEventListener("input", refreshPortrait);
   refreshPortrait();
 
-  const actions = make("div", null, card);
+  const actions = make("div", null, form);
   style(actions, "display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-top:8px;");
   const save = makeButton(actions, saved ? "SAVE MY CHANGES" : "CREATE MY MINI-ME", "min-height:44px;border:1px solid #d8b475;border-radius:999px;background:linear-gradient(135deg,#ead39a,#c9a55e);color:#17130b;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer;", () => {
     try {
