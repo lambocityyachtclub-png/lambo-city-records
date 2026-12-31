@@ -792,6 +792,22 @@ export default {
           MEETING
           <span style="display:block;margin-top:4px;color:#c7b7a0;font-size:8px;font-weight:400;letter-spacing:.6px;">FLOOR 03 • EXECUTIVE</span>
         </button>
+        <button id="lambo-phone-alive" type="button" style="
+          grid-column:1 / -1;
+          min-height:62px;
+          border:1px solid rgba(216,180,117,.62);
+          border-radius:13px;
+          background:linear-gradient(120deg,rgba(23,59,44,.9),rgba(216,180,117,.12));
+          color:#f4eddf;
+          font:700 11px Arial,sans-serif;
+          letter-spacing:1.2px;
+          cursor:pointer;
+          touch-action:manipulation;
+        ">
+          <span style="display:block;font-size:20px;margin-bottom:4px;">✧</span>
+          MY ALIVE
+          <span style="display:block;margin-top:3px;color:#d6c49d;font-size:8px;font-weight:400;letter-spacing:.7px;">PERSONAL IDENTITY · MINI-ME</span>
+        </button>
       </div>
 
       <div style="
@@ -868,6 +884,18 @@ export default {
       "click",
       () => navigateFromPhone(3)
     );
+
+    phone.querySelector("#lambo-phone-alive")?.addEventListener("click", async () => {
+      phone.remove();
+      this._phoneOpen = false;
+      try {
+        const companion = await import("./aliveWorldCompanion.js");
+        companion.default.open();
+      } catch (error) {
+        console.error("[ALIVE] Personal mini-me could not be opened:", error);
+        window.alert("Your ALIVE profile could not be opened. Please try again.");
+      }
+    });
 
     const close =
       document.getElementById(
