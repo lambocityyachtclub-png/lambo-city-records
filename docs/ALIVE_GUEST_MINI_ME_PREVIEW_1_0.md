@@ -1,0 +1,101 @@
+# ALIVE Guest-First Mini-me Preview 1.0
+
+**Status:** Isolated Preview implementation candidate; owner review required before merge or release.  
+**Date:** 2026-12-30  
+**Branch:** `alive/guest-mini-me-preview-2026-12-30`  
+**Verified production baseline:** `fc5f224bc0352568c501e1a4416ba1e8f96d17ab`  
+**Owner:** Hero is the owner and final approver.
+
+## 1. What this milestone delivers
+
+A visitor can open the existing Citizen Phone, enter **My ALIVE**, create a personal mini-me profile, customize a basic appearance representation, describe who they aspire to become, save that profile in the current browser, and export/import a personal backup.
+
+This is the first guest-first identity experience. It is deliberately local-only: no account is created, no server session is opened, and no personal data is transmitted by this feature.
+
+## 2. Exact changed files
+
+- `input.js` — one additive **MY ALIVE** entry in the existing Citizen Phone and a lazy import on click. Existing phone actions and interaction-manager behavior are retained.
+- `aliveWorldCompanion.js` — new profile/mini-me preview panel, editable identity presentation, live portrait preview, local save, and backup controls.
+- `alive/identity/guestIdentity.js` — new validated local guest identity storage and portable backup helpers.
+- `development/tests/guestIdentity.test.js` — tests for guest creation, normalization, local persistence, backup/restore, invalid data, and storage failures.
+- `docs/ALIVE_GUEST_MINI_ME_PREVIEW_1_0.md` — this delivery record.
+
+No other file is authorized in this milestone.
+
+## 3. How the experience works
+
+1. The visitor enters the existing world as before.
+2. They open the existing Citizen Phone using the current phone control.
+3. They select **MY ALIVE**.
+4. The profile panel lets them choose a display name, character style, appearance settings, personality traits, and a short personal vision statement.
+5. The portrait preview updates locally as they make selections.
+6. Selecting **CREATE MY MINI-ME** saves the profile to browser local storage.
+7. The owner may export a JSON backup or import a previously exported backup.
+
+The profile is not tied to a residence, property, Yacht Club membership, or paid account.
+
+## 4. Important boundaries and limitations
+
+### What is functional in this candidate
+
+- Guest identity record generation and validation.
+- Local save and restore in the same browser profile.
+- Editable appearance and personality choices.
+- Live two-dimensional portrait preview.
+- Explicit JSON export and validated import.
+- No account prompt, network call, database write, or paid AI.
+
+### What is not yet connected
+
+- The portrait is a **2D profile preview**, not a generated 3D digital human.
+- This candidate does not alter the existing playable player model or any HERO/NPC model.
+- No host-owned character resolver is wired into current production runtime. The separate PR #312 adapter is not merged and is not invoked here.
+- No photo-based likeness capture, voice cloning, face recognition, biometric inference, or likeness licensing is implemented.
+- No persistent cloud account, cross-device sync, My Data dashboard, memory archive, friends/following, or intelligent AI conversation is implemented.
+- The personal vision text is a profile field in this Preview, not yet the full ALIVE memory-card system.
+
+### Data handling
+
+- The profile is saved in this browser's local storage only.
+- Browser data clearing, private browsing, device loss, or storage restrictions can make the local profile unavailable.
+- Export a backup to preserve the profile before clearing browser data or changing devices.
+- The export contains personal profile details; the owner is responsible for keeping the backup private.
+- The feature does not send this profile to an account provider, AI provider, or LAMBO CITY API.
+
+## 5. Preservation requirements
+
+The branch starts from the verified production deployment commit `fc5f224bc0352568c501e1a4416ba1e8f96d17ab`, not the reduced current-main tree.
+
+Must remain unchanged:
+- World geometry, districts, buildings, stores, stage, Jumbotron, marina, and Convention Center.
+- HERO and all existing character models.
+- Player movement, camera, joystick, keyboard controls, collision, and interaction manager.
+- Existing Citizen Phone behavior other than the additive My ALIVE entry.
+- Studio, MPC, Beat Lab, recording, mixing, and export workflows.
+- Radio, voice, music, and stage audio behavior.
+- Production deployment, aliases, database, and environment settings.
+
+## 6. Validation required before acceptance
+
+Automated:
+- Node test suite must pass, including the new guest identity tests.
+- Change Scope Guard must pass with only the five declared paths.
+- World System and interaction-manager checks must pass where available.
+- No dependency or production configuration changes.
+
+Manual Preview:
+- Open the world on desktop and iPad Safari.
+- Open and close the existing Citizen Phone; verify Studio and Meeting actions still work.
+- Open My ALIVE; create a mini-me, change every appearance field, and confirm the portrait updates.
+- Save, close, reopen, and confirm the profile restores.
+- Export a backup; clear the test profile; import the backup and confirm restoration.
+- Confirm the app remains local-only and makes no account/API/network request.
+- Confirm player model, HERO/NPCs, camera, movement, collision, audio, world layout, and Studio are unchanged.
+
+A passing unit test or READY Preview does not replace the manual checks. Do not claim the full milestone is runtime-accepted until these checks are actually completed.
+
+## 7. Release boundary
+
+This is a Preview-only application change. It is not merged and is not deployed to production. No account system, database, Vercel settings, secrets, paid AI, autonomous actions, crypto, payments, or Studio workflows are activated or modified.
+
+Any 3D character binding, cloud sync, memory storage, My Data/permissions center, or likeness-generation capability is a separate milestone with its own scope and approval.
