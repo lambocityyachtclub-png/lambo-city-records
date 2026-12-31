@@ -6,6 +6,8 @@
 **Verified current-main base:** `6134353c9d0e45ca3820db031a094abda682c310`  
 **Owner:** Hero is the owner and final approver.
 
+**Task authorization:** Hero explicitly approved this exact five-file current-main Preview implementation on 2026-12-31. Approval is recorded in the pull request's `Founder authorization` section.
+
 ## 1. What this milestone delivers
 
 A visitor can open the existing Citizen Phone, enter **My ALIVE**, create a personal mini-me profile, customize a basic appearance representation, describe who they aspire to become, save that profile in the current browser, and export/import a personal backup.
