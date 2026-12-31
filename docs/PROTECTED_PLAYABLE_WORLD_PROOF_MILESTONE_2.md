@@ -48,7 +48,7 @@ The baseline HTML imports Three.js 0.160.0 through an import map and starts `mai
 ### Verified in source
 
 1. `engine.init()` synchronously initializes the scene, camera, renderer, input, collision and player-facing core before optional world modules are loaded.
-2. `main.js` loads optional world systems in 15 ordered stages. Modules within a stage are imported together, then initialized in their declared order, yielding between module initializations.
+2. `main.js` loads optional world systems in 16 ordered stages. Modules within a stage are imported together, then initialized in their declared order, yielding between module initializations.
 3. Import, validation and initialization failures are recorded in `window.__lamboCityStartupFailures`; failed optional systems are isolated so later systems can still attempt to load.
 4. The runtime publishes startup progress and status through `window.__lamboCityStartupProgress` and `window.__lamboCityStartupStatus`.
 5. The world-ready flag is set after all declared startup stages finish. If any optional module failed, status becomes `degraded` rather than `ready`.
