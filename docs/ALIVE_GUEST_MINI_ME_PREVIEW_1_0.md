@@ -14,7 +14,7 @@ This is the first guest-first identity experience. It is deliberately local-only
 
 ## 2. Exact changed files
 
-- `input.js` — one additive **MY ALIVE** entry in the existing Citizen Phone and a lazy import on click. Existing phone actions and interaction-manager behavior are retained.
+- `input.js` — one additive **MY ALIVE** entry in the existing Citizen Phone, a lazy import on click, and a modal-open guard so keyboard input is not also sent to world movement. Existing phone actions and interaction-manager behavior are retained.
 - `aliveWorldCompanion.js` — new profile/mini-me preview panel, editable identity presentation, live portrait preview, local save, and backup controls.
 - `alive/identity/guestIdentity.js` — new validated local guest identity storage and portable backup helpers.
 - `development/tests/guestIdentity.test.js` — tests for guest creation, normalization, local persistence, backup/restore, invalid data, and storage failures.
@@ -56,7 +56,8 @@ The profile is not tied to a residence, property, Yacht Club membership, or paid
 
 ### Data handling
 
-- The profile is saved in this browser's local storage only.
+- The profile is saved in this browser's local storage only; it is not encrypted as a secure vault.
+- Anyone with access to the same unlocked browser profile/device may be able to access the local profile. Keep the device and exported backup private.
 - Browser data clearing, private browsing, device loss, or storage restrictions can make the local profile unavailable.
 - Export a backup to preserve the profile before clearing browser data or changing devices.
 - The export contains personal profile details; the owner is responsible for keeping the backup private.
