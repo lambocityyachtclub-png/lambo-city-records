@@ -185,7 +185,7 @@ function open() {
   style(previewTitle, "margin:0 0 8px;color:#d9d2c5;font-size:10px;font-weight:700;letter-spacing:1.3px;");
   const portrait = makePortrait(previewColumn);
 
-  const previewNote = make("p", "This is your profile portrait preview. It saves your chosen identity settings but does not change or replace your existing 3D player character.", previewColumn);
+  const previewNote = make("p", "This is your profile portrait preview. It saves your chosen identity settings but does not change or replace your existing 3D player character. The profile is stored locally, not in an encrypted vault; keep your device and backups private.", previewColumn);
   style(previewNote, "margin:10px 0 0;color:#a9a5a2;font-size:11px;line-height:1.55;");
 
   const form = make("form", null, layout);
