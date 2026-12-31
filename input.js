@@ -39,6 +39,9 @@ export default {
       "keydown",
       e => {
 
+        // Keep world controls from interpreting keys typed into the ALIVE profile.
+        if (window.__aliveCompanionPanelOpen === true) return;
+
         // Prefer physical key codes for movement keys. Some browser/device
         // combinations report an inconsistent e.key value, while e.code
         // still identifies the physical WASD key reliably.
