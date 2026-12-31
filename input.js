@@ -37,6 +37,7 @@ export default {
       "keydown",
       e => {
 
+        // The Companion panel is a modal; its form owns keyboard input until it closes.
         // Keep world controls from interpreting keys typed into the ALIVE profile.
         if (window.__aliveCompanionPanelOpen === true) return;
 
