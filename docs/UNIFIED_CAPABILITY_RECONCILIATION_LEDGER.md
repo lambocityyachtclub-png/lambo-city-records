@@ -16,8 +16,8 @@
 | Production commit | fc5f224bc0352568c501e1a4416ba1e8f96d17ab | release/interaction-manager-candidate-2026-12-20 |
 | GitHub main | 6134353c9d0e45ca3820db031a094abda682c310 | Not identical to production |
 | GitHub compare | 20 ahead / 2 behind | Histories diverged; do not branch from main by default |
-| Branch count | 371 | Exhaustive pagination in recorded pass |
-| Open PR count | 154 latest observed | Count changed between reads; re-query before final inventory |
+| Branch count | 372 | Fresh exhaustive pagination after creating this reconciliation branch |
+| Open PR count | 155 | Fresh paginated read after creating PR #329 (100 + 55); re-query before final inventory |
 | Tag count | Unverified | Tags endpoint unavailable through current read route |
 
 ## B. Live production-only source delta versus main
@@ -44,6 +44,10 @@ GitHub compare of main to the live production SHA reports 20 commits ahead and 2
 - stageVideo.js — modified
 
 This is a source-diff inventory, not a claim that every behavior has been manually retested in the current session. It proves why the live production tree must be preserved during reconciliation.
+
+## C. Branch-family inventory snapshot
+
+Fresh paginated branch read: 372 refs. Prefix counts: alive 117; feature 66; fix 35; integration 35; studio 14; preview 13; docs 12; feat 12; planning 7; release 6; release-backup 4; safety 4; architecture 3; backup 3; polish 3; visual-engine 3; other one-off families make up the remainder. Open PR pagination: 155 (100 + 55), including this new draft documentation PR #329. The inventory still requires branch-head and diff-level classification; a count is not a completed provenance audit.
 
 ## C. Capability family register
 
