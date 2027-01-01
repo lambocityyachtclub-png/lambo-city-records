@@ -45,7 +45,7 @@ Preserve the existing live LAMBO CITY world as the foundation and expand it. Do 
 
 The copies of docs/PROJECT_RECONCILIATION_STATUS.md and docs/PROJECT_CAPABILITY_LEDGER.md on main are dated 2026-12-04 and describe 274 branches / 94 open PRs and an older production mapping. They are historical snapshots, not current truth. Do not overwrite or treat them as current without careful reconciliation.
 
-A current branch inventory previously completed pagination at 371 branch refs. The open-PR count changed during repeated reads (164 in one pass, 154 in a later pass). The latest recorded count is 154, but it must be re-queried when the next inventory snapshot is prepared. Tags remain unverified because the connected GitHub read interface rejected the tags endpoint.
+Before creating this reconciliation branch, a completed branch inventory returned 371 refs and a later open-PR read returned 154 (an earlier pass returned 164). After creating this branch and PR #329, a fresh paginated read returned **372 branches and 155 open PRs** (100 + 55). These are current snapshot counts as of this document update; they must be re-queried for each subsequent inventory snapshot. Tags remain unverified because the connected GitHub read interface rejected the tags endpoint.
 
 ## 3. Non-negotiable preservation and operating rules
 
@@ -230,6 +230,7 @@ Proposed sequence:
 - Confirmed PR #321 is a draft, unmerged, five-file local-first Companion candidate based on main, with manual acceptance outstanding; compare before porting to live baseline.
 - Confirmed main's December 4 reconciliation ledger/status are stale.
 - Created this branch from exact live production commit. No runtime source, production deployment, alias, or branch deletion changed.
+- Re-enumerated all open PR pages after creating PR #329: 155 open PRs; re-enumerated branch pages: 372 branch refs. The increase from 371/154 is this new branch and PR.
 
 ### Resume checklist
 1. Read this file first.
