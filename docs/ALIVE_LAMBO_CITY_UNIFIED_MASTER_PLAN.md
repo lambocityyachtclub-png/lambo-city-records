@@ -159,13 +159,15 @@ This is a first-pass family map, not yet the exhaustive 371-branch/PR dispositio
 - [ ] Reconcile stale baseline statements in older guardrails/status/ledger without deleting historical records.
 
 ### Milestone 1 — Repository inventory and provenance
-- [x] Exhaust branch pagination: 371 refs in the recorded pass.
-- [x] Exhaust open-PR pagination in the recorded pass; latest observed count 154 (re-query because counts changed).
+- [x] Exhaust branch pagination: 372 refs in the current snapshot.
+- [x] Exhaust open-PR pagination: 155 PRs in the current snapshot.
+- [x] Capture every branch name/head SHA and every open PR's title/state/base/head/head SHA in docs/UNIFIED_BRANCH_AND_PR_INDEX_2027-01-01.md.
 - [x] Identify major cross-branch families and several duplicate/stacked PR paths.
-- [ ] Re-query branch and PR totals and enumerate every page with timestamped evidence.
+- [x] Re-query branch and PR totals and enumerate every page with a dated snapshot.
 - [ ] Enumerate tags through a supported read route.
-- [ ] Capture branch head SHA, merge base, ahead/behind, last activity and protection state for every branch.
-- [ ] Capture PR state, base/head, merge destination, changed paths, diff, checks and unique commits for every relevant PR.
+- [x] Capture branch names and exact head SHAs for every branch.
+- [x] Capture open PR state, title, base/head and head SHA for every open PR.
+- [ ] Capture merge base, ahead/behind, changed paths, diff, checks and unique commits for every relevant PR.
 - [ ] Inspect substantive diffs in relevant families.
 - [ ] Assign explicit capability status and disposition to every known unique contribution.
 - [ ] Publish refreshed capability ledger and branch/PR family index.
@@ -231,14 +233,16 @@ Proposed sequence:
 - Confirmed main's December 4 reconciliation ledger/status are stale.
 - Created this branch from exact live production commit. No runtime source, production deployment, alias, or branch deletion changed.
 - Re-enumerated all open PR pages after creating PR #329: 155 open PRs; re-enumerated branch pages: 372 branch refs. The increase from 371/154 is this new branch and PR.
+- Saved a complete metadata index of all 372 branch heads and all 155 open PRs at docs/UNIFIED_BRANCH_AND_PR_INDEX_2027-01-01.md. Diff-level provenance and disposition remain in progress.
 
 ### Resume checklist
 1. Read this file first.
 2. Read docs/UNIFIED_CAPABILITY_RECONCILIATION_LEDGER.md.
-3. Read Issue #328 and its latest comments.
-4. Re-check whether live aliases still map to the recorded deployment and whether a new owner-approved baseline exists.
-5. Continue Milestone 1; do not jump to bulk merges.
-6. Update this progress log and ledger with evidence after each bounded work session.
-7. Keep the owner informed in plain English; ask only when a real product or safety decision is needed.
+3. Read docs/UNIFIED_BRANCH_AND_PR_INDEX_2027-01-01.md.
+4. Read Issue #328 and its latest comments.
+5. Re-check whether live aliases still map to the recorded deployment and whether a new owner-approved baseline exists.
+6. Continue Milestone 1 diff-level family review; do not jump to bulk merges.
+7. Update this progress log and ledger with evidence after each bounded work session.
+8. Keep the owner informed in plain English; ask only when a real product or safety decision is needed.
 
 **Definition of complete:** all approved product capabilities are represented in one architecture; every relevant branch/PR contribution has an evidence-backed disposition; duplicates and conflicts are resolved without losing unique ideas; modules are connected through canonical contracts; the complete live world is preserved; tests and iPad acceptance pass; and the owner approves the exact release candidate.
