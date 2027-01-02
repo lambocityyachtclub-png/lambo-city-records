@@ -182,7 +182,7 @@ async function showSignedIn(user) {
   const description = document.createElement("p");
   description.textContent = "Your LAMBO CITY identity is connected. Your account can carry your profile and messages across supported devices.";
   description.textContent = user.isAnonymous && !isSecured
-    ? "Your player already exists in LAMBO CITY. Your character and profile are saved as a guest account on this device. Add a passkey or connect a sign-in provider to protect this same player identity."
+    ? "Your player and Companion are saved in a temporary guest account. Add a passkey to secure this same identity and recover it on another device."
     : "Your LAMBO CITY identity has a secure sign-in method. Your universal player passport is separate from verified Yacht Club membership and its member-only Boarding Pass.";
   description.style.cssText = "font-size:12px;line-height:1.6;color:#c6c0b4;margin:0 0 16px;";
   const passportButton = makeButton("VIEW MY PLAYER PASSPORT", async () => {
@@ -432,7 +432,7 @@ function renderSignIn() {
 
   if (!availableProviders.google && !availableProviders.apple) {
     const waiting = document.createElement("div");
-    waiting.textContent = "Google and Apple sign-in are being connected. This Preview is ready for provider credentials; no account needs to be created yet.";
+    waiting.textContent = "Email and social sign-in are not enabled in this Preview. Continue as a guest, then add a passkey to secure and recover the same player identity on supported devices.";
     waiting.style.cssText = "padding:14px;border:1px solid rgba(218,190,130,.25);border-radius:10px;color:#d8c28e;font-size:12px;line-height:1.6;";
     panel.append(waiting);
   }
