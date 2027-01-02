@@ -106,7 +106,18 @@ export function createAliveIdentityApiHandler({ getSession, query, isSameOrigin 
          RETURNING identity_id, record, version, updated_at`,
         [identityId, ownerId, JSON.stringify(identity)]
       );
-      if (!result.rowCount) return send(res, 409, { error: "This account already has a different Companion identity, or this identity belongs to another account. No saved identity was overwritten." });
+      if (!result.rowCount) {
+        const ownership = await query(
+          `SELECT
+            EXISTS (SELECT 1 FROM alive_personal_identities WHERE owner_id = $1 AND identity_id <> $2) AS account_has_other_identity,
+            EXISTS (SELECT 1 FROM alive_personal_identities WHERE identity_id = $2 AND owner_id <> $1) AS identity_owned_elsewhere`,
+          [ownerId, identityId]
+        );
+        const state = ownership.rows?.[0] || {};
+        if (state.identity_owned_elsewhere) return send(res, 409, { code: "IDENTITY_ID_OWNED_BY_ANOTHER_ACCOUNT", error: "This local Companion ID belongs to a previous guest account. Its saved copy has not been changed; a new account-owned ID can be created safely." });
+        if (state.account_has_other_identity) return send(res, 409, { code: "ACCOUNT_ALREADY_HAS_DIFFERENT_COMPANION", error: "This account already has a different Companion identity. No saved identity was overwritten." });
+        return send(res, 409, { code: "IDENTITY_WRITE_CONFLICT", error: "The Companion could not be attached safely. No saved identity was overwritten." });
+      }
       const row = result.rows[0];
       return send(res, 200, {
         identity: { identityId: row.identity_id, record: row.record, version: Number(row.version), updatedAt: row.updated_at },
