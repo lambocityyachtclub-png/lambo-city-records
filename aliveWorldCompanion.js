@@ -145,7 +145,17 @@ function close() {
 function open() {
   if (panel) return;
 
-  const saved = loadGuestIdentity()?.companion || null;
+  const localSaved = loadGuestIdentity()?.companion || null;
+  const accountRecord = window.__aliveAccountConnected === true
+    ? window.__alivePersonalIdentity?.record
+    : null;
+  const accountSaved = accountRecord ? {
+    displayName: accountRecord.displayName || "",
+    characterForm: accountRecord.character?.form || "digital-human",
+    appearanceProfile: accountRecord.character?.appearanceProfile || {},
+    personality: accountRecord.personality || { summary: "", traits: [] }
+  } : null;
+  const saved = accountSaved || localSaved;
   const baseline = saved || {
     displayName: "",
     characterForm: "digital-human",
@@ -239,6 +249,9 @@ function open() {
   status.setAttribute("role", "status");
   status.setAttribute("aria-live", "polite");
   style(status, "margin:14px 0;color:#d6c49d;font-size:11px;line-height:1.55;");
+  if (window.__aliveGuestIdentityConflict === true) {
+    status.textContent = "Your account's saved Mini-Me is shown here. A different guest profile remains safely on this device and has not been overwritten.";
+  }
 
   const updateTraitButton = (trait, button) => {
     const active = selectedTraits.has(trait);
@@ -273,17 +286,76 @@ function open() {
 
   const actions = make("div", null, form);
   style(actions, "display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-top:8px;");
-  const save = makeButton(actions, saved ? "SAVE MY CHANGES" : "CREATE MY MINI-ME", "min-height:44px;border:1px solid #d8b475;border-radius:999px;background:linear-gradient(135deg,#ead39a,#c9a55e);color:#17130b;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer;", () => {
-    try {
-      const identity = saveGuestCompanion(readForm(controls, selectedTraits));
-      status.textContent = "Saved on this device. Your personal identity remains private here; account sync is not connected in this Preview.";
-      status.style.color = "#c8d9ae";
-      save.textContent = "SAVE MY CHANGES";
-      window.__aliveGuestIdentity = identity;
-    } catch (error) {
-      status.textContent = error.message || "Your mini-me could not be saved.";
-      status.style.color = "#ffaaaa";
+  const save = makeButton(actions, saved ? "SAVE MY CHANGES" : "CREATE MY MINI-ME", "min-height:44px;border:1px solid #d8b475;border-radius:999px;background:linear-gradient(135deg,#ead39a,#c9a55e);color:#17130b;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer;", async () => {
+    const companion = readForm(controls, selectedTraits);
+    const accountConnected = window.__aliveAccountConnected === true;
+    const existingAccountIdentity = window.__alivePersonalIdentity?.identityId || "";
+    const preserveGuestCopy = window.__aliveGuestIdentityConflict === true;
+    let localIdentity = loadGuestIdentity();
+    let localSaveError = null;
+
+    if (!preserveGuestCopy && !(existingAccountIdentity && !localIdentity)) {
+      try {
+        localIdentity = saveGuestCompanion(companion);
+        window.__aliveGuestIdentity = localIdentity;
+      } catch (error) {
+        localSaveError = error;
+      }
     }
+
+    if (accountConnected) {
+      const guestId = localIdentity?.guestId || "";
+      const identityId = existingAccountIdentity || (guestId
+        ? "guest-" + String(guestId).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 100)
+        : "");
+      if (!identityId) {
+        status.textContent = "Your device copy is safe, but the account identity could not be identified. Reopen MY ACCOUNT · ALIVE and try again.";
+        status.style.color = "#ffaaaa";
+        return;
+      }
+      try {
+        status.textContent = "SAVING TO YOUR ALIVE ACCOUNT...";
+        const response = await fetch("/api/alive/identity", {
+          method: "PUT",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            identityId,
+            displayName: companion.displayName,
+            characterForm: companion.characterForm,
+            appearanceProfile: companion.appearanceProfile,
+            personality: companion.personality
+          })
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(payload.error || "Your account copy could not be saved.");
+        window.__alivePersonalIdentity = payload.identity || null;
+        window.dispatchEvent(new CustomEvent("lc-alive-identity-ready", {
+          detail: { ownerId: window.__lamboCityPlayerIdentity?.id || null, identity: payload.identity || null }
+        }));
+        save.textContent = "SAVE MY CHANGES";
+        status.textContent = window.__lamboCityPlayerIdentity?.isAnonymous === true
+          ? "Saved to this device and your guest session. Add a passkey to protect and recover it on another device."
+          : "Saved to your ALIVE account. Your Companion is ready to follow your account.";
+        if (localSaveError) status.textContent += " Your local backup could not be updated.";
+        status.style.color = "#c8d9ae";
+      } catch (error) {
+        status.textContent = localSaveError
+          ? "Your existing local profile was preserved, but the account save failed: " + (error.message || "Please try again.")
+          : "Saved on this device, but account sync failed: " + (error.message || "Please try again.");
+        status.style.color = "#ffaaaa";
+      }
+      return;
+    }
+
+    if (localSaveError) {
+      status.textContent = localSaveError.message || "Your mini-me could not be saved.";
+      status.style.color = "#ffaaaa";
+      return;
+    }
+    status.textContent = "Saved on this device. Open MY ACCOUNT · ALIVE to secure it to an account.";
+    status.style.color = "#c8d9ae";
+    save.textContent = "SAVE MY CHANGES";
   });
 
   const backup = makeButton(actions, "EXPORT MY BACKUP", "min-height:44px;border:1px solid rgba(220,190,125,.5);border-radius:999px;background:#111318;color:#e7d2a5;font-size:10px;font-weight:700;letter-spacing:.8px;cursor:pointer;", () => {

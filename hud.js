@@ -302,6 +302,12 @@ export default {
       </div>
     `;
     tr.appendChild(radio);
+    const accountButton = document.createElement("button");
+    accountButton.type = "button";
+    accountButton.textContent = "MY ACCOUNT · ALIVE";
+    accountButton.style.cssText = "min-height:38px;padding:8px 13px;border:1px solid rgba(217,189,122,.65);border-radius:9px;background:linear-gradient(135deg,rgba(23,59,44,.96),rgba(9,20,15,.96));color:#f4eddf;font:700 10px Arial,sans-serif;letter-spacing:1.3px;cursor:pointer;pointer-events:all;touch-action:manipulation;";
+    accountButton.addEventListener("click", () => window.dispatchEvent(new Event("lc-open-player-account")));
+    tr.appendChild(accountButton);
     hud.appendChild(tr);
 
     // Radio button listener — now controls the real ambient track
