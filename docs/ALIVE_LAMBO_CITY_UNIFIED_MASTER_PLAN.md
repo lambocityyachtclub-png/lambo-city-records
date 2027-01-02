@@ -168,8 +168,9 @@ This is a first-pass family map, not yet the exhaustive 371-branch/PR dispositio
 - [x] Capture branch names and exact head SHAs for every branch.
 - [x] Capture open PR state, title, base/head and head SHA for every open PR.
 - [ ] Capture merge base, ahead/behind, changed paths, diff, checks and unique commits for every relevant PR.
-- [ ] Inspect substantive diffs in relevant families.
-- [ ] Assign explicit capability status and disposition to every known unique contribution.
+- [x] Inspect substantive diffs in the highest-priority families: Companion/identity, Convention Center, Studio, startup/performance and ALIVE governance.
+- [x] Assign evidence-backed initial dispositions to these priority families in docs/PRIORITY_FAMILY_CODE_RECONCILIATION_2027-01-01.md.
+- [ ] Inspect substantive diffs and assign dispositions to all remaining relevant families and every known unique contribution.
 - [ ] Publish refreshed capability ledger and branch/PR family index.
 
 ### Milestone 2 — Canonical modular architecture
@@ -222,6 +223,16 @@ Proposed sequence:
 - Approved snapshots record commit, deployment, assets/docs and safe configuration references; never store secrets.
 
 ## 10. Progress log and resume instructions
+
+### 2027-01-01 — priority family code reconciliation
+- Completed source/diff review of PR #321, #312, #313, #318, #319, #289, #290, #96, #243, #306, #307, #308 and #326 against the exact public production baseline.
+- Saved docs/PRIORITY_FAMILY_CODE_RECONCILIATION_2027-01-01.md with exact base/head SHAs, changed-file scope, ancestry, workflow evidence, risks and selective integration decisions.
+- Key safeguard: Companion #321 is a useful local-first candidate but based on main, 20 commits behind production; port only its files and preserve production InteractionManager E-key activation.
+- Key account boundary: PR #313 automatically creates an anonymous server session when none exists; do not activate until explicit consent, guest-claim/recovery and isolated schema gates are complete.
+- Convention Center #289/#290 are a useful staged candidate; only concert, fashion and innovation layouts are implemented; premiere/awards and convention/expo remain future work. No reservation backend was found in the reviewed changes.
+- Studio PR #96/#243 share one head; preserve unique improvements but do not merge the stale branch wholesale.
+- Startup chain #306–#308 is incremental; benchmark first-frame completeness versus time-to-first-render on iPad Safari before selecting loading behavior.
+- No runtime code was ported or changed in this review.
 
 ### 2027-01-01 — initial verified pass
 - Confirmed public production aliases map to dpl_8DDRFekhtjbQLjghA2mJxdU47Nhd at fc5f224bc0352568c501e1a4416ba1e8f96d17ab.
