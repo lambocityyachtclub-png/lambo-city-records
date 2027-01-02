@@ -153,7 +153,7 @@ test("ALIVE identity PUT refuses a second identity for the same owner", async ()
   let statement = "";
   const handler = makeHandler({
     query: async sql => {
-      statement = sql;
+      if (!statement) statement = sql;
       return { rowCount: 0, rows: [] };
     }
   });
