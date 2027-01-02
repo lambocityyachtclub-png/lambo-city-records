@@ -93,15 +93,22 @@ test("ALIVE identity PUT rejects cross-origin writes", async () => {
   assert.equal(queried, false);
 });
 
-test("ALIVE identity PUT cannot take over an identity owned by another account", async () => {
-  const handler = makeHandler({ query: async () => ({ rowCount: 0, rows: [] }) });
+test("ALIVE identity PUT distinguishes an identity owned by another account", async () => {
+  let calls = 0;
+  const handler = makeHandler({ query: async () => ++calls === 1 ? { rowCount: 0, rows: [] } : { rows: [{ account_has_other_identity: false, identity_owned_elsewhere: true }] } });
   const res = response();
-  await handler({
-    method: "PUT",
-    headers: {},
-    body: { identityId: "guest-1", displayName: "My Companion", characterForm: "digital-human" }
-  }, res);
+  await handler({ method: "PUT", headers: {}, body: { identityId: "guest-1", displayName: "My Companion", characterForm: "digital-human" } }, res);
   assert.equal(res.statusCode, 409);
+  assert.equal(res.payload.code, "IDENTITY_ID_OWNED_BY_ANOTHER_ACCOUNT");
+});
+
+test("ALIVE identity PUT preserves a different Companion already owned by destination account", async () => {
+  let calls = 0;
+  const handler = makeHandler({ query: async () => ++calls === 1 ? { rowCount: 0, rows: [] } : { rows: [{ account_has_other_identity: true, identity_owned_elsewhere: false }] } });
+  const res = response();
+  await handler({ method: "PUT", headers: {}, body: { identityId: "guest-1", displayName: "My Companion", characterForm: "digital-human" } }, res);
+  assert.equal(res.statusCode, 409);
+  assert.equal(res.payload.code, "ACCOUNT_ALREADY_HAS_DIFFERENT_COMPANION");
 });
 
 test("ALIVE identity API rejects unsupported character forms", async () => {
