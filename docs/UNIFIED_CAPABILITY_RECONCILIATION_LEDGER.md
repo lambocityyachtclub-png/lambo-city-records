@@ -107,3 +107,19 @@ For every relevant branch/PR, record:
 3. Produce a family-to-branch/PR cross-reference with exact head/base SHAs.
 4. Inspect substantive diffs in each family, starting with live-runtime divergence, Companion, Convention Center, Studio, property registry, startup/performance and ALIVE governance.
 5. Refresh this ledger after each family is reviewed; do not label it exhaustive until every known relevant contribution has a disposition.
+
+
+## G. Priority-family disposition update — 2027-01-01
+
+See the detailed evidence and decisions in docs/PRIORITY_FAMILY_CODE_RECONCILIATION_2027-01-01.md.
+
+- Companion #321: preserve local-first UI/profile candidate; selective port only, preserving production InteractionManager and staged startup. Guest schema requires explicit conversion/claim before authenticated identity.
+- Existing character adapter #312: preserve as read-only code candidate; host player resolver not yet identified.
+- Account sync #313: preserve as proposal; do not activate automatic anonymous session, provider auth, or migrations until explicit consent, guest claim/recovery, schema and isolated Preview gates are closed.
+- Identity blueprints #318/#319: preserve as product documentation, not runtime features.
+- Convention Center #289/#290: preserve as event-hall/gallery source family; selective port only. Concert/fashion/innovation implemented in candidate; premiere/convention not implemented; no reservation backend identified.
+- Studio #96/#243: same head and same changed-file set; duplicate review path; per-file compare against live Studio required.
+- Startup/performance #306–#308: sequential candidates; isolate diagnostics and benchmark loading variants on iPad Safari.
+- Governance #326: preserve architecture doc; merged into non-main branch, not production.
+
+These are priority-family dispositions only. The full 372-branch / 155-open-PR inventory still needs exhaustive diff-level review.
