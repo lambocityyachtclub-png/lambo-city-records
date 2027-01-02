@@ -190,6 +190,11 @@ const startupStages = [
   ],
   [
     ["hud", () => import("./hud.js"), "none"]
+  ],
+  [
+    // Load the account experience after the world and HUD are ready. Its session
+    // initialization is asynchronous and must never block world startup.
+    ["playerAccounts", () => import("./playerAccounts.js"), "none"]
   ]
 ];
 
