@@ -369,6 +369,7 @@ async function showSignedIn(user) {
         setStatus("LINKING YOUR EXISTING PLAYER TO YOUR EMAIL...");
         const result = await client.signIn.emailOtp({ email: claimEmail.value.trim().toLowerCase(), otp, name: profile?.username || user.name });
         if (result.error) throw new Error(result.error.message || "Your player could not be secured.");
+        resetPlayerSessionCache();
         const current = await client.getSession();
         await showSignedIn(current.data?.user || result.data?.user);
       } catch (error) { setStatus(error.message, true); }
@@ -520,6 +521,7 @@ function renderSignIn() {
         const client = await getAuthClient();
         const result = await client.signIn.emailOtp({ email: email.value.trim().toLowerCase(), otp });
         if (result.error) throw new Error(result.error.message || "Email verification failed.");
+        resetPlayerSessionCache();
         const session = await client.getSession();
         await showSignedIn(session.data?.user || result.data?.user);
       } catch (error) {

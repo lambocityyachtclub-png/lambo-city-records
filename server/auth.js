@@ -5,6 +5,7 @@ import { Pool } from "pg";
 import { sign as cryptoSign } from "node:crypto";
 import { getPlayerAuthOriginConfig } from "./origin.js";
 import { getPlayerDatabaseUrl } from "./databaseTargets.js";
+import { createAnonymousAccountLinkHandler } from "./anonymousAccountLink.js";
 
 const databaseUrl = getPlayerDatabaseUrl();
 const authSecret = process.env.BETTER_AUTH_SECRET;
@@ -119,86 +120,11 @@ export const auth = betterAuth({
   },
   plugins: [
     anonymous({
+      // Keep the original guest account so a separate guest Mini-Me is never
+      // cascade-deleted when the player recovers an account with its own identity.
+      disableDeleteAnonymousUser: true,
       generateName: () => "PLAYER_" + Math.random().toString(36).slice(2, 8).toUpperCase(),
-      onLinkAccount: async ({ anonymousUser, newUser }) => {
-        const sourceId = anonymousUser?.user?.id;
-        const targetId = newUser?.user?.id;
-        if (!sourceId || !targetId || sourceId === targetId) return;
-
-        // Transfer the guest profile and ALIVE identity together. If the target
-        // account already owns a Companion identity, fail closed: never overwrite
-        // it or silently create a second primary identity.
-        const client = await pool.connect();
-        try {
-          await client.query("BEGIN");
-          // Coordinate guest claims with normal account identity writes by locking
-          // both account rows in a stable order.
-          await client.query(
-            `SELECT id FROM "user" WHERE id = ANY($1::text[]) ORDER BY id FOR UPDATE`,
-            [[sourceId, targetId]]
-          );
-          await client.query(
-            `INSERT INTO player_profiles (user_id, username, avatar_images, bio, created_at, updated_at)
-             SELECT $2,
-                    CASE
-                      WHEN EXISTS (
-                        SELECT 1 FROM player_profiles AS existing
-                        WHERE existing.username = source.username AND existing.user_id <> $2
-                      )
-                      THEN 'PLAYER_' || upper(substr(md5($2), 1, 8))
-                      ELSE source.username
-                    END,
-                    source.avatar_images, source.bio, source.created_at, now()
-             FROM player_profiles AS source
-             WHERE source.user_id = $1
-             ON CONFLICT (user_id) DO NOTHING`,
-            [sourceId, targetId]
-          );
-
-          const sourceIdentity = await client.query(
-            `SELECT identity_id
-             FROM alive_personal_identities
-             WHERE owner_id = $1
-             ORDER BY updated_at DESC
-             LIMIT 1
-             FOR UPDATE`,
-            [sourceId]
-          );
-          if (sourceIdentity.rows?.[0]?.identity_id) {
-            const targetIdentity = await client.query(
-              `SELECT identity_id
-               FROM alive_personal_identities
-               WHERE owner_id = $1
-               ORDER BY updated_at DESC
-               LIMIT 1
-               FOR UPDATE`,
-              [targetId]
-            );
-            if (targetIdentity.rows?.length) {
-              throw new Error("The destination account already has an ALIVE Companion identity. The guest identity was preserved; no identity was overwritten.");
-            }
-            const moved = await client.query(
-              `UPDATE alive_personal_identities
-               SET owner_id = $3,
-                   record = jsonb_set(record, '{ownerId}', to_jsonb($3::text), true),
-                   updated_at = now()
-               WHERE identity_id = $1 AND owner_id = $2
-               RETURNING identity_id`,
-              [sourceIdentity.rows[0].identity_id, sourceId, targetId]
-            );
-            if (!moved.rowCount) {
-              throw new Error("The guest Companion identity could not be transferred safely. The guest account was preserved.");
-            }
-          }
-
-          await client.query("COMMIT");
-        } catch (error) {
-          await client.query("ROLLBACK").catch(() => {});
-          throw error;
-        } finally {
-          client.release();
-        }
-      }
+      onLinkAccount: createAnonymousAccountLinkHandler({ pool })
     }),
     emailOTP({
       otpLength: 6,
