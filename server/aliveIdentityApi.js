@@ -106,7 +106,7 @@ export function createAliveIdentityApiHandler({ getSession, query, isSameOrigin 
          RETURNING identity_id, record, version, updated_at`,
         [identityId, ownerId, JSON.stringify(identity)]
       );
-      if (!result.rowCount) return send(res, 409, { error: "That identity ID is already owned by another account." });
+      if (!result.rowCount) return send(res, 409, { error: "This account already has a different Companion identity, or this identity belongs to another account. No saved identity was overwritten." });
       const row = result.rows[0];
       return send(res, 200, {
         identity: { identityId: row.identity_id, record: row.record, version: Number(row.version), updatedAt: row.updated_at },
