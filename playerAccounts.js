@@ -358,10 +358,15 @@ async function showSignedIn(user) {
     recoverDivider.textContent = "ALREADY HAVE A PLAYER ACCOUNT?";
     recoverDivider.style.cssText = "text-align:center;color:#d8c28e;font-size:9px;letter-spacing:1.5px;margin:18px 0 10px;";
     const recoverPlayer = makeButton("RECOVER MY EXISTING PLAYER WITH A PASSKEY", async () => {
+      const confirmed = window.confirm(
+        "To avoid silently merging two player identities, LAMBO CITY must sign out of this temporary guest account before recovering your existing account. Your locally saved Mini-Me remains on this device, but the temporary guest account session will end. Continue?"
+      );
+      if (!confirmed) {
+        setStatus("Recovery cancelled. Your current guest session and Mini-Me are unchanged.");
+        return;
+      }
       try {
-        setStatus("FOLLOW THE PASSKEY PROMPT TO RECOVER YOUR EXISTING PLAYER...");
-        // Sign out of the temporary guest first so this is a recovery sign-in,
-        // not an attempt to merge two identities implicitly.
+        setStatus("SIGNING OUT OF THE TEMPORARY GUEST ACCOUNT. FOLLOW THE PASSKEY PROMPT TO RECOVER YOUR EXISTING PLAYER...");
         await client.signOut();
         activeUser = null;
         window.__aliveAccountConnected = false;
@@ -376,7 +381,12 @@ async function showSignedIn(user) {
         await showSignedIn(session.data.user);
         setStatus("WELCOME BACK. YOUR EXISTING PLAYER PROFILE HAS BEEN RESTORED.");
       } catch (error) {
-        setStatus(error.message || "Passkey recovery could not be completed. Your current guest player is still available.", true);
+        setStatus(
+          "Passkey recovery did not finish. The temporary guest account session has already been signed out. Your locally saved Mini-Me remains on this device; choose CONTINUE AS GUEST to start a new guest session. " +
+          (error.message || ""),
+          true
+        );
+        renderSignIn();
       }
     }, true);
     const claimNote = document.createElement("div");
