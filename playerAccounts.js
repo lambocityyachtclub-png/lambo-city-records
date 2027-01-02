@@ -360,6 +360,15 @@ async function showSignedIn(user) {
     const recoverPlayer = makeButton("RECOVER MY EXISTING PLAYER WITH A PASSKEY", async () => {
       try {
         setStatus("FOLLOW THE PASSKEY PROMPT TO RECOVER YOUR EXISTING PLAYER...");
+        // Sign out of the temporary guest first so this is a recovery sign-in,
+        // not an attempt to merge two identities implicitly.
+        await client.signOut();
+        activeUser = null;
+        window.__aliveAccountConnected = false;
+        window.__alivePersonalIdentity = null;
+        window.__aliveGuestIdentityConflict = false;
+        window.__lamboCityPlayerIdentity = null;
+        window.dispatchEvent(new Event("lc-player-account-disconnected"));
         const result = await client.signIn.passkey();
         if (result.error) throw new Error(result.error.message || "Your existing player could not be recovered.");
         const session = await client.getSession();
