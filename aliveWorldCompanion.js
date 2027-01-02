@@ -249,6 +249,9 @@ function open() {
   status.setAttribute("role", "status");
   status.setAttribute("aria-live", "polite");
   style(status, "margin:14px 0;color:#d6c49d;font-size:11px;line-height:1.55;");
+  if (window.__aliveGuestIdentityConflict === true) {
+    status.textContent = "Your account's saved Mini-Me is shown here. A different guest profile remains safely on this device and has not been overwritten.";
+  }
 
   const updateTraitButton = (trait, button) => {
     const active = selectedTraits.has(trait);
@@ -291,7 +294,7 @@ function open() {
     let localIdentity = loadGuestIdentity();
     let localSaveError = null;
 
-    if (!preserveGuestCopy) {
+    if (!preserveGuestCopy && !(existingAccountIdentity && !localIdentity)) {
       try {
         localIdentity = saveGuestCompanion(companion);
         window.__aliveGuestIdentity = localIdentity;
