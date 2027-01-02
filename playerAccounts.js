@@ -268,6 +268,22 @@ async function showSignedIn(user) {
       setStatus(error.message, true);
     }
   });
+  const switchAccount = makeButton("SIGN IN TO AN EXISTING ACCOUNT", async () => {
+    try {
+      await client.signOut();
+      activeUser = null;
+      window.__aliveAccountConnected = false;
+      window.__alivePersonalIdentity = null;
+      window.__aliveGuestIdentityConflict = false;
+      window.__lamboCityPlayerIdentity = null;
+      window.dispatchEvent(new Event("lc-player-account-disconnected"));
+      renderSignIn();
+      setStatus("Choose SIGN IN WITH PASSKEY to recover your existing player identity.");
+    } catch (error) {
+      setStatus(error.message || "The current guest session could not be switched safely.", true);
+    }
+  });
+  switchAccount.style.marginTop = "10px";
   const linkButtons = [];
   const addPasskey = makeButton(hasPasskey ? "ADD ANOTHER PASSKEY" : "SAVE THIS DEVICE WITH A PASSKEY", async () => {
     try {
@@ -381,9 +397,9 @@ async function showSignedIn(user) {
         setStatus(error.message, true);
       }
     }, true);
-    panel.append(heading, identity, email, description, setupLabel, username, saveProfile, addPasskey, ...linkButtons, signOut);
+    panel.append(heading, identity, email, description, setupLabel, username, saveProfile, addPasskey, ...(user.isAnonymous ? [switchAccount] : []), ...linkButtons, signOut);
   } else {
-    panel.append(heading, identity, email, description, passportButton, profileButton, phoneButton, editProfile, addPasskey, ...linkButtons);
+    panel.append(heading, identity, email, description, passportButton, profileButton, phoneButton, editProfile, addPasskey, ...(user.isAnonymous ? [switchAccount] : []), ...linkButtons);
     if (!user.isAnonymous) panel.append(signOut);
   }
   setStatus("ACCOUNT CONNECTED");
