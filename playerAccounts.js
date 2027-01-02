@@ -10,6 +10,33 @@ let playerAccountModuleInitialized = false;
 let playerSessionPromise = null;
 let availableProviders = { google: false, apple: false, email: false };
 
+export function resetPlayerSessionCache() { playerSessionPromise = null; }
+export async function signInToExistingPlayer(client) {
+  const result = await client.signIn.passkey();
+  if (result?.error) throw new Error(result.error.message || "Passkey sign-in failed.");
+  const session = await client.getSession();
+  if (!session.data?.user) throw new Error("Your passkey was accepted, but the account session could not be loaded.");
+  return session.data.user;
+}
+function guestIdentityId(guestId) {
+  return "guest-" + String(guestId || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 100);
+}
+export async function syncGuestCompanionIdentity({ guest, putIdentity, persistGuest, createGuestId } = {}) {
+  if (!guest?.companion || typeof putIdentity !== "function" || typeof persistGuest !== "function") throw new TypeError("A saved guest Companion and sync functions are required.");
+  const write = identityId => putIdentity({
+    identityId, displayName: guest.companion.displayName, characterForm: guest.companion.characterForm,
+    appearanceProfile: guest.companion.appearanceProfile, personality: guest.companion.personality
+  });
+  try { return await write(guestIdentityId(guest.guestId)); }
+  catch (error) {
+    if (error?.code !== "IDENTITY_ID_OWNED_BY_ANOTHER_ACCOUNT") throw error;
+    const nextGuestId = typeof createGuestId === "function" ? createGuestId()
+      : (globalThis.crypto?.randomUUID?.() || ("recovered-" + Date.now().toString(36)));
+    const updated = persistGuest({ ...guest, guestId: nextGuestId, updatedAt: new Date().toISOString() });
+    return write(guestIdentityId(updated.guestId));
+  }
+}
+
 async function getAuthClient() {
   if (!authClientPromise) {
     authClientPromise = Promise.all([
@@ -40,7 +67,10 @@ async function api(path, options = {}) {
     }
   });
   const payload = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(payload.error || "Something went wrong. Please try again.");
+  if (!response.ok) {
+    const error = new Error(payload.error || "Something went wrong. Please try again.");
+    error.status = response.status; error.code = payload.code || ""; throw error;
+  }
   return payload;
 }
 
@@ -121,7 +151,7 @@ async function showSignedIn(user) {
   const profile = profileData?.profile;
   let companionIdentity = null;
   try {
-    const { loadGuestIdentity } = await import("./alive/identity/guestIdentity.js");
+    const { loadGuestIdentity, saveGuestIdentity } = await import("./alive/identity/guestIdentity.js");
     const guest = loadGuestIdentity();
     const saved = await api("/api/alive/identity");
     const guestIdentityId = guest?.companion
@@ -131,15 +161,9 @@ async function showSignedIn(user) {
       companionIdentity = saved.identity;
       if (guest?.companion) window.__aliveGuestIdentityConflict = true;
     } else if (guest?.companion) {
-      const synced = await api("/api/alive/identity", {
-        method: "PUT",
-        body: JSON.stringify({
-          identityId: guestIdentityId,
-          displayName: guest.companion.displayName,
-          characterForm: guest.companion.characterForm,
-          appearanceProfile: guest.companion.appearanceProfile,
-          personality: guest.companion.personality
-        })
+      const synced = await syncGuestCompanionIdentity({
+        guest, persistGuest: saveGuestIdentity,
+        putIdentity: identity => api("/api/alive/identity", { method: "PUT", body: JSON.stringify(identity) })
       });
       companionIdentity = synced.identity || null;
       window.__aliveGuestIdentityConflict = false;
@@ -256,7 +280,9 @@ async function showSignedIn(user) {
   const signOut = makeButton("SIGN OUT", async () => {
     try {
       const client = await getAuthClient();
-      await client.signOut();
+      const result = await client.signOut();
+      if (result?.error) throw new Error(result.error.message || "Sign-out could not be completed.");
+      resetPlayerSessionCache();
       activeUser = null;
       window.__aliveAccountConnected = false;
       window.__alivePersonalIdentity = null;
@@ -269,18 +295,16 @@ async function showSignedIn(user) {
     }
   });
   const switchAccount = makeButton("SIGN IN TO AN EXISTING ACCOUNT", async () => {
+    const confirmed = window.confirm("You are about to sign in to a different player account. Your current guest session and locally saved Mini-Me remain available if you cancel or the passkey prompt fails. If sign-in succeeds, this browser switches to the recovered account. Continue?");
+    if (!confirmed) { setStatus("Account switch cancelled. Your current guest session and Mini-Me are unchanged."); return; }
     try {
-      await client.signOut();
-      activeUser = null;
-      window.__aliveAccountConnected = false;
-      window.__alivePersonalIdentity = null;
-      window.__aliveGuestIdentityConflict = false;
-      window.__lamboCityPlayerIdentity = null;
-      window.dispatchEvent(new Event("lc-player-account-disconnected"));
-      renderSignIn();
-      setStatus("Choose SIGN IN WITH PASSKEY to recover your existing player identity.");
+      setStatus("FOLLOW THE PASSKEY PROMPT TO SIGN IN TO YOUR EXISTING PLAYER...");
+      const recoveredUser = await signInToExistingPlayer(client);
+      resetPlayerSessionCache();
+      await showSignedIn(recoveredUser);
+      setStatus("WELCOME BACK. YOUR EXISTING PLAYER PROFILE HAS BEEN RESTORED.");
     } catch (error) {
-      setStatus(error.message || "The current guest session could not be switched safely.", true);
+      setStatus("Account switch did not finish. Your current guest session and locally saved Mini-Me remain available. " + (error.message || ""), true);
     }
   });
   switchAccount.style.marginTop = "10px";
@@ -359,38 +383,24 @@ async function showSignedIn(user) {
     recoverDivider.style.cssText = "text-align:center;color:#d8c28e;font-size:9px;letter-spacing:1.5px;margin:18px 0 10px;";
     const recoverPlayer = makeButton("RECOVER MY EXISTING PLAYER WITH A PASSKEY", async () => {
       const confirmed = window.confirm(
-        "To avoid silently merging two player identities, LAMBO CITY must sign out of this temporary guest account before recovering your existing account. Your locally saved Mini-Me remains on this device, but the temporary guest account session will end. Continue?"
+        "You are about to recover an existing player account. Your current guest session and locally saved Mini-Me remain available if you cancel or the passkey prompt fails. If recovery succeeds, this browser switches to the recovered account. Continue?"
       );
       if (!confirmed) {
         setStatus("Recovery cancelled. Your current guest session and Mini-Me are unchanged.");
         return;
       }
       try {
-        setStatus("SIGNING OUT OF THE TEMPORARY GUEST ACCOUNT. FOLLOW THE PASSKEY PROMPT TO RECOVER YOUR EXISTING PLAYER...");
-        await client.signOut();
-        activeUser = null;
-        window.__aliveAccountConnected = false;
-        window.__alivePersonalIdentity = null;
-        window.__aliveGuestIdentityConflict = false;
-        window.__lamboCityPlayerIdentity = null;
-        window.dispatchEvent(new Event("lc-player-account-disconnected"));
-        const result = await client.signIn.passkey();
-        if (result.error) throw new Error(result.error.message || "Your existing player could not be recovered.");
-        const session = await client.getSession();
-        if (!session.data?.user) throw new Error("Your passkey was accepted, but your player session could not be loaded.");
-        await showSignedIn(session.data.user);
+        setStatus("FOLLOW THE PASSKEY PROMPT TO RECOVER YOUR EXISTING PLAYER...");
+        const recoveredUser = await signInToExistingPlayer(client);
+        resetPlayerSessionCache();
+        await showSignedIn(recoveredUser);
         setStatus("WELCOME BACK. YOUR EXISTING PLAYER PROFILE HAS BEEN RESTORED.");
       } catch (error) {
-        setStatus(
-          "Passkey recovery did not finish. The temporary guest account session has already been signed out. Your locally saved Mini-Me remains on this device; choose CONTINUE AS GUEST to start a new guest session. " +
-          (error.message || ""),
-          true
-        );
-        renderSignIn();
+        setStatus("Passkey recovery did not finish. Your current guest session and locally saved Mini-Me are still available. You can try again whenever you're ready. " + (error.message || ""), true);
       }
     }, true);
     const claimNote = document.createElement("div");
-    claimNote.textContent = "Your guest player remains available on this device. If you already secured a player on another device, use the passkey option above to return to that existing identity.";
+    claimNote.textContent = "Your current guest session stays active if you cancel or a passkey prompt fails. A successful recovery switches this browser to your existing account; your local Mini-Me remains saved on this device.";
     claimNote.style.cssText = "padding:12px;border:1px solid rgba(218,190,130,.25);border-radius:10px;color:#d8c28e;font-size:11px;line-height:1.6;margin-top:12px;";
     panel.append(recoverDivider, recoverPlayer, claimNote);
   }
@@ -527,11 +537,9 @@ function renderSignIn() {
     try {
       setStatus("FOLLOW THE PASSKEY PROMPT ON YOUR DEVICE...");
       const client = await getAuthClient();
-      const result = await client.signIn.passkey();
-      if (result.error) throw new Error(result.error.message || "Passkey sign-in failed.");
-      const session = await client.getSession();
-      if (!session.data?.user) throw new Error("Your passkey was accepted, but the account session could not be loaded.");
-      await showSignedIn(session.data.user);
+      const recoveredUser = await signInToExistingPlayer(client);
+      resetPlayerSessionCache();
+      await showSignedIn(recoveredUser);
     } catch (error) {
       setStatus(error.message, true);
     }
