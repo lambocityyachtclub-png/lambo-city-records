@@ -51,7 +51,7 @@ const appleConfigured = Boolean(
 
 export const pool = new Pool({
   connectionString: databaseUrl,
-  ssl: { rejectUnauthorized: false },
+  ssl: { rejectUnauthorized: true },
   max: 5,
   idleTimeoutMillis: 10000,
   connectionTimeoutMillis: 10000
@@ -131,6 +131,12 @@ export const auth = betterAuth({
         const client = await pool.connect();
         try {
           await client.query("BEGIN");
+          // Coordinate guest claims with normal account identity writes by locking
+          // both account rows in a stable order.
+          await client.query(
+            `SELECT id FROM "user" WHERE id = ANY($1::text[]) ORDER BY id FOR UPDATE`,
+            [[sourceId, targetId]]
+          );
           await client.query(
             `INSERT INTO player_profiles (user_id, username, avatar_images, bio, created_at, updated_at)
              SELECT $2,
