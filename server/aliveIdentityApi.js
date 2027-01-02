@@ -114,8 +114,8 @@ export function createAliveIdentityApiHandler({ getSession, query, isSameOrigin 
           [ownerId, identityId]
         );
         const state = ownership.rows?.[0] || {};
-        if (state.identity_owned_elsewhere) return send(res, 409, { code: "IDENTITY_ID_OWNED_BY_ANOTHER_ACCOUNT", error: "This local Companion ID belongs to a previous guest account. Its saved copy has not been changed; a new account-owned ID can be created safely." });
         if (state.account_has_other_identity) return send(res, 409, { code: "ACCOUNT_ALREADY_HAS_DIFFERENT_COMPANION", error: "This account already has a different Companion identity. No saved identity was overwritten." });
+        if (state.identity_owned_elsewhere) return send(res, 409, { code: "IDENTITY_ID_OWNED_BY_ANOTHER_ACCOUNT", error: "This local Companion ID belongs to a previous guest account. Its saved copy has not been changed; a new account-owned ID can be created safely." });
         return send(res, 409, { code: "IDENTITY_WRITE_CONFLICT", error: "The Companion could not be attached safely. No saved identity was overwritten." });
       }
       const row = result.rows[0];
